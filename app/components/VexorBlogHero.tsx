@@ -16,46 +16,45 @@ export default function VexorBlogHero({}: VexorBlogHeroProps) {
   };
 
   return (
-    <section className="relative w-full min-h-[550px] lg:min-h-[620px] bg-[#07030d] text-white flex flex-col justify-end overflow-hidden selection:bg-[#681fe4] selection:text-white pt-32 pb-12">
-      {/* Background Grid Pattern & Ambient Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(104,31,228,0.22),transparent_65%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-grid-white-240 opacity-40 pointer-events-none" />
+    <section className="relative w-full min-h-[500px] lg:min-h-[560px] bg-gradient-to-br from-[#70a9ec] via-[#5b9bd5] to-[#428bca] text-white flex flex-col justify-end overflow-hidden selection:bg-[#5b9bd5] selection:text-white pt-32 pb-12 border-b border-blue-200/60">
+      {/* Decorative Blueprint Background Lines */}
+      <div className="absolute inset-0 bg-grid-white-240 opacity-20 pointer-events-none" />
 
-      {/* Hero Content Positioned with Modern Industrial Elegance */}
+      {/* Hero Content Positioned with Modern Blueprint Precision */}
       <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-12 flex flex-col justify-end items-start text-left">
         <div className="max-w-4xl space-y-6">
           {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-white/[0.04] border border-white/10 font-mono text-xs uppercase tracking-[0.2em] text-[#681fe4]">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 border border-white/30 text-xs font-bold uppercase tracking-widest text-white backdrop-blur-md">
             <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#681fe4] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#681fe4]" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-white" />
             </span>
             <span>BALAJI PRIME MEDIA // EDITORIAL DISPATCH</span>
-            <span className="text-white/20">|</span>
-            <span className="text-neutral-400">FIELD MANUALS</span>
+            <span className="text-white/40">|</span>
+            <span className="text-blue-100">FIELD MANUALS</span>
           </div>
 
           {/* Main Headline */}
-          <h1 className="font-bebas text-5xl sm:text-7xl md:text-8xl tracking-[0.14em] text-white uppercase leading-[0.9]">
+          <h1 className="font-bebas text-5xl sm:text-7xl md:text-8xl tracking-[0.06em] text-white uppercase leading-[0.9] drop-shadow-sm">
             THE GROWTH <br />
-            <span className="text-[#681fe4]">JOURNAL.</span>
+            <span className="text-[#172554]">JOURNAL.</span>
           </h1>
 
           {/* Subcopy */}
-          <p className="font-satoshi text-neutral-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl font-normal">
+          <p className="font-satoshi text-blue-50/95 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl font-normal">
             Actionable search engine optimization field manuals, international digital PR frameworks, and technical Core Web Vitals blueprints tested across growing enterprise brands.
           </p>
 
           {/* Quick Metrics / Quality Proof Tags */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-mono text-neutral-400">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-semibold text-white/90">
             <span className="flex items-center gap-2">
-              <span className="text-[#681fe4]">■</span> Enterprise Growth Case Studies
+              <span className="text-[#172554]">■</span> Enterprise Growth Case Studies
             </span>
             <span className="flex items-center gap-2">
-              <span className="text-[#681fe4]">■</span> White-Hat Editorial Digital PR
+              <span className="text-[#172554]">■</span> White-Hat Editorial Digital PR
             </span>
             <span className="flex items-center gap-2">
-              <span className="text-[#681fe4]">■</span> Google Core Update Blueprints
+              <span className="text-[#172554]">■</span> Google Core Update Blueprints
             </span>
           </div>
         </div>
@@ -63,11 +62,11 @@ export default function VexorBlogHero({}: VexorBlogHeroProps) {
 
       {/* Seamless Transition Border to Articles Section */}
       <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-12 pt-8">
-        <div className="flex items-center justify-between border-t border-white/10 pt-4 text-xs font-mono text-neutral-500">
-          <span className="text-neutral-300 tracking-[0.2em] uppercase">// EDITORIAL ARCHIVE</span>
+        <div className="flex items-center justify-between border-t border-white/25 pt-4 text-xs font-mono text-white/80">
+          <span className="text-white tracking-[0.2em] uppercase font-bold">// EDITORIAL ARCHIVE</span>
           <button
             onClick={scrollToArticles}
-            className="text-[#681fe4] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 uppercase font-mono"
+            className="text-white hover:text-[#172554] bg-white/20 hover:bg-white px-3 py-1 rounded-full transition-all cursor-pointer flex items-center gap-1.5 uppercase font-mono font-bold"
           >
             <span>SCROLL DOWN TO READ</span>
             <span>↓</span>

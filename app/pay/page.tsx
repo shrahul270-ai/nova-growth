@@ -26,7 +26,7 @@ export const metadata: Metadata = {
 
 export default function PayPage() {
   return (
-    <div className="relative min-h-screen bg-[#07030d] text-white overflow-hidden font-satoshi bg-grid-white-240">
+    <div className="relative min-h-screen bg-[#f0f7ff] text-[#0f172a] overflow-hidden font-satoshi">
       {/* 100% Transparent Navbar Overlay */}
       <div className="absolute top-0 left-0 right-0 z-40 bg-transparent pointer-events-auto">
         <Navbar activePage="pay" />
@@ -36,7 +36,7 @@ export default function PayPage() {
       <MeridianPayHero />
 
       {/* 2. Main Payment Section */}
-      <main id="payment-methods" className="relative z-10 bg-[#07030d] text-white py-14 sm:py-20 border-t border-white/10">
+      <main id="payment-methods" className="relative z-10 bg-[#f0f7ff] text-[#0f172a] py-14 sm:py-20 border-t border-[#bfdbfe]">
         <PaymentSection hideHeader />
       </main>
 

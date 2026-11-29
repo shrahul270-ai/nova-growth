@@ -4,10 +4,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
-  --color-brand-gray: #1A1A1A;
-  --color-violet-electric: #0ea5e9;
-  --color-violet-deep: #034870;
-  --color-ink-black: #020712;
+  --color-brand-gray: #f0f7ff;
+  --color-violet-electric: #3b82f6;
+  --color-violet-deep: #172554;
+  --color-ink-black: #0f172a;
 }
 
 .font-bebas {
@@ -60,19 +60,19 @@
   --font-quantico: 'JetBrains Mono', monospace;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-handwriting: 'Plus Jakarta Sans', sans-serif;
-  --bg-main: #ffffff;
-  --bg-subtle: #fffdfa;
+  --bg-main: #f0f7ff;
+  --bg-subtle: #ffffff;
   --text-main: #0f172a;
-  --text-muted: #64748b;
-  --brand-primary: #0284c7;
-  --brand-primary-hover: #0369a1;
-  --brand-navy: #020712;
-  --brand-gold: #38bdf8;
-  --brand-yellow: #7dd3fc;
-  --brand-gold-hover: #0ea5e9;
-  --brand-gold-glow: rgba(56, 189, 248, 0.35);
+  --text-muted: #475569;
+  --brand-primary: #5b9bd5;
+  --brand-primary-hover: #3b82f6;
+  --brand-navy: #172554;
+  --brand-gold: #3b82f6;
+  --brand-yellow: #60a5fa;
+  --brand-gold-hover: #2563eb;
+  --brand-gold-glow: rgba(91, 155, 213, 0.3);
   --card-bg: #ffffff;
-  --card-border: rgba(56, 189, 248, 0.25);
+  --card-border: rgba(191, 219, 254, 0.7);
 }
 
 * {
@@ -2390,43 +2390,68 @@ h1, h2, h3, h4, h5, h6, p, span, a, pre, code {
 }
 
 /* =========================================================================
-   GLOBAL TECHNICAL CYBER SKYBLUE THEME (LIVE ACROSS ENTIRE WEBSITE)
-   High-Tech Electric Sky Blue (#0ea5e9 / #38bdf8), Obsidian Slate & Cyan Glow
+   GLOBAL CLEAN SKY BLUE & PURE WHITE AGENCY THEME (LIVE ACROSS WEBSITE)
+   Inspired by crisp blueprint blue, sky blue (#5b9bd5 / #70a9ec), pure white (#ffffff)
+   and deep navy typography (#172554 / #0f172a)
    ========================================================================= */
 
 :root,
 html {
-  --color-violet-electric: #0ea5e9;
-  --color-violet-deep: #0284c7;
-  --color-ink-black: #020712;
-  --brand-primary: #0284c7;
-  --brand-primary-hover: #0369a1;
-  --brand-navy: #020712;
-  --brand-gold: #38bdf8;
-  --brand-yellow: #7dd3fc;
-  --brand-gold-hover: #0ea5e9;
-  --brand-gold-glow: rgba(56, 189, 248, 0.35);
-  --card-border: rgba(56, 189, 248, 0.25);
+  --color-violet-electric: #3b82f6;
+  --color-violet-deep: #172554;
+  --color-ink-black: #0f172a;
+  --brand-primary: #5b9bd5;
+  --brand-primary-hover: #3b82f6;
+  --brand-navy: #172554;
+  --brand-gold: #3b82f6;
+  --brand-yellow: #60a5fa;
+  --brand-gold-hover: #2563eb;
+  --brand-gold-glow: rgba(91, 155, 213, 0.3);
+  --card-border: rgba(191, 219, 254, 0.7);
 }
 
 /* Global Selection & Scrollbar (Live Everywhere) */
 ::selection,
 [class*="selection:bg-"]::selection,
 [class*="selection:bg-[#681fe4]"]::selection,
+[class*="selection:bg-[#f5b800]"]::selection,
 [class*="selection:bg-purple-"]::selection {
-  background-color: #0ea5e9 !important;
-  color: #ffffff !important;
+  background-color: #bfdbfe !important;
+  color: #172554 !important;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0ea5e9 !important;
+  background: #5b9bd5 !important;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #020712 !important;
+  background: #f0f7ff !important;
 }
 
-/* 1. Primary Solid Violet / Purple Elements -> High-Tech Electric Sky Blue */
+/* =========================================================================
+   CONTACT FORM HAND (POINTER) CURSOR ON EVERY BOX / INPUT
+   ========================================================================= */
+#contact-form input,
+#contact-form select,
+#contact-form textarea,
+#contact-form button,
+#contact-form label,
+#contact-form .form-box,
+#contact-form div:has(> input),
+#contact-form div:has(> select),
+#contact-form div:has(> textarea),
+.contact-form-box,
+.form-input-box,
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+input[type="url"],
+select,
+textarea {
+  cursor: pointer !important;
+}
+
+/* 1. Primary Solid Elements -> Deep Navy or Vibrant Sky Blue */
 .bg-\[\#681fe4\],
 [class*="bg-[#681fe4]"]:not([class*="bg-[#681fe4]/"]),
 .bg-\[\#5815cb\],
@@ -2446,13 +2471,21 @@ html {
 .bg-\[\#9333ea\],
 [class*="bg-[#9333ea]"],
 .bg-\[\#4f46e5\],
-[class*="bg-[#4f46e5]"] {
-  background-color: #0284c7 !important;
-  background-image: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
+[class*="bg-[#4f46e5]"],
+.bg-\[\#f5b800\],
+[class*="bg-[#f5b800]"]:not([class*="bg-[#f5b800]/"]),
+.bg-\[\#0284c7\],
+[class*="bg-[#0284c7]"]:not([class*="bg-[#0284c7]/"]),
+.bg-\[\#0ea5e9\],
+[class*="bg-[#0ea5e9]"]:not([class*="bg-[#0ea5e9]/"]),
+.bg-\[\#0369a1\],
+[class*="bg-[#0369a1]"] {
+  background-color: #172554 !important;
+  background-image: none !important;
   color: #ffffff !important;
 }
 
-/* Semi-transparent violet accents -> Translucent sky blue glow */
+/* Semi-transparent accents -> Translucent sky blue tint */
 [class*="bg-[#681fe4]/"],
 [class*="bg-[#A068FF]/"],
 [class*="bg-[#7c3aed]/"],
@@ -2460,24 +2493,29 @@ html {
 [class*="bg-[#8f66ff]/"],
 [class*="bg-purple-950/"],
 [class*="bg-purple-900/"],
-[class*="bg-purple-600/"] {
-  background-color: rgba(14, 165, 233, 0.18) !important;
+[class*="bg-purple-600/"],
+[class*="bg-[#0ea5e9]/"],
+[class*="bg-[#0284c7]/"],
+[class*="bg-[#f5b800]/"] {
+  background-color: rgba(91, 155, 213, 0.12) !important;
   background-image: none !important;
 }
 
-/* Deep navy / purple accents */
+/* Deep navy / blueprint accents */
 .bg-\[\#220090\],
 [class*="bg-[#220090]"] {
-  background-color: #034870 !important;
-  background-image: linear-gradient(135deg, #034870 0%, #0284c7 100%) !important;
+  background-color: #172554 !important;
+  background-image: none !important;
 }
 
 .bg-\[\#c084fc\],
 [class*="bg-[#c084fc]"],
 .bg-\[\#6366f1\],
-[class*="bg-[#6366f1]"] {
-  background-color: #38bdf8 !important;
-  color: #020712 !important;
+[class*="bg-[#6366f1]"],
+.bg-\[\#38bdf8\],
+[class*="bg-[#38bdf8]"] {
+  background-color: #5b9bd5 !important;
+  color: #ffffff !important;
 }
 
 /* 2. Interactive Hover States */
@@ -2485,13 +2523,18 @@ html {
 [class*="hover:bg-[#5815cb]"]:hover,
 [class*="hover:bg-[#7c4dff]"]:hover,
 [class*="hover:bg-purple-600"]:hover,
-[class*="hover:bg-purple-700"]:hover {
-  background-color: #0369a1 !important;
-  background-image: linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;
-  box-shadow: 0 0 20px rgba(14, 165, 233, 0.45) !important;
+[class*="hover:bg-purple-700"]:hover,
+[class*="hover:bg-[#0369a1]"]:hover,
+[class*="hover:bg-[#0284c7]"]:hover,
+[class*="hover:bg-[#f5b800]"]:hover,
+[class*="hover:bg-[#e5a900]"]:hover {
+  background-color: #1e3a8a !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 15px rgba(23, 37, 84, 0.25) !important;
 }
 
-/* 3. Text Colors -> Vibrant Cyber Sky / Electric Cyan */
+/* 3. Text Colors -> Deep Blueprint Navy & Vibrant Blue */
 .text-\[\#681fe4\],
 [class*="text-[#681fe4]"],
 .text-\[\#A068FF\],
@@ -2512,22 +2555,34 @@ html {
 [class*="text-[#c4b5fd]"],
 .text-\[\#d8b4fe\],
 [class*="text-[#d8b4fe]"],
+.text-\[\#38bdf8\],
+[class*="text-[#38bdf8]"],
+.text-\[\#0ea5e9\],
+[class*="text-[#0ea5e9]"],
+.text-\[\#7dd3fc\],
+[class*="text-[#7dd3fc]"],
+.text-\[\#f5b800\],
+[class*="text-[#f5b800]"],
 [class*="text-purple-300"],
 [class*="text-purple-400"],
 [class*="text-purple-500"] {
-  color: #38bdf8 !important;
+  color: #172554 !important;
 }
 
 [class*="hover:text-[#681fe4]"]:hover,
 [class*="group-hover:text-[#681fe4]"]:is(:hover, .group:hover *),
 [class*="group-hover/item:text-[#681fe4]"]:is(:hover, .group\/item:hover *),
+[class*="hover:text-[#38bdf8]"]:hover,
+[class*="group-hover:text-[#38bdf8]"]:is(:hover, .group:hover *),
+[class*="group-hover/item:text-[#38bdf8]"]:is(:hover, .group\/item:hover *),
+[class*="hover:text-[#f5b800]"]:hover,
+[class*="group-hover:text-[#f5b800]"]:is(:hover, .group:hover *),
 [class*="hover:text-purple-400"]:hover,
 [class*="group-hover:text-purple-400"]:is(:hover, .group:hover *) {
-  color: #00f0ff !important;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.65) !important;
+  color: #3b82f6 !important;
 }
 
-/* 4. Borders & Technical Outlines */
+/* 4. Borders & Technical Blueprint Outlines */
 .border-\[\#681fe4\],
 [class*="border-[#681fe4]"]:not([class*="border-[#681fe4]/"]),
 .border-\[\#A068FF\],
@@ -2535,8 +2590,14 @@ html {
 .border-\[\#7c4dff\],
 [class*="border-[#7c4dff]"],
 .border-\[\#8f66ff\],
-[class*="border-[#8f66ff]"] {
-  border-color: #0ea5e9 !important;
+[class*="border-[#8f66ff]"],
+.border-\[\#38bdf8\],
+[class*="border-[#38bdf8]"],
+.border-\[\#0ea5e9\],
+[class*="border-[#0ea5e9]"],
+.border-\[\#f5b800\],
+[class*="border-[#f5b800]"] {
+  border-color: #93c5fd !important;
 }
 
 [class*="border-[#681fe4]/"],
@@ -2544,194 +2605,286 @@ html {
 [class*="border-[#7c4dff]/"],
 [class*="border-[#8f66ff]/"],
 [class*="border-purple-500/"],
-[class*="border-purple-600/"] {
-  border-color: rgba(56, 189, 248, 0.35) !important;
+[class*="border-purple-600/"],
+[class*="border-[#38bdf8]/"],
+[class*="border-[#0ea5e9]/"],
+[class*="border-[#f5b800]/"] {
+  border-color: rgba(147, 197, 253, 0.4) !important;
 }
 
 [class*="hover:border-[#681fe4]"]:hover,
-[class*="group-hover:border-[#681fe4]"]:is(:hover, .group:hover *) {
-  border-color: #38bdf8 !important;
-  box-shadow: 0 0 16px rgba(14, 165, 233, 0.35) !important;
+[class*="group-hover:border-[#681fe4]"]:is(:hover, .group:hover *),
+[class*="hover:border-[#38bdf8]"]:hover,
+[class*="group-hover:border-[#38bdf8]"]:is(:hover, .group:hover *),
+[class*="hover:border-[#f5b800]"]:hover,
+[class*="group-hover:border-[#f5b800]"]:is(:hover, .group:hover *) {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 12px rgba(59, 130, 246, 0.25) !important;
 }
 
-/* 5. Deep Cyber Midnight Backgrounds (Dark Tech Navy / Obsidian) */
+/* 5. Clean White & Ice Blue Backgrounds */
 .bg-\[\#07030d\],
-[class*="bg-[#07030d]"] {
-  background-color: #020712 !important;
+[class*="bg-[#07030d]"],
+.bg-\[\#0c0d11\],
+[class*="bg-[#0c0d11]"],
+.bg-\[\#020712\],
+[class*="bg-[#020712]"] {
+  background-color: #f0f7ff !important;
+  color: #0f172a !important;
 }
 
 .bg-\[\#0c0818\],
-[class*="bg-[#0c0818]"] {
-  background-color: #040d1a !important;
+[class*="bg-[#0c0818]"],
+.bg-\[\#14151b\],
+[class*="bg-[#14151b]"],
+.bg-\[\#040d1a\],
+[class*="bg-[#040d1a]"] {
+  background-color: #ffffff !important;
+  color: #0f172a !important;
 }
 
 .bg-\[\#0c0617\],
-[class*="bg-[#0c0617]"] {
-  background-color: #030a16 !important;
+[class*="bg-[#0c0617]"],
+.bg-\[\#101117\],
+[class*="bg-[#101117]"],
+.bg-\[\#030a16\],
+[class*="bg-[#030a16]"] {
+  background-color: #e8f2fc !important;
+  color: #0f172a !important;
 }
 
 .bg-\[\#08041d\],
 [class*="bg-[#08041d]"],
 .bg-\[\#09041a\],
-[class*="bg-[#09041a]"] {
-  background-color: #030c1e !important;
+[class*="bg-[#09041a]"],
+.bg-\[\#030c1e\],
+[class*="bg-[#030c1e]"] {
+  background-color: #edf5fd !important;
+  color: #0f172a !important;
 }
 
-.bg-\[\#130a38\],
-[class*="bg-[#130a38]"],
-.bg-\[\#0f092e\],
-[class*="bg-[#0f092e]"],
-.bg-\[\#12082b\],
-[class*="bg-[#12082b]"] {
-  background-color: #05152d !important;
+/* 6. Gradients & Transitions -> Fresh Sky Blue Waves */
+[class*="from-[#07030d]"],
+[class*="from-[#0c0d11]"],
+[class*="from-[#020712]"] {
+  --tw-gradient-from: #f0f7ff var(--tw-gradient-from-position) !important;
 }
-
-.bg-\[\#0b0622\],
-[class*="bg-[#0b0622]"],
-.bg-\[\#0a0420\],
-[class*="bg-[#0a0420]"] {
-  background-color: #041022 !important;
+[class*="via-[#07030d]"],
+[class*="via-[#0c0d11]"],
+[class*="via-[#020712]"] {
+  --tw-gradient-via: #f0f7ff var(--tw-gradient-via-position) !important;
 }
-
-.bg-\[\#080216\],
-[class*="bg-[#080216]"] {
-  background-color: #020814 !important;
-}
-
-/* 6. Gradients: Overlays, Vignettes & Transitions */
-[class*="from-[#07030d]"] {
-  --tw-gradient-from: #020712 var(--tw-gradient-from-position) !important;
-}
-[class*="via-[#07030d]"] {
-  --tw-gradient-via: #020712 var(--tw-gradient-via-position) !important;
-}
-[class*="to-[#07030d]"] {
-  --tw-gradient-to: #020712 var(--tw-gradient-to-position) !important;
+[class*="to-[#07030d]"],
+[class*="to-[#0c0d11]"],
+[class*="to-[#020712]"] {
+  --tw-gradient-to: #f0f7ff var(--tw-gradient-to-position) !important;
 }
 
 [class*="from-[#681fe4]"],
 [class*="from-[#7c3aed]"],
-[class*="from-[#7c4dff]"] {
-  --tw-gradient-from: #0284c7 var(--tw-gradient-from-position) !important;
+[class*="from-[#7c4dff]"],
+[class*="from-[#0284c7]"],
+[class*="from-[#f5b800]"] {
+  --tw-gradient-from: #70a9ec var(--tw-gradient-from-position) !important;
 }
 [class*="via-[#681fe4]"],
 [class*="via-[#A068FF]"],
-[class*="via-[#8f66ff]"] {
-  --tw-gradient-via: #0ea5e9 var(--tw-gradient-via-position) !important;
+[class*="via-[#8f66ff]"],
+[class*="via-[#0ea5e9]"],
+[class*="via-[#f5b800]"] {
+  --tw-gradient-via: #5b9bd5 var(--tw-gradient-via-position) !important;
 }
 [class*="to-[#681fe4]"],
 [class*="to-[#6366f1]"],
-[class*="to-[#8f66ff]"] {
-  --tw-gradient-to: #38bdf8 var(--tw-gradient-to-position) !important;
-}
-[class*="to-[#220090]"] {
-  --tw-gradient-to: #034870 var(--tw-gradient-to-position) !important;
-}
-
-[class*="from-[#0f092e]"] {
-  --tw-gradient-from: #05152d var(--tw-gradient-from-position) !important;
-}
-[class*="to-[#09041f]"] {
-  --tw-gradient-to: #030c1e var(--tw-gradient-to-position) !important;
+[class*="to-[#8f66ff]"],
+[class*="to-[#38bdf8]"],
+[class*="to-[#fbbf24]"] {
+  --tw-gradient-to: #4a8ed2 var(--tw-gradient-to-position) !important;
 }
 
-/* 7. Modern Industrial Geometry (Hero Diagonal Slice & Accents) */
+/* 7. Modern Geometric Accents & Fluid Shapes */
 .clip-hero-accent {
-  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%) !important;
-  box-shadow: 0 0 100px rgba(14, 165, 233, 0.55) !important;
+  background: linear-gradient(135deg, #70a9ec 0%, #5b9bd5 60%, #3b82f6 100%) !important;
+  box-shadow: 0 10px 40px rgba(59, 130, 246, 0.25) !important;
 }
 
 .clip-diagonal-split {
-  background: linear-gradient(135deg, #034870 0%, #0284c7 100%) !important;
+  background: linear-gradient(135deg, #e8f2fc 0%, #dbeafe 100%) !important;
 }
 
-/* 8. Ambient Radial Glows & GPU Floating Ribbons */
+/* 8. Ambient Soft Cloud / Sky Blue Glows */
 [style*="radial-gradient(circle, #681fe4"],
 [style*="radial-gradient(circle, rgb(104, 31, 228)"],
 [style*="radial-gradient(circle, #7c4dff"],
 [style*="radial-gradient(circle, rgba(104, 31, 228"],
 [style*="radial-gradient(ellipse_at_center,rgba(104,31,228"],
-[style*="radial-gradient(120% 80% at 50% 0%, rgba(124, 77, 255"] {
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.38) 0%, rgba(2, 132, 199, 0.18) 55%, transparent 75%) !important;
+[style*="radial-gradient(120% 80% at 50% 0%, rgba(124, 77, 255"],
+[style*="radial-gradient(ellipse_at_center,rgba(14,165,233"],
+[style*="radial-gradient(circle, rgba(14, 165, 233"],
+[style*="radial-gradient(ellipse at center, rgba(245, 184, 0"],
+[style*="radial-gradient(circle, #f5b800"] {
+  background: radial-gradient(circle, rgba(91, 155, 213, 0.25) 0%, rgba(147, 197, 253, 0.08) 60%, transparent 80%) !important;
 }
 
-.curved-ribbon-left {
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.28) 0%, rgba(2, 132, 199, 0.12) 60%, transparent 80%) !important;
-}
-
-.curved-ribbon-right {
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(14, 165, 233, 0.16) 50%, transparent 75%) !important;
-}
-
-.curved-ribbon-mid-left {
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.24) 0%, rgba(3, 105, 161, 0.12) 70%, transparent 85%) !important;
-}
-
-.curved-ribbon-bottom {
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(14, 165, 233, 0.15) 60%, transparent 80%) !important;
-}
-
-/* 9. Glowing Tech Shadows */
+/* 9. Soft Clean Shadows */
 [class*="shadow-[#681fe4]"],
 [class*="shadow-[0_10px_25px_rgba(104,31,228"],
 [class*="shadow-[0_10px_25px_rgba(104, 31, 228"],
 [class*="shadow-[0_10px_30px_rgba(104,31,228"],
-[class*="shadow-[0_10px_30px_rgba(104, 31, 228"] {
-  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.4), 0 0 15px rgba(56, 189, 248, 0.25) !important;
+[class*="shadow-[0_10px_30px_rgba(104, 31, 228"],
+[class*="shadow-[0_0_25px_rgba(245,184,0"] {
+  box-shadow: 0 10px 25px rgba(23, 37, 84, 0.08), 0 2px 6px rgba(59, 130, 246, 0.06) !important;
 }
 
-[class*="shadow-[0_8px_30px_rgba(160,104,255"],
-[class*="shadow-[0_8px_30px_rgba(160, 104, 255"] {
-  box-shadow: 0 8px 30px rgba(14, 165, 233, 0.55), 0 0 20px rgba(0, 240, 255, 0.35) !important;
-}
-
-[class*="shadow-[0_4px_25px_rgba(160,104,255"],
-[class*="shadow-[0_4px_25px_rgba(160, 104, 255"] {
-  box-shadow: 0 4px 25px rgba(14, 165, 233, 0.35) !important;
-}
-
-/* 10. High-Tech Grid & Telemetry Lines */
+/* 10. Blueprint Grid Lines */
 .bg-grid-white-240 {
   background-image: 
-    linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px) !important;
+    linear-gradient(to right, rgba(59, 130, 246, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.05) 1px, transparent 1px) !important;
   background-size: 240px 240px !important;
 }
 
-/* 11. Luxury / Brand Text Gradients -> Luminous Diamond Cyan */
-.text-gradient-emerald,
-.text-gradient-navy-gold,
-.text-gradient-gold {
-  background: linear-gradient(135deg, #ffffff 0%, #7dd3fc 45%, #0ea5e9 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-}
-
-/* 12. Cards, Bento Items & Interactive Containers */
+/* 11. Cards, Bento Items & Interactive Containers */
 .card-hover:hover {
-  border-color: rgba(56, 189, 248, 0.55) !important;
-  box-shadow: 0 12px 32px -4px rgba(14, 165, 233, 0.25), 0 0 16px rgba(56, 189, 248, 0.2) !important;
+  border-color: rgba(59, 130, 246, 0.45) !important;
+  box-shadow: 0 12px 30px rgba(30, 58, 138, 0.1) !important;
 }
 
-/* 13. High-Impact Statistics Bar */
+/* 12. High-Impact Section */
 section.bg-\[\#681fe4\] {
-  background: linear-gradient(135deg, #035388 0%, #0284c7 45%, #0ea5e9 100%) !important;
-  box-shadow: 0 0 40px rgba(14, 165, 233, 0.3) !important;
+  background: #5b9bd5 !important;
+  color: #ffffff !important;
+  border-color: rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 4px 20px rgba(30, 58, 138, 0.08) !important;
 }
 
-/* 14. Form Inputs & Select Focus States */
+/* 13. Form Inputs & Select Focus States */
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: #38bdf8 !important;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35) !important;
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2) !important;
 }
 
-/* 15. Progress Skill Bars (Cyber Telemetry Glow) */
-.space-y-2\.5 .bg-\[\#681fe4\] {
-  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%) !important;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.6) !important;
+/* ==========================================================================
+   GLOBAL THEME OVERRIDES (Sky Blue, Deep Navy, Ice-Blue & Pure White)
+   Ensures 100% design consistency across all pages, services, logs & products
+   ========================================================================== */
+
+/* High-contrast typography for converted light containers */
+:where(
+  body, 
+  [class*="bg-[#07030d]"], 
+  [class*="bg-[#0c0818]"], 
+  [class*="bg-[#0c0617]"], 
+  [class*="bg-[#05020a]"], 
+  [class*="bg-[#08041d]"],
+  [class*="bg-[#09041a]"],
+  [class*="bg-[#040d1a]"],
+  [class*="bg-[#030a16]"],
+  [class*="bg-[#020712]"]
+):not([class*="from-[#"]):not([class*="bg-gradient-to"]) h1:not([class*="text-white-force"]),
+:where(
+  body, 
+  [class*="bg-[#07030d]"], 
+  [class*="bg-[#0c0818]"], 
+  [class*="bg-[#0c0617]"], 
+  [class*="bg-[#05020a]"], 
+  [class*="bg-[#08041d]"],
+  [class*="bg-[#09041a]"],
+  [class*="bg-[#040d1a]"],
+  [class*="bg-[#030a16]"],
+  [class*="bg-[#020712]"]
+):not([class*="from-[#"]):not([class*="bg-gradient-to"]) h2:not([class*="text-white-force"]),
+:where(
+  body, 
+  [class*="bg-[#07030d]"], 
+  [class*="bg-[#0c0818]"], 
+  [class*="bg-[#0c0617]"], 
+  [class*="bg-[#05020a]"], 
+  [class*="bg-[#08041d]"],
+  [class*="bg-[#09041a]"],
+  [class*="bg-[#040d1a]"],
+  [class*="bg-[#030a16]"],
+  [class*="bg-[#020712]"]
+):not([class*="from-[#"]):not([class*="bg-gradient-to"]) h3:not([class*="text-white-force"]),
+:where(
+  body, 
+  [class*="bg-[#07030d]"], 
+  [class*="bg-[#0c0818]"], 
+  [class*="bg-[#0c0617]"], 
+  [class*="bg-[#05020a]"], 
+  [class*="bg-[#08041d]"],
+  [class*="bg-[#09041a]"],
+  [class*="bg-[#040d1a]"],
+  [class*="bg-[#030a16]"],
+  [class*="bg-[#020712]"]
+):not([class*="from-[#"]):not([class*="bg-gradient-to"]) h4:not([class*="text-white-force"]) {
+  color: #172554 !important;
 }
+
+/* Secondary & body text inside converted containers */
+:where(
+  [class*="bg-[#07030d]"], 
+  [class*="bg-[#0c0818]"], 
+  [class*="bg-[#0c0617]"], 
+  [class*="bg-[#05020a]"], 
+  [class*="bg-[#08041d]"],
+  [class*="bg-[#09041a]"],
+  [class*="bg-[#040d1a]"],
+  [class*="bg-[#030a16]"]
+):not([class*="from-[#"]):not([class*="bg-gradient-to"]) p:not([class*="text-white-force"]):not([class*="text-blue-"]):not([class*="text-emerald-"]):not([class*="text-rose-"]) {
+  color: #475569 !important;
+}
+
+/* Global button transformation to Deep Navy Pill buttons */
+button.bg-\[\#681fe4\],
+a.bg-\[\#681fe4\],
+[class*="bg-[#681fe4]"]:not(span):not(.badge) {
+  background-color: #172554 !important;
+  color: #ffffff !important;
+  border-radius: 9999px !important;
+}
+
+button.bg-\[\#681fe4\]:hover,
+a.bg-\[\#681fe4\]:hover,
+[class*="hover:bg-[#5815cb]"]:hover {
+  background-color: #1e3a8a !important;
+  color: #ffffff !important;
+}
+
+/* Secondary outline buttons */
+[class*="border-white/15"]:not(input):not(select):not(textarea),
+[class*="border-white/20"]:not(input):not(select):not(textarea),
+[class*="border-white/10"]:not(input):not(select):not(textarea) {
+  border-color: #bfdbfe !important;
+}
+
+/* Input, textarea and select styling across every page */
+input:not([type="submit"]):not([type="button"]):not([type="checkbox"]):not([type="radio"]),
+select,
+textarea {
+  background-color: #f8fafc !important;
+  color: #0f172a !important;
+  border-color: #bfdbfe !important;
+  border-radius: 12px !important;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #94a3b8 !important;
+}
+
+/* Pill badges and tags */
+[class*="bg-white/5"][class*="border-white/10"],
+[class*="bg-white/[0.04]"][class*="border-white/10"] {
+  background-color: #edf5fd !important;
+  border-color: #bfdbfe !important;
+  color: #1d4ed8 !important;
+  border-radius: 9999px !important;
+}
+
+
 
 
 

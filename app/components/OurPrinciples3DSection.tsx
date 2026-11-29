@@ -47,31 +47,21 @@ export default function OurPrinciples3DSection() {
       id="about-principles" 
       className="relative py-14 sm:py-20 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto font-satoshi"
     >
-      {/* Outer Card with Modern Industrial styling */}
-      <div className="relative rounded-[4px] overflow-hidden border border-white/10 shadow-[0_25px_70px_rgba(0,0,0,0.85)] bg-[#0c0818] p-6 sm:p-10 lg:p-14 text-white">
-        {/* Ambient Violet Highlights */}
-        <div 
-          className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(104,31,228,0.18)_0%,transparent_70%)] pointer-events-none" 
-          aria-hidden="true" 
-        />
-        <div 
-          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] bg-[radial-gradient(circle,rgba(34,0,144,0.18)_0%,transparent_70%)] pointer-events-none" 
-          aria-hidden="true" 
-        />
-
+      {/* Outer Card with Modern Blueprint styling */}
+      <div className="relative rounded-2xl overflow-hidden border border-[#bfdbfe] shadow-md bg-white p-6 sm:p-10 lg:p-14 text-[#0f172a]">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 relative z-10">
           
           {/* Glowing Pill Badge */}
-          <div className="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-[2px] bg-white/5 border border-white/10 text-white text-xs font-bebas tracking-[0.2em] uppercase mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#681fe4] animate-pulse" />
+          <div className="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-bold tracking-widest uppercase mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#3b82f6] animate-pulse" />
             <span>OUR CORE PRINCIPLES // 03</span>
-            <span className="w-2 h-2 rounded-full bg-[#681fe4] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#3b82f6] animate-pulse" />
           </div>
 
           {/* Heading */}
-          <h2 className="font-bebas text-3xl sm:text-5xl lg:text-6xl text-white tracking-[0.16em] uppercase leading-tight">
-            HOW WE DELIVER <span className="text-[#681fe4]">CONSISTENT EXCELLENCE</span>
+          <h2 className="font-bebas text-3xl sm:text-5xl lg:text-6xl text-[#172554] tracking-[0.06em] uppercase leading-tight">
+            HOW WE DELIVER <span className="text-[#3b82f6]">CONSISTENT EXCELLENCE</span>
           </h2>
         </div>
 
@@ -80,7 +70,7 @@ export default function OurPrinciples3DSection() {
           {PRINCIPLES.map((card, idx) => (
             <div
               key={idx}
-              className="relative p-6 sm:p-7 rounded-[4px] bg-[#07030d] border border-white/10 hover:border-[#681fe4] transition-all flex flex-col justify-start"
+              className="relative p-6 sm:p-7 rounded-xl bg-[#edf5fd] border border-[#bfdbfe] hover:border-[#3b82f6] transition-all flex flex-col justify-start"
             >
               {/* Icon */}
               <div className="relative w-20 h-20 mx-auto mb-4 flex items-center justify-center">
@@ -89,24 +79,24 @@ export default function OurPrinciples3DSection() {
                   alt={card.iconAlt}
                   width={80}
                   height={80}
-                  className="object-contain filter grayscale"
+                  className="object-contain"
                   priority
                 />
               </div>
 
               {/* Specular Light Bar */}
               <div 
-                className="w-12 h-[1px] bg-gradient-to-r from-transparent via-[#681fe4] to-transparent my-3 mx-auto" 
+                className="w-12 h-[1px] bg-gradient-to-r from-transparent via-[#3b82f6] to-transparent my-3 mx-auto" 
                 aria-hidden="true" 
               />
 
               {/* Card Title */}
-              <h3 className="font-bebas text-lg sm:text-xl text-white mb-2.5 text-center leading-snug tracking-[0.12em] uppercase">
+              <h3 className="font-bebas text-lg sm:text-xl text-[#172554] mb-2.5 text-center leading-snug tracking-[0.08em] uppercase">
                 {card.title}
               </h3>
 
               {/* Card Description */}
-              <p className="text-xs text-neutral-300 leading-relaxed font-normal text-center">
+              <p className="text-xs text-[#475569] leading-relaxed font-normal text-center">
                 {card.description}
               </p>
             </div>

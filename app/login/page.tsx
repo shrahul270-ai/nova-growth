@@ -119,10 +119,9 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#07030d] text-white flex flex-col items-center justify-center p-6 select-none relative overflow-hidden font-satoshi selection:bg-[#681fe4] selection:text-white">
-      {/* Background Grid Pattern & Ambient Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(104,31,228,0.22),transparent_65%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-grid-white-240 opacity-40 pointer-events-none" />
+    <div className="min-h-screen w-full bg-[#f0f7ff] text-[#0f172a] flex flex-col items-center justify-center p-6 select-none relative overflow-hidden font-satoshi selection:bg-[#5b9bd5] selection:text-white">
+      {/* Background Subtle Grid Pattern */}
+      <div className="absolute inset-0 bg-[radial-gradient(#bfdbfe_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
 
       {/* Top Header with Brand */}
       <div className="mb-8 text-center relative z-10">
@@ -131,21 +130,21 @@ export default function LoginPage() {
         </Link>
       </div>
 
-      {/* Main Form Card in Sharp 4px Box */}
-      <div className="w-full max-w-md bg-[#0c0818] border border-white/10 rounded-[4px] p-8 shadow-2xl relative z-10">
+      {/* Main Form Card */}
+      <div className="w-full max-w-md bg-white border border-[#bfdbfe] rounded-3xl p-8 shadow-xl relative z-10">
         
         {/* Toggle Mode: Login vs Sign Up */}
-        <div className="flex bg-white/[0.04] p-1 rounded-[4px] border border-white/10 mb-6">
+        <div className="flex bg-[#edf5fd] p-1 rounded-full border border-[#bfdbfe] mb-6">
           <button
             type="button"
             onClick={() => {
               setMode("login");
               setError(null);
             }}
-            className={`flex-1 py-2 font-bebas text-xs tracking-[0.14em] uppercase rounded-[2px] transition-all cursor-pointer ${
+            className={`flex-1 py-2 font-bold text-xs uppercase tracking-wider rounded-full transition-all cursor-pointer ${
               mode === "login"
-                ? "bg-[#681fe4] text-white shadow-[0_4px_14px_rgba(104,31,228,0.35)]"
-                : "text-neutral-400 hover:text-white"
+                ? "bg-[#172554] text-white shadow-sm"
+                : "text-slate-500 hover:text-[#172554]"
             }`}
           >
             SIGN IN
@@ -156,10 +155,10 @@ export default function LoginPage() {
               setMode("signup");
               setError(null);
             }}
-            className={`flex-1 py-2 font-bebas text-xs tracking-[0.14em] uppercase rounded-[2px] transition-all cursor-pointer ${
+            className={`flex-1 py-2 font-bold text-xs uppercase tracking-wider rounded-full transition-all cursor-pointer ${
               mode === "signup"
-                ? "bg-[#681fe4] text-white shadow-[0_4px_14px_rgba(104,31,228,0.35)]"
-                : "text-neutral-400 hover:text-white"
+                ? "bg-[#172554] text-white shadow-sm"
+                : "text-slate-500 hover:text-[#172554]"
             }`}
           >
             CREATE ACCOUNT
@@ -168,13 +167,13 @@ export default function LoginPage() {
 
         {/* Title */}
         <div className="mb-6 text-left">
-          <span className="font-bebas text-xs tracking-[0.2em] text-[#681fe4] uppercase block mb-1">
-            // CLIENT PORTAL ACCESS
+          <span className="text-xs font-bold tracking-[0.2em] text-[#2563eb] uppercase block mb-1">
+            CLIENT PORTAL ACCESS
           </span>
-          <h1 className="font-bebas text-2xl sm:text-3xl tracking-[0.14em] text-white uppercase leading-none">
+          <h1 className="text-2xl sm:text-3xl font-black text-[#172554] uppercase leading-tight tracking-tight">
             {mode === "login" ? "WELCOME BACK" : "START WITH BALAJI PRIME MEDIA"}
           </h1>
-          <p className="text-neutral-400 text-xs mt-2 font-normal leading-relaxed">
+          <p className="text-slate-500 text-xs mt-2 font-normal leading-relaxed">
             {mode === "login"
               ? "Access your client orders, SEO audits, and invoices."
               : "Register to track your growth projects and services."}
@@ -183,13 +182,13 @@ export default function LoginPage() {
 
         {/* Feedback Messages */}
         {error && (
-          <div className="p-3 mb-4 rounded-[4px] bg-rose-950/60 border border-rose-500/40 text-xs text-rose-200 text-left font-mono">
+          <div className="p-3 mb-4 rounded-xl bg-rose-50 border border-rose-300 text-xs text-rose-700 text-left font-medium">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="p-3 mb-4 rounded-[4px] bg-[#681fe4]/20 border border-[#681fe4]/40 text-xs text-white text-left font-mono">
+          <div className="p-3 mb-4 rounded-xl bg-[#edf5fd] border border-[#bfdbfe] text-xs text-[#1d4ed8] text-left font-medium">
             ✓ Successfully authenticated! Opening portal...
           </div>
         )}
@@ -198,7 +197,7 @@ export default function LoginPage() {
         <form onSubmit={handleSubmit} className="space-y-4 text-left">
           {mode === "signup" && (
             <div>
-              <label className="font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase block mb-1">
+              <label className="text-xs font-bold text-slate-700 uppercase block mb-1">
                 Your Full Name *
               </label>
               <input
@@ -207,13 +206,13 @@ export default function LoginPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. John Henderson"
-                className="w-full px-4 py-3 rounded-[4px] bg-white/[0.04] border border-white/10 focus:border-[#681fe4] text-white placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
+                className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#2563eb] text-[#0f172a] placeholder-slate-400 text-xs outline-none transition-all font-satoshi"
               />
             </div>
           )}
 
           <div>
-            <label className="font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase block mb-1">
+            <label className="text-xs font-bold text-slate-700 uppercase block mb-1">
               Work / Business Email *
             </label>
             <input
@@ -222,13 +221,13 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@company.com"
-              className="w-full px-4 py-3 rounded-[4px] bg-white/[0.04] border border-white/10 focus:border-[#681fe4] text-white placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
+              className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#2563eb] text-[#0f172a] placeholder-slate-400 text-xs outline-none transition-all font-satoshi"
             />
           </div>
 
           {mode === "signup" && (
             <div>
-              <label className="font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase block mb-1">
+              <label className="text-xs font-bold text-slate-700 uppercase block mb-1">
                 Phone / WhatsApp (Optional)
               </label>
               <input
@@ -236,13 +235,13 @@ export default function LoginPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98765 43210"
-                className="w-full px-4 py-3 rounded-[4px] bg-white/[0.04] border border-white/10 focus:border-[#681fe4] text-white placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
+                className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#2563eb] text-[#0f172a] placeholder-slate-400 text-xs outline-none transition-all font-satoshi"
               />
             </div>
           )}
 
           <div>
-            <label className="font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase block mb-1">
+            <label className="text-xs font-bold text-slate-700 uppercase block mb-1">
               Password *
             </label>
             <div className="relative">
@@ -252,12 +251,12 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-3 pr-12 rounded-[4px] bg-white/[0.04] border border-white/10 focus:border-[#681fe4] text-white placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
+                className="w-full px-4 py-3 pr-12 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#2563eb] text-[#0f172a] placeholder-slate-400 text-xs outline-none transition-all font-satoshi"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-white font-mono text-xs cursor-pointer p-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[#172554] text-xs font-bold cursor-pointer p-1"
               >
                 {showPassword ? "HIDE" : "SHOW"}
               </button>
@@ -268,24 +267,24 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-4 rounded-[4px] bg-[#681fe4] hover:bg-[#5815cb] text-white font-bebas text-sm tracking-[0.16em] uppercase shadow-[0_10px_25px_rgba(104,31,228,0.35)] transition-all cursor-pointer mt-2 disabled:opacity-50"
+            className="w-full py-4 rounded-full bg-[#172554] hover:bg-[#0f172a] text-white text-xs font-bold tracking-wider uppercase shadow-md transition-all cursor-pointer mt-2 disabled:opacity-50"
           >
             {loading ? "VERIFYING..." : mode === "login" ? "SIGN IN TO PORTAL →" : "CREATE ACCOUNT →"}
           </button>
         </form>
 
         {/* Divider */}
-        <div className="flex items-center my-5 text-xs font-mono text-neutral-500 uppercase">
-          <div className="flex-1 border-t border-white/10" />
+        <div className="flex items-center my-5 text-xs text-slate-400 uppercase font-semibold">
+          <div className="flex-1 border-t border-[#e2e8f0]" />
           <span className="px-3">OR CONTINUE WITH</span>
-          <div className="flex-1 border-t border-white/10" />
+          <div className="flex-1 border-t border-[#e2e8f0]" />
         </div>
 
         {/* Google OAuth Button */}
         <button
           type="button"
           onClick={handleGoogleLogin}
-          className="w-full py-3 px-4 rounded-[4px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white font-mono text-xs transition-all flex items-center justify-center gap-2.5 cursor-pointer uppercase tracking-wider"
+          className="w-full py-3 px-4 rounded-full bg-white hover:bg-[#edf5fd] border border-[#bfdbfe] text-[#172554] text-xs font-bold transition-all flex items-center justify-center gap-2.5 cursor-pointer uppercase tracking-wider shadow-xs"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
@@ -312,7 +311,7 @@ export default function LoginPage() {
         <div className="mt-6 text-center">
           <Link
             href="/"
-            className="text-xs font-mono uppercase tracking-wider text-[#681fe4] hover:text-white transition-colors"
+            className="text-xs font-semibold tracking-wider text-[#2563eb] hover:text-[#172554] transition-colors"
           >
             ← RETURN TO BALAJI PRIME MEDIA HOMEPAGE
           </Link>

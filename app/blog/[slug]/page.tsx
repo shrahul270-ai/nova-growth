@@ -125,71 +125,70 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#07030d] text-white selection:bg-[#681fe4] selection:text-white font-satoshi overflow-hidden">
+    <div className="relative min-h-screen bg-[#f0f7ff] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
       />
 
-      {/* Background Grid Pattern & Ambient Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(104,31,228,0.18),transparent_60%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-grid-white-240 opacity-40 pointer-events-none" />
+      {/* Background Blueprint Grid */}
+      <div className="absolute inset-0 bg-grid-white-240 opacity-30 pointer-events-none" />
 
       {/* Top Navbar */}
-      <div className="relative z-50">
+      <div className="relative z-50 bg-white/95 backdrop-blur-md border-b border-blue-100">
         <Navbar activePage="blog" />
       </div>
 
       {/* Main Single Article Wrapper */}
       <main className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 pt-28 sm:pt-36 pb-20 sm:pb-28">
-        {/* Breadcrumb Navigation in Sharp Mono Style */}
+        {/* Breadcrumb Navigation */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-neutral-400 mb-8"
+          className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#64748b] mb-8"
         >
-          <Link href="/" className="hover:text-white transition-colors">
+          <Link href="/" className="hover:text-[#172554] transition-colors">
             HOME
           </Link>
-          <span className="text-neutral-600">/</span>
-          <Link href="/blog" className="hover:text-white transition-colors">
+          <span className="text-[#94a3b8]">/</span>
+          <Link href="/blog" className="hover:text-[#172554] transition-colors">
             BLOG
           </Link>
-          <span className="text-neutral-600">/</span>
-          <span className="text-[#681fe4]">{post.category}</span>
-          <span className="text-neutral-600">/</span>
-          <span className="text-neutral-300 truncate max-w-[200px] sm:max-w-xs">{post.title}</span>
+          <span className="text-[#94a3b8]">/</span>
+          <span className="text-[#1d4ed8] font-semibold">{post.category}</span>
+          <span className="text-[#94a3b8]">/</span>
+          <span className="text-[#475569] truncate max-w-[200px] sm:max-w-xs">{post.title}</span>
         </nav>
 
         {/* 1. Article Header Meta Wrapper */}
         <header className="mb-10 text-left">
           <div className="flex flex-wrap items-center gap-2.5 mb-4">
-            <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#681fe4] bg-white/[0.04] border border-white/10 px-3 py-1 rounded-[2px]">
+            <span className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-3.5 py-1 rounded-full">
               {post.category}
             </span>
             {post.tag && (
-              <span className="text-xs font-mono uppercase tracking-[0.16em] text-neutral-400 bg-white/[0.02] border border-white/10 px-3 py-1 rounded-[2px]">
+              <span className="text-xs font-bold uppercase tracking-wider text-[#64748b] bg-white border border-[#bfdbfe] px-3.5 py-1 rounded-full">
                 {post.tag}
               </span>
             )}
           </div>
 
-          <h1 className="entry-title font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-white uppercase leading-[0.95] mb-6">
+          <h1 className="entry-title font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.06em] text-[#172554] uppercase leading-[0.95] mb-6">
             {post.title}
           </h1>
 
           {/* Post Meta Line */}
-          <p className="post-meta flex flex-wrap items-center gap-3 text-xs font-mono text-neutral-400 pb-6 border-b border-white/10">
-            <time dateTime={post.isoDate} className="published text-white">
+          <p className="post-meta flex flex-wrap items-center gap-3 text-xs font-mono text-[#64748b] pb-6 border-b border-[#e2e8f0]">
+            <time dateTime={post.isoDate} className="published text-[#172554] font-semibold">
               {post.date}
             </time>
-            <span className="text-neutral-600">|</span>
-            <span>BY <strong className="text-neutral-200 uppercase">{post.author}</strong></span>
-            <span className="text-neutral-600">|</span>
+            <span className="text-[#cbd5e1]">|</span>
+            <span>BY <strong className="text-[#172554] uppercase">{post.author}</strong></span>
+            <span className="text-[#cbd5e1]">|</span>
             <span>⏱ {post.readTime}</span>
             {post.statBadge && (
               <>
-                <span className="text-neutral-600">|</span>
-                <span className="text-[#681fe4]">
+                <span className="text-[#cbd5e1]">|</span>
+                <span className="text-[#3b82f6] font-bold">
                   {post.statBadge.value} {post.statBadge.label}
                 </span>
               </>
@@ -197,36 +196,36 @@ export default async function BlogPostPage({ params }: PageProps) {
           </p>
         </header>
 
-        {/* 2. Large High-Resolution Cover Image with Grayscale Filter */}
-        <div className="overflow-hidden rounded-[4px] border border-white/10 shadow-2xl aspect-[16/9] max-h-[500px] w-full mb-14 relative bg-black">
+        {/* 2. Large High-Resolution Cover Image */}
+        <div className="overflow-hidden rounded-2xl border border-[#bfdbfe] shadow-md aspect-[16/9] max-h-[500px] w-full mb-14 relative bg-slate-100">
           <img
             src={post.coverImage}
             alt={post.title}
-            className="w-full h-full object-cover filter grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
+            className="w-full h-full object-cover"
           />
         </div>
 
         {/* 3. 2-Column Editorial Reading Layout */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
           {/* Main Article Body (8 Columns) */}
-          <article className="lg:col-span-8 text-left">
+          <article className="lg:col-span-8 text-left bg-white rounded-2xl border border-[#bfdbfe] p-6 sm:p-10 shadow-sm">
             {/* Excerpt Lead Paragraph */}
-            <div className="p-8 rounded-[4px] bg-[#0c0818] border border-white/10 mb-10 text-base sm:text-lg text-neutral-200 leading-relaxed italic">
+            <div className="p-8 rounded-xl bg-[#edf5fd] border border-[#bfdbfe] mb-10 text-base sm:text-lg text-[#172554] leading-relaxed italic">
               {post.excerpt}
             </div>
 
             {/* Sections & Headings */}
-            <div className="space-y-12 text-neutral-300">
+            <div className="space-y-12 text-[#334155]">
               {post.sections.map((section, idx) => (
                 <section key={idx} className="space-y-4">
-                  <h2 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-white uppercase pt-4 pb-3 border-b border-white/10 leading-none">
+                  <h2 className="font-bebas text-2xl sm:text-4xl tracking-[0.06em] text-[#172554] uppercase pt-4 pb-3 border-b border-[#e2e8f0] leading-none">
                     {section.heading}
                   </h2>
 
                   {section.paragraphs.map((p, pIdx) => (
                     <p
                       key={pIdx}
-                      className="text-sm sm:text-base text-neutral-300 leading-[1.8] font-normal"
+                      className="text-sm sm:text-base text-[#334155] leading-[1.8] font-normal"
                     >
                       {p}
                     </p>
@@ -234,7 +233,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                   {/* Editorial Key Quote */}
                   {section.keyQuote && (
-                    <blockquote className="my-8 p-6 sm:p-8 rounded-[4px] bg-[#0c0818] border-l-4 border-[#681fe4] text-neutral-100 italic text-base sm:text-lg leading-relaxed shadow-lg">
+                    <blockquote className="my-8 p-6 sm:p-8 rounded-xl bg-[#f0f7ff] border-l-4 border-[#3b82f6] text-[#172554] italic text-base sm:text-lg leading-relaxed shadow-xs">
                       &ldquo;{section.keyQuote}&rdquo;
                     </blockquote>
                   )}
@@ -243,19 +242,19 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             {/* Key Strategic Takeaways */}
-            <div className="mt-14 p-8 sm:p-10 rounded-[4px] bg-[#0c0818] border border-white/10 shadow-xl">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#681fe4]">
+            <div className="mt-14 p-8 sm:p-10 rounded-xl bg-[#edf5fd] border border-[#bfdbfe] shadow-xs">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="font-bold text-xs tracking-wider uppercase text-[#3b82f6]">
                   // STRATEGIC RECAP
                 </span>
               </div>
-              <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.14em] text-white uppercase mb-6 leading-none">
+              <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.06em] text-[#172554] uppercase mb-6 leading-none">
                 KEY STRATEGIC TAKEAWAYS
               </h3>
               <ul className="space-y-4">
                 {post.takeaways.map((item, tIdx) => (
-                  <li key={tIdx} className="flex items-start gap-3.5 text-sm text-neutral-200 leading-relaxed">
-                    <span className="w-5 h-5 rounded-[2px] bg-[#681fe4]/20 text-[#681fe4] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 border border-[#681fe4]/40 font-mono">
+                  <li key={tIdx} className="flex items-start gap-3.5 text-sm text-[#172554] leading-relaxed">
+                    <span className="w-5 h-5 rounded-full bg-[#172554] text-white flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 font-mono">
                       ✓
                     </span>
                     <span>{item}</span>
@@ -267,10 +266,10 @@ export default async function BlogPostPage({ params }: PageProps) {
             {/* FAQs if available */}
             {post.faqs && post.faqs.length > 0 && (
               <div className="mt-14">
-                <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#38bdf8] block mb-2">
+                <span className="font-bold text-xs tracking-wider uppercase text-[#3b82f6] block mb-2">
                   // INQUIRIES &amp; CLARIFICATIONS
                 </span>
-                <h3 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-white uppercase mb-6 leading-none">
+                <h3 className="font-bebas text-2xl sm:text-4xl tracking-[0.06em] text-[#172554] uppercase mb-6 leading-none">
                   FREQUENTLY ASKED QUESTIONS
                 </h3>
                 <FaqAccordion items={post.faqs} />
@@ -278,33 +277,33 @@ export default async function BlogPostPage({ params }: PageProps) {
             )}
 
             {/* Author Bio Box */}
-            <div className="mt-14 p-8 rounded-[4px] bg-[#0c0818] border border-white/10 flex flex-col sm:flex-row items-center sm:items-start gap-6">
-              <div className="w-16 h-16 rounded-[4px] bg-[#681fe4] text-white font-bebas text-2xl flex items-center justify-center shrink-0 shadow-lg">
+            <div className="mt-14 p-8 rounded-xl bg-[#f0f7ff] border border-[#bfdbfe] flex flex-col sm:flex-row items-center sm:items-start gap-6">
+              <div className="w-16 h-16 rounded-full bg-[#172554] text-white font-bebas text-2xl flex items-center justify-center shrink-0 shadow-sm">
                 {post.author.slice(0, 1)}
               </div>
               <div className="text-center sm:text-left">
-                <span className="font-bebas text-xs uppercase tracking-[0.2em] text-[#681fe4] block mb-1">
+                <span className="font-bold text-xs uppercase tracking-wider text-[#3b82f6] block mb-1">
                   // ABOUT THE STRATEGIST
                 </span>
-                <h4 className="font-bebas text-2xl tracking-[0.14em] uppercase text-white mb-1">{post.author}</h4>
-                <p className="text-xs font-mono text-neutral-400 mb-3">{post.authorRole}</p>
-                <p className="text-xs text-neutral-300 leading-relaxed">
+                <h4 className="font-bebas text-2xl tracking-[0.06em] uppercase text-[#172554] mb-1">{post.author}</h4>
+                <p className="text-xs font-mono text-[#64748b] mb-3">{post.authorRole}</p>
+                <p className="text-xs text-[#475569] leading-relaxed">
                   Specializing in full-funnel search architecture, DR 50-90+ backlink syndication, and high-velocity programmatic Next.js infrastructure for global enterprise brands.
                 </p>
               </div>
             </div>
 
             {/* Next / Previous Article Navigation Links */}
-            <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <div className="mt-14 pt-8 border-t border-[#e2e8f0] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               {prevPost ? (
                 <Link
                   href={`/blog/${prevPost.id}`}
-                  className="flex-1 p-5 rounded-[4px] bg-[#0c0818] hover:bg-[#100b22] border border-white/10 hover:border-[#681fe4] transition-colors text-left group"
+                  className="flex-1 p-5 rounded-xl bg-white hover:bg-[#edf5fd] border border-[#bfdbfe] hover:border-[#3b82f6] transition-colors text-left group"
                 >
-                  <span className="font-bebas text-xs tracking-[0.16em] uppercase text-[#681fe4] block mb-1">
+                  <span className="font-bold text-xs tracking-wider uppercase text-[#3b82f6] block mb-1">
                     « PREVIOUS ARTICLE
                   </span>
-                  <span className="font-bebas text-lg tracking-[0.1em] uppercase text-neutral-200 group-hover:text-white line-clamp-1">
+                  <span className="font-bebas text-lg tracking-[0.06em] uppercase text-[#172554] group-hover:text-[#3b82f6] line-clamp-1">
                     {prevPost.title}
                   </span>
                 </Link>
@@ -315,9 +314,9 @@ export default async function BlogPostPage({ params }: PageProps) {
               {nextPost && (
                 <Link
                   href={`/blog/${nextPost.id}`}
-                  className="flex-1 p-5 rounded-[4px] bg-[#0c0818] hover:bg-[#100b22] border border-white/10 hover:border-[#681fe4] transition-colors text-right group"
+                  className="flex-1 p-5 rounded-xl bg-white hover:bg-[#edf5fd] border border-[#bfdbfe] hover:border-[#3b82f6] transition-colors text-right group"
                 >
-                  <span className="font-bebas text-xs tracking-[0.16em] uppercase text-[#681fe4] block mb-1">
+                  <span className="font-bold text-xs tracking-wider uppercase text-[#3b82f6] block mb-1">
                     NEXT ARTICLE »
                   </span>
                   <span className="font-bebas text-lg tracking-[0.1em] uppercase text-neutral-200 group-hover:text-white line-clamp-1">

@@ -70,31 +70,28 @@ export default function SellixServicesHeader() {
   }, []);
 
   return (
-    <section className="relative w-full min-h-[600px] pt-32 pb-16 sm:pt-40 sm:pb-24 px-4 sm:px-6 md:px-12 flex flex-col items-center justify-center text-center overflow-hidden bg-[#07030d] bg-grid-white-240 border-b border-white/10 select-none">
+    <section className="relative w-full min-h-[580px] pt-32 pb-16 sm:pt-40 sm:pb-24 px-4 sm:px-6 md:px-12 flex flex-col items-center justify-center text-center overflow-hidden bg-gradient-to-br from-[#70a9ec] via-[#5b9bd5] to-[#428bca] text-white border-b border-blue-200/60 select-none">
       
-      {/* Canvas Ambient Glow */}
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full pointer-events-none z-0"
-      />
+      {/* Decorative Blueprint Ambient Lines */}
+      <div className="absolute inset-0 bg-grid-white-240 opacity-20 pointer-events-none" />
 
-      {/* Floating Global Network Badges (Modern Industrial Elegance) */}
+      {/* Floating Global Network Badges */}
       <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden hidden sm:block">
         {GLOBAL_COUNTRIES.map((country) => (
           <div
             key={country.code}
-            className={`absolute ${country.pos} flex items-center gap-2 px-3 py-1.5 rounded-[4px] bg-[#0c0818]/90 border border-white/10 shadow-lg backdrop-blur-md transition-all`}
+            className={`absolute ${country.pos} flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/95 border border-blue-100 shadow-md backdrop-blur-md transition-all`}
           >
             <span className="text-base">{country.flag}</span>
             <div className="flex flex-col text-left">
-              <span className="text-[11px] font-bebas tracking-[0.14em] text-white uppercase leading-tight">
+              <span className="text-[11px] font-bold tracking-wider text-[#172554] uppercase leading-tight">
                 {country.name}
               </span>
-              <span className="text-[10px] text-[#681fe4] font-mono leading-tight">
+              <span className="text-[10px] text-[#3b82f6] font-mono leading-tight">
                 {country.city}
               </span>
             </div>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#681fe4] animate-pulse ml-0.5" />
+            <span className="w-1.5 h-1.5 rounded-full bg-[#3b82f6] animate-pulse ml-0.5" />
           </div>
         ))}
       </div>
@@ -102,21 +99,21 @@ export default function SellixServicesHeader() {
       {/* Hero Content Container */}
       <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center">
         {/* Category Pill */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-[4px] bg-white/5 border border-white/10 text-white/90 text-xs font-bebas tracking-[0.2em] uppercase mb-5 backdrop-blur-md">
-          <span className="w-2 h-2 rounded-full bg-[#681fe4] animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-white text-xs font-bold tracking-widest uppercase mb-5 backdrop-blur-md">
+          <span className="w-2 h-2 rounded-full bg-white animate-pulse" />
           <span>GLOBAL CROSS-BORDER DIGITAL SERVICES DIRECTORY</span>
         </div>
 
         {/* Master Heading */}
-        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-[0.16em] uppercase text-white leading-[0.92] max-w-4xl mx-auto mb-4">
+        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-[0.06em] uppercase text-white leading-[0.92] max-w-4xl mx-auto mb-4 drop-shadow-sm">
           BALAJI PRIME{" "}
-          <span className="text-[#681fe4]">
+          <span className="text-[#172554]">
             MEDIA SERVICES
           </span>
         </h1>
 
         {/* Descriptive Subtitle */}
-        <p className="font-satoshi text-sm sm:text-base md:text-lg text-neutral-300 max-w-2xl mx-auto mt-2 leading-relaxed font-normal px-2">
+        <p className="font-satoshi text-sm sm:text-base md:text-lg text-blue-50/95 max-w-2xl mx-auto mt-2 leading-relaxed font-normal px-2">
           Full-funnel digital growth, enterprise web engineering, high-DA editorial link building, and algorithmic search optimization serving clients across the US, UK, Europe, Australia, and worldwide.
         </p>
 
@@ -124,7 +121,7 @@ export default function SellixServicesHeader() {
         <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-md px-2">
           <a
             href="#services-grid"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bebas text-sm sm:text-base tracking-[0.16em] px-7 py-3.5 rounded-[4px] bg-[#681fe4] hover:bg-[#5815cb] text-white shadow-[0_10px_25px_rgba(104,31,228,0.35)] transition-all cursor-pointer whitespace-nowrap uppercase"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-widest px-8 py-3.5 rounded-full bg-[#172554] hover:bg-[#1e3a8a] text-white shadow-lg shadow-[#172554]/25 transition-all cursor-pointer whitespace-nowrap"
           >
             <span>EXPLORE SERVICES DIRECTORY</span>
             <ArrowDown className="w-4 h-4" />
@@ -132,25 +129,25 @@ export default function SellixServicesHeader() {
 
           <a
             href="#payment-portal"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bebas text-sm sm:text-base tracking-[0.16em] px-6 py-3.5 rounded-[4px] bg-white/5 hover:bg-white/10 text-white border border-white/15 transition-all cursor-pointer whitespace-nowrap uppercase"
+            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bold text-xs uppercase tracking-widest px-7 py-3.5 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/40 transition-all cursor-pointer whitespace-nowrap backdrop-blur-xs"
           >
-            <CreditCard className="w-4 h-4 text-[#681fe4]" />
+            <CreditCard className="w-4 h-4 text-white" />
             <span>CLIENT PAYMENT PORTAL</span>
           </a>
         </div>
 
         {/* Trust Badges */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs font-bebas tracking-[0.14em] text-neutral-400 uppercase">
+        <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs font-semibold tracking-wider text-white/95 uppercase">
           <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-[#681fe4]" />
+            <CheckCircle2 className="w-4 h-4 text-white" />
             <span>Escrow Milestone Protection</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-[#681fe4]" />
+            <CheckCircle2 className="w-4 h-4 text-white" />
             <span>Multi-Currency Domestic Settlements</span>
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-[#681fe4]" />
+            <CheckCircle2 className="w-4 h-4 text-white" />
             <span>Guaranteed Production Deliverables</span>
           </span>
         </div>

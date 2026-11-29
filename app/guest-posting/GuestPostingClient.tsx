@@ -130,52 +130,54 @@ export default function GuestPostingClient() {
   });
 
   return (
-    <div className="min-h-screen bg-[#07030d] text-white selection:bg-[#681fe4] selection:text-white font-satoshi antialiased">
-      {/* Modern Industrial Fixed Navbar */}
-      <Navbar activePage="guest-posting" />
+    <div className="min-h-screen bg-[#f0f7ff] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased">
+      {/* Modern European Fixed Navbar */}
+      <div className="relative z-50 bg-white/95 backdrop-blur-md border-b border-[#dbeafe] shadow-xs">
+        <Navbar activePage="guest-posting" />
+      </div>
 
       {/* 1. On-Topic Industrial Hero Section */}
       <DesignProHero />
 
-      {/* 2. Curated Editorial Overview Banner (Modern Industrial Elegance) */}
-      <section className="relative w-full py-16 sm:py-20 px-4 sm:px-6 md:px-12 text-center bg-[#07030d] border-b border-white/10 bg-grid-white-240">
+      {/* 2. Curated Editorial Overview Banner */}
+      <section className="relative w-full py-16 sm:py-20 px-4 sm:px-6 md:px-12 text-center bg-white border-b border-[#bfdbfe]">
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-[4px] bg-white/5 border border-white/10 text-xs font-bebas tracking-[0.2em] text-[#681fe4] mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#681fe4] animate-pulse" />
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-bold tracking-wider text-[#1d4ed8] mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
             <span>WHITE-HAT EDITORIAL PR &amp; MEDIA OUTREACH</span>
           </div>
 
-          <h2 className="font-bebas text-3xl sm:text-5xl md:text-6xl text-white tracking-[0.16em] uppercase leading-none mb-4">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl text-[#172554] font-black tracking-tight uppercase leading-none mb-4">
             AUTHORITY GUEST POSTS ON{" "}
-            <span className="text-[#681fe4]">
+            <span className="text-[#2563eb]">
               REAL DR 50–90+ PUBLICATIONS
             </span>
           </h2>
-          <p className="font-satoshi text-neutral-300 text-sm sm:text-base max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+          <p className="font-satoshi text-slate-600 text-sm sm:text-base max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
             Zero PBNs. Zero automated link schemes. Contextual editorial placements aligned with Google Search Essentials and Link Spam Guidelines.
           </p>
 
           {/* Feature Pill Highlights */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
-            <div className="p-4 sm:p-5 rounded-[4px] bg-[#0c0818] border border-white/10">
-              <div className="text-[#681fe4] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">100%</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-white uppercase mt-1">Do-Follow Guaranteed</div>
-              <div className="text-xs text-neutral-400 mt-0.5 font-satoshi">Permanent in-content links</div>
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#edf5fd] border border-[#bfdbfe]">
+              <div className="text-[#2563eb] font-black text-3xl sm:text-4xl">100%</div>
+              <div className="text-xs font-bold text-[#172554] uppercase tracking-wide mt-1">Do-Follow Guaranteed</div>
+              <div className="text-xs text-slate-500 mt-0.5">Permanent in-content links</div>
             </div>
-            <div className="p-4 sm:p-5 rounded-[4px] bg-[#0c0818] border border-white/10">
-              <div className="text-[#681fe4] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">DR 50–90+</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-white uppercase mt-1">Ahrefs Verified Authority</div>
-              <div className="text-xs text-neutral-400 mt-0.5 font-satoshi">Strict quality benchmarks</div>
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#edf5fd] border border-[#bfdbfe]">
+              <div className="text-[#2563eb] font-black text-3xl sm:text-4xl">DR 50–90+</div>
+              <div className="text-xs font-bold text-[#172554] uppercase tracking-wide mt-1">Ahrefs Verified Authority</div>
+              <div className="text-xs text-slate-500 mt-0.5">Strict quality benchmarks</div>
             </div>
-            <div className="p-4 sm:p-5 rounded-[4px] bg-[#0c0818] border border-white/10">
-              <div className="text-[#681fe4] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">Real Traffic</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-white uppercase mt-1">Minimum 10k+ Monthly Visits</div>
-              <div className="text-xs text-neutral-400 mt-0.5 font-satoshi">Verified organic searchers</div>
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#edf5fd] border border-[#bfdbfe]">
+              <div className="text-[#2563eb] font-black text-3xl sm:text-4xl">Real Traffic</div>
+              <div className="text-xs font-bold text-[#172554] uppercase tracking-wide mt-1">Minimum 10k+ Monthly Visits</div>
+              <div className="text-xs text-slate-500 mt-0.5">Verified organic searchers</div>
             </div>
-            <div className="p-4 sm:p-5 rounded-[4px] bg-[#0c0818] border border-white/10">
-              <div className="text-[#681fe4] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">Editorial Native</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-white uppercase mt-1">Native In-House Writers</div>
-              <div className="text-xs text-neutral-400 mt-0.5 font-satoshi">1,000+ words per article</div>
+            <div className="p-5 sm:p-6 rounded-2xl bg-[#edf5fd] border border-[#bfdbfe]">
+              <div className="text-[#2563eb] font-black text-3xl sm:text-4xl">Editorial Native</div>
+              <div className="text-xs font-bold text-[#172554] uppercase tracking-wide mt-1">Native In-House Writers</div>
+              <div className="text-xs text-slate-500 mt-0.5">1,000+ words per article</div>
             </div>
           </div>
         </div>
@@ -184,126 +186,126 @@ export default function GuestPostingClient() {
       {/* 3. Advanced 40,000+ Publisher Inventory & Filtering Marketplace Section */}
       <GuestPostMarketplace />
 
-      {/* 4. Packages / Pricing Tier (Modern Industrial Elegance) */}
-      <section className="py-20 sm:py-28 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-white/10">
+      {/* 4. Packages / Pricing Tier */}
+      <section className="py-20 sm:py-28 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[#bfdbfe]">
         <div className="text-center mb-14 sm:mb-16">
-          <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#681fe4] uppercase block mb-2">
+          <span className="text-xs sm:text-sm font-bold tracking-[0.2em] text-[#2563eb] uppercase block mb-2">
             Pricing Tiers
           </span>
-          <h3 className="font-bebas text-3xl sm:text-5xl md:text-6xl text-white tracking-[0.16em] uppercase">
+          <h3 className="text-3xl sm:text-5xl md:text-6xl text-[#172554] font-black tracking-tight uppercase">
             TRANSPARENT DIGITAL PR &amp; EDITORIAL TIERS
           </h3>
-          <p className="font-satoshi text-neutral-300 text-sm sm:text-base mt-2 max-w-xl mx-auto leading-relaxed">
+          <p className="font-satoshi text-slate-600 text-sm sm:text-base mt-2 max-w-xl mx-auto leading-relaxed">
             All tiers include dedicated content research, manual journalist outreach, and permanent live placement guarantee adhering to Google Search Essentials.
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
           {/* Starter Pack */}
-          <div className="p-8 rounded-[4px] bg-[#0c0818] border border-white/10 flex flex-col justify-between hover:border-white/20 transition-all">
+          <div className="p-8 rounded-3xl bg-white border border-[#bfdbfe] shadow-sm flex flex-col justify-between hover:border-[#2563eb] hover:shadow-md transition-all">
             <div>
-              <span className="font-bebas text-xs tracking-[0.2em] text-neutral-400 uppercase">Starter Pack</span>
-              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-white mt-3 mb-1">$750</div>
-              <p className="font-satoshi text-xs text-neutral-400 mb-6 leading-relaxed">Perfect for niche websites and initial keyword tests</p>
-              <ul className="space-y-3.5 text-xs text-neutral-300 font-satoshi">
+              <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">Starter Pack</span>
+              <div className="text-4xl sm:text-5xl font-black text-[#172554] mt-3 mb-1">$750</div>
+              <p className="text-xs text-slate-500 mb-6 leading-relaxed">Perfect for niche websites and initial keyword tests</p>
+              <ul className="space-y-3.5 text-xs text-slate-600 font-medium">
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4]/20 text-[#681fe4] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span><strong className="text-white">3 Editorial Placements</strong></span>
+                  <span className="w-5 h-5 rounded-full bg-[#edf5fd] text-[#2563eb] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span><strong className="text-[#172554]">3 Editorial Placements</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4]/20 text-[#681fe4] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span>Domain Rating <strong className="text-white">DR 50–65+</strong></span>
+                  <span className="w-5 h-5 rounded-full bg-[#edf5fd] text-[#2563eb] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span>Domain Rating <strong className="text-[#172554]">DR 50–65+</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4]/20 text-[#681fe4] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span className="w-5 h-5 rounded-full bg-[#edf5fd] text-[#2563eb] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
                   <span>1,000+ Word Native Articles</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4]/20 text-[#681fe4] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span className="w-5 h-5 rounded-full bg-[#edf5fd] text-[#2563eb] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
                   <span>100% Do-Follow &amp; Indexed</span>
                 </li>
               </ul>
             </div>
             <Link
               href="/contact-us"
-              className="mt-8 block text-center py-3.5 rounded-[4px] bg-white/5 hover:bg-white/10 text-white font-bebas text-sm tracking-[0.16em] border border-white/15 transition-all uppercase"
+              className="mt-8 block text-center py-3.5 rounded-full bg-[#172554] hover:bg-[#0f172a] text-white text-xs font-bold tracking-wider transition-all uppercase shadow-md cursor-pointer"
             >
               ORDER STARTER PACK →
             </Link>
           </div>
 
           {/* Growth Pack (Featured) */}
-          <div className="p-8 rounded-[4px] bg-[#0c0818] border-2 border-[#681fe4] shadow-[0_10px_35px_rgba(104,31,228,0.25)] flex flex-col justify-between relative transition-all">
-            <span className="absolute -top-3.5 right-6 px-3 py-0.5 bg-[#681fe4] text-white text-[11px] font-bebas tracking-[0.2em] uppercase rounded-[2px]">
+          <div className="p-8 rounded-3xl bg-white border-2 border-[#2563eb] shadow-xl flex flex-col justify-between relative transition-all">
+            <span className="absolute -top-3.5 right-6 px-3 py-1 bg-[#2563eb] text-white text-[11px] font-bold tracking-wider uppercase rounded-full shadow-xs">
               MOST POPULAR
             </span>
             <div>
-              <span className="font-bebas text-xs tracking-[0.2em] text-[#681fe4] uppercase">Authority Growth</span>
-              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-white mt-3 mb-1">$1,650</div>
-              <p className="font-satoshi text-xs text-neutral-400 mb-6 leading-relaxed">Designed for scaleups competing in high-CPC niches</p>
-              <ul className="space-y-3.5 text-xs text-neutral-300 font-satoshi">
+              <span className="text-xs font-bold tracking-wider text-[#2563eb] uppercase">Authority Growth</span>
+              <div className="text-4xl sm:text-5xl font-black text-[#172554] mt-3 mb-1">$1,650</div>
+              <p className="text-xs text-slate-500 mb-6 leading-relaxed">Designed for scaleups competing in high-CPC niches</p>
+              <ul className="space-y-3.5 text-xs text-slate-600 font-medium">
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span><strong className="text-white">7 Editorial Placements</strong></span>
+                  <span className="w-5 h-5 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span><strong className="text-[#172554]">7 Editorial Placements</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span>Domain Rating <strong className="text-white">DR 65–80+</strong></span>
+                  <span className="w-5 h-5 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span>Domain Rating <strong className="text-[#172554]">DR 65–80+</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span className="w-5 h-5 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
                   <span>1,200+ Word In-Depth Articles</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span className="w-5 h-5 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
                   <span>Custom Anchor Text Strategy</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span className="w-5 h-5 rounded-full bg-[#2563eb] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
                   <span>Permanent Placement Warranty</span>
                 </li>
               </ul>
             </div>
             <Link
               href="/contact-us"
-              className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#681fe4] hover:bg-[#5815cb] text-white font-bebas text-sm tracking-[0.16em] transition-all shadow-[0_10px_25px_rgba(104,31,228,0.35)] uppercase"
+              className="mt-8 block text-center py-3.5 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white text-xs font-bold tracking-wider transition-all shadow-md uppercase cursor-pointer"
             >
               ORDER GROWTH PACK →
             </Link>
           </div>
 
           {/* Enterprise Pack */}
-          <div className="p-8 rounded-[4px] bg-[#0c0818] border border-white/10 flex flex-col justify-between hover:border-white/20 transition-all">
+          <div className="p-8 rounded-3xl bg-white border border-[#bfdbfe] shadow-sm flex flex-col justify-between hover:border-[#2563eb] hover:shadow-md transition-all">
             <div>
-              <span className="font-bebas text-xs tracking-[0.2em] text-neutral-400 uppercase">Enterprise Scale</span>
-              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-white mt-3 mb-1">$3,500</div>
-              <p className="font-satoshi text-xs text-neutral-400 mb-6 leading-relaxed">Full authority takeover with tier-1 media mentions</p>
-              <ul className="space-y-3.5 text-xs text-neutral-300 font-satoshi">
+              <span className="text-xs font-bold tracking-wider text-slate-500 uppercase">Enterprise Scale</span>
+              <div className="text-4xl sm:text-5xl font-black text-[#172554] mt-3 mb-1">$3,500</div>
+              <p className="text-xs text-slate-500 mb-6 leading-relaxed">Full authority takeover with tier-1 media mentions</p>
+              <ul className="space-y-3.5 text-xs text-slate-600 font-medium">
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4]/20 text-[#681fe4] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span><strong className="text-white">15 High-Authority Links</strong></span>
+                  <span className="w-5 h-5 rounded-full bg-[#edf5fd] text-[#2563eb] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span><strong className="text-[#172554]">15 High-Authority Links</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4]/20 text-[#681fe4] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span>Domain Rating <strong className="text-white">DR 75–90+</strong></span>
+                  <span className="w-5 h-5 rounded-full bg-[#edf5fd] text-[#2563eb] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span>Domain Rating <strong className="text-[#172554]">DR 75–90+</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4]/20 text-[#681fe4] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span className="w-5 h-5 rounded-full bg-[#edf5fd] text-[#2563eb] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
                   <span>Forbes/TechCrunch Tier Outreach</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4]/20 text-[#681fe4] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span className="w-5 h-5 rounded-full bg-[#edf5fd] text-[#2563eb] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
                   <span>Dedicated Outreach Strategist</span>
                 </li>
                 <li className="flex items-center gap-2.5">
-                  <span className="w-4 h-4 rounded-[2px] bg-[#681fe4]/20 text-[#681fe4] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
+                  <span className="w-5 h-5 rounded-full bg-[#edf5fd] text-[#2563eb] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
                   <span>Monthly Live Ranking Dashboard</span>
                 </li>
               </ul>
             </div>
             <Link
               href="/contact-us"
-              className="mt-8 block text-center py-3.5 rounded-[4px] bg-white/5 hover:bg-white/10 text-white font-bebas text-sm tracking-[0.16em] border border-white/15 transition-all uppercase"
+              className="mt-8 block text-center py-3.5 rounded-full bg-[#172554] hover:bg-[#0f172a] text-white text-xs font-bold tracking-wider border border-transparent transition-all uppercase shadow-md cursor-pointer"
             >
               CUSTOM ENTERPRISE BRIEF →
             </Link>
@@ -311,20 +313,20 @@ export default function GuestPostingClient() {
         </div>
       </section>
 
-      {/* 5. FAQ SECTION (Modern Industrial Elegance) */}
-      <section className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 bg-[#07030d] text-white overflow-hidden border-t border-white/10 bg-grid-white-240">
+      {/* 5. FAQ SECTION */}
+      <section className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 bg-white text-[#0f172a] overflow-hidden border-t border-[#bfdbfe]">
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           {/* Pill Tag */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-[4px] bg-white/5 border border-white/10 text-[#38bdf8] text-xs font-bebas tracking-[0.2em] uppercase mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse" />
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#2563eb] text-xs font-bold uppercase tracking-wider mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
             <span>FAQ // QUICK ANSWERS</span>
           </div>
 
-          <h2 className="font-bebas text-3xl sm:text-5xl md:text-6xl text-white tracking-[0.16em] uppercase mb-4 leading-none">
+          <h2 className="text-3xl sm:text-5xl md:text-6xl text-[#172554] font-black tracking-tight uppercase mb-4 leading-none">
             FREQUENTLY ASKED QUESTIONS
           </h2>
 
-          <p className="font-satoshi text-neutral-300 text-sm sm:text-base max-w-2xl mx-auto mb-12 leading-relaxed font-normal">
+          <p className="font-satoshi text-slate-600 text-sm sm:text-base max-w-2xl mx-auto mb-12 leading-relaxed font-normal">
             Find answers to the most common questions about Balaji Prime Media&apos;s guest posting platforms, editorial rules, lifetime warranties, and link building deliverables.
           </p>
 
@@ -337,18 +339,18 @@ export default function GuestPostingClient() {
                   type="button"
                   key={card.key}
                   onClick={() => setSelectedCategory(isSelected ? null : card.key)}
-                  className={`group relative flex items-center gap-4 p-4 rounded-[4px] border transition-all duration-300 cursor-pointer ${
+                  className={`group relative flex items-center gap-4 p-5 rounded-2xl border transition-all duration-300 cursor-pointer ${
                     isSelected
-                      ? "border-[#38bdf8] bg-[#0284c7]/15 shadow-[0_0_20px_rgba(14,165,233,0.25)]"
-                      : "bg-white/[0.02] border-white/10 hover:border-[#38bdf8]/40 hover:bg-white/[0.04]"
+                      ? "bg-[#edf5fd] border-[#2563eb] shadow-md"
+                      : "bg-[#f8fafc] border-[#bfdbfe] hover:bg-white hover:border-[#2563eb]"
                   }`}
                 >
-                  {/* Icon Box */}
+                  {/* Icon */}
                   <div
-                    className={`w-11 h-11 rounded-[4px] flex items-center justify-center shrink-0 border transition-all ${
+                    className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 border transition-colors ${
                       isSelected
-                        ? "bg-[#0284c7] border-[#38bdf8] text-white"
-                        : "bg-white/5 border-white/10 text-[#38bdf8]"
+                        ? "bg-[#2563eb] border-[#2563eb] text-white"
+                        : "bg-white border-[#bfdbfe] text-[#2563eb]"
                     }`}
                   >
                     {card.icon}
@@ -356,13 +358,13 @@ export default function GuestPostingClient() {
 
                   {/* Card Info */}
                   <div className="flex flex-col">
-                    <span className="font-bebas text-base sm:text-lg tracking-[0.14em] text-white group-hover:text-[#38bdf8] transition-colors leading-tight uppercase">
+                    <span className="text-base sm:text-lg font-bold text-[#172554] group-hover:text-[#2563eb] transition-colors leading-tight uppercase">
                       {card.title}
                     </span>
-                    <span className="text-xs text-neutral-400 font-normal mt-0.5 flex items-center gap-2">
+                    <span className="text-xs text-slate-500 font-normal mt-0.5 flex items-center gap-2">
                       <span>{card.articles}</span>
                       {isSelected && (
-                        <span className="text-[10px] text-white font-bebas tracking-[0.16em] uppercase bg-[#0284c7] px-2 py-0.5 rounded-[2px]">
+                        <span className="text-[10px] text-white font-bold tracking-wider uppercase bg-[#2563eb] px-2 py-0.5 rounded-full">
                           ACTIVE FILTER
                         </span>
                       )}
@@ -375,51 +377,51 @@ export default function GuestPostingClient() {
 
           {/* Active Filter Pill Alert */}
           {selectedCategory && (
-            <div className="flex items-center justify-center gap-3 mb-8 text-xs font-mono">
-              <span className="text-neutral-400">
-                FILTER: <span className="text-white uppercase font-bold">{selectedCategory}</span>
+            <div className="flex items-center justify-center gap-3 mb-8 text-xs font-medium">
+              <span className="text-slate-500">
+                FILTER: <span className="text-[#172554] uppercase font-bold">{selectedCategory}</span>
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedCategory(null)}
-                className="text-[#38bdf8] hover:text-white underline cursor-pointer"
+                className="text-[#2563eb] hover:underline cursor-pointer"
               >
                 Clear Filter
               </button>
             </div>
           )}
 
-          {/* Accordion Rows matching Homepage FAQ Design */}
+          {/* Accordion Rows matching European FAQ Design */}
           <div className="max-w-3xl mx-auto space-y-3 sm:space-y-4 text-left">
             {filteredFaqs.map((faq) => {
               const isOpen = openFaq === faq.id;
               return (
                 <div
                   key={faq.id}
-                  className="border border-white/10 rounded-[4px] bg-white/[0.02] overflow-hidden transition-all hover:border-[#38bdf8]/30"
+                  className="border border-[#bfdbfe] rounded-2xl bg-white overflow-hidden transition-all shadow-xs hover:border-[#2563eb]"
                 >
                   <button
                     type="button"
                     onClick={() => toggleFaq(faq.id)}
-                    className="w-full text-left p-4 sm:p-6 font-bebas text-base sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-[0.12em] text-white flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#38bdf8] transition-colors"
+                    className="w-full text-left p-4 sm:p-6 text-base sm:text-lg font-bold text-[#172554] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#2563eb] transition-colors"
                     aria-expanded={isOpen}
                   >
                     <span
                       className={`pr-2 transition-colors ${
-                        isOpen ? "text-[#38bdf8]" : "text-white"
+                        isOpen ? "text-[#2563eb]" : "text-[#172554]"
                       }`}
                     >
                       {faq.q}
                     </span>
 
                     {/* Expand Indicator */}
-                    <span className="text-lg sm:text-xl text-[#38bdf8] shrink-0 font-mono font-bold">
+                    <span className="text-lg sm:text-xl text-[#2563eb] shrink-0 font-bold">
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
 
                   {isOpen && (
-                    <div className="px-4 pb-4 sm:px-6 sm:pb-6 border-t border-white/5 text-xs sm:text-sm text-neutral-300 leading-relaxed font-normal font-satoshi pt-3 sm:pt-4">
+                    <div className="px-4 pb-4 sm:px-6 sm:pb-6 border-t border-[#f1f5f9] text-xs sm:text-sm text-slate-600 leading-relaxed font-normal pt-3 sm:pt-4">
                       {faq.a}
                     </div>
                   )}

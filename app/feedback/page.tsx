@@ -79,48 +79,47 @@ export default function FeedbackPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#07030d] text-white selection:bg-[#681fe4] selection:text-white font-satoshi">
-      {/* Background Grid Pattern & Ambient Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(104,31,228,0.18),transparent_60%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-grid-white-240 opacity-40 pointer-events-none" />
+    <div className="relative min-h-screen bg-[#f0f7ff] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi">
+      {/* Background Subtle Grid Pattern */}
+      <div className="absolute inset-0 bg-[radial-gradient(#bfdbfe_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
 
       {/* Top Navbar */}
-      <div className="relative z-50">
+      <div className="relative z-50 bg-white/95 backdrop-blur-md border-b border-[#dbeafe] shadow-xs">
         <Navbar />
       </div>
 
       {/* Hero Header */}
       <section className="relative z-10 pt-28 sm:pt-36 pb-12 max-w-5xl mx-auto px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-white/[0.04] border border-white/10 text-xs font-mono uppercase tracking-[0.2em] text-[#681fe4] mb-4">
-          <Sparkles className="w-3.5 h-3.5 text-[#681fe4]" />
-          <span>// CLIENT VOICE &amp; TRANSPARENCY</span>
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-bold uppercase tracking-wider text-[#1d4ed8] mb-4">
+          <Sparkles className="w-3.5 h-3.5 text-[#2563eb]" />
+          <span>CLIENT VOICE &amp; TRANSPARENCY</span>
         </div>
 
-        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-white uppercase leading-none mb-4">
+        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight text-[#172554] uppercase leading-tight mb-4">
           CLIENT FEEDBACK &amp; REVIEWS
         </h1>
-        <p className="text-neutral-400 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        <p className="text-slate-600 text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
           Your feedback directly drives our engineering and campaign quality. Share your experience working with Balaji Prime Media.
         </p>
       </section>
 
       {/* Main Feedback Form Container */}
       <section className="relative z-10 max-w-3xl mx-auto px-6 pb-20">
-        <div className="bg-[#0c0818] rounded-[4px] p-8 sm:p-12 border border-white/10 shadow-2xl">
-          <span className="font-bebas text-xs tracking-[0.24em] text-[#681fe4] uppercase block text-center mb-1">
-            // SUBMIT VERIFIED EVALUATION
+        <div className="bg-white rounded-3xl p-8 sm:p-12 border border-[#bfdbfe] shadow-lg">
+          <span className="text-xs font-bold tracking-[0.2em] text-[#2563eb] uppercase block text-center mb-1">
+            SUBMIT VERIFIED EVALUATION
           </span>
-          <h2 className="font-bebas text-2xl sm:text-3xl tracking-[0.14em] text-white uppercase mb-2 text-center">
+          <h2 className="text-2xl sm:text-3xl font-black text-[#172554] uppercase mb-2 text-center">
             SHARE YOUR CLIENT EXPERIENCE
           </h2>
-          <p className="text-xs text-neutral-400 text-center mb-8 font-mono">Every submission is reviewed by our leadership team.</p>
+          <p className="text-xs text-slate-500 text-center mb-8">Every submission is reviewed by our leadership team.</p>
           {isSubmitted ? (
             <div className="text-center py-12 space-y-4">
-              <div className="w-16 h-16 rounded-[4px] bg-[#681fe4]/20 text-[#681fe4] border border-[#681fe4]/40 flex items-center justify-center mx-auto">
+              <div className="w-16 h-16 rounded-full bg-[#edf5fd] text-[#2563eb] border border-[#bfdbfe] flex items-center justify-center mx-auto shadow-xs">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="font-bebas text-3xl tracking-[0.14em] text-white uppercase">Thank You for Your Feedback!</h3>
-              <p className="text-sm text-neutral-300 max-w-md mx-auto leading-relaxed">
+              <h3 className="text-2xl sm:text-3xl font-black text-[#172554] uppercase">Thank You for Your Feedback!</h3>
+              <p className="text-sm text-slate-600 max-w-md mx-auto leading-relaxed">
                 We appreciate you taking the time to share your perspective. Your feedback has been safely logged in our client portal and team review digest.
               </p>
               <button
@@ -129,7 +128,7 @@ export default function FeedbackPage() {
                   setIsSubmitted(false);
                   setReview("");
                 }}
-                className="mt-4 px-6 py-3 rounded-[4px] bg-[#681fe4] hover:bg-[#5815cb] text-white font-bebas text-sm tracking-[0.16em] uppercase transition-all cursor-pointer shadow-[0_10px_25px_rgba(104,31,228,0.35)]"
+                className="mt-4 px-8 py-3.5 rounded-full bg-[#172554] hover:bg-[#0f172a] text-white text-xs font-bold tracking-wider uppercase transition-all cursor-pointer shadow-md"
               >
                 SUBMIT ANOTHER REVIEW →
               </button>
@@ -138,7 +137,7 @@ export default function FeedbackPage() {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Rating Selector */}
               <div className="text-center pb-2">
-                <label className="block font-bebas text-xs tracking-[0.2em] uppercase text-neutral-400 mb-2.5">
+                <label className="block text-xs font-bold tracking-wider uppercase text-slate-600 mb-2.5">
                   OVERALL RATING
                 </label>
                 <div className="flex items-center justify-center gap-2">
@@ -154,14 +153,14 @@ export default function FeedbackPage() {
                       <Star
                         className={`w-8 h-8 ${
                           (hoverRating || rating) >= star
-                            ? "fill-amber-400 text-amber-400 drop-shadow-[0_0_8px_rgba(251,191,36,0.5)]"
-                            : "text-neutral-700"
+                            ? "fill-amber-400 text-amber-400 drop-shadow-sm"
+                            : "text-slate-300"
                         }`}
                       />
                     </button>
                   ))}
                 </div>
-                <span className="text-xs font-mono text-neutral-400 mt-2 block">
+                <span className="text-xs font-semibold text-slate-600 mt-2 block">
                   {rating === 5
                     ? "⭐⭐⭐⭐⭐ Outstanding Experience"
                     : rating === 4
@@ -175,7 +174,7 @@ export default function FeedbackPage() {
               {/* Two Column Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
                     Your Name *
                   </label>
                   <input
@@ -184,11 +183,11 @@ export default function FeedbackPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Alex Morgan"
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-white/[0.04] border border-white/10 focus:outline-none focus:border-[#681fe4] text-white placeholder-neutral-500 transition-all font-satoshi"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:outline-none focus:border-[#2563eb] text-[#0f172a] placeholder-slate-400 transition-all font-satoshi"
                   />
                 </div>
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
                     Your Email *
                   </label>
                   <input
@@ -197,7 +196,7 @@ export default function FeedbackPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="e.g. alex@company.com"
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-white/[0.04] border border-white/10 focus:outline-none focus:border-[#681fe4] text-white placeholder-neutral-500 transition-all font-satoshi"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:outline-none focus:border-[#2563eb] text-[#0f172a] placeholder-slate-400 transition-all font-satoshi"
                   />
                 </div>
               </div>
@@ -205,7 +204,7 @@ export default function FeedbackPage() {
               {/* Company / Website & Service Selected */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
                     Company / Website Domain
                   </label>
                   <input
@@ -213,17 +212,17 @@ export default function FeedbackPage() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="e.g. AcmeCorp.com"
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-white/[0.04] border border-white/10 focus:outline-none focus:border-[#681fe4] text-white placeholder-neutral-500 transition-all font-satoshi"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:outline-none focus:border-[#2563eb] text-[#0f172a] placeholder-slate-400 transition-all font-satoshi"
                   />
                 </div>
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
+                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
                     Primary Service Utilized
                   </label>
                   <select
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#0c0818] border border-white/10 focus:outline-none focus:border-[#681fe4] text-white transition-all cursor-pointer font-satoshi"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:outline-none focus:border-[#2563eb] text-[#0f172a] transition-all cursor-pointer font-satoshi"
                   >
                     <option value="SEO Optimization">SEO Optimization (Technical &amp; Content)</option>
                     <option value="High-DA Guest Posting">High-DA Guest Posting (DR 50–90+)</option>
@@ -237,7 +236,7 @@ export default function FeedbackPage() {
 
               {/* Feedback Textarea */}
               <div>
-                <label className="block font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
                   Detailed Review &amp; Experience *
                 </label>
                 <textarea
@@ -246,13 +245,13 @@ export default function FeedbackPage() {
                   value={review}
                   onChange={(e) => setReview(e.target.value)}
                   placeholder="Share details about your campaign outcomes, traffic scaling, speed improvements, or team responsiveness..."
-                  className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-white/[0.04] border border-white/10 focus:outline-none focus:border-[#681fe4] text-white placeholder-neutral-500 transition-all leading-relaxed font-satoshi"
+                  className="w-full px-4 py-3 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:outline-none focus:border-[#2563eb] text-[#0f172a] placeholder-slate-400 transition-all leading-relaxed font-satoshi"
                 />
               </div>
 
               {/* Recommendation Choice */}
               <div>
-                <label className="block font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase mb-2">
+                <label className="block text-xs font-bold text-slate-700 uppercase mb-2">
                   Would you recommend Balaji Prime Media to another founder or marketing team?
                 </label>
                 <div className="flex flex-wrap items-center gap-3">
@@ -263,10 +262,10 @@ export default function FeedbackPage() {
                   ].map((item) => (
                     <label
                       key={item.id}
-                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-mono uppercase cursor-pointer transition-all border ${
+                      className={`inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold cursor-pointer transition-all border ${
                         recommend === item.id
-                          ? "bg-[#681fe4] text-white border-[#681fe4] shadow-[0_4px_14px_rgba(104,31,228,0.35)]"
-                          : "bg-white/[0.04] text-neutral-400 border-white/10 hover:bg-white/[0.08]"
+                          ? "bg-[#172554] text-white border-[#172554] shadow-xs"
+                          : "bg-white text-slate-600 border-[#bfdbfe] hover:bg-[#edf5fd]"
                       }`}
                     >
                       <input
@@ -288,7 +287,7 @@ export default function FeedbackPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-[4px] bg-[#681fe4] hover:bg-[#5815cb] text-white font-bebas text-base tracking-[0.18em] uppercase transition-all shadow-[0_10px_25px_rgba(104,31,228,0.35)] flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
+                  className="w-full py-4 rounded-full bg-[#172554] hover:bg-[#0f172a] text-white text-xs font-bold tracking-wider uppercase transition-all shadow-md flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <span>Submitting feedback...</span>
@@ -308,10 +307,10 @@ export default function FeedbackPage() {
       {/* Showcase of Verified Client Reviews */}
       <section className="relative z-10 max-w-6xl mx-auto px-6 pb-24">
         <div className="text-center mb-12">
-          <span className="font-bebas text-xs tracking-[0.24em] uppercase text-[#681fe4] block mb-2">
-            // CLIENT PROOF
+          <span className="text-xs font-bold tracking-[0.2em] uppercase text-[#2563eb] block mb-2">
+            CLIENT PROOF
           </span>
-          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-white uppercase leading-none">
+          <h2 className="text-2xl sm:text-4xl font-black text-[#172554] uppercase leading-tight">
             WHAT FOUNDERS &amp; ENTERPRISE CLIENTS SAY
           </h2>
         </div>
@@ -320,22 +319,22 @@ export default function FeedbackPage() {
           {VERIFIED_REVIEWS.map((rev, idx) => (
             <div
               key={idx}
-              className="bg-[#0c0818] rounded-[4px] p-8 border border-white/10 shadow-lg flex flex-col justify-between"
+              className="bg-white rounded-2xl p-8 border border-[#bfdbfe] shadow-xs hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div>
-                <div className="flex items-center gap-1 text-amber-400 mb-4">
+                <div className="flex items-center gap-1 text-amber-500 mb-4">
                   {[...Array(rev.rating)].map((_, i) => (
-                    <Star key={i} className="w-4 h-4 fill-amber-400" />
+                    <Star key={i} className="w-4 h-4 fill-amber-500" />
                   ))}
                 </div>
-                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed italic mb-6">
+                <p className="text-xs sm:text-sm text-slate-700 leading-relaxed italic mb-6">
                   &ldquo;{rev.review}&rdquo;
                 </p>
               </div>
-              <div className="pt-4 border-t border-white/10">
-                <div className="font-bebas text-base tracking-[0.14em] uppercase text-white">{rev.name}</div>
-                <div className="text-xs text-[#681fe4] font-mono mt-0.5">{rev.company}</div>
-                <div className="text-[11px] text-neutral-400 mt-1 font-mono">{rev.service}</div>
+              <div className="pt-4 border-t border-[#f1f5f9]">
+                <div className="font-bold text-base text-[#172554]">{rev.name}</div>
+                <div className="text-xs text-[#2563eb] font-semibold mt-0.5">{rev.company}</div>
+                <div className="text-[11px] text-slate-500 mt-1">{rev.service}</div>
               </div>
             </div>
           ))}
