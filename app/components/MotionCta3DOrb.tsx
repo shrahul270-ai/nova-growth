@@ -48,7 +48,7 @@ export default function MotionCta3DOrb() {
 
         {/* Outer 3D Gyroscope Ring 1 (Tilted & Continuously Rotating) */}
         <div
-          className="absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-purple-400/40 pointer-events-none"
+          className="absolute w-28 h-28 sm:w-32 sm:h-32 rounded-full border border-sky-400/40 pointer-events-none"
           style={{
             transformStyle: "preserve-3d",
             animation: "orbitSpin1 9s linear infinite",
@@ -71,7 +71,7 @@ export default function MotionCta3DOrb() {
           }}
         >
           {/* Glowing Purple Satellite Node on Ring 2 */}
-          <div className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#a855f7] shadow-[0_0_12px_#a855f7]" />
+          <div className="absolute top-1/2 -right-1.5 -translate-y-1/2 w-2.5 h-2.5 rounded-full bg-[#38bdf8] shadow-[0_0_12px_#38bdf8]" />
         </div>
 
         {/* Central 3D Volumetric Metallic Sphere */}
@@ -79,7 +79,7 @@ export default function MotionCta3DOrb() {
           className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-full overflow-hidden shadow-2xl transition-all duration-500"
           style={{
             background:
-              "radial-gradient(circle at 32% 28%, #ffffff 0%, #fcd34d 18%, #f59e0b 36%, #9333ea 68%, #4f46e5 88%, #090e1a 100%)",
+              "radial-gradient(circle at 32% 28%, #ffffff 0%, #fcd34d 18%, #f59e0b 36%, #0284c7 68%, #4f46e5 88%, #090e1a 100%)",
             boxShadow:
               "inset -10px -10px 24px rgba(9, 14, 26, 0.95), inset 6px 6px 14px rgba(255, 255, 255, 0.9), 0 20px 40px -8px rgba(168, 85, 247, 0.55), 0 0 32px rgba(252, 211, 77, 0.35)",
           }}
@@ -91,7 +91,7 @@ export default function MotionCta3DOrb() {
           />
           {/* Secondary Iridescent Rim Reflection */}
           <div
-            className="absolute bottom-1 right-2.5 w-8 h-4 rounded-full bg-purple-400/50 blur-[2px] pointer-events-none"
+            className="absolute bottom-1 right-2.5 w-8 h-4 rounded-full bg-sky-400/50 blur-[2px] pointer-events-none"
             aria-hidden="true"
           />
         </div>

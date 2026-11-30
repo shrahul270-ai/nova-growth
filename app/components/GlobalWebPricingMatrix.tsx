@@ -123,14 +123,14 @@ export default function GlobalWebPricingMatrix({
       <div className="max-w-[1320px] mx-auto">
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] font-mono text-xs uppercase tracking-[0.2em] text-[#681fe4] mb-3">
-            <Globe className="w-3.5 h-3.5 text-[#681fe4]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] font-mono text-xs uppercase tracking-[0.2em] text-[#2563eb] mb-3">
+            <Globe className="w-3.5 h-3.5 text-[#2563eb]" />
             <span>// GLOBAL MARKET COMPARISON &amp; SCOPE</span>
           </div>
 
           <h2 className="font-bebas text-3xl sm:text-5xl md:text-6xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
             BUILD YOUR WEB APPLICATION{" "}
-            <span className="text-[#681fe4]">GLOBALLY WITH PHP</span>
+            <span className="text-[#2563eb]">GLOBALLY WITH PHP</span>
           </h2>
           <p className="font-satoshi text-xs sm:text-sm text-[#64748b] mt-3 leading-relaxed font-normal">
             Country-wise approximate development costs, hourly rates, and outsourcing scope across major global markets.
@@ -142,7 +142,7 @@ export default function GlobalWebPricingMatrix({
           {/* Table Header Filter (Mobile / Desktop Quick Select) */}
           <div className="p-4 sm:p-6 border-b border-[#bfdbfe] flex flex-wrap items-center justify-between gap-4 bg-[#f8fafc]">
             <div className="flex items-center gap-2 font-bebas text-base tracking-[0.14em] uppercase text-white">
-              <span className="w-2 h-2 rounded-[2px] bg-[#681fe4] animate-pulse" />
+              <span className="w-2 h-2 rounded-[2px] bg-[#2563eb] animate-pulse" />
               <span>GLOBAL COUNTRY-WISE DEVELOPMENT RATES</span>
             </div>
 
@@ -151,7 +151,7 @@ export default function GlobalWebPricingMatrix({
                 onClick={() => setSelectedCountry("All")}
                 className={`px-3 py-1.5 rounded-[4px] font-bebas tracking-[0.14em] uppercase transition-all cursor-pointer ${
                   selectedCountry === "All"
-                    ? "bg-[#681fe4] text-white shadow-[0_4px_14px_rgba(104,31,228,0.35)]"
+                    ? "bg-[#2563eb] text-white shadow-[0_4px_14px_rgba(104,31,228,0.35)]"
                     : "bg-[#edf5fd] text-[#64748b] hover:text-white border border-[#bfdbfe]"
                 }`}
               >
@@ -163,7 +163,7 @@ export default function GlobalWebPricingMatrix({
                   onClick={() => setSelectedCountry(p.country)}
                   className={`px-3 py-1.5 rounded-[4px] font-bebas tracking-[0.14em] uppercase transition-all whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${
                     selectedCountry === p.country
-                      ? "bg-[#681fe4] text-white shadow-[0_4px_14px_rgba(104,31,228,0.35)]"
+                      ? "bg-[#2563eb] text-white shadow-[0_4px_14px_rgba(104,31,228,0.35)]"
                       : "bg-[#edf5fd] text-[#64748b] hover:text-white border border-[#bfdbfe]"
                   }`}
                 >
@@ -178,7 +178,7 @@ export default function GlobalWebPricingMatrix({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[680px]">
               <thead>
-                <tr className="border-b border-[#bfdbfe] bg-[#f8fafc] font-bebas text-sm text-[#681fe4] uppercase tracking-[0.14em]">
+                <tr className="border-b border-[#bfdbfe] bg-[#f8fafc] font-bebas text-sm text-[#2563eb] uppercase tracking-[0.14em]">
                   <th className="py-4 px-6">Country</th>
                   <th className="py-4 px-6">Basic Website (Approx.)</th>
                   <th className="py-4 px-6">E-commerce Website (Approx.)</th>
@@ -195,7 +195,7 @@ export default function GlobalWebPricingMatrix({
                       <span className="text-xl">{item.flag}</span>
                       <span className="font-bebas text-base tracking-[0.12em] uppercase">{item.country}</span>
                       {item.popular && (
-                        <span className="text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-[2px] bg-[#681fe4]/20 text-[#681fe4] border border-[#681fe4]/40">
+                        <span className="text-[10px] uppercase font-mono tracking-wider px-2 py-0.5 rounded-[2px] bg-[#2563eb]/20 text-[#2563eb] border border-[#2563eb]/40">
                           High Demand
                         </span>
                       )}
@@ -207,7 +207,7 @@ export default function GlobalWebPricingMatrix({
                       <span className="text-white font-mono">{item.ecommerceWebsite}</span>
                     </td>
                     <td className="py-4 px-6 text-[#475569]">
-                      <span className="text-[#681fe4] font-mono">{item.hourlyFee}</span>
+                      <span className="text-[#2563eb] font-mono">{item.hourlyFee}</span>
                     </td>
                   </tr>
                 ))}
@@ -222,13 +222,13 @@ export default function GlobalWebPricingMatrix({
           <div className="rounded-[4px] p-8 bg-white border border-[#bfdbfe] shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 text-white font-bebas text-lg tracking-[0.14em] uppercase mb-4 pb-3 border-b border-[#bfdbfe]">
-                <Sparkles className="w-4 h-4 text-[#681fe4]" />
+                <Sparkles className="w-4 h-4 text-[#2563eb]" />
                 <span>POPULAR DEVELOPMENT TYPES</span>
               </div>
               <ul className="space-y-3">
                 {developmentTypes.map((type, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs text-[#475569]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#681fe4] mt-0.5 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#2563eb] mt-0.5 shrink-0" />
                     <span>{type}</span>
                   </li>
                 ))}
@@ -240,13 +240,13 @@ export default function GlobalWebPricingMatrix({
           <div className="rounded-[4px] p-8 bg-white border border-[#bfdbfe] shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 text-white font-bebas text-lg tracking-[0.14em] uppercase mb-4 pb-3 border-b border-[#bfdbfe]">
-                <Lightbulb className="w-4 h-4 text-[#681fe4]" />
+                <Lightbulb className="w-4 h-4 text-[#2563eb]" />
                 <span>KEY POINTS TO REMEMBER</span>
               </div>
               <ul className="space-y-3">
                 {keyPoints.map((point, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs text-[#475569] leading-relaxed font-normal">
-                    <span className="w-1.5 h-1.5 rounded-[2px] bg-[#681fe4] mt-1.5 shrink-0" />
+                    <span className="w-1.5 h-1.5 rounded-[2px] bg-[#2563eb] mt-1.5 shrink-0" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -258,7 +258,7 @@ export default function GlobalWebPricingMatrix({
           <div className="rounded-[4px] p-8 bg-white border border-[#bfdbfe] shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 text-white font-bebas text-lg tracking-[0.14em] uppercase mb-4 pb-3 border-b border-[#bfdbfe]">
-                <Scale className="w-4 h-4 text-[#681fe4]" />
+                <Scale className="w-4 h-4 text-[#2563eb]" />
                 <span>INDIA VS OTHER COUNTRIES</span>
               </div>
               <div className="overflow-x-auto">
@@ -278,7 +278,7 @@ export default function GlobalWebPricingMatrix({
                           <span>{c.country}</span>
                         </td>
                         <td className="py-2 text-[#475569]">{c.avgWebsite}</td>
-                        <td className="py-2 text-[#681fe4]">{c.avgEcommerce}</td>
+                        <td className="py-2 text-[#2563eb]">{c.avgEcommerce}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -291,7 +291,7 @@ export default function GlobalWebPricingMatrix({
           <div className="rounded-[4px] p-8 bg-white border border-[#bfdbfe] shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 text-white font-bebas text-lg tracking-[0.14em] uppercase mb-3 pb-3 border-b border-[#bfdbfe]">
-                <Rocket className="w-4 h-4 text-[#681fe4]" />
+                <Rocket className="w-4 h-4 text-[#2563eb]" />
                 <span>BUSINESS OPPORTUNITY</span>
               </div>
               <p className="text-xs text-[#64748b] leading-relaxed mb-4 font-normal">
@@ -300,7 +300,7 @@ export default function GlobalWebPricingMatrix({
               
               <div className="p-4 rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe]">
                 <div className="text-xs font-mono text-[#475569] mb-2 flex items-center gap-1.5 uppercase">
-                  <TrendingUp className="w-3.5 h-3.5 text-[#681fe4]" />
+                  <TrendingUp className="w-3.5 h-3.5 text-[#2563eb]" />
                   <span>EXAMPLE PROFIT MODEL:</span>
                 </div>
                 <div className="space-y-1.5 text-xs font-mono">
@@ -310,7 +310,7 @@ export default function GlobalWebPricingMatrix({
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="text-[#64748b]">Foreign Client Project:</span>
-                    <span className="font-bold text-[#681fe4]">₹50,000 – ₹1,00,000</span>
+                    <span className="font-bold text-[#2563eb]">₹50,000 – ₹1,00,000</span>
                   </div>
                 </div>
               </div>
@@ -321,13 +321,13 @@ export default function GlobalWebPricingMatrix({
           <div className="rounded-[4px] p-8 bg-white border border-[#bfdbfe] shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 text-white font-bebas text-lg tracking-[0.14em] uppercase mb-4 pb-3 border-b border-[#bfdbfe]">
-                <Wrench className="w-4 h-4 text-[#681fe4]" />
+                <Wrench className="w-4 h-4 text-[#2563eb]" />
                 <span>TIPS FOR DEVELOPERS</span>
               </div>
               <ul className="space-y-3">
                 {tipsForDevelopers.map((tip, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs text-[#475569]">
-                    <CheckCircle2 className="w-3.5 h-3.5 text-[#681fe4] mt-0.5 shrink-0" />
+                    <CheckCircle2 className="w-3.5 h-3.5 text-[#2563eb] mt-0.5 shrink-0" />
                     <span>{tip}</span>
                   </li>
                 ))}
@@ -339,13 +339,13 @@ export default function GlobalWebPricingMatrix({
           <div className="rounded-[4px] p-8 bg-white border border-[#bfdbfe] shadow-xl flex flex-col justify-between relative overflow-hidden">
             <div>
               <div className="flex items-center gap-2 text-white font-bebas text-lg tracking-[0.14em] uppercase mb-4 pb-3 border-b border-[#bfdbfe]">
-                <Target className="w-4 h-4 text-[#681fe4]" />
+                <Target className="w-4 h-4 text-[#2563eb]" />
                 <span>YOUR GOAL</span>
               </div>
               <ol className="space-y-3">
                 {goals.map((goal, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs text-[#475569] font-normal">
-                    <span className="flex items-center justify-center w-5 h-5 rounded-[2px] bg-[#edf5fd] text-[#681fe4] font-mono font-bold text-xs shrink-0 border border-[#bfdbfe]">
+                    <span className="flex items-center justify-center w-5 h-5 rounded-[2px] bg-[#edf5fd] text-[#2563eb] font-mono font-bold text-xs shrink-0 border border-[#bfdbfe]">
                       {i + 1}
                     </span>
                     <span>{goal}</span>
@@ -357,7 +357,7 @@ export default function GlobalWebPricingMatrix({
             {/* Stamp Badge */}
             <div className="mt-6 pt-3 border-t border-[#bfdbfe] flex items-center justify-between">
               <span className="text-[11px] font-mono text-[#64748b] uppercase">Global Vision</span>
-              <span className="px-3 py-1 rounded-[2px] bg-[#681fe4] text-white font-bebas text-xs tracking-[0.14em] uppercase shadow-md">
+              <span className="px-3 py-1 rounded-[2px] bg-[#2563eb] text-white font-bebas text-xs tracking-[0.14em] uppercase shadow-md">
                 CODE SMART.. GROW GLOBAL..
               </span>
             </div>
@@ -367,7 +367,7 @@ export default function GlobalWebPricingMatrix({
         {/* CTA Bar */}
         <div className="rounded-[4px] p-8 sm:p-10 bg-white border border-[#bfdbfe] shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
-            <span className="font-bebas text-xs tracking-[0.2em] text-[#681fe4] uppercase block mb-1">
+            <span className="font-bebas text-xs tracking-[0.2em] text-[#2563eb] uppercase block mb-1">
               // ARCHITECTURE SPRINT
             </span>
             <h4 className="font-bebas text-2xl sm:text-3xl tracking-[0.14em] uppercase text-[#0f172a] leading-none">
@@ -381,7 +381,7 @@ export default function GlobalWebPricingMatrix({
             {onOpenConsultation ? (
               <button
                 onClick={() => onOpenConsultation("Website Development")}
-                className="px-6 py-3.5 rounded-[4px] bg-[#681fe4] hover:bg-[#5815cb] text-white font-bebas text-sm tracking-[0.16em] uppercase transition-all shadow-[0_10px_25px_rgba(104,31,228,0.35)] cursor-pointer flex items-center gap-2"
+                className="px-6 py-3.5 rounded-[4px] bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bebas text-sm tracking-[0.16em] uppercase transition-all shadow-[0_10px_25px_rgba(104,31,228,0.35)] cursor-pointer flex items-center gap-2"
               >
                 <span>GET INSTANT QUOTE</span>
                 <ArrowRight className="w-4 h-4" />
@@ -389,7 +389,7 @@ export default function GlobalWebPricingMatrix({
             ) : (
               <Link
                 href="/contact-us"
-                className="px-6 py-3.5 rounded-[4px] bg-[#681fe4] hover:bg-[#5815cb] text-white font-bebas text-sm tracking-[0.16em] uppercase transition-all shadow-[0_10px_25px_rgba(104,31,228,0.35)] cursor-pointer flex items-center gap-2"
+                className="px-6 py-3.5 rounded-[4px] bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bebas text-sm tracking-[0.16em] uppercase transition-all shadow-[0_10px_25px_rgba(104,31,228,0.35)] cursor-pointer flex items-center gap-2"
               >
                 <span>GET INSTANT QUOTE</span>
                 <ArrowRight className="w-4 h-4" />

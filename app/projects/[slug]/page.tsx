@@ -143,7 +143,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               alt={study.title}
               className="w-full h-full object-cover filter grayscale contrast-125"
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#07030d] via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#f8fafc] via-transparent to-transparent pointer-events-none" />
           </div>
         )}
 

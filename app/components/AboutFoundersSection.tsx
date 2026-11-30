@@ -50,15 +50,15 @@ export default function AboutFoundersSection() {
   return (
     <section
       id="about"
-      className="relative min-h-screen py-20 sm:py-28 px-6 sm:px-10 bg-[#08041d] text-white flex flex-col justify-center overflow-hidden border-t border-purple-500/20 font-inter"
+      className="relative min-h-screen py-20 sm:py-28 px-6 sm:px-10 bg-[#08041d] text-white flex flex-col justify-center overflow-hidden border-t border-sky-500/20 font-inter"
     >
       {/* Subtle glowing violet dot matrix grid */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(160,104,255,0.12)_1px,transparent_1px)] [background-size:24px_24px] opacity-70 pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(rgba(14, 165, 233,0.12)_1px,transparent_1px)] [background-size:24px_24px] opacity-70 pointer-events-none" />
 
       {/* Ambient luxury violet & purple aurora glows */}
       <div
         aria-hidden="true"
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(160,104,255,0.16)_0%,transparent_70%)] pointer-events-none"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[900px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(14, 165, 233,0.16)_0%,transparent_70%)] pointer-events-none"
       />
       <div
         aria-hidden="true"
@@ -72,8 +72,8 @@ export default function AboutFoundersSection() {
           
           {/* Left side -- Section heading */}
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/30 text-[12px] font-semibold text-purple-300 mb-4 uppercase tracking-wider shadow-xs backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-[#A068FF] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-950/60 border border-sky-500/30 text-[12px] font-semibold text-sky-300 mb-4 uppercase tracking-wider shadow-xs backdrop-blur-md">
+              <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse" />
               <span>Agency Founders &amp; Leadership</span>
             </div>
             <h3 className="font-urbanist text-[36px] sm:text-[48px] lg:text-[54px] font-bold uppercase tracking-tight leading-[0.98] text-white">
@@ -92,11 +92,11 @@ export default function AboutFoundersSection() {
             <div>
               <Link
                 href="/contact-us"
-                className="group inline-flex items-center gap-3.5 mt-6 text-[14.5px] font-semibold text-[#c084fc] hover:text-white transition-colors"
+                className="group inline-flex items-center gap-3.5 mt-6 text-[14.5px] font-semibold text-[#38bdf8] hover:text-white transition-colors"
               >
                 <span>Balaji Prime Media roadmap</span>
                 <span
-                  className="flex items-center justify-center w-8 h-8 rounded-lg border border-purple-500/40 bg-purple-950/50 transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5 text-[#c084fc] group-hover:text-white shadow-xs"
+                  className="flex items-center justify-center w-8 h-8 rounded-lg border border-sky-500/40 bg-sky-950/50 transition-transform group-hover:translate-x-1 group-hover:-translate-y-0.5 text-[#38bdf8] group-hover:text-white shadow-xs"
                 >
                   <ArrowUpRight className="w-4 h-4" strokeWidth={2.2} />
                 </span>
@@ -106,7 +106,7 @@ export default function AboutFoundersSection() {
         </div>
 
         {/* INTEGRATED "YOUR SUCCESS OUR MISSION" LAPTOP & FEATURE METRICS (Luxury Dark Glassmorphic Design) */}
-        <div className="mt-14 mb-10 bg-gradient-to-b from-[#0f092e]/85 to-[#09041f]/85 backdrop-blur-2xl rounded-3xl border border-purple-500/25 p-6 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.7)]">
+        <div className="mt-14 mb-10 bg-gradient-to-b from-[#0f092e]/85 to-[#09041f]/85 backdrop-blur-2xl rounded-3xl border border-sky-500/25 p-6 sm:p-10 shadow-[0_20px_60px_rgba(0,0,0,0.7)]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
             
             {/* Left Col: The Exact Laptop Mockup + Handwritten Note + Badges */}
@@ -132,43 +132,43 @@ export default function AboutFoundersSection() {
               </div>
 
               {/* Floating Metric 1 */}
-              <div className="absolute top-8 -left-2 sm:left-2 z-20 bg-[#130a38]/95 backdrop-blur-md border border-purple-500/30 px-3.5 py-2 rounded-xl shadow-xl flex items-center gap-2 text-xs">
+              <div className="absolute top-8 -left-2 sm:left-2 z-20 bg-[#130a38]/95 backdrop-blur-md border border-sky-500/30 px-3.5 py-2 rounded-xl shadow-xl flex items-center gap-2 text-xs">
                 <span className="text-[#34d399] font-bold text-xs">↗ +15%</span>
                 <span className="text-[11px] text-slate-300 font-medium">Conversions</span>
               </div>
 
               {/* Floating Metric 2 */}
-              <div className="absolute bottom-10 -left-2 sm:left-4 z-20 bg-[#130a38]/95 backdrop-blur-md border border-purple-500/30 px-3.5 py-2 rounded-xl shadow-xl flex items-center gap-2 text-xs">
+              <div className="absolute bottom-10 -left-2 sm:left-4 z-20 bg-[#130a38]/95 backdrop-blur-md border border-sky-500/30 px-3.5 py-2 rounded-xl shadow-xl flex items-center gap-2 text-xs">
                 <span className="text-[#38bdf8] font-bold text-xs">↗ +20%</span>
                 <span className="text-[11px] text-slate-300 font-medium">Click Through Rate</span>
               </div>
 
               {/* Laptop Body Mockup */}
-              <div className="relative w-full max-w-[460px] bg-[#12082b] rounded-t-2xl p-2.5 sm:p-3 shadow-2xl border-4 border-purple-500/30">
+              <div className="relative w-full max-w-[460px] bg-[#12082b] rounded-t-2xl p-2.5 sm:p-3 shadow-2xl border-4 border-sky-500/30">
                 {/* Screen bezel & top camera dot */}
-                <div className="w-2 h-2 rounded-full bg-purple-400/40 mx-auto mb-2" />
+                <div className="w-2 h-2 rounded-full bg-sky-400/40 mx-auto mb-2" />
                 
                 {/* Screen Dashboard Preview */}
-                <div className="bg-[#09041a] rounded-lg p-3 sm:p-4 border border-purple-500/20">
-                  <div className="flex items-center justify-between border-b border-purple-500/20 pb-2 mb-3">
+                <div className="bg-[#09041a] rounded-lg p-3 sm:p-4 border border-sky-500/20">
+                  <div className="flex items-center justify-between border-b border-sky-500/20 pb-2 mb-3">
                     <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full bg-[#A068FF] animate-pulse" />
+                      <div className="w-3 h-3 rounded-full bg-[#38bdf8] animate-pulse" />
                       <span className="text-xs font-bold text-white">Organic Growth Report</span>
                     </div>
-                    <span className="text-[10px] text-purple-300 font-semibold uppercase tracking-wider">Live Analytics</span>
+                    <span className="text-[10px] text-sky-300 font-semibold uppercase tracking-wider">Live Analytics</span>
                   </div>
 
                   {/* Chart bars & lines visual in purple/cyan glow gradient */}
                   <div className="grid grid-cols-6 gap-2 items-end h-20 sm:h-24 mb-3 px-2">
-                    <div className="bg-purple-500/30 rounded-t h-[35%]" />
-                    <div className="bg-purple-500/50 rounded-t h-[50%]" />
-                    <div className="bg-purple-500/70 rounded-t h-[65%]" />
-                    <div className="bg-[#A068FF]/80 rounded-t h-[80%]" />
-                    <div className="bg-[#A068FF] rounded-t h-[95%]" />
-                    <div className="bg-gradient-to-t from-[#A068FF] to-[#38bdf8] rounded-t h-[100%] shadow-[0_0_12px_rgba(56,189,248,0.5)]" />
+                    <div className="bg-sky-500/30 rounded-t h-[35%]" />
+                    <div className="bg-sky-500/50 rounded-t h-[50%]" />
+                    <div className="bg-sky-500/70 rounded-t h-[65%]" />
+                    <div className="bg-[#38bdf8]/80 rounded-t h-[80%]" />
+                    <div className="bg-[#38bdf8] rounded-t h-[95%]" />
+                    <div className="bg-gradient-to-t from-[#38bdf8] to-[#38bdf8] rounded-t h-[100%] shadow-[0_0_12px_rgba(56,189,248,0.5)]" />
                   </div>
 
-                  <div className="flex items-center justify-between text-[11px] text-slate-300 font-semibold pt-1 border-t border-purple-500/20">
+                  <div className="flex items-center justify-between text-[11px] text-slate-300 font-semibold pt-1 border-t border-sky-500/20">
                     <span>Target: +150%</span>
                     <span className="text-[#38bdf8] font-extrabold">Achieved: +300%</span>
                   </div>
@@ -179,13 +179,13 @@ export default function AboutFoundersSection() {
               </div>
 
               {/* Floating Highlight Badge: +245% Organic Traffic */}
-              <div className="absolute -bottom-2 right-2 sm:right-6 z-20 bg-[#130a38]/95 backdrop-blur-md border border-purple-500/40 px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2.5">
-                <div className="w-8 h-8 rounded-full bg-purple-950 text-[#c084fc] border border-purple-500/30 flex items-center justify-center font-bold text-sm shrink-0">
+              <div className="absolute -bottom-2 right-2 sm:right-6 z-20 bg-[#130a38]/95 backdrop-blur-md border border-sky-500/40 px-4 py-2.5 rounded-2xl shadow-2xl flex items-center gap-2.5">
+                <div className="w-8 h-8 rounded-full bg-sky-950 text-[#38bdf8] border border-sky-500/30 flex items-center justify-center font-bold text-sm shrink-0">
                   📈
                 </div>
                 <div className="flex flex-col text-left">
                   <span className="text-xs sm:text-sm font-extrabold text-white leading-none">+245%</span>
-                  <span className="text-[10.5px] font-semibold text-purple-300">Organic Traffic</span>
+                  <span className="text-[10.5px] font-semibold text-sky-300">Organic Traffic</span>
                 </div>
               </div>
 
@@ -201,8 +201,8 @@ export default function AboutFoundersSection() {
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                <div className="bg-[#130a38]/70 p-3.5 rounded-2xl border border-purple-500/20 shadow-sm flex items-center gap-3 hover:border-purple-500/50 transition-colors">
-                  <div className="w-9 h-9 rounded-xl bg-purple-950/70 text-[#c084fc] flex items-center justify-center text-base shrink-0 border border-purple-500/30">
+                <div className="bg-[#130a38]/70 p-3.5 rounded-2xl border border-sky-500/20 shadow-sm flex items-center gap-3 hover:border-sky-500/50 transition-colors">
+                  <div className="w-9 h-9 rounded-xl bg-sky-950/70 text-[#38bdf8] flex items-center justify-center text-base shrink-0 border border-sky-500/30">
                     👥
                   </div>
                   <div>
@@ -211,8 +211,8 @@ export default function AboutFoundersSection() {
                   </div>
                 </div>
 
-                <div className="bg-[#130a38]/70 p-3.5 rounded-2xl border border-purple-500/20 shadow-sm flex items-center gap-3 hover:border-purple-500/50 transition-colors">
-                  <div className="w-9 h-9 rounded-xl bg-purple-950/70 text-[#c084fc] flex items-center justify-center text-base shrink-0 border border-purple-500/30">
+                <div className="bg-[#130a38]/70 p-3.5 rounded-2xl border border-sky-500/20 shadow-sm flex items-center gap-3 hover:border-sky-500/50 transition-colors">
+                  <div className="w-9 h-9 rounded-xl bg-sky-950/70 text-[#38bdf8] flex items-center justify-center text-base shrink-0 border border-sky-500/30">
                     📊
                   </div>
                   <div>
@@ -221,8 +221,8 @@ export default function AboutFoundersSection() {
                   </div>
                 </div>
 
-                <div className="bg-[#130a38]/70 p-3.5 rounded-2xl border border-purple-500/20 shadow-sm flex items-center gap-3 hover:border-purple-500/50 transition-colors">
-                  <div className="w-9 h-9 rounded-xl bg-purple-950/70 text-[#c084fc] flex items-center justify-center text-base shrink-0 border border-purple-500/30">
+                <div className="bg-[#130a38]/70 p-3.5 rounded-2xl border border-sky-500/20 shadow-sm flex items-center gap-3 hover:border-sky-500/50 transition-colors">
+                  <div className="w-9 h-9 rounded-xl bg-sky-950/70 text-[#38bdf8] flex items-center justify-center text-base shrink-0 border border-sky-500/30">
                     📋
                   </div>
                   <div>
@@ -231,8 +231,8 @@ export default function AboutFoundersSection() {
                   </div>
                 </div>
 
-                <div className="bg-[#130a38]/70 p-3.5 rounded-2xl border border-purple-500/20 shadow-sm flex items-center gap-3 hover:border-purple-500/50 transition-colors">
-                  <div className="w-9 h-9 rounded-xl bg-purple-950/70 text-[#c084fc] flex items-center justify-center text-base shrink-0 border border-purple-500/30">
+                <div className="bg-[#130a38]/70 p-3.5 rounded-2xl border border-sky-500/20 shadow-sm flex items-center gap-3 hover:border-sky-500/50 transition-colors">
+                  <div className="w-9 h-9 rounded-xl bg-sky-950/70 text-[#38bdf8] flex items-center justify-center text-base shrink-0 border border-sky-500/30">
                     🌐
                   </div>
                   <div>
@@ -255,7 +255,7 @@ export default function AboutFoundersSection() {
                 card.offset ? "lg:mt-24" : ""
               }`}
               style={{
-                backgroundColor: "rgba(160, 104, 255, 0.25)",
+                backgroundColor: "rgba(14, 165, 233, 0.25)",
                 padding: "1.5px",
                 clipPath: card.clipPath,
               }}
@@ -282,7 +282,7 @@ export default function AboutFoundersSection() {
                   <div
                     className="font-urbanist font-extrabold uppercase leading-none text-[36px] sm:text-[52px]"
                     style={{
-                      background: "linear-gradient(135deg, #A068FF 0%, #c084fc 50%, #38bdf8 100%)",
+                      background: "linear-gradient(135deg, #38bdf8 0%, #38bdf8 50%, #38bdf8 100%)",
                       WebkitBackgroundClip: "text",
                       backgroundClip: "text",
                       color: "transparent",

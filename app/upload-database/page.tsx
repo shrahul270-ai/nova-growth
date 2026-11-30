@@ -515,7 +515,7 @@ export default function PrivateUploadDatabasePage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#070b14] text-gray-100 flex flex-col font-sans selection:bg-purple-600 selection:text-white">
+    <div className="min-h-screen bg-[#070b14] text-gray-100 flex flex-col font-sans selection:bg-sky-600 selection:text-white">
       {/* Top Header */}
       <header className="border-b border-gray-800 bg-[#0b1220] px-6 py-4 flex items-center justify-between">
         <div className="flex items-center gap-3">
@@ -572,7 +572,7 @@ export default function PrivateUploadDatabasePage() {
             <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block mb-1">
               Supported Attributes
             </span>
-            <div className="text-2xl font-black text-purple-400">
+            <div className="text-2xl font-black text-sky-400">
               22 Fields
             </div>
             <span className="text-[10px] text-gray-400 block mt-1">
@@ -614,7 +614,7 @@ export default function PrivateUploadDatabasePage() {
                 onClick={() => setActiveTab("add_single")}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                   activeTab === "add_single"
-                    ? "bg-purple-600 text-white font-black shadow-md"
+                    ? "bg-sky-600 text-white font-black shadow-md"
                     : "text-gray-400 hover:text-white"
                 }`}
               >
@@ -625,7 +625,7 @@ export default function PrivateUploadDatabasePage() {
                 onClick={() => setActiveTab("upload_file")}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                   activeTab === "upload_file"
-                    ? "bg-purple-600 text-white font-black shadow-md"
+                    ? "bg-sky-600 text-white font-black shadow-md"
                     : "text-gray-400 hover:text-white"
                 }`}
               >
@@ -636,7 +636,7 @@ export default function PrivateUploadDatabasePage() {
                 onClick={() => setActiveTab("vercel_link")}
                 className={`px-3 py-1.5 rounded-lg transition-all cursor-pointer ${
                   activeTab === "vercel_link"
-                    ? "bg-purple-600 text-white font-black shadow-md"
+                    ? "bg-sky-600 text-white font-black shadow-md"
                     : "text-gray-400 hover:text-white"
                 }`}
               >
@@ -652,7 +652,7 @@ export default function PrivateUploadDatabasePage() {
               <div className="p-5 rounded-2xl bg-[#070b14] border border-gray-800 space-y-4">
                 <div className="flex items-center gap-2 border-b border-gray-800 pb-2.5">
                   <span className="text-base">🌐</span>
-                  <h3 className="text-xs font-black uppercase tracking-wider text-purple-400">
+                  <h3 className="text-xs font-black uppercase tracking-wider text-sky-400">
                     1. Core Website &amp; SEO Metrics
                   </h3>
                 </div>
@@ -668,7 +668,7 @@ export default function PrivateUploadDatabasePage() {
                       value={domain}
                       onChange={(e) => setDomain(e.target.value)}
                       placeholder="e.g. yourclientwebsite.com"
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400 font-semibold"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400 font-semibold"
                     />
                   </div>
 
@@ -681,7 +681,7 @@ export default function PrivateUploadDatabasePage() {
                       value={category}
                       onChange={(e) => setCategory(e.target.value)}
                       placeholder="e.g. News, Tech, Finance, Health"
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                     />
                   </div>
 
@@ -696,7 +696,7 @@ export default function PrivateUploadDatabasePage() {
                       value={dr}
                       onChange={(e) => setDr(e.target.value)}
                       placeholder="e.g. 75"
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                     />
                   </div>
 
@@ -711,7 +711,7 @@ export default function PrivateUploadDatabasePage() {
                       value={da}
                       onChange={(e) => setDa(e.target.value)}
                       placeholder="e.g. 68"
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                     />
                   </div>
 
@@ -726,7 +726,7 @@ export default function PrivateUploadDatabasePage() {
                       value={pa}
                       onChange={(e) => setPa(e.target.value)}
                       placeholder="e.g. 42"
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                     />
                   </div>
 
@@ -739,7 +739,7 @@ export default function PrivateUploadDatabasePage() {
                       value={traffic}
                       onChange={(e) => setTraffic(e.target.value)}
                       placeholder="e.g. 250,000+ or Semrush 1M"
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                     />
                   </div>
 
@@ -752,7 +752,7 @@ export default function PrivateUploadDatabasePage() {
                       value={semrushScore}
                       onChange={(e) => setSemrushScore(e.target.value)}
                       placeholder="e.g. 80"
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                     />
                   </div>
 
@@ -765,7 +765,7 @@ export default function PrivateUploadDatabasePage() {
                       value={spamScore}
                       onChange={(e) => setSpamScore(e.target.value)}
                       placeholder="e.g. 1%"
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                     />
                   </div>
 
@@ -778,7 +778,7 @@ export default function PrivateUploadDatabasePage() {
                       value={country}
                       onChange={(e) => setCountry(e.target.value)}
                       placeholder="e.g. United States, UK, Global"
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                     />
                   </div>
 
@@ -789,7 +789,7 @@ export default function PrivateUploadDatabasePage() {
                     <select
                       value={linkType}
                       onChange={(e) => setLinkType(e.target.value as any)}
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400 cursor-pointer"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400 cursor-pointer"
                     >
                       <option value="DoFollow">DoFollow</option>
                       <option value="NoFollow">NoFollow</option>
@@ -818,7 +818,7 @@ export default function PrivateUploadDatabasePage() {
                       value={sampleLink}
                       onChange={(e) => setSampleLink(e.target.value)}
                       placeholder="https://yourwebsite.com/sample-article..."
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                     />
                   </div>
 
@@ -829,7 +829,7 @@ export default function PrivateUploadDatabasePage() {
                     <select
                       value={indexable}
                       onChange={(e) => setIndexable(e.target.value as any)}
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400 cursor-pointer"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400 cursor-pointer"
                     >
                       <option value="Yes">Yes (Google Indexable)</option>
                       <option value="No">No</option>
@@ -843,7 +843,7 @@ export default function PrivateUploadDatabasePage() {
                     <select
                       value={sponsored}
                       onChange={(e) => setSponsored(e.target.value as any)}
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400 cursor-pointer"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400 cursor-pointer"
                     >
                       <option value="No">No (Clean Editorial)</option>
                       <option value="Yes">Yes (Marked Sponsored)</option>
@@ -859,7 +859,7 @@ export default function PrivateUploadDatabasePage() {
                       value={logoUrl}
                       onChange={(e) => setLogoUrl(e.target.value)}
                       placeholder="https://...logo.png"
-                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400 font-mono"
+                      className="w-full bg-gray-900 border border-gray-700 rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400 font-mono"
                     />
                   </div>
                 </div>
@@ -887,7 +887,7 @@ export default function PrivateUploadDatabasePage() {
                         value={contentPlacementPrice}
                         onChange={(e) => setContentPlacementPrice(e.target.value)}
                         placeholder="0 (leave empty if not offered)"
-                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400 font-bold"
+                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400 font-bold"
                       />
                     </div>
                   </div>
@@ -904,7 +904,7 @@ export default function PrivateUploadDatabasePage() {
                         value={linkInsertPrice}
                         onChange={(e) => setLinkInsertPrice(e.target.value)}
                         placeholder="0 (leave empty if not offered)"
-                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400 font-bold"
+                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400 font-bold"
                       />
                     </div>
                   </div>
@@ -933,7 +933,7 @@ export default function PrivateUploadDatabasePage() {
                         value={cbdContentPlacementPrice}
                         onChange={(e) => setCbdContentPlacementPrice(e.target.value)}
                         placeholder="0 (leave empty if 0)"
-                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                       />
                     </div>
                   </div>
@@ -950,7 +950,7 @@ export default function PrivateUploadDatabasePage() {
                         value={cbdContentCreationPlacementPrice}
                         onChange={(e) => setCbdContentCreationPlacementPrice(e.target.value)}
                         placeholder="0 (leave empty if 0)"
-                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                       />
                     </div>
                   </div>
@@ -967,7 +967,7 @@ export default function PrivateUploadDatabasePage() {
                         value={cbdLinkInsertPrice}
                         onChange={(e) => setCbdLinkInsertPrice(e.target.value)}
                         placeholder="0 (leave empty if 0)"
-                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                       />
                     </div>
                   </div>
@@ -996,7 +996,7 @@ export default function PrivateUploadDatabasePage() {
                         value={adultContentPlacementPrice}
                         onChange={(e) => setAdultContentPlacementPrice(e.target.value)}
                         placeholder="0 (leave empty if 0)"
-                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                       />
                     </div>
                   </div>
@@ -1013,7 +1013,7 @@ export default function PrivateUploadDatabasePage() {
                         value={adultContentCreationPlacementPrice}
                         onChange={(e) => setAdultContentCreationPlacementPrice(e.target.value)}
                         placeholder="0 (leave empty if 0)"
-                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                       />
                     </div>
                   </div>
@@ -1030,7 +1030,7 @@ export default function PrivateUploadDatabasePage() {
                         value={adultLinkInsertPrice}
                         onChange={(e) => setAdultLinkInsertPrice(e.target.value)}
                         placeholder="0 (leave empty if 0)"
-                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-purple-400"
+                        className="w-full bg-gray-900 border border-gray-700 rounded-xl pl-7 pr-3.5 py-2 text-xs text-white focus:outline-none focus:border-sky-400"
                       />
                     </div>
                   </div>
@@ -1045,7 +1045,7 @@ export default function PrivateUploadDatabasePage() {
                 <button
                   type="submit"
                   disabled={isSyncing}
-                  className="px-8 py-3 rounded-2xl bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-600 hover:from-purple-500 hover:to-indigo-500 text-white font-black text-xs uppercase tracking-wider cursor-pointer shadow-xl shadow-purple-500/25 transition-all hover:scale-102 active:scale-98"
+                  className="px-8 py-3 rounded-2xl bg-gradient-to-r from-sky-600 via-indigo-600 to-sky-600 hover:from-sky-500 hover:to-indigo-500 text-white font-black text-xs uppercase tracking-wider cursor-pointer shadow-xl shadow-sky-500/25 transition-all hover:scale-102 active:scale-98"
                 >
                   {isSyncing ? "Saving Website..." : "+ Save Website with 22 Attributes"}
                 </button>
@@ -1055,7 +1055,7 @@ export default function PrivateUploadDatabasePage() {
 
           {/* METHOD 2: UPLOAD EXCEL / CSV FILE DIRECTLY */}
           {activeTab === "upload_file" && (
-            <div className="space-y-4 p-5 rounded-2xl bg-[#070b14] border border-purple-500/30 animate-in fade-in duration-150">
+            <div className="space-y-4 p-5 rounded-2xl bg-[#070b14] border border-sky-500/30 animate-in fade-in duration-150">
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
                   <span>📁</span>
@@ -1071,21 +1071,21 @@ export default function PrivateUploadDatabasePage() {
                 type="file"
                 accept=".xlsx, .xls, .csv"
                 onChange={handleFileUpload}
-                className="block w-full text-xs text-gray-300 file:mr-4 file:py-3 file:px-6 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-gradient-to-r file:from-purple-600 file:to-indigo-600 file:text-white hover:file:from-purple-500 hover:file:to-indigo-500 cursor-pointer pt-2"
+                className="block w-full text-xs text-gray-300 file:mr-4 file:py-3 file:px-6 file:rounded-xl file:border-0 file:text-xs file:font-black file:bg-gradient-to-r file:from-sky-600 file:to-indigo-600 file:text-white hover:file:from-sky-500 hover:file:to-indigo-500 cursor-pointer pt-2"
               />
 
               {isSyncing && uploadProgress && (
-                <div className="space-y-2 p-4 bg-gray-900 border border-purple-500/40 rounded-2xl animate-in fade-in">
+                <div className="space-y-2 p-4 bg-gray-900 border border-sky-500/40 rounded-2xl animate-in fade-in">
                   <div className="flex justify-between text-xs text-gray-200 font-bold">
                     <span className="flex items-center gap-2">
-                      <span className="w-2 h-2 rounded-full bg-purple-400 animate-ping" />
+                      <span className="w-2 h-2 rounded-full bg-sky-400 animate-ping" />
                       <span>Importing: {uploadProgress.current.toLocaleString()} of {uploadProgress.total.toLocaleString()} websites</span>
                     </span>
-                    <span className="text-purple-400 font-mono font-black">{uploadProgress.percent}%</span>
+                    <span className="text-sky-400 font-mono font-black">{uploadProgress.percent}%</span>
                   </div>
                   <div className="w-full bg-gray-800 rounded-full h-3 overflow-hidden p-0.5 border border-gray-700">
                     <div
-                      className="bg-gradient-to-r from-purple-500 via-indigo-500 to-purple-400 h-2 rounded-full transition-all duration-150"
+                      className="bg-gradient-to-r from-sky-500 via-indigo-500 to-sky-400 h-2 rounded-full transition-all duration-150"
                       style={{ width: `${uploadProgress.percent}%` }}
                     />
                   </div>
@@ -1099,7 +1099,7 @@ export default function PrivateUploadDatabasePage() {
 
           {/* METHOD 3: PASTE VERCEL BLOB STORAGE URL */}
           {activeTab === "vercel_link" && (
-            <div className="space-y-4 p-5 rounded-2xl bg-[#070b14] border border-purple-500/30 animate-in fade-in duration-150">
+            <div className="space-y-4 p-5 rounded-2xl bg-[#070b14] border border-sky-500/30 animate-in fade-in duration-150">
               <div className="space-y-1">
                 <h3 className="text-sm font-bold text-white flex items-center gap-2">
                   <span>🔗</span>
@@ -1116,13 +1116,13 @@ export default function PrivateUploadDatabasePage() {
                   value={inputBlobUrl}
                   onChange={(e) => setInputBlobUrl(e.target.value)}
                   placeholder="https://...public.blob.vercel-storage.com/.../your-database.xlsx"
-                  className="flex-1 bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-xs text-white font-mono focus:border-purple-400 focus:outline-none"
+                  className="flex-1 bg-gray-900 border border-gray-700 rounded-xl px-4 py-2.5 text-xs text-white font-mono focus:border-sky-400 focus:outline-none"
                 />
                 <button
                   type="button"
                   disabled={isSyncing}
                   onClick={handleSyncVercelBlob}
-                  className="px-6 py-2.5 bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl cursor-pointer shrink-0 transition-all shadow-md shadow-purple-500/20"
+                  className="px-6 py-2.5 bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 disabled:opacity-50 text-white font-bold text-xs rounded-xl cursor-pointer shrink-0 transition-all shadow-md shadow-sky-500/20"
                 >
                   {isSyncing ? "Connecting..." : "Connect & Save"}
                 </button>
@@ -1232,7 +1232,7 @@ export default function PrivateUploadDatabasePage() {
                 <div>
                   Showing <strong className="text-white">{(previewPage - 1) * previewPageSize + 1}</strong> to{" "}
                   <strong className="text-white">{Math.min(previewPage * previewPageSize, realSites.length)}</strong> of{" "}
-                  <strong className="text-purple-400 font-mono">{realSites.length.toLocaleString()}</strong> websites
+                  <strong className="text-sky-400 font-mono">{realSites.length.toLocaleString()}</strong> websites
                 </div>
 
                 <div className="flex items-center gap-2">

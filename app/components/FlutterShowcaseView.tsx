@@ -87,10 +87,10 @@ export default function FlutterShowcaseView({
     },
     {
       name: "News / Media App",
-      icon: <Newspaper className="w-5 h-5 text-purple-400" />,
+      icon: <Newspaper className="w-5 h-5 text-sky-400" />,
       desc: "Instant breaking news push notifications, category feeds, offline reading & dark mode.",
       badge: "Viral Traffic",
-      gradient: "from-purple-600/30 to-indigo-600/20",
+      gradient: "from-sky-600/30 to-indigo-600/20",
     },
     {
       name: "Chat & Social App",
@@ -164,7 +164,7 @@ export default function FlutterShowcaseView({
                   <span className="text-[10px] text-slate-400">BLoC / Provider</span>
                 </div>
                 <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-center">
-                  <Headphones className="w-5 h-5 text-purple-400 mx-auto mb-1" />
+                  <Headphones className="w-5 h-5 text-sky-400 mx-auto mb-1" />
                   <span className="text-xs font-bold text-white block">Ongoing Support</span>
                   <span className="text-[10px] text-slate-400">Store Updates</span>
                 </div>
@@ -220,7 +220,7 @@ export default function FlutterShowcaseView({
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-gradient-to-r from-blue-600/30 to-purple-600/30 border border-blue-400/30 text-center">
+                <div className="p-3 rounded-xl bg-gradient-to-r from-blue-600/30 to-sky-600/30 border border-blue-400/30 text-center">
                   <span className="text-[11px] font-semibold text-white">
                     Backed by Google • Powers Google Pay &amp; BMW
                   </span>

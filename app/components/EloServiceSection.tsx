@@ -33,8 +33,8 @@ const ELO_SERVICES: EloServiceItem[] = [
     photoUrl: "/images/services/seo-optimization.jpg",
     photoAlt: "SEO Optimization - Analytics Dashboard & Organic Traffic Growth Charts",
     gradient: "radial-gradient(130% 120% at 50% 0%, #2e1d5e 0%, #0c0822 100%)",
-    accentGlow: "rgba(160, 104, 255, 0.4)",
-    hoverBorder: "rgba(160, 104, 255, 0.6)",
+    accentGlow: "rgba(14, 165, 233, 0.4)",
+    hoverBorder: "rgba(14, 165, 233, 0.6)",
     targetService: "SEO Optimization (Global & Local)",
   },
   {
@@ -187,7 +187,7 @@ export default function EloServiceSection({ onSelectService }: EloServiceSection
 
       {/* Background ambient lighting */}
       <div
-        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-[#A068FF]/15 rounded-full blur-[140px] pointer-events-none -z-0"
+        className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[800px] h-[500px] bg-[#38bdf8]/15 rounded-full blur-[140px] pointer-events-none -z-0"
         aria-hidden="true"
       />
       <div
@@ -195,7 +195,7 @@ export default function EloServiceSection({ onSelectService }: EloServiceSection
         aria-hidden="true"
       />
       <div
-        className="absolute top-10 right-10 w-[500px] h-[500px] bg-purple-600/10 rounded-full blur-[120px] pointer-events-none -z-0"
+        className="absolute top-10 right-10 w-[500px] h-[500px] bg-sky-600/10 rounded-full blur-[120px] pointer-events-none -z-0"
         aria-hidden="true"
       />
 
@@ -203,8 +203,8 @@ export default function EloServiceSection({ onSelectService }: EloServiceSection
         
         {/* Section Header */}
         <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#A068FF]/30 text-[12px] font-semibold text-[#c084fc] mb-5 backdrop-blur-md shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-[#A068FF] animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-[#38bdf8]/30 text-[12px] font-semibold text-[#38bdf8] mb-5 backdrop-blur-md shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse" />
             <span className="tracking-wide uppercase font-medium">Measurable Results &amp; Services</span>
           </div>
 
@@ -213,7 +213,7 @@ export default function EloServiceSection({ onSelectService }: EloServiceSection
             {headlineWords.map((word, i) => (
               <span
                 key={i}
-                className="inline-block mr-[0.28em] transition-colors duration-300 hover:text-[#A068FF]"
+                className="inline-block mr-[0.28em] transition-colors duration-300 hover:text-[#38bdf8]"
               >
                 {word}
               </span>
@@ -248,7 +248,7 @@ export default function EloServiceSection({ onSelectService }: EloServiceSection
               {/* CARD TOP ROW: Client Service Name + Monogram */}
               <div className="relative z-10 flex items-start justify-between gap-3 mb-4">
                 <div className="flex-1">
-                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug font-urbanist group-hover:text-[#A068FF] transition-colors">
+                  <h3 className="text-xl sm:text-2xl font-bold text-white tracking-tight leading-snug font-urbanist group-hover:text-[#38bdf8] transition-colors">
                     {card.name}
                   </h3>
                   <p className="text-xs sm:text-[13px] font-light text-gray-300 leading-snug mt-1">
@@ -257,7 +257,7 @@ export default function EloServiceSection({ onSelectService }: EloServiceSection
                 </div>
 
                 {/* White Line Monogram Icon in Top Right */}
-                <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shrink-0 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-[#A068FF]/30 group-hover:border-[#A068FF]/50">
+                <div className="w-10 h-10 rounded-full bg-white/10 backdrop-blur-md border border-white/20 flex items-center justify-center shrink-0 shadow-sm transition-all duration-300 group-hover:scale-110 group-hover:bg-[#38bdf8]/30 group-hover:border-[#38bdf8]/50">
                   {renderMonogram(card.monogram)}
                 </div>
               </div>
@@ -310,7 +310,7 @@ export default function EloServiceSection({ onSelectService }: EloServiceSection
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 
                   {/* "View Full Details" badge on hover */}
-                  <div className="absolute bottom-2.5 right-2.5 bg-black/75 backdrop-blur-md text-white text-[11px] font-medium px-3.5 py-1.5 rounded-full border border-white/20 flex items-center gap-1.5 shadow-sm group-hover:border-[#A068FF]/60 group-hover:bg-[#A068FF] transition-all">
+                  <div className="absolute bottom-2.5 right-2.5 bg-black/75 backdrop-blur-md text-white text-[11px] font-medium px-3.5 py-1.5 rounded-full border border-white/20 flex items-center gap-1.5 shadow-sm group-hover:border-[#38bdf8]/60 group-hover:bg-[#38bdf8] transition-all">
                     <span>View Full Details</span>
                     <span className="text-xs group-hover:translate-x-1 transition-transform">→</span>
                   </div>
@@ -325,7 +325,7 @@ export default function EloServiceSection({ onSelectService }: EloServiceSection
         <div className="mt-14 sm:mt-16 text-center">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#A068FF] to-[#7c3aed] hover:from-[#b07eff] hover:to-[#8b5cf6] text-white text-sm font-semibold transition-all duration-300 shadow-xl shadow-purple-950/60 border border-purple-400/30 cursor-pointer group hover:scale-[1.03] active:scale-95"
+            className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#38bdf8] to-[#0284c7] hover:from-[#b07eff] hover:to-[#0ea5e9] text-white text-sm font-semibold transition-all duration-300 shadow-xl shadow-sky-950/60 border border-sky-400/30 cursor-pointer group hover:scale-[1.03] active:scale-95"
           >
             <span>View All Services &amp; Full Pricing</span>
             <svg

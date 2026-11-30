@@ -165,7 +165,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                 alt={service.name}
                 className="w-full h-80 sm:h-96 object-cover filter grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#07030d] via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#f8fafc] via-transparent to-transparent opacity-80" />
               
               <div className="absolute bottom-4 left-4 right-4 p-4 rounded-[4px] bg-white/90 border border-[#bfdbfe] backdrop-blur-md">
                 <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em] text-[#5b9bd5] mb-1">

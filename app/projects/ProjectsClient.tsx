@@ -302,7 +302,7 @@ export default function ProjectsClient() {
                 />
                 
                 {/* Dark Vignette Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-r from-[#07030d] via-[#07030d]/70 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-r from-[#f8fafc] via-[#f8fafc]/70 to-transparent" />
 
                 {/* Content Overlay */}
                 <div className="relative z-10 max-w-md text-white">
@@ -474,7 +474,7 @@ export default function ProjectsClient() {
                     className="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500 ease-out"
                     loading="lazy"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#0c0617] via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#ffffff] via-transparent to-transparent pointer-events-none" />
                   
                   {/* Floating Category Badge */}
                   <span className="absolute top-3.5 left-3.5 font-bebas text-xs tracking-[0.18em] bg-[#f8fafc]/90 text-[#5b9bd5] border border-[#bfdbfe] px-3 py-1 rounded-[2px] shadow-xs">

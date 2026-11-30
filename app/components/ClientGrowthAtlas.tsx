@@ -40,7 +40,7 @@ const CLIENT_CASES: ClientCase[] = [
     tags: [
       { text: "+663% Inbound Leads", color: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" },
       { text: "Next.js 15 Architecture", color: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40" },
-      { text: "High-DR Backlinks", color: "bg-purple-500/20 text-purple-300 border-purple-500/40" },
+      { text: "High-DR Backlinks", color: "bg-sky-500/20 text-sky-300 border-sky-500/40" },
       { text: "DA 64 Scaled", color: "bg-amber-500/20 text-amber-300 border-amber-500/40" },
     ],
     overview:
@@ -53,7 +53,7 @@ const CLIENT_CASES: ClientCase[] = [
     metrics: [
       { value: "+663%", label: "Inbound Client Leads", sub: "Month 6 vs baseline", color: "text-emerald-400" },
       { value: "99 / 100", label: "Lighthouse Mobile Score", sub: "Passed Core Web Vitals", color: "text-cyan-400" },
-      { value: "184,000", label: "Monthly Organic Visits", sub: "+320% traffic surge", color: "text-purple-400" },
+      { value: "184,000", label: "Monthly Organic Visits", sub: "+320% traffic surge", color: "text-sky-400" },
       { value: "82 Terms", label: "Google Top 3 Positions", sub: "High commercial intent", color: "text-amber-400" },
     ],
   },
@@ -71,7 +71,7 @@ const CLIENT_CASES: ClientCase[] = [
       { text: "+240% Direct Bookings", color: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" },
       { text: "Zero OTA Commission", color: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40" },
       { text: "#1 Local Map Pack", color: "bg-amber-500/20 text-amber-300 border-amber-500/40" },
-      { text: "Multilingual SEO", color: "bg-purple-500/20 text-purple-300 border-purple-500/40" },
+      { text: "Multilingual SEO", color: "bg-sky-500/20 text-sky-300 border-sky-500/40" },
     ],
     overview:
       "A boutique chalet resort paying heavy 22% OTA commissions to Booking.com, seeking direct bookings from UK, US, and EU affluent travelers.",
@@ -83,7 +83,7 @@ const CLIENT_CASES: ClientCase[] = [
     metrics: [
       { value: "+240%", label: "Direct Guest Bookings", sub: "70% commission savings", color: "text-emerald-400" },
       { value: "0.4s", label: "Instant Page Load", sub: "Sub-second CDN latency", color: "text-cyan-400" },
-      { value: "11,200+", label: "Direct Monthly Inquiries", sub: "Zero commission leads", color: "text-purple-400" },
+      { value: "11,200+", label: "Direct Monthly Inquiries", sub: "Zero commission leads", color: "text-sky-400" },
       { value: "DA 58", label: "Domain Authority", sub: "+31 points in 7 months", color: "text-amber-400" },
     ],
   },
@@ -98,7 +98,7 @@ const CLIENT_CASES: ClientCase[] = [
     image:
       "https://d2ol7oe51mr4n9.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/76508d4b-ba8c-4f7f-85ff-8d59cc909241.webp",
     tags: [
-      { text: "4-Week Patient Waitlist", color: "bg-purple-500/20 text-purple-300 border-purple-500/40" },
+      { text: "4-Week Patient Waitlist", color: "bg-sky-500/20 text-sky-300 border-sky-500/40" },
       { text: "London Top 3 SERP", color: "bg-amber-500/20 text-amber-300 border-amber-500/40" },
       { text: "HIPAA / GDPR Compliant", color: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40" },
       { text: "+410% Private Consults", color: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" },
@@ -111,7 +111,7 @@ const CLIENT_CASES: ClientCase[] = [
       "Ranked #1 for competitive UK cosmetic queries through medical-reviewed E-E-A-T content hubs, physician author schema, and NHS-trusted backlinks.",
     techStack: ["Next.js App Router", "Sanity CMS", "Framer Motion", "E-E-A-T Medical SEO"],
     metrics: [
-      { value: "+410%", label: "Private Consults Booked", sub: "4-week clinic waitlist", color: "text-purple-400" },
+      { value: "+410%", label: "Private Consults Booked", sub: "4-week clinic waitlist", color: "text-sky-400" },
       { value: "£28k/mo", label: "Ad Spend Saved", sub: "Replaced with pure SEO", color: "text-emerald-400" },
       { value: "#1 Rank", label: "Top London Queries", sub: "14 core treatments in Top 3", color: "text-cyan-400" },
       { value: "98%", label: "Patient Booking UX", sub: "Mobile conversion rate", color: "text-amber-400" },
@@ -130,7 +130,7 @@ const CLIENT_CASES: ClientCase[] = [
     tags: [
       { text: "$4.2M Enterprise Pipeline", color: "bg-emerald-500/20 text-emerald-300 border-emerald-500/40" },
       { text: "Global US SERP Dominance", color: "bg-cyan-500/20 text-cyan-300 border-cyan-500/40" },
-      { text: "Programmatic Tech SEO", color: "bg-purple-500/20 text-purple-300 border-purple-500/40" },
+      { text: "Programmatic Tech SEO", color: "bg-sky-500/20 text-sky-300 border-sky-500/40" },
       { text: "SOC2 Type II Ready", color: "bg-amber-500/20 text-amber-300 border-amber-500/40" },
     ],
     overview:
@@ -143,7 +143,7 @@ const CLIENT_CASES: ClientCase[] = [
     metrics: [
       { value: "$4.2M", label: "Sales Pipeline Sourced", sub: "Direct SEO attribution", color: "text-emerald-400" },
       { value: "340+", label: "Enterprise Demos", sub: "Quarterly qualified bookings", color: "text-cyan-400" },
-      { value: "+580%", label: "Organic Search Growth", sub: "US developer traffic", color: "text-purple-400" },
+      { value: "+580%", label: "Organic Search Growth", sub: "US developer traffic", color: "text-sky-400" },
       { value: "DA 71", label: "Authority Score", sub: "Top 1% tech industry profile", color: "text-amber-400" },
     ],
   },
@@ -154,18 +154,18 @@ export default function ClientGrowthAtlas() {
   const client = CLIENT_CASES[activeTab];
 
   return (
-    <section className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-12 z-10 border-t border-purple-500/20 bg-gradient-to-b from-[#09041a] via-[#060216] to-[#0a0520] text-white">
+    <section className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-12 z-10 border-t border-sky-500/20 bg-gradient-to-b from-[#09041a] via-[#060216] to-[#0a0520] text-white">
       {/* Background Volumetric Violet Glow */}
       <div
         aria-hidden="true"
-        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(160,104,255,0.12)_0%,transparent_70%)] pointer-events-none"
+        className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[900px] h-[500px] bg-[radial-gradient(ellipse_at_center,rgba(14, 165, 233,0.12)_0%,transparent_70%)] pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto relative z-10">
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between mb-8 sm:mb-12 gap-4">
           <div>
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/70 border border-purple-500/30 text-[12px] font-semibold text-purple-300 mb-3 backdrop-blur-md shadow-xs">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-950/70 border border-sky-500/30 text-[12px] font-semibold text-sky-300 mb-3 backdrop-blur-md shadow-xs">
               <span className="w-2 h-2 rounded-full bg-[#22d3ee] animate-pulse" />
               <span>Verified Global Portfolio</span>
             </div>
@@ -179,9 +179,9 @@ export default function ClientGrowthAtlas() {
 
           <Link
             href="/contact-us"
-            className="inline-flex items-center gap-2 text-white text-[13px] font-bold px-5 py-2.5 rounded-full transition-all self-start md:self-auto cursor-pointer shadow-[0_0_20px_rgba(160,104,255,0.4)] hover:shadow-[0_0_30px_rgba(160,104,255,0.7)] hover:scale-105 active:scale-95"
+            className="inline-flex items-center gap-2 text-white text-[13px] font-bold px-5 py-2.5 rounded-full transition-all self-start md:self-auto cursor-pointer shadow-[0_0_20px_rgba(14, 165, 233,0.4)] hover:shadow-[0_0_30px_rgba(14, 165, 233,0.7)] hover:scale-105 active:scale-95"
             style={{
-              background: "linear-gradient(135deg, #A068FF 0%, #7928CA 60%, #4F46E5 100%)",
+              background: "linear-gradient(135deg, #38bdf8 0%, #7928CA 60%, #4F46E5 100%)",
             }}
           >
             <span>Start Your Growth Plan →</span>
@@ -199,17 +199,17 @@ export default function ClientGrowthAtlas() {
                 onClick={() => setActiveTab(index)}
                 className={`group relative p-4 sm:p-5 rounded-2xl text-left transition-all duration-300 cursor-pointer overflow-hidden border flex flex-col justify-between ${
                   isActive
-                    ? "bg-gradient-to-b from-[#1f114a] via-[#140a33] to-[#0d0524] border-[#A068FF] shadow-[0_12px_35px_rgba(160,104,255,0.4)] scale-[1.02]"
-                    : "bg-[#0b0521]/80 hover:bg-[#150a38]/70 border-purple-500/20 hover:border-purple-500/40 text-slate-400 hover:text-white"
+                    ? "bg-gradient-to-b from-[#1f114a] via-[#140a33] to-[#0d0524] border-[#38bdf8] shadow-[0_12px_35px_rgba(14, 165, 233,0.4)] scale-[1.02]"
+                    : "bg-[#0b0521]/80 hover:bg-[#150a38]/70 border-sky-500/20 hover:border-sky-500/40 text-slate-400 hover:text-white"
                 }`}
               >
                 {/* Active Top Glow Line */}
                 {isActive && (
-                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#22d3ee] to-[#A068FF]" />
+                  <div className="absolute top-0 left-0 right-0 h-[2px] bg-gradient-to-r from-transparent via-[#22d3ee] to-[#38bdf8]" />
                 )}
 
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-[10px] font-mono font-bold tracking-widest text-[#d8b4fe] bg-purple-950/80 px-2 py-0.5 rounded-md border border-purple-500/30">
+                  <span className="text-[10px] font-mono font-bold tracking-widest text-[#7dd3fc] bg-sky-950/80 px-2 py-0.5 rounded-md border border-sky-500/30">
                     {item.code}
                   </span>
                   <span
@@ -220,7 +220,7 @@ export default function ClientGrowthAtlas() {
                     }`}
                   />
                 </div>
-                <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-purple-200 transition-colors truncate">
+                <h4 className="text-sm sm:text-base font-bold text-white group-hover:text-sky-200 transition-colors truncate">
                   {item.name}
                 </h4>
                 <p className="text-[11px] text-slate-400 truncate mt-0.5">
@@ -230,7 +230,7 @@ export default function ClientGrowthAtlas() {
                   <span className="text-[11px] font-bold text-emerald-400">
                     {item.tags[0].text}
                   </span>
-                  <span className="text-[10px] text-purple-300 font-medium opacity-70 group-hover:opacity-100 transition-opacity">
+                  <span className="text-[10px] text-sky-300 font-medium opacity-70 group-hover:opacity-100 transition-opacity">
                     View Case ↗
                   </span>
                 </div>
@@ -243,7 +243,7 @@ export default function ClientGrowthAtlas() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           
           {/* Left Column: Live Website Mockup & Cybernetic Browser Frame (7 Cols) */}
-          <div className="lg:col-span-7 bg-gradient-to-b from-[#11072d]/95 via-[#0b041f]/95 to-[#070216] rounded-3xl border border-purple-500/30 p-4 sm:p-6 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_35px_rgba(160,104,255,0.15)] backdrop-blur-2xl flex flex-col">
+          <div className="lg:col-span-7 bg-gradient-to-b from-[#11072d]/95 via-[#0b041f]/95 to-[#070216] rounded-3xl border border-sky-500/30 p-4 sm:p-6 shadow-[0_25px_60px_-15px_rgba(0,0,0,0.9),0_0_35px_rgba(14, 165, 233,0.15)] backdrop-blur-2xl flex flex-col">
             
             {/* Realistic High-End Browser Window Chrome */}
             <div className="bg-[#070214] rounded-2xl border border-white/15 overflow-hidden shadow-2xl relative">
@@ -257,9 +257,9 @@ export default function ClientGrowthAtlas() {
                 </div>
 
                 {/* Safe URL Pill with Live SSL Shield */}
-                <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-black/60 border border-purple-500/30 text-[11.5px] text-slate-300 font-mono shadow-inner max-w-[280px] sm:max-w-md truncate">
+                <div className="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-black/60 border border-sky-500/30 text-[11.5px] text-slate-300 font-mono shadow-inner max-w-[280px] sm:max-w-md truncate">
                   <span className="text-emerald-400 text-xs">🔒</span>
-                  <span className="text-purple-400/70 font-semibold">https://</span>
+                  <span className="text-sky-400/70 font-semibold">https://</span>
                   <span className="text-white font-bold">{client.domain}</span>
                 </div>
 
@@ -306,7 +306,7 @@ export default function ClientGrowthAtlas() {
                 {client.techStack.map((tech) => (
                   <span
                     key={tech}
-                    className="text-[11px] font-semibold px-3 py-1 rounded-lg bg-purple-950/60 border border-purple-500/30 text-purple-200 shadow-xs"
+                    className="text-[11px] font-semibold px-3 py-1 rounded-lg bg-sky-950/60 border border-sky-500/30 text-sky-200 shadow-xs"
                   >
                     {tech}
                   </span>
@@ -324,10 +324,10 @@ export default function ClientGrowthAtlas() {
           <div className="lg:col-span-5 flex flex-col gap-4 sm:gap-5">
             
             {/* Overview & Story Card */}
-            <div className="bg-gradient-to-b from-[#11072d]/95 to-[#0b041f]/95 rounded-3xl border border-purple-500/30 p-6 sm:p-7 shadow-xl backdrop-blur-2xl">
+            <div className="bg-gradient-to-b from-[#11072d]/95 to-[#0b041f]/95 rounded-3xl border border-sky-500/30 p-6 sm:p-7 shadow-xl backdrop-blur-2xl">
               <div className="flex items-center justify-between mb-3.5">
-                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#d8b4fe] bg-purple-950/80 px-2.5 py-1 rounded-md border border-purple-500/30">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#A068FF]" />
+                <span className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-[#7dd3fc] bg-sky-950/80 px-2.5 py-1 rounded-md border border-sky-500/30">
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#38bdf8]" />
                   {client.industry}
                 </span>
                 <span className="text-xs text-slate-400 font-mono">
@@ -377,13 +377,13 @@ export default function ClientGrowthAtlas() {
               {client.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="group relative bg-gradient-to-b from-[#120833]/90 to-[#0a031f]/90 rounded-2xl border border-purple-500/30 hover:border-[#A068FF]/60 p-4 shadow-lg backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
+                  className="group relative bg-gradient-to-b from-[#120833]/90 to-[#0a031f]/90 rounded-2xl border border-sky-500/30 hover:border-[#38bdf8]/60 p-4 shadow-lg backdrop-blur-xl flex flex-col justify-between transition-all duration-300 hover:-translate-y-1"
                 >
                   <div className="flex items-center justify-between">
                     <span className={`text-2xl sm:text-[26px] font-black ${metric.color} tracking-tight drop-shadow-sm`}>
                       {metric.value}
                     </span>
-                    <span className="text-[10px] text-purple-400/60 font-mono">
+                    <span className="text-[10px] text-sky-400/60 font-mono">
                       ↗
                     </span>
                   </div>
@@ -398,19 +398,19 @@ export default function ClientGrowthAtlas() {
             </div>
 
             {/* Bottom Action Strip */}
-            <div className="bg-gradient-to-r from-[#1c0f45] via-[#140a33] to-[#0e0524] rounded-2xl border border-purple-500/40 p-4 sm:p-5 flex items-center justify-between gap-3 shadow-xl">
+            <div className="bg-gradient-to-r from-[#1c0f45] via-[#140a33] to-[#0e0524] rounded-2xl border border-sky-500/40 p-4 sm:p-5 flex items-center justify-between gap-3 shadow-xl">
               <div>
                 <p className="text-xs sm:text-sm font-bold text-white">
                   Want identical growth for your domain?
                 </p>
-                <p className="text-[11px] text-purple-200 mt-0.5">
+                <p className="text-[11px] text-sky-200 mt-0.5">
                   Sub-second Next.js engineering + Tier-1 editorial SEO.
                 </p>
               </div>
 
               <Link
                 href="/contact-us"
-                className="shrink-0 bg-gradient-to-r from-[#A068FF] to-[#7928CA] hover:from-[#b07eff] hover:to-[#8b35e0] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-[0_0_20px_rgba(160,104,255,0.4)] hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap"
+                className="shrink-0 bg-gradient-to-r from-[#38bdf8] to-[#7928CA] hover:from-[#b07eff] hover:to-[#8b35e0] text-white text-xs font-bold px-4 py-2.5 rounded-xl transition-all shadow-[0_0_20px_rgba(14, 165, 233,0.4)] hover:scale-105 active:scale-95 cursor-pointer whitespace-nowrap"
               >
                 Book Strategy →
               </Link>

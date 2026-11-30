@@ -222,11 +222,11 @@ export default function LoginModal({
       <div className="flex min-h-full items-center justify-center p-4 sm:p-6">
         {/* Modal Card */}
         <div
-          className="relative w-full max-w-md my-auto rounded-3xl bg-[#091427] border border-[#A068FF]/35 p-6 sm:p-8 shadow-[0_25px_70px_-15px_rgba(160,104,255,0.45)] text-white overflow-hidden"
+          className="relative w-full max-w-md my-auto rounded-3xl bg-[#091427] border border-[#38bdf8]/35 p-6 sm:p-8 shadow-[0_25px_70px_-15px_rgba(14, 165, 233,0.45)] text-white overflow-hidden"
           onClick={(e) => e.stopPropagation()}
         >
           {/* Ambient Glows */}
-          <div className="absolute -top-24 -left-24 w-48 h-48 rounded-full bg-[#A068FF]/20 blur-3xl pointer-events-none" />
+          <div className="absolute -top-24 -left-24 w-48 h-48 rounded-full bg-[#38bdf8]/20 blur-3xl pointer-events-none" />
           <div className="absolute -bottom-24 -right-24 w-48 h-48 rounded-full bg-[#38bdf8]/15 blur-3xl pointer-events-none" />
 
           {/* Close Button */}
@@ -241,7 +241,7 @@ export default function LoginModal({
 
           {/* Modal Header */}
           <div className="text-center mb-6">
-            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#A068FF] to-[#38bdf8] text-white shadow-lg mb-3">
+            <div className="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#38bdf8] to-[#38bdf8] text-white shadow-lg mb-3">
               <ShieldCheck className="w-6 h-6" />
             </div>
             <h2 className="text-2xl font-bold tracking-tight text-white font-urbanist">
@@ -267,7 +267,7 @@ export default function LoginModal({
                 }}
                 className={`flex-1 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   mode === "login"
-                    ? "bg-[#A068FF] text-white shadow-md"
+                    ? "bg-[#38bdf8] text-white shadow-md"
                     : "text-gray-400 hover:text-white"
                 }`}
               >
@@ -281,7 +281,7 @@ export default function LoginModal({
                 }}
                 className={`flex-1 py-2 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   mode === "signup"
-                    ? "bg-[#A068FF] text-white shadow-md"
+                    ? "bg-[#38bdf8] text-white shadow-md"
                     : "text-gray-400 hover:text-white"
                 }`}
               >
@@ -320,7 +320,7 @@ export default function LoginModal({
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="John Doe"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#A068FF] transition-colors"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#38bdf8] transition-colors"
                   />
                 </div>
               </div>
@@ -339,7 +339,7 @@ export default function LoginModal({
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="name@company.com"
-                  className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#A068FF] transition-colors"
+                  className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#38bdf8] transition-colors"
                 />
               </div>
             </div>
@@ -358,7 +358,7 @@ export default function LoginModal({
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+1 (555) 000-0000"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#A068FF] transition-colors"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#38bdf8] transition-colors"
                   />
                 </div>
               </div>
@@ -378,7 +378,7 @@ export default function LoginModal({
                         setMode("forgot");
                         setError(null);
                       }}
-                      className="text-[11px] text-[#A068FF] hover:underline cursor-pointer"
+                      className="text-[11px] text-[#38bdf8] hover:underline cursor-pointer"
                     >
                       Forgot password?
                     </button>
@@ -392,7 +392,7 @@ export default function LoginModal({
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
                     placeholder="••••••••"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#A068FF] transition-colors"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#38bdf8] transition-colors"
                   />
                   <button
                     type="button"
@@ -419,7 +419,7 @@ export default function LoginModal({
                     value={newPassword}
                     onChange={(e) => setNewPassword(e.target.value)}
                     placeholder="Min. 6 characters"
-                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#A068FF] transition-colors"
+                    className="w-full bg-white/5 border border-white/10 rounded-xl pl-10 pr-10 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-[#38bdf8] transition-colors"
                   />
                   <button
                     type="button"
@@ -436,7 +436,7 @@ export default function LoginModal({
             <button
               type="submit"
               disabled={isLoading}
-              className="w-full mt-2 py-3 rounded-full bg-gradient-to-r from-[#A068FF] to-[#7c3aed] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-purple-950/60 hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50"
+              className="w-full mt-2 py-3 rounded-full bg-gradient-to-r from-[#38bdf8] to-[#0284c7] text-white font-semibold text-sm flex items-center justify-center gap-2 shadow-lg shadow-sky-950/60 hover:brightness-110 active:scale-[0.99] transition-all cursor-pointer disabled:opacity-50"
             >
               {isLoading ? (
                 <span className="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin" />
@@ -462,7 +462,7 @@ export default function LoginModal({
                   setMode("login");
                   setError(null);
                 }}
-                className="text-[#A068FF] hover:underline font-medium cursor-pointer"
+                className="text-[#38bdf8] hover:underline font-medium cursor-pointer"
               >
                 ← Back to Log In
               </button>
@@ -475,7 +475,7 @@ export default function LoginModal({
                     setMode("signup");
                     setError(null);
                   }}
-                  className="text-[#A068FF] hover:underline font-semibold cursor-pointer"
+                  className="text-[#38bdf8] hover:underline font-semibold cursor-pointer"
                 >
                   Sign Up Now
                 </button>
@@ -489,7 +489,7 @@ export default function LoginModal({
                     setMode("login");
                     setError(null);
                   }}
-                  className="text-[#A068FF] hover:underline font-semibold cursor-pointer"
+                  className="text-[#38bdf8] hover:underline font-semibold cursor-pointer"
                 >
                   Log In
                 </button>

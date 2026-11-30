@@ -119,7 +119,7 @@ export default function PromptHero({ onOpenConsultation }: PromptHeroProps) {
       ) : (
         <div
           aria-hidden="true"
-          className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(160,104,255,0.2),transparent_70%)] pointer-events-none"
+          className="absolute inset-0 bg-[radial-gradient(ellipse_80%_60%_at_50%_-10%,rgba(14, 165, 233,0.2),transparent_70%)] pointer-events-none"
         />
       )}
 
@@ -144,10 +144,10 @@ export default function PromptHero({ onOpenConsultation }: PromptHeroProps) {
       <div className="relative z-10 flex-1 flex flex-col items-center justify-center text-center px-4 sm:px-6 md:px-8 py-10 sm:py-14 my-auto overflow-visible">
         
         {/* Eyebrow Brand Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-purple-950/60 border border-purple-500/30 text-purple-300 text-xs sm:text-sm font-medium mb-5 backdrop-blur-md shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-[#A068FF] animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-950/60 border border-sky-500/30 text-sky-300 text-xs sm:text-sm font-medium mb-5 backdrop-blur-md shadow-sm">
+          <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse" />
           <span>Balaji Prime Media</span>
-          <span className="text-purple-400/40">•</span>
+          <span className="text-sky-400/40">•</span>
           <span className="text-slate-300">Global Digital Growth Agency</span>
         </div>
 
@@ -163,7 +163,7 @@ export default function PromptHero({ onOpenConsultation }: PromptHeroProps) {
           <span
             className="bg-clip-text text-transparent"
             style={{
-              backgroundImage: "linear-gradient(to right, #6366f1, #a855f7, #fcd34d)",
+              backgroundImage: "linear-gradient(to right, #6366f1, #38bdf8, #fcd34d)",
               WebkitBackgroundClip: "text",
             }}
           >
@@ -192,7 +192,7 @@ export default function PromptHero({ onOpenConsultation }: PromptHeroProps) {
           <div className="btn-border-wrap shrink-0">
             <Link
               href="/guest-posting"
-              className="marketeam-start-btn cursor-pointer shadow-[0_0_24px_rgba(160,104,255,0.45)] hover:shadow-[0_0_35px_rgba(160,104,255,0.7)]"
+              className="marketeam-start-btn cursor-pointer shadow-[0_0_24px_rgba(14, 165, 233,0.45)] hover:shadow-[0_0_35px_rgba(14, 165, 233,0.7)]"
             >
               <span>Scale Your Traffic</span>
               <svg
@@ -214,14 +214,14 @@ export default function PromptHero({ onOpenConsultation }: PromptHeroProps) {
           {/* Purple pointer arrow + Balaji Prime Media Cursor Badge */}
           <div className="shrink-0 inline-flex items-center gap-1.5 whitespace-nowrap">
             <svg
-              className="w-4 h-4 sm:w-5 sm:h-5 -rotate-45 drop-shadow-[0_2px_8px_rgba(160,104,255,0.8)] shrink-0"
+              className="w-4 h-4 sm:w-5 sm:h-5 -rotate-45 drop-shadow-[0_2px_8px_rgba(14, 165, 233,0.8)] shrink-0"
               viewBox="0 0 24 24"
-              fill="#A068FF"
+              fill="#38bdf8"
             >
               <path d="M3 3l7.07 16.97 2.51-7.39 7.39-2.51L3 3z" />
             </svg>
 
-            <div className="bg-[#A068FF] text-white text-[13px] sm:text-[14px] font-semibold px-3.5 py-1.5 rounded-[20px] shadow-[0_4px_16px_rgba(160,104,255,0.5)] tracking-wide whitespace-nowrap select-none">
+            <div className="bg-[#38bdf8] text-white text-[13px] sm:text-[14px] font-semibold px-3.5 py-1.5 rounded-[20px] shadow-[0_4px_16px_rgba(14, 165, 233,0.5)] tracking-wide whitespace-nowrap select-none">
               Balaji Prime Media
             </div>
           </div>
@@ -232,7 +232,7 @@ export default function PromptHero({ onOpenConsultation }: PromptHeroProps) {
            ========================================================================= */}
         <div
           onClick={onOpenConsultation}
-          className="mt-8 flex items-center gap-3.5 sm:gap-4 rounded-2xl bg-white/[0.08] p-3 sm:p-3.5 backdrop-blur-xl border border-white/20 hover:border-[#A068FF]/70 shadow-2xl max-w-sm w-full cursor-pointer hover:bg-white/[0.14] transition-all hover:scale-[1.02] active:scale-[0.99] text-left group"
+          className="mt-8 flex items-center gap-3.5 sm:gap-4 rounded-2xl bg-white/[0.08] p-3 sm:p-3.5 backdrop-blur-xl border border-white/20 hover:border-[#38bdf8]/70 shadow-2xl max-w-sm w-full cursor-pointer hover:bg-white/[0.14] transition-all hover:scale-[1.02] active:scale-[0.99] text-left group"
           title="Schedule Direct Strategy Consultation with Leadership"
           role="button"
           tabIndex={0}
@@ -257,7 +257,7 @@ export default function PromptHero({ onOpenConsultation }: PromptHeroProps) {
 
           {/* Verbatim Content from user's image */}
           <div className="flex flex-col gap-1 pr-1 font-inter">
-            <span className="text-[14.5px] sm:text-[15.5px] font-bold text-white tracking-tight group-hover:text-[#A068FF] transition-colors">
+            <span className="text-[14.5px] sm:text-[15.5px] font-bold text-white tracking-tight group-hover:text-[#38bdf8] transition-colors">
               Talk with Leadership
             </span>
             <span className="font-mono text-[9.5px] sm:text-[10px] uppercase tracking-[0.14em] text-[#38bdf8] font-bold">

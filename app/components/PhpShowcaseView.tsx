@@ -139,22 +139,22 @@ export default function PhpShowcaseView({
       <div className="max-w-7xl mx-auto">
         
         {/* 1. HERO BANNER */}
-        <div className="relative rounded-3xl overflow-hidden p-8 sm:p-12 md:p-14 mb-14 border border-purple-500/30 bg-gradient-to-br from-[#12082b] via-[#09041a] to-[#04020d] shadow-2xl">
+        <div className="relative rounded-3xl overflow-hidden p-8 sm:p-12 md:p-14 mb-14 border border-sky-500/30 bg-gradient-to-br from-[#12082b] via-[#09041a] to-[#04020d] shadow-2xl">
           {/* Ambient Lighting Orbs */}
-          <div className="absolute top-0 right-0 w-[500px] h-[350px] bg-purple-500/15 rounded-full blur-[120px] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-[500px] h-[350px] bg-sky-500/15 rounded-full blur-[120px] pointer-events-none" />
           <div className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-indigo-500/15 rounded-full blur-[100px] pointer-events-none" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
               {/* PHP Official Tag */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-950/80 border border-purple-400/40 text-xs font-bold text-purple-300 mb-4 shadow-sm backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-[#A068FF] animate-ping" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-950/80 border border-sky-400/40 text-xs font-bold text-sky-300 mb-4 shadow-sm backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-ping" />
                 <span>Build Your Website / Web Application Globally with PHP</span>
               </div>
 
               <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.1] mb-4">
                 Full Stack PHP Development <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-indigo-300 to-cyan-300">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-cyan-300">
                   Cost in India &amp; Other Countries
                 </span>
               </h1>
@@ -181,7 +181,7 @@ export default function PhpShowcaseView({
                   <span className="text-[10px] text-slate-400">Laravel MVC</span>
                 </div>
                 <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-center">
-                  <Headphones className="w-5 h-5 text-purple-400 mx-auto mb-1" />
+                  <Headphones className="w-5 h-5 text-sky-400 mx-auto mb-1" />
                   <span className="text-xs font-bold text-white block">Ongoing Support</span>
                   <span className="text-[10px] text-slate-400">Server &amp; DB SLA</span>
                 </div>
@@ -192,7 +192,7 @@ export default function PhpShowcaseView({
                 <button
                   type="button"
                   onClick={() => handleBook("Full Stack PHP Architecture")}
-                  className="px-7 py-3.5 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-cyan-600 hover:brightness-110 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl shadow-purple-500/25 transition-all cursor-pointer flex items-center gap-2"
+                  className="px-7 py-3.5 rounded-full bg-gradient-to-r from-sky-600 via-indigo-600 to-cyan-600 hover:brightness-110 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl shadow-sky-500/25 transition-all cursor-pointer flex items-center gap-2"
                 >
                   <span>Start Your PHP Web Project</span>
                   <ArrowRight className="w-4 h-4" />
@@ -210,28 +210,28 @@ export default function PhpShowcaseView({
 
             {/* Visual PHP Stack Code Card */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-sm rounded-[32px] p-5 bg-gradient-to-b from-[#1b123d] via-[#100926] to-[#070314] border-2 border-purple-400/40 shadow-[0_20px_60px_rgba(168,85,247,0.25)]">
+              <div className="relative w-full max-w-sm rounded-[32px] p-5 bg-gradient-to-b from-[#1b123d] via-[#100926] to-[#070314] border-2 border-sky-400/40 shadow-[0_20px_60px_rgba(168,85,247,0.25)]">
                 <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-rose-500" />
                     <span className="w-3 h-3 rounded-full bg-amber-500" />
                     <span className="w-3 h-3 rounded-full bg-emerald-500" />
                   </div>
-                  <span className="text-[11px] font-mono text-purple-300">server.php • Laravel 11</span>
+                  <span className="text-[11px] font-mono text-sky-300">server.php • Laravel 11</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#090518] border border-purple-500/20 text-center mb-4">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-500 to-indigo-600 mx-auto flex items-center justify-center text-2xl text-white font-black shadow-lg shadow-purple-500/30 mb-2 font-mono">
+                <div className="p-4 rounded-2xl bg-[#090518] border border-sky-500/20 text-center mb-4">
+                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 mx-auto flex items-center justify-center text-2xl text-white font-black shadow-lg shadow-sky-500/30 mb-2 font-mono">
                     &lt;?php
                   </div>
                   <h3 className="text-base font-bold text-white">Full-Stack PHP Engine</h3>
-                  <p className="text-[11px] text-purple-300 font-medium">Powers 77%+ of Global Web Applications</p>
+                  <p className="text-[11px] text-sky-300 font-medium">Powers 77%+ of Global Web Applications</p>
                 </div>
 
                 <div className="space-y-2 mb-4 font-mono text-xs">
                   <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
                     <span className="text-slate-400">Framework</span>
-                    <span className="text-purple-300 font-bold">Laravel MVC</span>
+                    <span className="text-sky-300 font-bold">Laravel MVC</span>
                   </div>
                   <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
                     <span className="text-slate-400">Database Engine</span>
@@ -243,7 +243,7 @@ export default function PhpShowcaseView({
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-gradient-to-r from-purple-600/30 to-blue-600/30 border border-purple-400/30 text-center">
+                <div className="p-3 rounded-xl bg-gradient-to-r from-sky-600/30 to-blue-600/30 border border-sky-400/30 text-center">
                   <span className="text-[11px] font-semibold text-white">
                     Code Smart.. Grow Global..
                   </span>
@@ -254,9 +254,9 @@ export default function PhpShowcaseView({
         </div>
 
         {/* 2. WHAT IS FULL-STACK PHP & HOW IT WORKS */}
-        <div className="mb-14 p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-[#11092e]/90 to-[#070317]/90 border border-purple-500/25 shadow-xl">
-          <div className="flex items-center gap-2.5 text-purple-400 text-xs font-bold uppercase tracking-wider mb-2">
-            <Cpu className="w-4 h-4 text-purple-400" />
+        <div className="mb-14 p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-[#11092e]/90 to-[#070317]/90 border border-sky-500/25 shadow-xl">
+          <div className="flex items-center gap-2.5 text-sky-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <Cpu className="w-4 h-4 text-sky-400" />
             <span>Complete Architecture Deep-Dive</span>
           </div>
           <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight mb-4">
@@ -295,10 +295,10 @@ export default function PhpShowcaseView({
         </div>
 
         {/* 3. MAIN GLOBAL PRICING TABLE (COUNTRY-WISE) */}
-        <div className="relative rounded-3xl overflow-hidden border border-purple-500/30 bg-gradient-to-b from-[#0f092b]/95 via-[#08041a]/95 to-[#04020f]/95 backdrop-blur-xl shadow-2xl mb-14">
+        <div className="relative rounded-3xl overflow-hidden border border-sky-500/30 bg-gradient-to-b from-[#0f092b]/95 via-[#08041a]/95 to-[#04020f]/95 backdrop-blur-xl shadow-2xl mb-14">
           <div className="p-4 sm:p-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-white/[0.02]">
             <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
-              <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
               <span>Full Stack PHP Development Cost in India &amp; Other Countries</span>
             </div>
 
@@ -308,7 +308,7 @@ export default function PhpShowcaseView({
                 onClick={() => setSelectedCountry("All")}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                   selectedCountry === "All"
-                    ? "bg-purple-600 text-white shadow-md shadow-purple-500/30"
+                    ? "bg-sky-600 text-white shadow-md shadow-sky-500/30"
                     : "bg-white/5 text-slate-300 hover:bg-white/10"
                 }`}
               >
@@ -320,7 +320,7 @@ export default function PhpShowcaseView({
                   onClick={() => setSelectedCountry(p.country)}
                   className={`px-3 py-1.5 rounded-lg font-medium transition-all whitespace-nowrap cursor-pointer flex items-center gap-1 ${
                     selectedCountry === p.country
-                      ? "bg-purple-600 text-white shadow-md shadow-purple-500/30"
+                      ? "bg-sky-600 text-white shadow-md shadow-sky-500/30"
                       : "bg-white/5 text-slate-300 hover:bg-white/10"
                   }`}
                 >
@@ -334,7 +334,7 @@ export default function PhpShowcaseView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[680px]">
               <thead>
-                <tr className="border-b border-white/10 bg-purple-950/40 text-[13px] font-bold text-purple-300 uppercase tracking-wider">
+                <tr className="border-b border-white/10 bg-sky-950/40 text-[13px] font-bold text-sky-300 uppercase tracking-wider">
                   <th className="py-4 px-6">Country</th>
                   <th className="py-4 px-6">Basic Website (Approx.)</th>
                   <th className="py-4 px-6">E-commerce Website (Approx.)</th>
@@ -349,7 +349,7 @@ export default function PhpShowcaseView({
                       <span className="text-xl">{item.flag}</span>
                       <span>{item.country}</span>
                       {item.popular && (
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-purple-500/20 text-purple-300 border border-purple-500/30">
+                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
                           High Demand
                         </span>
                       )}
@@ -366,7 +366,7 @@ export default function PhpShowcaseView({
                     <td className="py-4 px-6 text-right">
                       <button
                         onClick={() => handleBook(item.country)}
-                        className="px-3.5 py-1.5 rounded-lg bg-purple-600/30 hover:bg-purple-600 text-purple-200 hover:text-white font-bold text-xs transition-all cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg bg-sky-600/30 hover:bg-sky-600 text-sky-200 hover:text-white font-bold text-xs transition-all cursor-pointer"
                       >
                         Inquire →
                       </button>
@@ -381,7 +381,7 @@ export default function PhpShowcaseView({
         {/* 4. POPULAR DEVELOPMENT TYPES & CARDS GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
           {/* Card 1: Popular Development Types */}
-          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#140c33]/90 to-[#0a051d]/90 border border-purple-500/25 shadow-xl flex flex-col justify-between">
+          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#140c33]/90 to-[#0a051d]/90 border border-sky-500/25 shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 text-cyan-400 font-bold text-base mb-4 pb-2 border-b border-white/10">
                 <Sparkles className="w-5 h-5 text-amber-400" />
@@ -402,7 +402,7 @@ export default function PhpShowcaseView({
           </div>
 
           {/* Card 2: Key Points to Remember */}
-          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#1a1138]/90 to-[#0c0824]/90 border border-purple-500/25 shadow-xl flex flex-col justify-between">
+          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#1a1138]/90 to-[#0c0824]/90 border border-sky-500/25 shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2 text-amber-300 font-bold text-base mb-4 pb-2 border-b border-white/10">
                 <Sparkles className="w-5 h-5 text-amber-400" />
@@ -507,16 +507,16 @@ export default function PhpShowcaseView({
           </div>
 
           {/* Card 6: Your Goal */}
-          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#1a1033]/90 to-[#0d071d]/90 border border-purple-500/30 shadow-xl flex flex-col justify-between relative overflow-hidden">
+          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#1a1033]/90 to-[#0d071d]/90 border border-sky-500/30 shadow-xl flex flex-col justify-between relative overflow-hidden">
             <div>
-              <div className="flex items-center gap-2 text-purple-300 font-bold text-base mb-4 pb-2 border-b border-white/10">
-                <Target className="w-5 h-5 text-purple-400" />
+              <div className="flex items-center gap-2 text-sky-300 font-bold text-base mb-4 pb-2 border-b border-white/10">
+                <Target className="w-5 h-5 text-sky-400" />
                 <span>Your Goal</span>
               </div>
               <ol className="space-y-3">
                 {goals.map((goal, i) => (
                   <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
-                    <span className="flex items-center justify-center w-5 h-5 rounded-full bg-purple-500/20 text-purple-300 font-bold text-xs shrink-0 border border-purple-500/40">
+                    <span className="flex items-center justify-center w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 font-bold text-xs shrink-0 border border-sky-500/40">
                       {i + 1}
                     </span>
                     <span>{goal}</span>
@@ -528,7 +528,7 @@ export default function PhpShowcaseView({
             {/* Stamp Badge */}
             <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between">
               <span className="text-[11px] text-slate-400">Global Vision</span>
-              <span className="px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 text-white font-black text-xs shadow-md tracking-wider">
+              <span className="px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 via-sky-600 to-indigo-600 text-white font-black text-xs shadow-md tracking-wider">
                 Code Smart.. Grow Global..
               </span>
             </div>
@@ -536,7 +536,7 @@ export default function PhpShowcaseView({
         </div>
 
         {/* 5. BOTTOM DIRECT ACTION BANNER */}
-        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-purple-900/50 via-indigo-900/40 to-blue-900/50 border border-purple-400/30 text-center relative overflow-hidden shadow-2xl">
+        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-sky-900/50 via-indigo-900/40 to-blue-900/50 border border-sky-400/30 text-center relative overflow-hidden shadow-2xl">
           <div className="relative z-10 max-w-2xl mx-auto">
             <h3 className="text-2xl sm:text-3xl font-black text-white mb-3 tracking-tight">
               Ready to Build Your Full-Stack PHP Web Application?

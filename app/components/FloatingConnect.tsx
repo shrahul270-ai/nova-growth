@@ -260,7 +260,7 @@ export default function FloatingConnect() {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className={`group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#7c3aed] via-[#A068FF] to-[#6366f1] text-white font-black shadow-[0_8px_30px_rgba(160,104,255,0.7)] border-2 border-white/60 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer z-50 ${
+          className={`group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#0284c7] via-[#38bdf8] to-[#6366f1] text-white font-black shadow-[0_8px_30px_rgba(14, 165, 233,0.7)] border-2 border-white/60 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer z-50 ${
             !isOpen ? "animate-pulse" : ""
           }`}
           style={{
@@ -269,7 +269,7 @@ export default function FloatingConnect() {
           aria-label={isOpen ? "Close contact options" : "Connect with Balaji Prime Media"}
         >
           {!isOpen && (
-            <span className="absolute -inset-1 rounded-full bg-[#A068FF]/50 animate-ping -z-10" />
+            <span className="absolute -inset-1 rounded-full bg-[#38bdf8]/50 animate-ping -z-10" />
           )}
 
           {isOpen ? (
@@ -300,7 +300,7 @@ export default function FloatingConnect() {
          ========================================================================= */}
       {modalChannel && (
         <div className="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-          <div className="relative w-full max-w-md rounded-3xl bg-[#0b061e] border border-purple-500/40 p-6 sm:p-7 shadow-[0_20px_60px_rgba(160,104,255,0.35)] text-white">
+          <div className="relative w-full max-w-md rounded-3xl bg-[#0b061e] border border-sky-500/40 p-6 sm:p-7 shadow-[0_20px_60px_rgba(14, 165, 233,0.35)] text-white">
             {/* Close Button */}
             <button
               type="button"
@@ -345,7 +345,7 @@ export default function FloatingConnect() {
                     ? "Send Direct Email Inquiry"
                     : "Connect on Telegram"}
                 </h3>
-                <p className="text-xs text-purple-200">
+                <p className="text-xs text-sky-200">
                   Instant response • Direct senior engineer &amp; SEO lead
                 </p>
               </div>
@@ -353,7 +353,7 @@ export default function FloatingConnect() {
 
             <form onSubmit={handleSubmit} className="space-y-3.5 mt-4">
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-1">
                   Your Name / Business
                 </label>
                 <input
@@ -361,12 +361,12 @@ export default function FloatingConnect() {
                   placeholder="e.g. Rahul Sharma / TechFlow"
                   value={leadName}
                   onChange={(e) => setLeadName(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 focus:border-purple-400 text-white placeholder-slate-400 text-xs outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 focus:border-sky-400 text-white placeholder-slate-400 text-xs outline-none transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-1">
                   {modalChannel === "whatsapp" ? "WhatsApp / Mobile Number *" : "Phone or Email *"}
                 </label>
                 <input
@@ -375,18 +375,18 @@ export default function FloatingConnect() {
                   placeholder={modalChannel === "email" ? "e.g. rahul@company.com" : "e.g. +91 98765 43210"}
                   value={leadPhone}
                   onChange={(e) => setLeadPhone(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 focus:border-purple-400 text-white placeholder-slate-400 text-xs outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 focus:border-sky-400 text-white placeholder-slate-400 text-xs outline-none transition-colors"
                 />
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-1">
                   Primary Service Needed
                 </label>
                 <select
                   value={leadService}
                   onChange={(e) => setLeadService(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#140b30] border border-white/15 focus:border-purple-400 text-white text-xs outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#140b30] border border-white/15 focus:border-sky-400 text-white text-xs outline-none transition-colors"
                 >
                   <option value="High-DA Backlinks & Guest Posts">High-DA Backlinks &amp; Guest Posts</option>
                   <option value="Organic SEO & Traffic Growth">Organic SEO &amp; Traffic Growth</option>
@@ -399,7 +399,7 @@ export default function FloatingConnect() {
               </div>
 
               <div>
-                <label className="block text-[11px] font-bold uppercase tracking-wider text-purple-300 mb-1">
+                <label className="block text-[11px] font-bold uppercase tracking-wider text-sky-300 mb-1">
                   Project Note (Optional)
                 </label>
                 <input
@@ -407,7 +407,7 @@ export default function FloatingConnect() {
                   placeholder="e.g. Need 5 DR 60+ links for my SaaS domain"
                   value={leadMessage}
                   onChange={(e) => setLeadMessage(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 focus:border-purple-400 text-white placeholder-slate-400 text-xs outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 focus:border-sky-400 text-white placeholder-slate-400 text-xs outline-none transition-colors"
                 />
               </div>
 

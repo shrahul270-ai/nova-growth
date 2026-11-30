@@ -589,19 +589,19 @@ export default function AIVoiceWidget() {
               setIsOpen(false);
             }
           }}
-          className="group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#7c3aed] via-[#A068FF] to-[#22d3ee] p-[2.5px] shadow-[0_8px_30px_rgba(160,104,255,0.7)] hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer"
+          className="group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#0284c7] via-[#38bdf8] to-[#22d3ee] p-[2.5px] shadow-[0_8px_30px_rgba(14, 165, 233,0.7)] hover:scale-110 active:scale-95 transition-all duration-300 cursor-pointer"
           aria-label={isOpen ? "Close AI Voice Assistant" : "Talk to BPM AI"}
         >
           {/* Ambient Rotating Glowing AI Aura */}
           <span
-            className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#A068FF] via-[#22d3ee] to-[#7c3aed] opacity-80 blur-sm group-hover:opacity-100 transition-opacity animate-spin"
+            className="absolute -inset-1 rounded-full bg-gradient-to-r from-[#38bdf8] via-[#22d3ee] to-[#0284c7] opacity-80 blur-sm group-hover:opacity-100 transition-opacity animate-spin"
             style={{ animationDuration: "5s" }}
           />
 
           {/* Inner Dark Glass AI Orb */}
           <div className="relative w-full h-full rounded-full bg-[#080216] flex items-center justify-center overflow-hidden border border-white/30">
             {/* Pulsing Core */}
-            <span className="absolute inset-1.5 rounded-full bg-gradient-to-tr from-[#7c3aed]/50 to-[#22d3ee]/50 animate-pulse" />
+            <span className="absolute inset-1.5 rounded-full bg-gradient-to-tr from-[#0284c7]/50 to-[#22d3ee]/50 animate-pulse" />
 
             {/* Icon */}
             {isOpen ? (
@@ -640,7 +640,7 @@ export default function AIVoiceWidget() {
                 {/* Audio Waves */}
                 <div className="flex items-center gap-0.5 mt-0.5">
                   <span className="w-0.5 h-1.5 bg-[#22d3ee] rounded-full animate-pulse" />
-                  <span className="w-0.5 h-2.5 bg-[#A068FF] rounded-full animate-pulse delay-75" />
+                  <span className="w-0.5 h-2.5 bg-[#38bdf8] rounded-full animate-pulse delay-75" />
                   <span className="w-0.5 h-1.5 bg-[#22d3ee] rounded-full animate-pulse delay-150" />
                 </div>
               </div>
@@ -657,7 +657,7 @@ export default function AIVoiceWidget() {
               }
               setIsOpen(true);
             }}
-            className="hidden sm:flex items-center gap-2.5 bg-[#0a0420]/95 hover:bg-[#120738] text-white text-xs font-semibold px-4 py-2.5 rounded-full border border-purple-500/40 shadow-[0_4px_25px_rgba(160,104,255,0.4)] backdrop-blur-md cursor-pointer transition-all hover:scale-105 group"
+            className="hidden sm:flex items-center gap-2.5 bg-[#0a0420]/95 hover:bg-[#120738] text-white text-xs font-semibold px-4 py-2.5 rounded-full border border-sky-500/40 shadow-[0_4px_25px_rgba(14, 165, 233,0.4)] backdrop-blur-md cursor-pointer transition-all hover:scale-105 group"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22d3ee] opacity-80" />
@@ -665,7 +665,7 @@ export default function AIVoiceWidget() {
             </span>
             <div className="flex flex-col text-left">
               <div className="flex items-center gap-1.5">
-                <span className="tracking-wide text-white group-hover:text-[#A068FF] transition-colors font-bold text-[12px]">
+                <span className="tracking-wide text-white group-hover:text-[#38bdf8] transition-colors font-bold text-[12px]">
                   {lang === "hi" ? "बीपीएम एआई वॉयस" : "BPM AI Voice"}
                 </span>
                 <span className="text-[9px] text-[#22d3ee] bg-[#22d3ee]/15 px-1.5 py-0.5 rounded font-extrabold uppercase border border-[#22d3ee]/30">
@@ -697,14 +697,14 @@ export default function AIVoiceWidget() {
           />
 
           {/* Modal Container Card */}
-          <div className="relative w-full h-full bg-gradient-to-b from-[#13073a] via-[#0c0426] to-[#070218] border border-purple-500/40 rounded-3xl shadow-[0_20px_70px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col z-10 animate-mark-fade-up">
+          <div className="relative w-full h-full bg-gradient-to-b from-[#13073a] via-[#0c0426] to-[#070218] border border-sky-500/40 rounded-3xl shadow-[0_20px_70px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col z-10 animate-mark-fade-up">
             {/* Top Glow Accent Bar */}
-            <div className="h-1 w-full bg-gradient-to-r from-[#7c3aed] via-[#A068FF] to-[#22d3ee] shrink-0" />
+            <div className="h-1 w-full bg-gradient-to-r from-[#0284c7] via-[#38bdf8] to-[#22d3ee] shrink-0" />
 
             {/* Header */}
             <div className="px-3.5 py-3 flex items-center justify-between border-b border-white/10 bg-white/[0.02] shrink-0">
               <div className="flex items-center gap-2 min-w-0">
-                <div className="relative w-8 h-8 rounded-full bg-gradient-to-tr from-[#7c3aed] to-[#22d3ee] p-[1.5px] shadow-[0_0_12px_rgba(160,104,255,0.7)] flex items-center justify-center shrink-0">
+                <div className="relative w-8 h-8 rounded-full bg-gradient-to-tr from-[#0284c7] to-[#22d3ee] p-[1.5px] shadow-[0_0_12px_rgba(14, 165, 233,0.7)] flex items-center justify-center shrink-0">
                   <div className="w-full h-full rounded-full bg-[#08021a] flex items-center justify-center">
                     <span className="text-xs">✨</span>
                   </div>
@@ -731,7 +731,7 @@ export default function AIVoiceWidget() {
                 <button
                   type="button"
                   onClick={() => switchLanguage(lang === "en" ? "hi" : "en")}
-                  className="px-2 py-1 rounded-lg bg-purple-500/20 hover:bg-purple-500/35 text-[10.5px] font-bold text-white transition-all flex items-center gap-1 border border-purple-400/40 shadow-sm cursor-pointer whitespace-nowrap"
+                  className="px-2 py-1 rounded-lg bg-sky-500/20 hover:bg-sky-500/35 text-[10.5px] font-bold text-white transition-all flex items-center gap-1 border border-sky-400/40 shadow-sm cursor-pointer whitespace-nowrap"
                   title="Switch Language / भाषा बदलें"
                 >
                   <span>{lang === "en" ? "🇮🇳" : "🇬🇧"}</span>
@@ -780,7 +780,7 @@ export default function AIVoiceWidget() {
             </div>
 
             {/* Knowledge Banner */}
-            <div className="bg-[#180838]/80 border-b border-purple-500/25 px-3 py-1.5 flex items-center justify-between text-[10.5px] text-purple-200 shrink-0">
+            <div className="bg-[#180838]/80 border-b border-sky-500/25 px-3 py-1.5 flex items-center justify-between text-[10.5px] text-sky-200 shrink-0">
               <span className="truncate">
                 ⚡ {lang === "hi" ? "वेबसाइट ($699) • SEO ($449) • 40K+ बैकलिंक्स" : "Web Dev ($699) • SEO ($449) • 40K+ Links"}
               </span>
@@ -803,8 +803,8 @@ export default function AIVoiceWidget() {
                   <div
                     className={`max-w-[88%] rounded-2xl px-3 py-2 text-xs sm:text-[13px] leading-relaxed shadow-sm whitespace-pre-wrap break-words ${
                       m.sender === "user"
-                        ? "bg-gradient-to-r from-[#A068FF] to-[#7c3aed] text-white rounded-br-none"
-                        : "bg-white/[0.08] border border-purple-500/30 text-slate-100 rounded-bl-none"
+                        ? "bg-gradient-to-r from-[#38bdf8] to-[#0284c7] text-white rounded-br-none"
+                        : "bg-white/[0.08] border border-sky-500/30 text-slate-100 rounded-bl-none"
                     }`}
                   >
                     {m.text}
@@ -822,7 +822,7 @@ export default function AIVoiceWidget() {
                             speakText(m.text, lang);
                           }
                         }}
-                        className="hover:text-cyan-300 font-semibold cursor-pointer flex items-center gap-0.5 text-purple-300"
+                        className="hover:text-cyan-300 font-semibold cursor-pointer flex items-center gap-0.5 text-sky-300"
                         title="Listen to this message / आवाज़ सुनें"
                       >
                         <span>🔊</span>
@@ -855,11 +855,11 @@ export default function AIVoiceWidget() {
 
               {/* Thinking Indicator */}
               {isThinking && (
-                <div className="flex items-center gap-2 bg-white/[0.07] border border-purple-500/30 rounded-2xl px-3 py-1.5 w-fit">
-                  <span className="w-2 h-2 rounded-full bg-[#A068FF] animate-bounce" />
+                <div className="flex items-center gap-2 bg-white/[0.07] border border-sky-500/30 rounded-2xl px-3 py-1.5 w-fit">
+                  <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-bounce" />
                   <span className="w-2 h-2 rounded-full bg-[#22d3ee] animate-bounce delay-100" />
-                  <span className="w-2 h-2 rounded-full bg-[#A068FF] animate-bounce delay-200" />
-                  <span className="text-[11px] text-purple-200 font-medium">
+                  <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-bounce delay-200" />
+                  <span className="text-[11px] text-sky-200 font-medium">
                     {lang === "hi" ? "उत्तर तैयार हो रहा है..." : "Analyzing..."}
                   </span>
                 </div>
@@ -882,7 +882,7 @@ export default function AIVoiceWidget() {
                   key={idx}
                   type="button"
                   onClick={() => handleQuickPrompt(prompt)}
-                  className="whitespace-nowrap shrink-0 text-[10.5px] bg-white/[0.06] hover:bg-white/20 text-slate-200 px-3 py-1 rounded-full border border-purple-500/25 transition-colors cursor-pointer font-medium"
+                  className="whitespace-nowrap shrink-0 text-[10.5px] bg-white/[0.06] hover:bg-white/20 text-slate-200 px-3 py-1 rounded-full border border-sky-500/25 transition-colors cursor-pointer font-medium"
                 >
                   {prompt}
                 </button>
@@ -906,7 +906,7 @@ export default function AIVoiceWidget() {
                     ? "पूछें या माइक दबाकर बोलें..."
                     : "Type or tap mic to speak..."
                 }
-                className="flex-1 min-w-0 bg-white/[0.07] border border-white/20 focus:border-[#A068FF] rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none transition-colors"
+                className="flex-1 min-w-0 bg-white/[0.07] border border-white/20 focus:border-[#38bdf8] rounded-xl px-3 py-2 text-xs text-white placeholder-slate-400 focus:outline-none transition-colors"
               />
 
               {/* Mic Button right in the input bar */}
@@ -916,7 +916,7 @@ export default function AIVoiceWidget() {
                 className={`w-9 h-9 rounded-xl flex items-center justify-center transition-all cursor-pointer shrink-0 ${
                   isListening
                     ? "bg-rose-600 text-white animate-pulse shadow-[0_0_15px_rgba(244,63,94,0.6)]"
-                    : "bg-purple-600/30 text-purple-200 hover:bg-purple-600/50 hover:text-white border border-purple-400/40"
+                    : "bg-sky-600/30 text-sky-200 hover:bg-sky-600/50 hover:text-white border border-sky-400/40"
                 }`}
                 title={lang === "hi" ? "बोलकर पूछें" : "Tap to speak"}
               >
@@ -927,7 +927,7 @@ export default function AIVoiceWidget() {
               <button
                 type="submit"
                 disabled={!inputText.trim()}
-                className="w-9 h-9 rounded-xl bg-gradient-to-r from-[#A068FF] to-[#7c3aed] text-white flex items-center justify-center disabled:opacity-40 transition-all hover:scale-105 active:scale-95 cursor-pointer font-bold shadow-md shrink-0"
+                className="w-9 h-9 rounded-xl bg-gradient-to-r from-[#38bdf8] to-[#0284c7] text-white flex items-center justify-center disabled:opacity-40 transition-all hover:scale-105 active:scale-95 cursor-pointer font-bold shadow-md shrink-0"
                 aria-label="Send Message"
               >
                 →

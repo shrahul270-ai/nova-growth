@@ -643,7 +643,7 @@ export default function ServicesRibbonCanvas({
       // Outer glow
       ctx.beginPath();
       ctx.arc(pillCX, pillCY, pillRadius + 2 * s, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(160, 104, 255, 0.4)";
+      ctx.fillStyle = "rgba(14, 165, 233, 0.4)";
       ctx.fill();
 
       // Pill body
@@ -651,7 +651,7 @@ export default function ServicesRibbonCanvas({
       ctx.arc(pillCX, pillCY, pillRadius, 0, Math.PI * 2);
       ctx.fillStyle = "#0c0822";
       ctx.fill();
-      ctx.strokeStyle = "rgba(160, 104, 255, 0.7)";
+      ctx.strokeStyle = "rgba(14, 165, 233, 0.7)";
       ctx.lineWidth = 1.5 * s;
       ctx.stroke();
 
@@ -1092,7 +1092,7 @@ export default function ServicesRibbonCanvas({
   return (
     <div
       ref={containerRef}
-      className="relative w-full h-[620px] sm:h-[700px] md:h-[760px] bg-black rounded-3xl overflow-hidden border border-purple-500/30 shadow-2xl group select-none"
+      className="relative w-full h-[620px] sm:h-[700px] md:h-[760px] bg-black rounded-3xl overflow-hidden border border-sky-500/30 shadow-2xl group select-none"
     >
       {/* 3D WebGL Canvas */}
       <canvas
@@ -1102,7 +1102,7 @@ export default function ServicesRibbonCanvas({
 
       {/* Top Left Indicator */}
       <div className="absolute top-5 left-5 z-20 flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/60 backdrop-blur-md border border-white/20 text-xs font-medium text-white/90 pointer-events-none">
-        <span className="w-2 h-2 rounded-full bg-purple-400 animate-pulse" />
+        <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
         <span>3D WebGL Ribbon Stage</span>
       </div>
 
@@ -1113,7 +1113,7 @@ export default function ServicesRibbonCanvas({
             href="/services-ribbon.html"
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-purple-600/80 hover:bg-purple-600 text-white text-xs font-semibold backdrop-blur-md border border-purple-300/40 shadow-lg transition-transform hover:scale-105"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-sky-600/80 hover:bg-sky-600 text-white text-xs font-semibold backdrop-blur-md border border-sky-300/40 shadow-lg transition-transform hover:scale-105"
             title="Open Fullscreen 3D Portfolio Hero"
           >
             <span>Fullscreen 3D</span>
@@ -1126,8 +1126,8 @@ export default function ServicesRibbonCanvas({
       <div className="absolute bottom-5 inset-x-0 z-20 flex justify-center pointer-events-none">
         <div className="flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/70 backdrop-blur-md border border-white/15 text-[11px] sm:text-xs text-gray-300">
           <span>Scroll, swipe or drag ribbon to explore services</span>
-          <span className="text-purple-400 font-bold">•</span>
-          <span className="text-purple-300">Click card for details</span>
+          <span className="text-sky-400 font-bold">•</span>
+          <span className="text-sky-300">Click card for details</span>
         </div>
       </div>
 

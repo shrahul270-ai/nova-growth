@@ -665,7 +665,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
       <div className="relative z-20 flex items-center justify-between px-6 sm:px-10 pt-6">
         <div className="flex items-center gap-3">
           <div className="flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-[#A068FF] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse" />
             <span className="text-[11px] font-semibold tracking-widest uppercase text-white/90">
               Cover Flow Services
             </span>
@@ -692,7 +692,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
           </button>
           <Link
             href={`/services/${currentService.id}`}
-            className="px-4 py-1.5 rounded-full bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-lg shadow-purple-950/60 border border-purple-400/40 transition-all hover:scale-105 flex items-center gap-1.5"
+            className="px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-lg shadow-sky-950/60 border border-sky-400/40 transition-all hover:scale-105 flex items-center gap-1.5"
           >
             <span>View Full Page</span>
             <span>→</span>
@@ -791,13 +791,13 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
                 </div>
 
                 {/* Price Pill at Top Right */}
-                <div className="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-xl bg-purple-950/80 backdrop-blur-md border border-purple-500/40 text-[11px] font-bold text-purple-200 shadow-md">
+                <div className="absolute top-4 right-4 z-10 px-3 py-1.5 rounded-xl bg-sky-950/80 backdrop-blur-md border border-sky-500/40 text-[11px] font-bold text-sky-200 shadow-md">
                   {item.priceINR}
                 </div>
 
                 {/* Service Title and Category at Bottom */}
                 <div className="absolute bottom-4 inset-x-4 z-10">
-                  <span className="text-[10px] font-semibold uppercase tracking-wider text-purple-400 block mb-0.5">
+                  <span className="text-[10px] font-semibold uppercase tracking-wider text-sky-400 block mb-0.5">
                     {item.category}
                   </span>
                   <h3 className="text-lg sm:text-xl font-bold text-white tracking-tight leading-snug drop-shadow-md">
@@ -808,7 +808,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
                   </p>
 
                   <div className="mt-3 flex items-center justify-between pt-2 border-t border-white/15">
-                    <span className="text-[11px] text-purple-300 font-medium flex items-center gap-1">
+                    <span className="text-[11px] text-sky-300 font-medium flex items-center gap-1">
                       <span>Click to open details</span>
                       <span>→</span>
                     </span>
@@ -959,9 +959,9 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
           href={`/services/${currentService.id}`}
           className="group inline-block text-center hover:opacity-95 transition-opacity"
         >
-          <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight flex items-center justify-center gap-2 group-hover:text-purple-300 transition-colors">
+          <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight flex items-center justify-center gap-2 group-hover:text-sky-300 transition-colors">
             <span>{currentService.name}</span>
-            <span className="text-sm text-purple-400 group-hover:translate-x-1 transition-transform">
+            <span className="text-sm text-sky-400 group-hover:translate-x-1 transition-transform">
               →
             </span>
           </h3>
@@ -974,7 +974,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
         <div className="mt-3 flex items-center justify-center gap-4">
           <Link
             href={`/services/${currentService.id}`}
-            className="px-5 py-2 rounded-full bg-gradient-to-r from-purple-600 via-indigo-600 to-purple-700 hover:from-purple-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-xl shadow-purple-950/80 border border-purple-400/40 transition-all hover:scale-105 cursor-pointer inline-flex items-center gap-2"
+            className="px-5 py-2 rounded-full bg-gradient-to-r from-sky-600 via-indigo-600 to-sky-700 hover:from-sky-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-xl shadow-sky-950/80 border border-sky-400/40 transition-all hover:scale-105 cursor-pointer inline-flex items-center gap-2"
           >
             <span>Open Full Detail Page</span>
             <span className="text-sm">→</span>
@@ -1018,7 +1018,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
                 onClick={() => handleLetterClick(char)}
                 className={`w-6 h-6 sm:w-7 sm:h-7 rounded-md text-[10px] sm:text-xs font-bold transition-all cursor-pointer flex items-center justify-center ${
                   isCurrent
-                    ? "bg-purple-600 text-white border border-purple-300 shadow-md scale-110"
+                    ? "bg-sky-600 text-white border border-sky-300 shadow-md scale-110"
                     : hasService
                     ? "text-gray-200 hover:bg-white/15 hover:text-white"
                     : "text-gray-600 opacity-30 cursor-not-allowed"
@@ -1034,7 +1034,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
       {/* Bottom Right Hint */}
       <div className="absolute bottom-6 right-6 z-20 hidden md:block text-right pointer-events-none text-[11px] text-[#8a8a90] leading-relaxed">
         <div>Scroll, drag or ← → to browse</div>
-        <div className="text-purple-300 font-medium">Click center card for full details</div>
+        <div className="text-sky-300 font-medium">Click center card for full details</div>
       </div>
     </div>
   );

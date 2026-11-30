@@ -81,7 +81,7 @@ export default function ThemeToggle({
         className={`flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold transition-all cursor-pointer shadow-sm ${
           isLight
             ? "bg-slate-100 border-slate-300 text-slate-800 hover:bg-slate-200"
-            : "bg-white/[0.08] border-purple-500/30 text-slate-200 hover:bg-white/[0.15] hover:text-white"
+            : "bg-white/[0.08] border-sky-500/30 text-slate-200 hover:bg-white/[0.15] hover:text-white"
         } ${className}`}
       >
         <span className="text-sm">{isLight ? "☀️" : "🌙"}</span>
@@ -98,7 +98,7 @@ export default function ThemeToggle({
       className={`relative w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300 cursor-pointer ${
         isLight
           ? "bg-amber-100 hover:bg-amber-200 border border-amber-300 text-amber-900 shadow-sm"
-          : "bg-white/[0.08] hover:bg-white/[0.18] border border-purple-400/30 text-white shadow-[0_0_12px_rgba(160,104,255,0.25)]"
+          : "bg-white/[0.08] hover:bg-white/[0.18] border border-sky-400/30 text-white shadow-[0_0_12px_rgba(14, 165, 233,0.25)]"
       } ${className}`}
       aria-label={isLight ? "Switch to Dark Mode" : "Switch to Light Mode"}
     >
