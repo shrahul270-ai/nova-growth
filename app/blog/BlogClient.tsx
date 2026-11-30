@@ -59,18 +59,19 @@ export default function BlogClient() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f0f7ff] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-hidden">
-      {/* Background Blueprint Grid */}
-      <div className="absolute inset-0 bg-grid-white-240 opacity-30 pointer-events-none" />
+    <div className="relative min-h-screen bg-[#07030d] text-white selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-hidden">
+      {/* Background Grid Pattern & Ambient Glow */}
+      <div className="absolute inset-0 bg-[radial-gradient(rgba(91, 155, 213,0.18),transparent_60%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-grid-white-240 opacity-40 pointer-events-none" />
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed top-24 right-6 z-50 bg-white text-[#0f172a] border border-[#bfdbfe] px-5 py-3 rounded-full shadow-xl flex items-center gap-3 text-xs font-mono uppercase tracking-[0.14em] backdrop-blur-xl">
-          <span className="w-2 h-2 rounded-full bg-[#3b82f6] animate-ping" />
+        <div className="fixed top-24 right-6 z-50 bg-[#0c0818] text-white border border-[#5b9bd5]/50 px-5 py-3 rounded-[4px] shadow-[0_10px_35px_rgba(91, 155, 213,0.4)] flex items-center gap-3 text-xs font-mono uppercase tracking-[0.14em] backdrop-blur-xl">
+          <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-ping" />
           <span>{toast}</span>
           <button
             onClick={() => setToast(null)}
-            className="ml-2 text-[#64748b] hover:text-[#0f172a] text-xs cursor-pointer"
+            className="ml-2 text-neutral-400 hover:text-white text-xs cursor-pointer"
           >
             ✕
           </button>
@@ -78,7 +79,7 @@ export default function BlogClient() {
       )}
 
       {/* Top Navbar */}
-      <div className="relative z-50 bg-white/95 backdrop-blur-md border-b border-blue-100">
+      <div className="relative z-50">
         <Navbar activePage="blog" />
       </div>
 
@@ -97,8 +98,8 @@ export default function BlogClient() {
         className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-16"
       >
         {/* Category Filters & Live Search Bar */}
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12 pb-8 border-b border-[#e2e8f0]">
-          {/* Category Filter Pills in Rounded Geometry */}
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12 pb-8 border-b border-white/10">
+          {/* Category Filter Pills in Sharp 4px Geometry */}
           <div className="flex flex-wrap items-center gap-2">
             {[
               { id: "all", label: "All Insights" },
@@ -116,10 +117,10 @@ export default function BlogClient() {
                     setCurrentPage(1);
                     showToast(`Filtered by ${cat.label}`);
                   }}
-                  className={`px-4 py-2 rounded-full font-bold text-xs uppercase tracking-wider transition-all duration-200 cursor-pointer ${
+                  className={`px-4 py-2 rounded-[4px] font-bebas text-xs tracking-[0.16em] uppercase transition-all duration-200 cursor-pointer ${
                     isSelected
-                      ? "bg-[#172554] text-white shadow-sm border border-[#172554]"
-                      : "bg-white text-[#475569] hover:bg-[#edf5fd] border border-[#bfdbfe]"
+                      ? "bg-[#5b9bd5] text-white shadow-[0_4px_14px_rgba(91, 155, 213,0.35)] border border-[#5b9bd5]"
+                      : "bg-[#0c0818] text-neutral-400 hover:text-white border border-white/10 hover:border-white/20"
                   }`}
                 >
                   {cat.label}
@@ -130,7 +131,7 @@ export default function BlogClient() {
 
           {/* Search Input Box */}
           <div className="relative w-full md:w-80">
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748b] text-xs">
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-neutral-400 text-xs">
               🔍
             </span>
             <input
@@ -141,13 +142,13 @@ export default function BlogClient() {
                 setSearchQuery(e.target.value);
                 setCurrentPage(1);
               }}
-              className="w-full pl-9 pr-8 py-2.5 rounded-full text-xs text-[#0f172a] bg-white border border-[#bfdbfe] focus:border-[#3b82f6] focus:outline-none placeholder:text-[#94a3b8] font-satoshi transition-colors"
+              className="w-full pl-9 pr-8 py-2.5 rounded-[4px] text-xs text-white bg-[#0c0818] border border-white/10 focus:border-[#5b9bd5] focus:outline-none placeholder:text-neutral-500 font-satoshi transition-colors"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-[#64748b] hover:text-[#0f172a]"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-neutral-400 hover:text-white"
               >
                 ✕
               </button>
@@ -155,27 +156,27 @@ export default function BlogClient() {
           </div>
         </div>
 
-        {/* 3-Column Blog Grid */}
+        {/* 3-Column Blog Grid with Grayscale Treatment */}
         {paginatedPosts.length > 0 ? (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {paginatedPosts.map((post) => (
               <article
                 key={post.id}
-                className="group bg-white hover:bg-[#f8fafc] border border-[#bfdbfe] hover:border-[#3b82f6] rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between"
+                className="group bg-[#0c0818] hover:bg-[#100b22] border border-white/10 hover:border-[#5b9bd5]/50 rounded-[4px] overflow-hidden shadow-lg hover:shadow-[0_20px_40px_rgba(91, 155, 213,0.2)] transition-all duration-300 flex flex-col justify-between"
               >
-                {/* 1. Cover Image */}
+                {/* 1. Cover Image with Grayscale Filter */}
                 <Link
                   href={`/blog/${post.id}`}
                   prefetch={false}
-                  className="block overflow-hidden relative aspect-[16/10] bg-slate-100"
+                  className="block overflow-hidden relative aspect-[16/10] bg-black"
                 >
                   <img
                     src={post.coverImage}
                     alt={post.title}
-                    className="w-full h-full object-cover group-hover:scale-105 transition-all duration-500 ease-out"
+                    className="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500 ease-out"
                     loading="lazy"
                   />
-                  <span className="absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider bg-white/95 text-[#1d4ed8] border border-[#bfdbfe] px-2.5 py-1 rounded-full shadow-sm">
+                  <span className="absolute top-3 left-3 text-[10px] font-mono uppercase tracking-[0.14em] bg-[#07030d]/90 text-[#5b9bd5] border border-white/10 px-2.5 py-1 rounded-[2px] shadow-sm">
                     {post.category}
                   </span>
                 </Link>
@@ -183,43 +184,43 @@ export default function BlogClient() {
                 {/* 2. Content Body */}
                 <div className="p-6 flex flex-col flex-1">
                   {/* Meta info: Date & Reading time */}
-                  <div className="flex items-center gap-2 text-xs font-mono text-[#64748b] mb-3">
+                  <div className="flex items-center gap-2 text-xs font-mono text-neutral-400 mb-3">
                     <time dateTime={post.isoDate}>{post.date}</time>
                     <span>•</span>
                     <span>{post.readTime}</span>
                     {post.tag && (
                       <>
                         <span>•</span>
-                        <span className="text-[#3b82f6] font-semibold">{post.tag}</span>
+                        <span className="text-[#5b9bd5]">{post.tag}</span>
                       </>
                     )}
                   </div>
 
                   {/* Title in Bebas Neue */}
-                  <h2 className="font-bebas text-2xl tracking-[0.06em] uppercase text-[#172554] group-hover:text-[#3b82f6] transition-colors leading-tight line-clamp-2 mb-3">
+                  <h2 className="font-bebas text-2xl tracking-[0.14em] uppercase text-white group-hover:text-[#5b9bd5] transition-colors leading-tight line-clamp-2 mb-3">
                     <Link href={`/blog/${post.id}`} prefetch={false} className="hover:underline">
                       {post.title}
                     </Link>
                   </h2>
 
                   {/* Excerpt */}
-                  <p className="text-xs text-[#475569] line-clamp-3 leading-relaxed mb-6 font-normal">
+                  <p className="text-xs text-neutral-400 line-clamp-3 leading-relaxed mb-6 font-normal">
                     {post.excerpt}
                   </p>
 
                   {/* 3. Card Footer */}
-                  <div className="pt-4 border-t border-[#e2e8f0] flex items-center justify-between text-xs mt-auto">
+                  <div className="pt-4 border-t border-white/10 flex items-center justify-between text-xs mt-auto">
                     <div className="flex items-center gap-2.5">
-                      <div className="w-7 h-7 rounded-full bg-[#172554] text-white font-bebas text-xs flex items-center justify-center">
+                      <div className="w-7 h-7 rounded-[2px] bg-[#5b9bd5] text-white font-bebas text-xs flex items-center justify-center">
                         {post.author.slice(0, 1)}
                       </div>
-                      <span className="text-[#475569] text-xs font-mono">{post.author}</span>
+                      <span className="text-neutral-300 text-xs font-mono">{post.author}</span>
                     </div>
 
                     <Link
                       href={`/blog/${post.id}`}
                       prefetch={false}
-                      className="font-bold text-xs tracking-wider uppercase text-[#172554] group-hover:text-[#3b82f6] flex items-center gap-1.5 transition-colors"
+                      className="font-bebas text-xs tracking-[0.16em] uppercase text-[#5b9bd5] group-hover:text-white flex items-center gap-1.5 transition-colors"
                     >
                       <span>READ MORE</span>
                       <span className="group-hover:translate-x-1 transition-transform">→</span>
@@ -230,10 +231,10 @@ export default function BlogClient() {
             ))}
           </div>
         ) : (
-          <div className="py-20 text-center bg-white rounded-2xl border border-[#bfdbfe] p-8 shadow-sm">
+          <div className="py-20 text-center bg-[#0c0818] rounded-[4px] border border-white/10 p-8">
             <span className="text-4xl block mb-3">🔍</span>
-            <h3 className="font-bebas text-2xl tracking-[0.06em] uppercase text-[#172554] mb-2">No matching articles found</h3>
-            <p className="text-xs text-[#64748b] mb-6 font-mono">
+            <h3 className="font-bebas text-2xl tracking-[0.14em] uppercase text-white mb-2">No matching articles found</h3>
+            <p className="text-xs text-neutral-400 mb-6 font-mono">
               Try searching for different keywords or reset your category filter.
             </p>
             <button
@@ -242,7 +243,7 @@ export default function BlogClient() {
                 setSearchQuery("");
                 setCurrentPage(1);
               }}
-              className="px-6 py-3 rounded-full bg-[#172554] hover:bg-[#1e3a8a] text-white font-bold text-xs tracking-wider uppercase transition-colors"
+              className="px-6 py-3 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-xs tracking-[0.16em] uppercase transition-colors"
             >
               RESET FILTERS →
             </button>
@@ -251,15 +252,15 @@ export default function BlogClient() {
 
         {/* Pagination Controls */}
         {totalPages > 1 && (
-          <div className="flex items-center justify-center gap-3 mt-14 pt-8 border-t border-[#e2e8f0]">
+          <div className="flex items-center justify-center gap-3 mt-14 pt-8 border-t border-white/10">
             <button
               type="button"
               disabled={activePageNum === 1}
               onClick={() => handlePageChange(activePageNum - 1)}
-              className={`px-4 py-2.5 rounded-full font-bold text-xs tracking-wider uppercase transition-all flex items-center gap-1.5 ${
+              className={`px-4 py-2.5 rounded-[4px] font-bebas text-xs tracking-[0.14em] uppercase transition-all flex items-center gap-1.5 ${
                 activePageNum === 1
-                  ? "opacity-40 cursor-not-allowed text-neutral-400 border border-[#e2e8f0]"
-                  : "bg-white text-[#172554] hover:bg-[#172554] hover:text-white border border-[#bfdbfe] cursor-pointer"
+                  ? "opacity-40 cursor-not-allowed text-neutral-600 border border-white/5"
+                  : "bg-[#0c0818] text-white hover:bg-[#5b9bd5] border border-white/10 cursor-pointer"
               }`}
             >
               <span>«</span>
@@ -273,10 +274,10 @@ export default function BlogClient() {
                   <button
                     key={pageNum}
                     onClick={() => handlePageChange(pageNum)}
-                    className={`w-9 h-9 rounded-full font-bold text-xs tracking-wider transition-all cursor-pointer ${
+                    className={`w-9 h-9 rounded-[4px] font-bebas text-xs tracking-[0.1em] transition-all cursor-pointer ${
                       isActive
-                        ? "bg-[#172554] text-white shadow-md border border-[#172554]"
-                        : "bg-white text-[#475569] hover:bg-[#edf5fd] border border-[#bfdbfe]"
+                        ? "bg-[#5b9bd5] text-white shadow-[0_4px_14px_rgba(91, 155, 213,0.35)] border border-[#5b9bd5]"
+                        : "bg-[#0c0818] text-neutral-400 hover:text-white border border-white/10"
                     }`}
                   >
                     {pageNum}
@@ -289,10 +290,10 @@ export default function BlogClient() {
               type="button"
               disabled={activePageNum === totalPages}
               onClick={() => handlePageChange(activePageNum + 1)}
-              className={`px-4 py-2.5 rounded-full font-bold text-xs tracking-wider uppercase transition-all flex items-center gap-1.5 ${
+              className={`px-4 py-2.5 rounded-[4px] font-bebas text-xs tracking-[0.14em] uppercase transition-all flex items-center gap-1.5 ${
                 activePageNum === totalPages
-                  ? "opacity-40 cursor-not-allowed text-neutral-400 border border-[#e2e8f0]"
-                  : "bg-white text-[#172554] hover:bg-[#172554] hover:text-white border border-[#bfdbfe] cursor-pointer"
+                  ? "opacity-40 cursor-not-allowed text-neutral-600 border border-white/5"
+                  : "bg-[#0c0818] text-white hover:bg-[#5b9bd5] border border-white/10 cursor-pointer"
               }`}
             >
               <span>OLDER ENTRIES</span>
@@ -304,19 +305,19 @@ export default function BlogClient() {
 
       {/* Newsletter Signup */}
       <section className="relative py-20 px-6 sm:px-12 z-10 max-w-[1320px] mx-auto">
-        <div className="bg-white rounded-2xl p-8 sm:p-14 text-[#0f172a] text-center border border-[#bfdbfe] shadow-lg">
-          <span className="font-bold text-xs tracking-widest text-[#3b82f6] uppercase block mb-2">
+        <div className="bg-[#0c0818] rounded-[4px] p-8 sm:p-14 text-white text-center border border-white/10 shadow-2xl">
+          <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
             // INTEL BRIEFING
           </span>
-          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.06em] mb-3 text-[#172554] uppercase leading-none">
+          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] mb-3 text-white uppercase leading-none">
             GET BI-WEEKLY DIGITAL GROWTH BREAKDOWNS
           </h2>
-          <p className="text-xs sm:text-sm text-[#475569] max-w-xl mx-auto mb-8 font-normal leading-relaxed">
+          <p className="text-xs sm:text-sm text-neutral-400 max-w-xl mx-auto mb-8 font-normal leading-relaxed">
             Zero fluff. Real search optimization tactics, DR 50-90+ backlink strategies, and high-converting Next.js engineering delivered to your inbox.
           </p>
 
           {newsletterSuccess ? (
-            <div className="bg-emerald-50 border border-emerald-200 text-emerald-800 py-3 px-6 rounded-full max-w-md mx-auto font-bold text-xs tracking-wider uppercase">
+            <div className="bg-[#5b9bd5]/20 border border-[#5b9bd5]/40 text-white py-3 px-6 rounded-[4px] max-w-md mx-auto font-bebas text-xs tracking-[0.14em] uppercase">
               ✓ You&apos;re subscribed! Look out for our upcoming search breakdown.
             </div>
           ) : (
@@ -327,11 +328,11 @@ export default function BlogClient() {
                 placeholder="ENTER WORK EMAIL"
                 value={newsletterEmail}
                 onChange={(e) => setNewsletterEmail(e.target.value)}
-                className="flex-1 px-4 py-3 rounded-full text-xs text-[#0f172a] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#3b82f6] outline-none font-medium"
+                className="flex-1 px-4 py-3 rounded-[4px] text-xs text-white bg-white/[0.04] border border-white/10 focus:border-[#5b9bd5] outline-none font-bebas tracking-[0.14em]"
               />
               <button
                 type="submit"
-                className="bg-[#172554] hover:bg-[#1e3a8a] text-white font-bold text-xs tracking-wider uppercase px-8 py-3 rounded-full shadow-md transition-all cursor-pointer whitespace-nowrap"
+                className="bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-xs tracking-[0.16em] uppercase px-6 py-3 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer whitespace-nowrap"
               >
                 SUBSCRIBE FREE →
               </button>

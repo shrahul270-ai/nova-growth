@@ -72,26 +72,23 @@ export default function ScheduleMeetingPage() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f0f7ff] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi">
-      {/* Background Subtle Grid Pattern */}
-      <div className="absolute inset-0 bg-[radial-gradient(#bfdbfe_1px,transparent_1px)] [background-size:24px_24px] opacity-40 pointer-events-none" />
-
+    <div className="relative min-h-screen bg-[#07030d] text-white selection:bg-[#5b9bd5] selection:text-white font-satoshi bg-grid-white-240">
       {/* Top Navbar */}
-      <div className="relative z-50 bg-white/95 backdrop-blur-md border-b border-[#dbeafe] shadow-xs">
+      <div className="relative z-50 bg-[#07030d]/90 backdrop-blur-md">
         <Navbar />
       </div>
 
       {/* Hero Header */}
-      <section className="relative z-10 pt-32 sm:pt-40 pb-12 max-w-4xl mx-auto px-4 sm:px-6 text-center border-b border-[#bfdbfe]">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-bold tracking-wider uppercase text-[#1d4ed8] mb-4">
-          <Calendar className="w-3.5 h-3.5 text-[#2563eb]" />
+      <section className="relative z-10 pt-32 sm:pt-40 pb-12 max-w-4xl mx-auto px-4 sm:px-6 text-center border-b border-white/10">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] bg-white/5 border border-white/10 text-xs font-bebas tracking-[0.2em] uppercase text-[#5b9bd5] mb-4">
+          <Calendar className="w-3.5 h-3.5 text-[#5b9bd5]" />
           <span>DIRECT 1-ON-1 CONSULTATION</span>
         </div>
 
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-black uppercase tracking-tight text-[#172554] mb-4 leading-tight">
-          SCHEDULE A GROWTH <span className="text-[#2563eb]">STRATEGY MEETING</span>
+        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl uppercase tracking-[0.16em] text-white mb-4 leading-none">
+          SCHEDULE A GROWTH <span className="text-[#5b9bd5]">STRATEGY MEETING</span>
         </h1>
-        <p className="font-satoshi text-sm sm:text-base text-slate-600 max-w-xl mx-auto leading-relaxed font-normal">
+        <p className="font-satoshi text-sm sm:text-base text-neutral-300 max-w-xl mx-auto leading-relaxed font-normal">
           Book a 30-minute private call directly with our lead search strategist. We audit your current organic baseline and map out actionable high-DA growth targets.
         </p>
       </section>
@@ -99,32 +96,32 @@ export default function ScheduleMeetingPage() {
       {/* Main Scheduling Section */}
       <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 py-16 pb-24">
         {isBooked ? (
-          <div className="bg-white rounded-3xl p-8 sm:p-14 border border-[#bfdbfe] shadow-xl max-w-2xl mx-auto text-center space-y-5">
-            <div className="w-16 h-16 rounded-full bg-[#edf5fd] text-[#2563eb] border border-[#bfdbfe] flex items-center justify-center mx-auto shadow-xs">
+          <div className="bg-[#0c0818] rounded-[4px] p-8 sm:p-14 border border-white/10 shadow-2xl max-w-2xl mx-auto text-center space-y-5">
+            <div className="w-16 h-16 rounded-[4px] bg-[#5b9bd5]/20 text-[#5b9bd5] border border-[#5b9bd5] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black uppercase text-[#172554] tracking-tight">
+            <h2 className="font-bebas text-3xl sm:text-4xl uppercase text-white tracking-[0.14em]">
               STRATEGY CALL CONFIRMED!
             </h2>
-            <div className="bg-[#edf5fd] rounded-2xl p-5 border border-[#bfdbfe] text-left space-y-2 text-xs sm:text-sm text-slate-700">
+            <div className="bg-[#07030d] rounded-[4px] p-4 sm:p-5 border border-white/10 text-left space-y-2 text-xs sm:text-sm text-neutral-300 font-mono">
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 font-medium">Client:</span>
-                <span className="font-semibold text-[#0f172a]">{name} ({email})</span>
+                <span className="text-neutral-500 font-satoshi">Client:</span>
+                <span>{name} ({email})</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 font-medium">Scheduled Date:</span>
-                <span className="font-bold text-[#172554]">{selectedDate}</span>
+                <span className="text-neutral-500 font-satoshi">Scheduled Date:</span>
+                <span className="font-bold text-white">{selectedDate}</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 font-medium">Time Slot:</span>
-                <span className="font-bold text-[#2563eb]">{selectedSlot} ({selectedTimezone})</span>
+                <span className="text-neutral-500 font-satoshi">Time Slot:</span>
+                <span className="font-bold text-[#5b9bd5]">{selectedSlot} ({selectedTimezone})</span>
               </div>
               <div className="flex items-center justify-between">
-                <span className="text-slate-500 font-medium">Format:</span>
-                <span className="font-medium text-slate-600">Google Meet / Zoom (Direct invite sent to your email)</span>
+                <span className="text-neutral-500 font-satoshi">Format:</span>
+                <span>Google Meet / Zoom (Direct invite sent to your email)</span>
               </div>
             </div>
-            <p className="text-xs text-slate-500 font-normal">
+            <p className="text-xs text-neutral-400 font-normal font-satoshi">
               A calendar invite and meeting link have been prepared for your email. Need immediate assistance before the call?
             </p>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
@@ -132,7 +129,7 @@ export default function ScheduleMeetingPage() {
                 href={`https://wa.me/917690868932?text=Hello%20Balaji%20Prime%20Media,%20I%20just%20scheduled%20a%20meeting%20for%20${encodeURIComponent(selectedDate)}%20at%20${encodeURIComponent(selectedSlot)}.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-6 py-3 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold tracking-wider uppercase transition-all flex items-center gap-2 shadow-md cursor-pointer"
+                className="px-6 py-2.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white text-xs font-bebas tracking-[0.14em] uppercase transition-all flex items-center gap-2 shadow-xs cursor-pointer"
               >
                 <span>WHATSAPP CONFIRMATION</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -140,7 +137,7 @@ export default function ScheduleMeetingPage() {
               <button
                 type="button"
                 onClick={() => setIsBooked(false)}
-                className="px-6 py-3 rounded-full bg-white hover:bg-[#edf5fd] text-[#172554] text-xs font-bold tracking-wider uppercase border border-[#bfdbfe] transition-all cursor-pointer shadow-xs"
+                className="px-6 py-2.5 rounded-[4px] bg-white/5 hover:bg-white/10 text-white text-xs font-bebas tracking-[0.14em] uppercase border border-white/15 transition-all cursor-pointer"
               >
                 Book Another Time
               </button>
@@ -150,69 +147,69 @@ export default function ScheduleMeetingPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             {/* Left Column: Meeting Details & Value Overview */}
-            <div className="lg:col-span-5 bg-white rounded-3xl p-6 sm:p-8 border border-[#bfdbfe] shadow-md space-y-6">
+            <div className="lg:col-span-5 bg-[#0c0818] rounded-[4px] p-6 sm:p-8 border border-white/10 shadow-xl space-y-6">
               <div>
-                <span className="text-xs font-bold tracking-[0.2em] uppercase text-[#2563eb] block mb-1">
+                <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#5b9bd5] block mb-1">
                   SESSION OVERVIEW
                 </span>
-                <h3 className="text-xl sm:text-2xl font-black text-[#172554] tracking-tight uppercase">
+                <h3 className="font-bebas text-xl sm:text-2xl text-white tracking-[0.12em] uppercase">
                   30-Min High-Impact Strategy Call
                 </h3>
               </div>
 
-              <div className="space-y-4 text-xs sm:text-sm text-slate-600">
+              <div className="space-y-4 text-xs sm:text-sm text-neutral-300">
                 <div className="flex items-start gap-3">
-                  <Clock className="w-4 h-4 text-[#2563eb] shrink-0 mt-0.5" />
+                  <Clock className="w-4 h-4 text-[#5b9bd5] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-[#172554] uppercase block font-bold">Duration:</strong>
+                    <strong className="text-white font-bebas tracking-[0.1em] uppercase block">Duration:</strong>
                     30 minutes of focused technical analysis and white-hat outreach review.
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Video className="w-4 h-4 text-[#2563eb] shrink-0 mt-0.5" />
+                  <Video className="w-4 h-4 text-[#5b9bd5] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-[#172554] uppercase block font-bold">Platform:</strong>
+                    <strong className="text-white font-bebas tracking-[0.1em] uppercase block">Platform:</strong>
                     Google Meet or Zoom (calendar invite generated instantly).
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Globe className="w-4 h-4 text-[#2563eb] shrink-0 mt-0.5" />
+                  <Globe className="w-4 h-4 text-[#5b9bd5] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-[#172554] uppercase block font-bold">Timezone Adaptive:</strong>
+                    <strong className="text-white font-bebas tracking-[0.1em] uppercase block">Timezone Adaptive:</strong>
                     Operating across US (EST/PST), UK (GMT), and Australia (AEST).
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <Shield className="w-4 h-4 text-[#2563eb] shrink-0 mt-0.5" />
+                  <Shield className="w-4 h-4 text-[#5b9bd5] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-[#172554] uppercase block font-bold">Zero Obligation:</strong>
+                    <strong className="text-white font-bebas tracking-[0.1em] uppercase block">Zero Obligation:</strong>
                     No high-pressure sales scripts. Strictly strategic insights tailored to your site.
                   </div>
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#f1f5f9]">
-                <span className="text-xs font-bold tracking-wider uppercase text-slate-500 block mb-2">
+              <div className="pt-4 border-t border-white/10">
+                <span className="font-bebas text-xs tracking-[0.16em] uppercase text-neutral-400 block mb-2">
                   WHAT WE COVER IN 30 MINUTES:
                 </span>
-                <ul className="space-y-2 text-xs text-slate-600 font-medium">
+                <ul className="space-y-1.5 text-xs text-neutral-300">
                   <li className="flex items-center gap-2">
-                    <span className="text-[#2563eb] font-bold">✓</span>
+                    <span className="text-[#5b9bd5] font-bold">✓</span>
                     <span>Audit of existing organic search keyword positions</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-[#2563eb] font-bold">✓</span>
+                    <span className="text-[#5b9bd5] font-bold">✓</span>
                     <span>Identification of competitor backlink authority gaps</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-[#2563eb] font-bold">✓</span>
+                    <span className="text-[#5b9bd5] font-bold">✓</span>
                     <span>Core Web Vitals &amp; PageSpeed bottleneck scan</span>
                   </li>
                   <li className="flex items-center gap-2">
-                    <span className="text-[#2563eb] font-bold">✓</span>
+                    <span className="text-[#5b9bd5] font-bold">✓</span>
                     <span>Target DR 50–90+ outreach publishing plan</span>
                   </li>
                 </ul>
@@ -220,13 +217,13 @@ export default function ScheduleMeetingPage() {
             </div>
 
             {/* Right Column: Interactive Booking Form */}
-            <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-[#bfdbfe] shadow-lg">
+            <div className="lg:col-span-7 bg-[#0c0818] rounded-[4px] p-6 sm:p-8 border border-white/10 shadow-2xl">
               <form onSubmit={handleBooking} className="space-y-5">
                 
                 {/* 1. Date & Timezone */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                    <label className="block text-xs font-bebas tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
                       Select Preferred Date *
                     </label>
                     <input
@@ -235,21 +232,21 @@ export default function ScheduleMeetingPage() {
                       value={selectedDate}
                       min={minDate || undefined}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#2563eb] text-[#0f172a] transition-all cursor-pointer font-mono"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#07030d] border border-white/15 focus:border-[#5b9bd5] text-white transition-all cursor-pointer font-mono"
                     />
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                    <label className="block text-xs font-bebas tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
                       Your Timezone *
                     </label>
                     <select
                       value={selectedTimezone}
                       onChange={(e) => setSelectedTimezone(e.target.value)}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#2563eb] text-[#0f172a] transition-all cursor-pointer"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#07030d] border border-white/15 focus:border-[#5b9bd5] text-white transition-all cursor-pointer"
                     >
                       {TIMEZONES.map((tz) => (
-                        <option key={tz.id} value={tz.id} className="bg-white text-slate-800">
+                        <option key={tz.id} value={tz.id} className="bg-[#0c0818] text-white">
                           {tz.label}
                         </option>
                       ))}
@@ -259,7 +256,7 @@ export default function ScheduleMeetingPage() {
 
                 {/* 2. Slot Selection */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-2">
+                  <label className="block text-xs font-bebas tracking-[0.14em] text-neutral-300 uppercase mb-2">
                     Available Time Slots ({selectedTimezone}) *
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
@@ -268,10 +265,10 @@ export default function ScheduleMeetingPage() {
                         key={slot}
                         type="button"
                         onClick={() => setSelectedSlot(slot)}
-                        className={`py-2 px-3 rounded-xl text-xs font-semibold transition-all cursor-pointer border ${
+                        className={`py-2 px-3 rounded-[2px] text-xs font-mono transition-all cursor-pointer border ${
                           selectedSlot === slot
-                            ? "bg-[#172554] text-white border-[#172554] shadow-xs"
-                            : "bg-[#edf5fd] text-slate-700 border-[#bfdbfe] hover:bg-white"
+                            ? "bg-[#5b9bd5] text-white border-[#5b9bd5] shadow-xs"
+                            : "bg-[#07030d] text-neutral-300 border-white/10 hover:bg-white/5"
                         }`}
                       >
                         {slot}
@@ -283,7 +280,7 @@ export default function ScheduleMeetingPage() {
                 {/* 3. Name & Email */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                    <label className="block text-xs font-bebas tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
                       Your Full Name *
                     </label>
                     <input
@@ -292,11 +289,11 @@ export default function ScheduleMeetingPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Sarah Jenkins"
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#2563eb] text-[#0f172a] transition-all placeholder:text-slate-400"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#07030d] border border-white/15 focus:border-[#5b9bd5] text-white transition-all placeholder:text-neutral-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                    <label className="block text-xs font-bebas tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
                       Work Email Address *
                     </label>
                     <input
@@ -305,7 +302,7 @@ export default function ScheduleMeetingPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="e.g. sarah@company.com"
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#2563eb] text-[#0f172a] transition-all placeholder:text-slate-400"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#07030d] border border-white/15 focus:border-[#5b9bd5] text-white transition-all placeholder:text-neutral-500"
                     />
                   </div>
                 </div>
@@ -313,7 +310,7 @@ export default function ScheduleMeetingPage() {
                 {/* 4. Website Domain & Primary Goal */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                    <label className="block text-xs font-bebas tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
                       Website URL
                     </label>
                     <input
@@ -321,30 +318,30 @@ export default function ScheduleMeetingPage() {
                       value={website}
                       onChange={(e) => setWebsite(e.target.value)}
                       placeholder="https://example.com"
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#2563eb] text-[#0f172a] transition-all font-mono placeholder:text-slate-400"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#07030d] border border-white/15 focus:border-[#5b9bd5] text-white transition-all font-mono placeholder:text-neutral-500"
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                    <label className="block text-xs font-bebas tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
                       Primary Growth Goal
                     </label>
                     <select
                       value={primaryGoal}
                       onChange={(e) => setPrimaryGoal(e.target.value)}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#2563eb] text-[#0f172a] transition-all cursor-pointer"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#07030d] border border-white/15 focus:border-[#5b9bd5] text-white transition-all cursor-pointer"
                     >
-                      <option className="bg-white text-slate-800" value="Scaling Organic Search Traffic">Scaling Organic Search Traffic</option>
-                      <option className="bg-white text-slate-800" value="Acquiring DR 50–90+ Editorial Backlinks">Acquiring DR 50–90+ Editorial Backlinks</option>
-                      <option className="bg-white text-slate-800" value="Next.js Headless Re-engineering">Next.js Headless Re-engineering</option>
-                      <option className="bg-white text-slate-800" value="Core Web Vitals & Speed Optimization">Core Web Vitals &amp; Speed Optimization</option>
-                      <option className="bg-white text-slate-800" value="Complete Agency Retainer Strategy">Complete Agency Retainer Strategy</option>
+                      <option className="bg-[#0c0818] text-white" value="Scaling Organic Search Traffic">Scaling Organic Search Traffic</option>
+                      <option className="bg-[#0c0818] text-white" value="Acquiring DR 50–90+ Editorial Backlinks">Acquiring DR 50–90+ Editorial Backlinks</option>
+                      <option className="bg-[#0c0818] text-white" value="Next.js Headless Re-engineering">Next.js Headless Re-engineering</option>
+                      <option className="bg-[#0c0818] text-white" value="Core Web Vitals & Speed Optimization">Core Web Vitals &amp; Speed Optimization</option>
+                      <option className="bg-[#0c0818] text-white" value="Complete Agency Retainer Strategy">Complete Agency Retainer Strategy</option>
                     </select>
                   </div>
                 </div>
 
                 {/* 5. Additional Notes */}
                 <div>
-                  <label className="block text-xs font-bold text-slate-700 uppercase mb-1.5">
+                  <label className="block text-xs font-bebas tracking-[0.14em] text-neutral-300 uppercase mb-1.5">
                     Any specific details you want audited prior to the call?
                   </label>
                   <textarea
@@ -352,7 +349,7 @@ export default function ScheduleMeetingPage() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="e.g. Recently launched a redesign, traffic dropped after Google core update, or target competitor sites..."
-                    className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-xl bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#2563eb] text-[#0f172a] transition-all resize-none placeholder:text-slate-400"
+                    className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#07030d] border border-white/15 focus:border-[#5b9bd5] text-white transition-all resize-none placeholder:text-neutral-500"
                   />
                 </div>
 
@@ -361,7 +358,7 @@ export default function ScheduleMeetingPage() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full py-4 rounded-full bg-[#172554] hover:bg-[#0f172a] text-white text-xs font-bold tracking-wider uppercase transition-all shadow-md flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
+                    className="w-full py-4 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm sm:text-base tracking-[0.16em] uppercase transition-all shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] flex items-center justify-center gap-2 cursor-pointer disabled:opacity-50"
                   >
                     {isSubmitting ? (
                       <span>Scheduling session...</span>

@@ -152,39 +152,39 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
   return (
     <>
       {/* =========================================================================
-          CLEAN SKY BLUE & WHITE EUROPEAN AGENCY NAVBAR
+          MODERN INDUSTRIAL ELEGANCE NAVBAR (Two-Tier Ink & Electric Violet)
          ========================================================================= */}
-      <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-blue-100/90 shadow-xs transition-all font-satoshi">
+      <header className="sticky top-0 z-50 w-full bg-[#07030d]/90 backdrop-blur-md border-b border-white/10 transition-all font-satoshi">
         
         {/* Tier 1: Micro-utility Bar (Hidden on small mobile to reclaim vertical space, visible sm+) */}
-        <div className="hidden sm:block w-full bg-[#f0f7ff] border-b border-blue-100/80 py-1.5 px-3 sm:px-6 xl:px-8">
-          <div className="max-w-[1360px] mx-auto flex items-center justify-between text-xs font-mono text-[#475569]">
+        <div className="hidden sm:block w-full bg-[#0c0617] border-b border-white/10 py-1.5 px-3 sm:px-6 xl:px-8">
+          <div className="max-w-[1360px] mx-auto flex items-center justify-between text-xs font-mono text-neutral-400">
             
             {/* Left: Global Support Signal */}
             <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar py-0.5 shrink-0">
-              <div className="inline-flex items-center gap-2 text-[#172554]">
+              <div className="inline-flex items-center gap-2 text-white">
                 <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#3b82f6] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#3b82f6]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0ea5e9] opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0ea5e9]" />
                 </span>
-                <span className="font-bebas text-xs tracking-[0.16em] sm:tracking-[0.18em] text-[#172554]">LIVE SUPPORT •</span>
-                <span className="text-[#64748b] text-[11px]">EST • GMT • AEST TIMING</span>
+                <span className="font-bebas text-xs tracking-[0.16em] sm:tracking-[0.18em] text-white">LIVE SUPPORT •</span>
+                <span className="text-neutral-400 text-[11px]">EST • GMT • AEST TIMING</span>
               </div>
             </div>
 
-            {/* Right: Phone direct call + Payment link */}
+            {/* Right: Phone direct call + Payment link (Subtle utility design, no duplicate purple CTA clash) */}
             <div className="flex items-center gap-2 sm:gap-4 shrink-0 ml-auto">
               <a
                 href="tel:+917690868932"
-                className="hidden md:inline-flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#2563eb] transition-colors font-mono"
+                className="hidden md:inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors font-mono"
               >
-                <span className="text-[#3b82f6]">📞</span>
+                <span className="text-[#38bdf8]">📞</span>
                 <span>CALL: +91 76908 68932</span>
               </a>
-              <span className="hidden md:inline-block text-blue-200">|</span>
+              <span className="hidden md:inline-block text-white/20">|</span>
               <Link
                 href="/pay"
-                className="group relative inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-mono tracking-wider text-[#172554] hover:text-[#2563eb] border border-blue-200 hover:border-blue-300 bg-white hover:bg-blue-50 transition-all shadow-xs"
+                className="group relative inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] text-[11px] sm:text-xs font-mono tracking-wider text-neutral-300 hover:text-white border border-white/15 hover:border-white/35 bg-white/5 hover:bg-white/10 transition-all"
               >
                 <span>CLIENT INVOICES</span>
                 <span className="text-xs">💳</span>
@@ -194,20 +194,20 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
         </div>
 
         {/* Tier 2: Main Floating Navbar */}
-        <div className="w-full px-3 sm:px-6 xl:px-8 py-2.5 sm:py-3">
+        <div className="w-full px-3 sm:px-6 xl:px-8 py-2 sm:py-2.5">
           <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-2 xl:gap-4 w-full">
             
-            {/* Minimalist Logo with Sky Blue & Navy Blueprint Circles */}
+            {/* Minimalist Logo (Two Overlapping Circles) */}
             <Link href="/" className="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 group shrink-0 min-w-0">
               <div className="relative w-5 h-5 sm:w-6 sm:h-6 flex items-center shrink-0">
-                <span className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 rounded-full border-2 border-[#172554] block" />
-                <span className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 rounded-full bg-[#5b9bd5] block -ml-1.5 sm:-ml-2 shadow-xs" />
+                <span className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 rounded-full border border-white/90 block" />
+                <span className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 rounded-full bg-white block -ml-1.5 sm:-ml-2" />
               </div>
               <div className="flex flex-col text-left min-w-0">
-                <span className="font-bebas text-sm sm:text-base xl:text-lg 2xl:text-xl tracking-[0.06em] sm:tracking-[0.1em] xl:tracking-[0.16em] text-[#172554] leading-none group-hover:text-[#3b82f6] transition-colors truncate">
+                <span className="font-bebas text-sm sm:text-base xl:text-lg 2xl:text-xl tracking-[0.06em] sm:tracking-[0.1em] xl:tracking-[0.16em] text-white leading-none group-hover:text-[#38bdf8] transition-colors truncate">
                   BALAJI PRIME MEDIA
                 </span>
-                <span className="hidden 2xl:block text-[8px] font-bebas tracking-[0.2em] text-[#64748b] uppercase leading-none mt-0.5">
+                <span className="hidden 2xl:block text-[8px] font-bebas tracking-[0.2em] text-white/50 uppercase leading-none mt-0.5">
                   SEO &amp; WEB DEVELOPMENT AGENCY
                 </span>
               </div>
@@ -224,10 +224,10 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                 href="/"
                 prefetch={false}
                 onClick={() => setActiveDropdown(null)}
-                className={`relative px-2.5 xl:px-3 py-1.5 rounded-full font-bebas text-xs xl:text-[13px] 2xl:text-[14px] tracking-[0.04em] xl:tracking-[0.06em] 2xl:tracking-[0.08em] transition-all whitespace-nowrap uppercase ${
+                className={`relative px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-[4px] font-bebas text-xs xl:text-[13px] 2xl:text-[14px] tracking-[0.04em] xl:tracking-[0.06em] 2xl:tracking-[0.08em] transition-all whitespace-nowrap uppercase ${
                   activePage === "home"
-                    ? "text-[#1d4ed8] bg-[#edf5fd] font-bold"
-                    : "text-[#334155] hover:text-[#172554] hover:bg-[#f0f7ff]"
+                    ? "text-[#38bdf8] font-semibold"
+                    : "text-white/85 hover:text-white hover:bg-white/5"
                 }`}
               >
                 <span>HOME</span>
@@ -250,19 +250,19 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                       href={link.href}
                       prefetch={false}
                       onClick={() => setActiveDropdown(null)}
-                      className={`relative px-2.5 xl:px-3 py-1.5 rounded-full font-bebas text-xs xl:text-[13px] 2xl:text-[14px] tracking-[0.04em] xl:tracking-[0.06em] 2xl:tracking-[0.08em] transition-all flex items-center gap-1 whitespace-nowrap uppercase ${
+                      className={`relative px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-[4px] font-bebas text-xs xl:text-[13px] 2xl:text-[14px] tracking-[0.04em] xl:tracking-[0.06em] 2xl:tracking-[0.08em] transition-all flex items-center gap-1 whitespace-nowrap uppercase ${
                         isActive
-                          ? "text-[#1d4ed8] bg-[#edf5fd] font-bold"
+                          ? "text-[#38bdf8] font-semibold"
                           : isOpen
-                          ? "text-[#172554] bg-[#edf5fd]"
-                          : "text-[#334155] hover:text-[#172554] hover:bg-[#f0f7ff]"
+                          ? "text-[#38bdf8] bg-white/5"
+                          : "text-white/85 hover:text-white hover:bg-white/5"
                       }`}
                     >
                       <span>{link.name}</span>
                       {hasDropdown && (
                         <svg
                           className={`w-2 h-2 transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-[#2563eb]" : "text-[#64748b] group-hover:text-[#172554]"
+                            isOpen ? "rotate-180 text-[#38bdf8]" : "text-neutral-500 group-hover:text-white"
                           }`}
                           viewBox="0 0 10 6"
                           fill="currentColor"
@@ -279,7 +279,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                       )}
                     </Link>
 
-                    {/* Dropdown Menu in Clean White & Soft Ice-Blue Aesthetic */}
+                    {/* Dropdown Menu in Modern Industrial Aesthetic */}
                     {hasDropdown && (
                       <div
                         onMouseEnter={() => handleMouseEnter(link.key)}
@@ -291,23 +291,23 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                         }`}
                       >
                         <div className="h-1.5 w-full" />
-                        <div className="bg-white border border-[#bfdbfe] rounded-xl p-2.5 shadow-xl flex flex-col gap-1">
+                        <div className="bg-[#0c0617] border border-white/10 rounded-[4px] p-2.5 shadow-2xl flex flex-col gap-1">
                           {link.dropdown!.map((subItem) => (
                             <Link
                               key={subItem.name}
                               href={subItem.href}
                               prefetch={false}
                               onClick={() => setActiveDropdown(null)}
-                              className="flex flex-col px-3 py-2 rounded-lg text-left hover:bg-[#edf5fd] transition-colors group/item"
+                              className="flex flex-col px-3 py-2 rounded-[2px] text-left hover:bg-white/5 transition-colors group/item"
                             >
-                              <span className="font-bebas text-sm tracking-[0.14em] text-[#172554] group-hover/item:text-[#2563eb] transition-colors flex items-center justify-between">
+                              <span className="font-bebas text-sm tracking-[0.14em] text-white group-hover/item:text-[#38bdf8] transition-colors flex items-center justify-between">
                                 <span>{subItem.name}</span>
-                                <span className="text-[#94a3b8] group-hover/item:text-[#2563eb] text-xs transition-transform group-hover/item:translate-x-0.5">
+                                <span className="text-neutral-500 group-hover/item:text-[#38bdf8] text-xs transition-transform group-hover/item:translate-x-0.5">
                                   →
                                 </span>
                               </span>
                               {subItem.desc && (
-                                <span className="text-xs text-[#64748b] mt-0.5 leading-tight font-normal">
+                                <span className="text-xs text-neutral-400 mt-0.5 leading-tight font-normal">
                                   {subItem.desc}
                                 </span>
                               )}
@@ -321,7 +321,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
               })}
             </nav>
 
-            {/* Right Action: Sign In Button + Burger Menu (Pill Button in Cerulean Sky Blue) */}
+            {/* Right Action: Sign In Button + Burger Menu */}
             <div className="flex items-center gap-1.5 sm:gap-2.5 xl:gap-3 shrink-0">
               <button
                 type="button"
@@ -329,7 +329,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                   setAuthModalMode("login");
                   setAuthModalOpen(true);
                 }}
-                className="hidden sm:inline-flex items-center gap-1.5 py-2 px-4 sm:px-5 rounded-full font-bebas text-xs sm:text-xs xl:text-sm tracking-[0.12em] text-white bg-[#5b9bd5] hover:bg-[#4a8ed2] shadow-sm hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer font-bold whitespace-nowrap"
+                className="hidden sm:inline-flex items-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2.5 sm:px-3.5 xl:px-4 rounded-[4px] font-bebas text-xs sm:text-xs xl:text-sm tracking-[0.1em] sm:tracking-[0.14em] text-white bg-[#0284c7] hover:bg-[#0369a1] shadow-sm hover:shadow-[#0ea5e9]/30 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
               >
                 <span>SIGN IN</span>
                 <span className="text-xs">→</span>
@@ -340,13 +340,13 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                 type="button"
                 id="burger"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="xl:hidden w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-full border border-blue-200 bg-[#f0f7ff] hover:bg-blue-100 flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors shrink-0 z-[110]"
+                className="xl:hidden w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-[4px] border border-white/20 bg-white/5 hover:bg-white/10 flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors shrink-0 z-[110]"
                 aria-expanded={mobileMenuOpen}
                 aria-label="Toggle navigation menu"
               >
-                <span className={`w-4 h-0.5 bg-[#172554] transition-all ${mobileMenuOpen ? "rotate-45 translate-y-1.5" : ""}`} />
-                <span className={`w-4 h-0.5 bg-[#172554] transition-all ${mobileMenuOpen ? "opacity-0" : ""}`} />
-                <span className={`w-4 h-0.5 bg-[#172554] transition-all ${mobileMenuOpen ? "-rotate-45 -translate-y-1.5" : ""}`} />
+                <span className={`w-4 h-0.5 bg-white transition-all ${mobileMenuOpen ? "rotate-45 translate-y-1.5" : ""}`} />
+                <span className={`w-4 h-0.5 bg-white transition-all ${mobileMenuOpen ? "opacity-0" : ""}`} />
+                <span className={`w-4 h-0.5 bg-white transition-all ${mobileMenuOpen ? "-rotate-45 -translate-y-1.5" : ""}`} />
               </button>
             </div>
 
@@ -357,20 +357,20 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
 
       {/* Full-Screen Mobile Navigation Drawer (Mounted outside header to escape backdrop-blur stacking context) */}
       {mobileMenuOpen && (
-        <div className="xl:hidden fixed inset-0 z-[100] bg-white flex flex-col overflow-y-auto p-5 sm:p-8 pt-20 font-satoshi animate-in fade-in duration-200 text-[#0f172a]">
+        <div className="xl:hidden fixed inset-0 z-[100] bg-[#07030d] flex flex-col overflow-y-auto p-5 sm:p-8 pt-20 font-satoshi animate-in fade-in duration-200">
           {/* Top Bar inside Drawer with Brand & Close Button */}
-          <div className="flex items-center justify-between pb-5 border-b border-blue-100 shrink-0">
+          <div className="flex items-center justify-between pb-5 border-b border-white/10 shrink-0">
             <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2">
               <div className="relative w-6 h-6 flex items-center shrink-0">
-                <span className="w-4.5 h-4.5 rounded-full border-2 border-[#172554] block" />
-                <span className="w-4.5 h-4.5 rounded-full bg-[#5b9bd5] block -ml-2" />
+                <span className="w-4.5 h-4.5 rounded-full border border-white/90 block" />
+                <span className="w-4.5 h-4.5 rounded-full bg-white block -ml-2" />
               </div>
-              <span className="font-bebas text-lg tracking-[0.18em] text-[#172554]">BALAJI PRIME MEDIA</span>
+              <span className="font-bebas text-lg tracking-[0.18em] text-white">BALAJI PRIME MEDIA</span>
             </Link>
             <button
               type="button"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-9 h-9 rounded-full border border-blue-200 bg-[#f0f7ff] flex items-center justify-center text-[#172554] hover:bg-blue-100 transition-colors font-mono text-sm cursor-pointer"
+              className="w-9 h-9 rounded-[4px] border border-white/20 bg-white/5 flex items-center justify-center text-white hover:text-[#38bdf8] transition-colors font-mono text-sm cursor-pointer"
               aria-label="Close menu"
             >
               ✕
@@ -382,18 +382,18 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
             <Link
               href="/"
               onClick={() => setMobileMenuOpen(false)}
-              className="font-bebas text-xl tracking-[0.16em] text-[#172554] py-2.5 border-b border-blue-100 hover:text-[#2563eb] flex items-center justify-between"
+              className="font-bebas text-xl tracking-[0.16em] text-white py-2.5 border-b border-white/10 hover:text-[#38bdf8] flex items-center justify-between"
             >
               <span>HOME</span>
-              <span className="text-xs text-[#64748b]">→</span>
+              <span className="text-xs text-neutral-500">→</span>
             </Link>
             {navLinks.map((link) => (
-              <div key={link.key} className="border-b border-blue-100 py-2.5">
+              <div key={link.key} className="border-b border-white/10 py-2.5">
                 <div className="flex items-center justify-between">
                   <Link
                     href={link.href}
                     onClick={() => setMobileMenuOpen(false)}
-                    className="font-bebas text-xl tracking-[0.16em] text-[#172554] hover:text-[#2563eb] uppercase"
+                    className="font-bebas text-xl tracking-[0.16em] text-white hover:text-[#38bdf8] uppercase"
                   >
                     {link.name}
                   </Link>
@@ -403,7 +403,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                       onClick={() =>
                         setExpandedMobileKey(expandedMobileKey === link.key ? null : link.key)
                       }
-                      className="text-[#64748b] p-1.5 text-base font-mono hover:text-[#2563eb] cursor-pointer"
+                      className="text-neutral-400 p-1.5 text-base font-mono hover:text-[#38bdf8] cursor-pointer"
                       aria-label={`Toggle ${link.name} submenu`}
                     >
                       {expandedMobileKey === link.key ? "−" : "+"}
@@ -411,13 +411,13 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                   )}
                 </div>
                 {expandedMobileKey === link.key && link.dropdown && (
-                  <div className="pl-3 pt-2 pb-1 space-y-2 border-l-2 border-[#5b9bd5] ml-1.5 mt-1.5">
+                  <div className="pl-3 pt-2 pb-1 space-y-2 border-l-2 border-[#0ea5e9]/40 ml-1.5 mt-1.5">
                     {link.dropdown.map((sub) => (
                       <Link
                         key={sub.name}
                         href={sub.href}
                         onClick={() => setMobileMenuOpen(false)}
-                        className="block text-xs font-mono text-[#64748b] hover:text-[#2563eb] py-1 transition-colors"
+                        className="block text-xs font-mono text-neutral-400 hover:text-white py-1 transition-colors"
                       >
                         → {sub.name}
                       </Link>
@@ -429,7 +429,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
           </nav>
 
           {/* Drawer Bottom Actions */}
-          <div className="pt-4 border-t border-blue-100 flex flex-col gap-2.5 shrink-0">
+          <div className="pt-4 border-t border-white/10 flex flex-col gap-2.5 shrink-0">
             <button
               type="button"
               onClick={() => {
@@ -437,7 +437,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                 setAuthModalMode("login");
                 setAuthModalOpen(true);
               }}
-              className="w-full py-3.5 rounded-full bg-[#172554] hover:bg-[#1e3a8a] text-white font-bebas text-base tracking-[0.16em] text-center shadow-md transition-all cursor-pointer font-bold"
+              className="w-full py-3 rounded-[4px] bg-[#0284c7] hover:bg-[#0369a1] text-white font-bebas text-base tracking-[0.16em] text-center shadow-lg transition-all cursor-pointer"
             >
               SIGN IN →
             </button>
@@ -448,15 +448,15 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                 setAuthModalMode("signup");
                 setAuthModalOpen(true);
               }}
-              className="w-full py-2.5 rounded-full border border-blue-200 hover:border-blue-300 text-[#172554] bg-[#f0f7ff] font-bebas text-sm tracking-[0.14em] text-center transition-all cursor-pointer"
+              className="w-full py-2.5 rounded-[4px] border border-white/20 hover:border-white/40 text-white font-bebas text-sm tracking-[0.14em] text-center transition-all cursor-pointer"
             >
               CREATE ACCOUNT
             </button>
-            <div className="flex items-center justify-between text-xs font-mono text-[#64748b] pt-1">
-              <a href="tel:+917690868932" className="hover:text-[#172554] transition-colors">
+            <div className="flex items-center justify-between text-xs font-mono text-neutral-400 pt-1">
+              <a href="tel:+917690868932" className="hover:text-white transition-colors">
                 📞 +91 76908 68932
               </a>
-              <Link href="/pay" onClick={() => setMobileMenuOpen(false)} className="hover:text-[#172554] transition-colors">
+              <Link href="/pay" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors">
                 Client Invoices 💳
               </Link>
             </div>
