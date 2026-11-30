@@ -80,7 +80,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#07030d] text-white selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-x-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyJsonLd) }}
@@ -98,7 +98,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       <div className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 pt-8 sm:pt-12 text-left">
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs font-mono text-neutral-400"
+          className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#64748b]"
         >
           <Link href="/" className="hover:text-white transition-colors">
             HOME
@@ -118,26 +118,26 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <header className="mb-10 text-left">
           {/* Badges Bar */}
           <div className="flex flex-wrap items-center gap-3 mb-5">
-            <span className="font-bebas text-xs tracking-[0.18em] text-[#5b9bd5] bg-white/5 border border-white/10 px-3.5 py-1 rounded-[2px] shadow-2xs">
+            <span className="font-bebas text-xs tracking-[0.18em] text-[#5b9bd5] bg-[#edf5fd] border border-[#bfdbfe] px-3.5 py-1 rounded-[2px] shadow-2xs">
               🏆 {study.category.toUpperCase()}
             </span>
-            <span className="font-mono text-xs text-neutral-300 bg-white/5 border border-white/10 px-3 py-1 rounded-[2px]">
+            <span className="font-mono text-xs text-[#475569] bg-[#edf5fd] border border-[#bfdbfe] px-3 py-1 rounded-[2px]">
               📍 {study.client}
             </span>
-            <span className="font-mono text-xs text-neutral-400 bg-white/5 border border-white/10 px-3 py-1 rounded-[2px]">
+            <span className="font-mono text-xs text-[#64748b] bg-[#edf5fd] border border-[#bfdbfe] px-3 py-1 rounded-[2px]">
               ⏱️ {study.timeline}
             </span>
           </div>
 
           {/* Title in Bebas Neue */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bebas tracking-[0.06em] text-white leading-[0.95] mb-6 uppercase">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bebas tracking-[0.06em] text-[#0f172a] leading-[0.95] mb-6 uppercase">
             {study.title}
           </h1>
         </header>
 
         {/* Featured Cover Image (100% Grayscale) */}
         {study.coverImage && (
-          <div className="overflow-hidden rounded-[4px] border border-white/10 shadow-2xl aspect-[16/9] max-h-[500px] w-full mb-12 relative bg-black">
+          <div className="overflow-hidden rounded-[4px] border border-[#bfdbfe] shadow-2xl aspect-[16/9] max-h-[500px] w-full mb-12 relative bg-black">
             <img
               src={study.coverImage}
               alt={study.title}
@@ -148,7 +148,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         )}
 
         {/* Executive Impact Callout */}
-        <div className="bg-[#0c0617] text-white rounded-[4px] p-8 sm:p-12 shadow-2xl mb-12 border border-white/10 relative overflow-hidden text-left">
+        <div className="bg-white text-white rounded-[4px] p-8 sm:p-12 shadow-2xl mb-12 border border-[#bfdbfe] relative overflow-hidden text-left">
           <div
             className="absolute top-0 right-0 w-[40%] h-full bg-[#172554] clip-diagonal-split pointer-events-none opacity-50"
             aria-hidden="true"
@@ -164,7 +164,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 {study.statLabel}
               </span>
             </div>
-            <p className="text-sm sm:text-base text-neutral-300 mt-3 max-w-2xl leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-[#475569] mt-3 max-w-2xl leading-relaxed font-normal">
               {study.heroMetric}
             </p>
           </div>
@@ -175,21 +175,21 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           {study.metrics.map((m, idx) => (
             <div
               key={idx}
-              className="bg-[#0c0617] rounded-[4px] p-6 border border-white/10 shadow-xs flex flex-col justify-between hover:border-[#5b9bd5]/60 transition-all"
+              className="bg-white rounded-[4px] p-6 border border-[#bfdbfe] shadow-xs flex flex-col justify-between hover:border-[#5b9bd5]/60 transition-all"
             >
               <div className="font-bebas text-3xl sm:text-4xl tracking-[0.06em] text-[#5b9bd5] mb-1">
                 {m.value}
               </div>
               <div>
                 <div className="font-bebas text-sm tracking-[0.14em] text-white uppercase">{m.label}</div>
-                <div className="text-xs font-mono text-neutral-400 mt-1">{m.detail}</div>
+                <div className="text-xs font-mono text-[#64748b] mt-1">{m.detail}</div>
               </div>
             </div>
           ))}
         </div>
 
         {/* Overview Box */}
-        <div className="bg-[#0c0617] rounded-[4px] p-8 sm:p-10 border border-white/10 shadow-xs mb-12 text-left">
+        <div className="bg-white rounded-[4px] p-8 sm:p-10 border border-[#bfdbfe] shadow-xs mb-12 text-left">
           <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-3">
             // EXECUTIVE SUMMARY
           </span>
@@ -201,16 +201,16 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         {/* The Challenge & The Solution */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 text-left">
           {/* Challenge Box */}
-          <div className="bg-[#0c0617] rounded-[4px] p-8 border border-white/10 shadow-xs">
+          <div className="bg-white rounded-[4px] p-8 border border-[#bfdbfe] shadow-xs">
             <span className="font-bebas text-xs tracking-[0.24em] text-rose-400 uppercase block mb-3">
               // THE BOTTLENECK
             </span>
-            <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.08em] text-white mb-4 uppercase">
+            <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.08em] text-[#0f172a] mb-4 uppercase">
               {study.challenge.heading}
             </h3>
             <ul className="space-y-3.5">
               {study.challenge.points.map((pt, i) => (
-                <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-neutral-300">
+                <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-[#475569]">
                   <span className="text-rose-400 font-bold shrink-0 mt-0.5 font-mono">✕</span>
                   <span className="leading-relaxed">{pt}</span>
                 </li>
@@ -219,19 +219,19 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           {/* Solution Box */}
-          <div className="bg-[#0c0617] rounded-[4px] p-8 border border-white/10 shadow-xs">
+          <div className="bg-white rounded-[4px] p-8 border border-[#bfdbfe] shadow-xs">
             <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-3">
               // THE STRATEGY
             </span>
-            <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.08em] text-white mb-3 uppercase">
+            <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.08em] text-[#0f172a] mb-3 uppercase">
               {study.solution.heading}
             </h3>
-            <p className="text-xs sm:text-sm text-neutral-300 mb-4 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-[#475569] mb-4 leading-relaxed font-normal">
               {study.solution.description}
             </p>
             <ul className="space-y-3.5">
               {study.solution.keyPoints.map((pt, i) => (
-                <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-neutral-300">
+                <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-[#475569]">
                   <span className="text-[#5b9bd5] font-bold shrink-0 mt-0.5 font-mono">✓</span>
                   <span className="leading-relaxed">{pt}</span>
                 </li>
@@ -241,20 +241,20 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
 
         {/* Full Deliverables & Tech Architecture */}
-        <div className="bg-[#0c0617] rounded-[4px] p-8 sm:p-10 border border-white/10 shadow-xs mb-12 text-left">
+        <div className="bg-white rounded-[4px] p-8 sm:p-10 border border-[#bfdbfe] shadow-xs mb-12 text-left">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="md:col-span-2">
               <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-3">
                 // DELIVERABLES MATRIX
               </span>
-              <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.08em] text-white mb-5 uppercase">
+              <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.08em] text-[#0f172a] mb-5 uppercase">
                 EXECUTED PROJECT DELIVERABLES
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {study.deliverables.map((item, idx) => (
                   <div
                     key={idx}
-                    className="flex items-start gap-2.5 bg-white/[0.03] p-4 rounded-[2px] border border-white/5 text-xs font-mono text-neutral-300"
+                    className="flex items-start gap-2.5 bg-white/[0.03] p-4 rounded-[2px] border border-slate-100 text-xs font-mono text-[#475569]"
                   >
                     <span className="text-[#5b9bd5] font-bold">✓</span>
                     <span>{item}</span>
@@ -263,21 +263,21 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </div>
             </div>
 
-            <div className="border-t md:border-t-0 md:border-l border-white/10 md:pl-8">
-              <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-white/70 uppercase block mb-3">
+            <div className="border-t md:border-t-0 md:border-l border-[#bfdbfe] md:pl-8">
+              <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#475569] uppercase block mb-3">
                 DEPLOYED STACK
               </span>
               <div className="flex flex-wrap gap-2">
                 {study.tech.map((t, idx) => (
                   <span
                     key={idx}
-                    className="bg-white/5 text-neutral-300 border border-white/10 px-3 py-1.5 rounded-[2px] font-mono text-xs shadow-2xs"
+                    className="bg-[#edf5fd] text-[#475569] border border-[#bfdbfe] px-3 py-1.5 rounded-[2px] font-mono text-xs shadow-2xs"
                   >
                     {t}
                   </span>
                 ))}
               </div>
-              <div className="mt-6 p-4 rounded-[2px] bg-white/[0.03] border border-white/10 text-xs font-mono">
+              <div className="mt-6 p-4 rounded-[2px] bg-white/[0.03] border border-[#bfdbfe] text-xs font-mono">
                 <div className="text-white/50 mb-1">TARGET MARKET //</div>
                 <div className="text-white font-bold">{study.country}</div>
               </div>
@@ -286,12 +286,12 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
 
         {/* Client Testimonial Card */}
-        <div className="bg-[#0c0617] rounded-[4px] p-8 sm:p-12 border border-white/10 shadow-xl mb-14 text-left relative overflow-hidden">
+        <div className="bg-white rounded-[4px] p-8 sm:p-12 border border-[#bfdbfe] shadow-xl mb-14 text-left relative overflow-hidden">
           <div className="flex items-center gap-1.5 text-[#5b9bd5] text-base mb-4 font-mono">
             {"★★★★★".split("").map((star, i) => (
               <span key={i}>{star}</span>
             ))}
-            <span className="font-bebas text-xs tracking-[0.18em] text-neutral-400 ml-3 uppercase">
+            <span className="font-bebas text-xs tracking-[0.18em] text-[#64748b] ml-3 uppercase">
               VERIFIED CLIENT REVIEW
             </span>
           </div>
@@ -304,7 +304,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
             <div>
               <div className="font-bebas text-lg tracking-[0.1em] text-white uppercase">{study.testimonial.author}</div>
-              <div className="text-xs font-mono text-neutral-400">
+              <div className="text-xs font-mono text-[#64748b]">
                 {study.testimonial.role} • {study.testimonial.company}
               </div>
             </div>
@@ -312,7 +312,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
 
         {/* Call to Action Banner */}
-        <div className="bg-[#0c0617] rounded-[4px] p-8 sm:p-14 text-center text-white border border-white/10 shadow-2xl mb-16 relative overflow-hidden">
+        <div className="bg-white rounded-[4px] p-8 sm:p-14 text-center text-white border border-[#bfdbfe] shadow-2xl mb-16 relative overflow-hidden">
           <div
             className="absolute top-0 right-0 w-[45%] h-full bg-[#172554] clip-diagonal-split pointer-events-none opacity-60"
             aria-hidden="true"
@@ -321,10 +321,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
               // SPRINT CAPACITY AVAILABLE
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bebas tracking-[0.06em] uppercase mb-4 text-white">
+            <h2 className="text-3xl sm:text-5xl font-bebas tracking-[0.06em] uppercase mb-4 text-[#0f172a]">
               READY TO ACHIEVE SIMILAR RESULTS FOR YOUR BUSINESS?
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-8">
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-8">
               We engineer custom digital marketing, technical SEO, and Next.js platforms tailored to high-growth brands. Let us audit your website and propose an actionable roadmap.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
@@ -336,7 +336,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </Link>
               <Link
                 href="/projects"
-                className="bg-transparent hover:bg-white/5 text-white font-bebas text-base tracking-[0.18em] px-7 py-4 rounded-[4px] border border-white/20 transition-all cursor-pointer"
+                className="bg-transparent hover:bg-[#edf5fd] text-white font-bebas text-base tracking-[0.18em] px-7 py-4 rounded-[4px] border border-blue-200 transition-all cursor-pointer"
               >
                 BROWSE ALL CASE STUDIES
               </Link>
@@ -348,10 +348,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <div className="text-left">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <h2 className="text-2xl sm:text-4xl font-bebas tracking-[0.06em] text-white uppercase">
+              <h2 className="text-2xl sm:text-4xl font-bebas tracking-[0.06em] text-[#0f172a] uppercase">
                 EXPLORE MORE CASE STUDIES
               </h2>
-              <p className="text-xs font-mono text-neutral-400 mt-1">
+              <p className="text-xs font-mono text-[#64748b] mt-1">
                 See how other companies scale organic search with Balaji Prime Media
               </p>
             </div>
@@ -369,7 +369,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <Link
                 key={item.id}
                 href={`/projects/${item.id}`}
-                className="group bg-[#0c0617] rounded-[4px] border border-white/10 overflow-hidden flex flex-col justify-between transition-all hover:border-[#5b9bd5]/60 cursor-pointer"
+                className="group bg-white rounded-[4px] border border-[#bfdbfe] overflow-hidden flex flex-col justify-between transition-all hover:border-[#5b9bd5]/60 cursor-pointer"
               >
                 {item.coverImage && (
                   <div className="aspect-[16/10] w-full overflow-hidden bg-black">
@@ -382,18 +382,18 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 )}
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <span className="font-bebas text-[11px] tracking-[0.18em] text-[#5b9bd5] bg-white/5 px-2.5 py-0.5 rounded-[2px] border border-white/10 inline-block mb-2">
+                    <span className="font-bebas text-[11px] tracking-[0.18em] text-[#5b9bd5] bg-[#edf5fd] px-2.5 py-0.5 rounded-[2px] border border-[#bfdbfe] inline-block mb-2">
                       {item.category.toUpperCase()}
                     </span>
-                    <h3 className="font-bebas text-xl tracking-[0.1em] text-white group-hover:text-[#5b9bd5] transition-colors mb-2 uppercase">
+                    <h3 className="font-bebas text-xl tracking-[0.1em] text-[#0f172a] group-hover:text-[#5b9bd5] transition-colors mb-2 uppercase">
                       {item.shortTitle}
                     </h3>
-                    <p className="text-xs text-neutral-400 line-clamp-2 leading-relaxed mb-4">
+                    <p className="text-xs text-[#64748b] line-clamp-2 leading-relaxed mb-4">
                       {item.overview}
                     </p>
                   </div>
 
-                  <div className="pt-3 border-t border-white/10 flex items-center justify-between text-xs font-mono mt-auto">
+                  <div className="pt-3 border-t border-[#bfdbfe] flex items-center justify-between text-xs font-mono mt-auto">
                     <span className="font-bold text-[#5b9bd5]">
                       {item.stat} {item.statLabel}
                     </span>

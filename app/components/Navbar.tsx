@@ -95,8 +95,8 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
         { name: "Search Engine Optimization (SEO)", href: "/services/seo-optimization", desc: "Technical on-page, semantic & organic search" },
         { name: "Next.js Web Architecture", href: "/services/website-development", desc: "Sub-second TTFB & edge-rendered applications" },
         { name: "Digital PR & Editorial Outreach", href: "/services/backlink-building", desc: "Google Search Essentials compliant media PR" },
-        { name: "SEO Services USA (New)", href: "/seo-services-usa", desc: "Specialized enterprise SEO for American brands" },
-        { name: "Web Development UK (New)", href: "/web-development-uk", desc: "High-performance bespoke engineering for UK" },
+        { name: "SEO Services USA", href: "/seo-services-usa", desc: "Specialized enterprise SEO for American brands" },
+        { name: "Web Development UK", href: "/web-development-uk", desc: "High-performance bespoke engineering for UK" },
         { name: "Email Marketing & Retention", href: "/services/email-marketing", desc: "Automated retention & lifecycle funnels" },
         { name: "Website Maintenance & SLA", href: "/services/website-maintenance", desc: "24/7 proactive security, backups & optimization" },
         { name: "Full Stack PHP Web Applications", href: "/services/full-stack-php-dev", desc: "Secure enterprise Laravel & API development" },
@@ -121,13 +121,10 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
       href: "/blog",
       key: "blog",
       dropdown: [
-        { name: "All Growth Insights", href: "/blog", desc: "Actionable, field-tested engineering guides" },
-        { name: "Google Maps & Local SEO Guide", href: "/blog/google-maps-local-seo", desc: "Map pack dominance & local citation tactics" },
-        { name: "Next.js vs WordPress Architecture", href: "/blog/nextjs-vs-wordpress", desc: "Technical comparison for enterprise scale" },
-        { name: "E-Commerce SEO Scaling Guide", href: "/blog/ecommerce-seo-scaling", desc: "Organic revenue strategies for retail brands" },
-        { name: "International Link Building PR", href: "/blog/international-link-building", desc: "Editorial PR across global markets" },
-        { name: "Google AI Search Overviews", href: "/blog/ai-search-overviews", desc: "Optimizing for Gemini & SGE generative engines" },
-        { name: "Shopify Revenue Automation", href: "/blog/shopify-email-automation", desc: "High-converting lifecycle email sequences" },
+        { name: "Engineering & SEO Journal", href: "/blog", desc: "Technical guides & search intelligence" },
+        { name: "Next.js vs WordPress Architecture", href: "/blog/nextjs-vs-wordpress", desc: "Technical benchmarks & Core Web Vitals" },
+        { name: "E-Commerce SEO Scaling", href: "/blog/ecommerce-seo-scaling", desc: "Faceted search & programmatic architectures" },
+        { name: "All Search Engineering Guides", href: "/blog", desc: "Case studies, algorithms & search strategy" },
       ],
     },
     {
@@ -135,11 +132,10 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
       href: "/about-us",
       key: "about",
       dropdown: [
-        { name: "Our Story & Vision", href: "/about-us", desc: "Balaji Prime Media mission & team" },
-        { name: "Frequently Asked Questions", href: "/faq", desc: "Direct answers to client questions" },
-        { name: "Client Help Center", href: "/help-center", desc: "Guides, tutorials & support" },
-        { name: "Client Reviews & Feedback", href: "/feedback", desc: "Verified testimonials & ratings" },
-        { name: "Schedule a Strategy Call", href: "/schedule-meeting", desc: "1-on-1 consultation with strategists" },
+        { name: "Our Agency & Story", href: "/about-us", desc: "Engineering-first growth firm in Jaipur" },
+        { name: "Founder & Leadership", href: "/about-us#founders", desc: "Led by Rahul Swami (Growth Architect)" },
+        { name: "Core Principles & Standards", href: "/about-us#principles", desc: "Radical transparency & engineering rigor" },
+        { name: "Schedule Technical Consultation", href: "/schedule-meeting", desc: "Direct 30-min architecture session" },
       ],
     },
     {
@@ -151,89 +147,84 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
 
   return (
     <>
-      {/* =========================================================================
-          MODERN INDUSTRIAL ELEGANCE NAVBAR (Two-Tier Ink & Electric Violet)
-         ========================================================================= */}
-      <header className="sticky top-0 z-50 w-full bg-[#07030d]/90 backdrop-blur-md border-b border-white/10 transition-all font-satoshi">
+      {/* Clean European Technical Navbar */}
+      <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#bfdbfe]/80 transition-all font-satoshi shadow-sm">
         
-        {/* Tier 1: Micro-utility Bar (Hidden on small mobile to reclaim vertical space, visible sm+) */}
-        <div className="hidden sm:block w-full bg-[#0c0617] border-b border-white/10 py-1.5 px-3 sm:px-6 xl:px-8">
-          <div className="max-w-[1360px] mx-auto flex items-center justify-between text-xs font-mono text-neutral-400">
+        {/* Tier 1: Micro-utility Bar */}
+        <div className="hidden sm:block w-full bg-[#f0f7ff] border-b border-[#bfdbfe]/50 py-1.5 px-3 sm:px-6 xl:px-8">
+          <div className="max-w-[1360px] mx-auto flex items-center justify-between text-xs font-mono text-[#475569]">
             
             {/* Left: Global Support Signal */}
             <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar py-0.5 shrink-0">
-              <div className="inline-flex items-center gap-2 text-white">
+              <div className="inline-flex items-center gap-2 text-[#0f172a]">
                 <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#0ea5e9] opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-[#0ea5e9]" />
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600" />
                 </span>
-                <span className="font-bebas text-xs tracking-[0.16em] sm:tracking-[0.18em] text-white">LIVE SUPPORT •</span>
-                <span className="text-neutral-400 text-[11px]">EST • GMT • AEST TIMING</span>
+                <span className="font-bold text-xs tracking-wider text-[#1e3a8a] uppercase">TECHNICAL 3D ENGINE •</span>
+                <span className="text-[#64748b] text-[11px]">EST • GMT • IST TIMINGS</span>
               </div>
             </div>
 
-            {/* Right: Phone direct call + Payment link (Subtle utility design, no duplicate purple CTA clash) */}
+            {/* Right: Phone direct call + Payment link */}
             <div className="flex items-center gap-2 sm:gap-4 shrink-0 ml-auto">
               <a
                 href="tel:+917690868932"
-                className="hidden md:inline-flex items-center gap-1.5 text-xs text-neutral-400 hover:text-white transition-colors font-mono"
+                className="hidden md:inline-flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#0f172a] transition-colors font-mono font-medium"
               >
-                <span className="text-[#38bdf8]">📞</span>
+                <span className="text-blue-600">📞</span>
                 <span>CALL: +91 76908 68932</span>
               </a>
-              <span className="hidden md:inline-block text-white/20">|</span>
+              <span className="hidden md:inline-block text-slate-300">|</span>
               <Link
                 href="/pay"
-                className="group relative inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-[4px] text-[11px] sm:text-xs font-mono tracking-wider text-neutral-300 hover:text-white border border-white/15 hover:border-white/35 bg-white/5 hover:bg-white/10 transition-all"
+                className="group relative inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-mono tracking-wider text-[#1e40af] hover:text-white border border-blue-200 hover:border-blue-600 bg-white hover:bg-blue-600 transition-all shadow-xs"
               >
-                <span>CLIENT INVOICES</span>
+                <span>CLIENT PORTAL</span>
                 <span className="text-xs">💳</span>
               </Link>
             </div>
           </div>
         </div>
 
-        {/* Tier 2: Main Floating Navbar */}
-        <div className="w-full px-3 sm:px-6 xl:px-8 py-2 sm:py-2.5">
-          <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-2 xl:gap-4 w-full">
+        {/* Tier 2: Main Navigation Bar */}
+        <div className="w-full px-3 sm:px-6 xl:px-8 py-2.5 sm:py-3">
+          <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-3 xl:gap-6 w-full">
             
-            {/* Minimalist Logo (Two Overlapping Circles) */}
-            <Link href="/" className="flex items-center gap-1.5 sm:gap-2 xl:gap-2.5 group shrink-0 min-w-0">
-              <div className="relative w-5 h-5 sm:w-6 sm:h-6 flex items-center shrink-0">
-                <span className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 rounded-full border border-white/90 block" />
-                <span className="w-3.5 h-3.5 sm:w-4.5 sm:h-4.5 rounded-full bg-white block -ml-1.5 sm:-ml-2" />
+            {/* Brand Logo (European Sky Blue Agency Style) */}
+            <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#5b9bd5] to-[#2563eb] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
+                <span className="font-bold text-sm tracking-tighter">BP</span>
               </div>
               <div className="flex flex-col text-left min-w-0">
-                <span className="font-bebas text-sm sm:text-base xl:text-lg 2xl:text-xl tracking-[0.06em] sm:tracking-[0.1em] xl:tracking-[0.16em] text-white leading-none group-hover:text-[#38bdf8] transition-colors truncate">
+                <span className="font-bold text-base sm:text-lg tracking-tight text-[#0f172a] leading-none group-hover:text-[#2563eb] transition-colors">
                   BALAJI PRIME MEDIA
                 </span>
-                <span className="hidden 2xl:block text-[8px] font-bebas tracking-[0.2em] text-white/50 uppercase leading-none mt-0.5">
-                  SEO &amp; WEB DEVELOPMENT AGENCY
+                <span className="text-[9px] font-mono tracking-widest text-[#64748b] uppercase leading-none mt-1">
+                  SEO &amp; 3D WEB ENGINEERING
                 </span>
               </div>
             </Link>
 
-            {/* Centered Desktop Navigation Links in Bebas Neue */}
+            {/* Centered Desktop Navigation Links */}
             <nav
               ref={navContainerRef}
-              className="hidden xl:flex items-center gap-0.5 xl:gap-1 2xl:gap-2 shrink-0"
+              className="hidden xl:flex items-center gap-1 2xl:gap-2 shrink-0"
               aria-label="Primary"
             >
-              {/* 1. Home */}
               <Link
                 href="/"
                 prefetch={false}
                 onClick={() => setActiveDropdown(null)}
-                className={`relative px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-[4px] font-bebas text-xs xl:text-[13px] 2xl:text-[14px] tracking-[0.04em] xl:tracking-[0.06em] 2xl:tracking-[0.08em] transition-all whitespace-nowrap uppercase ${
+                className={`relative px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-semibold tracking-wide transition-all whitespace-nowrap ${
                   activePage === "home"
-                    ? "text-[#38bdf8] font-semibold"
-                    : "text-white/85 hover:text-white hover:bg-white/5"
+                    ? "text-[#1d4ed8] bg-[#edf5fd]"
+                    : "text-[#334155] hover:text-[#0f172a] hover:bg-slate-50"
                 }`}
               >
                 <span>HOME</span>
               </Link>
 
-              {/* 2 to 7: Guest Posting, Services, Projects, Blog, About Us, Contact Us */}
               {navLinks.map((link) => {
                 const isActive = activePage === link.key;
                 const isOpen = activeDropdown === link.key;
@@ -250,19 +241,19 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                       href={link.href}
                       prefetch={false}
                       onClick={() => setActiveDropdown(null)}
-                      className={`relative px-1.5 xl:px-2 2xl:px-2.5 py-1.5 rounded-[4px] font-bebas text-xs xl:text-[13px] 2xl:text-[14px] tracking-[0.04em] xl:tracking-[0.06em] 2xl:tracking-[0.08em] transition-all flex items-center gap-1 whitespace-nowrap uppercase ${
+                      className={`relative px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-semibold tracking-wide transition-all flex items-center gap-1.5 whitespace-nowrap ${
                         isActive
-                          ? "text-[#38bdf8] font-semibold"
+                          ? "text-[#1d4ed8] bg-[#edf5fd]"
                           : isOpen
-                          ? "text-[#38bdf8] bg-white/5"
-                          : "text-white/85 hover:text-white hover:bg-white/5"
+                          ? "text-[#1d4ed8] bg-slate-50"
+                          : "text-[#334155] hover:text-[#0f172a] hover:bg-slate-50"
                       }`}
                     >
                       <span>{link.name}</span>
                       {hasDropdown && (
                         <svg
-                          className={`w-2 h-2 transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-[#38bdf8]" : "text-neutral-500 group-hover:text-white"
+                          className={`w-2.5 h-2.5 transition-transform duration-200 ${
+                            isOpen ? "rotate-180 text-[#2563eb]" : "text-slate-400 group-hover:text-slate-600"
                           }`}
                           viewBox="0 0 10 6"
                           fill="currentColor"
@@ -279,38 +270,33 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                       )}
                     </Link>
 
-                    {/* Dropdown Menu in Modern Industrial Aesthetic */}
+                    {/* Dropdown Menu */}
                     {hasDropdown && (
                       <div
                         onMouseEnter={() => handleMouseEnter(link.key)}
                         onMouseLeave={handleMouseLeave}
-                        className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 min-w-[285px] transition-all duration-200 ease-out ${
+                        className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 min-w-[300px] transition-all duration-200 ease-out ${
                           isOpen
                             ? "opacity-100 visible translate-y-0 pointer-events-auto"
                             : "opacity-0 invisible translate-y-2 pointer-events-none"
                         }`}
                       >
                         <div className="h-1.5 w-full" />
-                        <div className="bg-[#0c0617] border border-white/10 rounded-[4px] p-2.5 shadow-2xl flex flex-col gap-1">
+                        <div className="bg-white border border-[#bfdbfe] rounded-xl p-3 shadow-2xl flex flex-col gap-1">
                           {link.dropdown!.map((subItem) => (
                             <Link
                               key={subItem.name}
                               href={subItem.href}
                               prefetch={false}
                               onClick={() => setActiveDropdown(null)}
-                              className="flex flex-col px-3 py-2 rounded-[2px] text-left hover:bg-white/5 transition-colors group/item"
+                              className="px-3 py-2 rounded-lg text-left hover:bg-[#edf5fd] transition-all group/item block"
                             >
-                              <span className="font-bebas text-sm tracking-[0.14em] text-white group-hover/item:text-[#38bdf8] transition-colors flex items-center justify-between">
-                                <span>{subItem.name}</span>
-                                <span className="text-neutral-500 group-hover/item:text-[#38bdf8] text-xs transition-transform group-hover/item:translate-x-0.5">
-                                  →
-                                </span>
-                              </span>
-                              {subItem.desc && (
-                                <span className="text-xs text-neutral-400 mt-0.5 leading-tight font-normal">
-                                  {subItem.desc}
-                                </span>
-                              )}
+                              <div className="text-xs font-bold text-[#0f172a] group-hover/item:text-[#2563eb] transition-colors">
+                                {subItem.name}
+                              </div>
+                              <div className="text-[11px] text-[#64748b] leading-tight mt-0.5 font-normal">
+                                {subItem.desc}
+                              </div>
                             </Link>
                           ))}
                         </div>
@@ -321,157 +307,97 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
               })}
             </nav>
 
-            {/* Right Action: Sign In Button + Burger Menu */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5 xl:gap-3 shrink-0">
+            {/* Right Side Actions */}
+            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() => {
                   setAuthModalMode("login");
                   setAuthModalOpen(true);
                 }}
-                className="hidden sm:inline-flex items-center gap-1 sm:gap-1.5 py-1.5 sm:py-2 px-2.5 sm:px-3.5 xl:px-4 rounded-[4px] font-bebas text-xs sm:text-xs xl:text-sm tracking-[0.1em] sm:tracking-[0.14em] text-white bg-[#0284c7] hover:bg-[#0369a1] shadow-sm hover:shadow-[#0ea5e9]/30 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer whitespace-nowrap"
+                className="px-4 sm:px-6 py-2 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm tracking-wide transition-all shadow-md hover:shadow-lg cursor-pointer"
               >
-                <span>SIGN IN</span>
-                <span className="text-xs">→</span>
+                SIGN IN
               </button>
 
-              {/* Burger Button for Mobile & Tablet */}
+              {/* Mobile Hamburger Toggle */}
               <button
                 type="button"
-                id="burger"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="xl:hidden w-8.5 h-8.5 sm:w-9 sm:h-9 rounded-[4px] border border-white/20 bg-white/5 hover:bg-white/10 flex flex-col items-center justify-center gap-1 cursor-pointer transition-colors shrink-0 z-[110]"
-                aria-expanded={mobileMenuOpen}
+                className="xl:hidden p-2 rounded-lg text-[#0f172a] hover:bg-slate-100 transition-colors cursor-pointer"
                 aria-label="Toggle navigation menu"
               >
-                <span className={`w-4 h-0.5 bg-white transition-all ${mobileMenuOpen ? "rotate-45 translate-y-1.5" : ""}`} />
-                <span className={`w-4 h-0.5 bg-white transition-all ${mobileMenuOpen ? "opacity-0" : ""}`} />
-                <span className={`w-4 h-0.5 bg-white transition-all ${mobileMenuOpen ? "-rotate-45 -translate-y-1.5" : ""}`} />
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  {mobileMenuOpen ? (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  ) : (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  )}
+                </svg>
               </button>
             </div>
-
           </div>
         </div>
 
-      </header>
-
-      {/* Full-Screen Mobile Navigation Drawer (Mounted outside header to escape backdrop-blur stacking context) */}
-      {mobileMenuOpen && (
-        <div className="xl:hidden fixed inset-0 z-[100] bg-[#07030d] flex flex-col overflow-y-auto p-5 sm:p-8 pt-20 font-satoshi animate-in fade-in duration-200">
-          {/* Top Bar inside Drawer with Brand & Close Button */}
-          <div className="flex items-center justify-between pb-5 border-b border-white/10 shrink-0">
-            <Link href="/" onClick={() => setMobileMenuOpen(false)} className="flex items-center gap-2">
-              <div className="relative w-6 h-6 flex items-center shrink-0">
-                <span className="w-4.5 h-4.5 rounded-full border border-white/90 block" />
-                <span className="w-4.5 h-4.5 rounded-full bg-white block -ml-2" />
-              </div>
-              <span className="font-bebas text-lg tracking-[0.18em] text-white">BALAJI PRIME MEDIA</span>
-            </Link>
-            <button
-              type="button"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-9 h-9 rounded-[4px] border border-white/20 bg-white/5 flex items-center justify-center text-white hover:text-[#38bdf8] transition-colors font-mono text-sm cursor-pointer"
-              aria-label="Close menu"
-            >
-              ✕
-            </button>
-          </div>
-
-          {/* Menu Links */}
-          <nav className="flex flex-col gap-1 py-4 text-left flex-1">
-            <Link
-              href="/"
-              onClick={() => setMobileMenuOpen(false)}
-              className="font-bebas text-xl tracking-[0.16em] text-white py-2.5 border-b border-white/10 hover:text-[#38bdf8] flex items-center justify-between"
-            >
-              <span>HOME</span>
-              <span className="text-xs text-neutral-500">→</span>
-            </Link>
-            {navLinks.map((link) => (
-              <div key={link.key} className="border-b border-white/10 py-2.5">
-                <div className="flex items-center justify-between">
-                  <Link
-                    href={link.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className="font-bebas text-xl tracking-[0.16em] text-white hover:text-[#38bdf8] uppercase"
-                  >
-                    {link.name}
-                  </Link>
-                  {link.dropdown && (
-                    <button
-                      type="button"
-                      onClick={() =>
-                        setExpandedMobileKey(expandedMobileKey === link.key ? null : link.key)
-                      }
-                      className="text-neutral-400 p-1.5 text-base font-mono hover:text-[#38bdf8] cursor-pointer"
-                      aria-label={`Toggle ${link.name} submenu`}
+        {/* Mobile Dropdown Menu Drawer */}
+        {mobileMenuOpen && (
+          <div className="xl:hidden bg-white border-t border-slate-200 px-4 py-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div className="flex flex-col gap-3">
+              <Link
+                href="/"
+                onClick={() => setMobileMenuOpen(false)}
+                className="px-3 py-2 text-sm font-bold text-[#0f172a] hover:bg-slate-50 rounded-lg"
+              >
+                HOME
+              </Link>
+              {navLinks.map((link) => (
+                <div key={link.key} className="flex flex-col">
+                  <div className="flex items-center justify-between">
+                    <Link
+                      href={link.href}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className="px-3 py-2 text-sm font-bold text-[#0f172a] hover:bg-slate-50 rounded-lg flex-1"
                     >
-                      {expandedMobileKey === link.key ? "−" : "+"}
-                    </button>
+                      {link.name}
+                    </Link>
+                    {link.dropdown && (
+                      <button
+                        onClick={() =>
+                          setExpandedMobileKey(expandedMobileKey === link.key ? null : link.key)
+                        }
+                        className="p-2 text-slate-500"
+                      >
+                        {expandedMobileKey === link.key ? "−" : "+"}
+                      </button>
+                    )}
+                  </div>
+                  {expandedMobileKey === link.key && link.dropdown && (
+                    <div className="pl-4 py-2 flex flex-col gap-1 border-l-2 border-blue-200 ml-3">
+                      {link.dropdown.map((sub) => (
+                        <Link
+                          key={sub.name}
+                          href={sub.href}
+                          onClick={() => setMobileMenuOpen(false)}
+                          className="px-3 py-1.5 text-xs text-[#475569] hover:text-[#0f172a]"
+                        >
+                          {sub.name}
+                        </Link>
+                      ))}
+                    </div>
                   )}
                 </div>
-                {expandedMobileKey === link.key && link.dropdown && (
-                  <div className="pl-3 pt-2 pb-1 space-y-2 border-l-2 border-[#0ea5e9]/40 ml-1.5 mt-1.5">
-                    {link.dropdown.map((sub) => (
-                      <Link
-                        key={sub.name}
-                        href={sub.href}
-                        onClick={() => setMobileMenuOpen(false)}
-                        className="block text-xs font-mono text-neutral-400 hover:text-white py-1 transition-colors"
-                      >
-                        → {sub.name}
-                      </Link>
-                    ))}
-                  </div>
-                )}
-              </div>
-            ))}
-          </nav>
-
-          {/* Drawer Bottom Actions */}
-          <div className="pt-4 border-t border-white/10 flex flex-col gap-2.5 shrink-0">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setAuthModalMode("login");
-                setAuthModalOpen(true);
-              }}
-              className="w-full py-3 rounded-[4px] bg-[#0284c7] hover:bg-[#0369a1] text-white font-bebas text-base tracking-[0.16em] text-center shadow-lg transition-all cursor-pointer"
-            >
-              SIGN IN →
-            </button>
-            <button
-              type="button"
-              onClick={() => {
-                setMobileMenuOpen(false);
-                setAuthModalMode("signup");
-                setAuthModalOpen(true);
-              }}
-              className="w-full py-2.5 rounded-[4px] border border-white/20 hover:border-white/40 text-white font-bebas text-sm tracking-[0.14em] text-center transition-all cursor-pointer"
-            >
-              CREATE ACCOUNT
-            </button>
-            <div className="flex items-center justify-between text-xs font-mono text-neutral-400 pt-1">
-              <a href="tel:+917690868932" className="hover:text-white transition-colors">
-                📞 +91 76908 68932
-              </a>
-              <Link href="/pay" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors">
-                Client Invoices 💳
-              </Link>
+              ))}
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </header>
 
-      {/* Auth Modal Container */}
-      {authModalOpen && (
-        <AuthModal
-          isOpen={authModalOpen}
-          initialMode={authModalMode}
-          onClose={() => setAuthModalOpen(false)}
-        />
-      )}
+      {/* Auth Modal */}
+      <AuthModal
+        isOpen={authModalOpen}
+        initialMode={authModalMode}
+        onClose={() => setAuthModalOpen(false)}
+      />
     </>
   );
 }

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { ArrowUpRight, CheckCircle2, ShieldCheck, Mail, Phone, MapPin } from "lucide-react";
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -37,302 +38,221 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-[#07030d] text-white font-satoshi border-t border-white/10 overflow-hidden">
+    <footer className="bg-[#0a1128] text-white font-satoshi border-t border-blue-900/40 overflow-hidden relative">
+      {/* Subtle blueprint grid overlay */}
+      <div className="absolute inset-0 bg-grid-white-240 opacity-5 pointer-events-none" />
+
       {/* Main Footer Container */}
-      <div className="max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 pt-12 sm:pt-16 pb-10">
+      <div className="relative max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 pt-14 sm:pt-20 pb-12">
         
         {/* Top Header Bar: Brand + Direct Consultation Call-to-Action */}
-        <div className="pb-10 sm:pb-12 border-b border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+        <div className="pb-10 sm:pb-14 border-b border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
           <div>
-            <Link href="/" className="inline-flex items-center gap-2.5 mb-2 group">
-              <div className="relative w-6 h-6 flex items-center shrink-0">
-                <span className="w-5 h-5 rounded-full border border-white/90 block" />
-                <span className="w-5 h-5 rounded-full bg-white block -ml-2.5" />
+            <Link href="/" className="inline-flex items-center gap-2.5 mb-3 group">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#5b9bd5] to-[#2563eb] flex items-center justify-center text-white shadow-md">
+                <span className="font-bold text-sm">BP</span>
               </div>
-              <span className="font-bebas text-2xl tracking-[0.16em] text-white group-hover:text-[#38bdf8] transition-colors">
+              <span className="font-extrabold text-2xl tracking-tight text-white group-hover:text-sky-400 transition-colors">
                 BALAJI PRIME MEDIA
               </span>
             </Link>
-            <p className="text-xs sm:text-sm text-neutral-400 max-w-lg leading-relaxed font-normal">
-              Premier SEO agency and Next.js web development company in Jaipur, engineering high-impact organic search growth and white-hat digital PR for global brands.
+            <p className="text-xs sm:text-sm text-slate-300 max-w-lg leading-relaxed font-normal">
+              High-performance 3D web engineering &amp; enterprise search architecture firm based in Jaipur. Building mathematically verified search monopolies for global brands.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/schedule-meeting"
-              className="px-5 py-2.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-xs sm:text-sm tracking-[0.14em] uppercase transition-all shadow-[0_4px_14px_rgba(91, 155, 213,0.3)] inline-flex items-center gap-2"
+              className="px-6 py-3 rounded-full bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs sm:text-sm tracking-wide uppercase transition-all shadow-lg hover:shadow-xl inline-flex items-center gap-2 cursor-pointer"
             >
-              <span>Schedule Strategy Call</span>
-              <span>→</span>
+              <span>SCHEDULE STRATEGY CALL</span>
+              <ArrowUpRight className="w-4 h-4" />
             </Link>
             <a
               href="https://wa.me/917690868932"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-5 py-2.5 rounded-[4px] border border-white/20 hover:border-white/40 hover:bg-white/5 text-white font-bebas text-xs sm:text-sm tracking-[0.14em] uppercase transition-all inline-flex items-center gap-2"
+              className="px-6 py-3 rounded-full border border-white/20 hover:border-white/50 hover:bg-white/10 text-white font-bold text-xs sm:text-sm tracking-wide uppercase transition-all inline-flex items-center gap-2 cursor-pointer"
             >
-              <span>WhatsApp Direct</span>
+              <span>WHATSAPP DIRECT</span>
               <span>💬</span>
             </a>
           </div>
         </div>
 
-        {/* 4-Column Navigation Grid - Matches Navbar & Site Architecture */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 py-10 sm:py-12 border-b border-white/10 text-left">
+        {/* 4-Column Navigation Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 py-12 sm:py-16 border-b border-white/10 text-left">
           
-          {/* Column 1: Main Navigation (Navbar Pages) */}
-          <div className="space-y-3.5">
-            <span className="font-bebas text-xs sm:text-sm tracking-[0.2em] text-[#38bdf8] uppercase block">
-              Navigation
+          {/* Column 1: Core Navigation */}
+          <div className="space-y-4">
+            <span className="font-mono text-xs tracking-widest text-sky-400 uppercase block font-bold">
+              // ARCHITECTURE
             </span>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-300">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300">
               <li>
                 <Link href="/" className="hover:text-white transition-colors flex items-center justify-between">
-                  <span>Home</span>
-                  <span className="text-neutral-600 text-xs">01</span>
+                  <span>Home Engineering</span>
+                  <span className="text-slate-500 font-mono text-xs">01</span>
                 </Link>
               </li>
               <li>
                 <Link href="/services" className="hover:text-white transition-colors flex items-center justify-between">
-                  <span>Services</span>
-                  <span className="text-neutral-600 text-xs">02</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/guest-posting" className="hover:text-white transition-colors flex items-center justify-between">
-                  <span>Guest Posting &amp; Digital PR</span>
-                  <span className="text-neutral-600 text-xs">03</span>
+                  <span>Technical Services</span>
+                  <span className="text-slate-500 font-mono text-xs">02</span>
                 </Link>
               </li>
               <li>
                 <Link href="/projects" className="hover:text-white transition-colors flex items-center justify-between">
-                  <span>Projects &amp; Case Studies</span>
-                  <span className="text-neutral-600 text-xs">04</span>
+                  <span>Client Case Studies</span>
+                  <span className="text-slate-500 font-mono text-xs">03</span>
+                </Link>
+              </li>
+              <li>
+                <Link href="/guest-posting" className="hover:text-white transition-colors flex items-center justify-between">
+                  <span>Editorial Media PR</span>
+                  <span className="text-slate-500 font-mono text-xs">04</span>
                 </Link>
               </li>
               <li>
                 <Link href="/blog" className="hover:text-white transition-colors flex items-center justify-between">
-                  <span>Blog &amp; Search Insights</span>
-                  <span className="text-neutral-600 text-xs">05</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/about-us" className="hover:text-white transition-colors flex items-center justify-between">
-                  <span>About Us</span>
-                  <span className="text-neutral-600 text-xs">06</span>
+                  <span>Technical Journal</span>
+                  <span className="text-slate-500 font-mono text-xs">05</span>
                 </Link>
               </li>
               <li>
                 <Link href="/contact-us" className="hover:text-white transition-colors flex items-center justify-between">
-                  <span>Contact Us</span>
-                  <span className="text-neutral-600 text-xs">07</span>
+                  <span>Contact Engineering</span>
+                  <span className="text-slate-500 font-mono text-xs">06</span>
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 2: Key Growth Services */}
-          <div className="space-y-3.5">
-            <span className="font-bebas text-xs sm:text-sm tracking-[0.2em] text-[#38bdf8] uppercase block">
-              Core Services
+          {/* Column 2: Engineering Services */}
+          <div className="space-y-4">
+            <span className="font-mono text-xs tracking-widest text-sky-400 uppercase block font-bold">
+              // SERVICES
             </span>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-300">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300">
               <li>
-                <Link href="/services/seo-optimization" className="hover:text-[#38bdf8] transition-colors block">
+                <Link href="/services/seo-optimization" className="hover:text-white transition-colors">
                   Technical SEO Optimization
                 </Link>
               </li>
               <li>
-                <Link href="/services/website-development" className="hover:text-[#38bdf8] transition-colors block">
-                  Next.js Web Development
+                <Link href="/services/website-development" className="hover:text-white transition-colors">
+                  Next.js Web Architecture
                 </Link>
               </li>
               <li>
-                <Link href="/services/backlink-building" className="hover:text-[#38bdf8] transition-colors block">
-                  Digital PR &amp; Media Outreach
-                </Link>
-              </li>
-              <li>
-                <Link href="/seo-services-usa" className="hover:text-[#38bdf8] transition-colors block">
+                <Link href="/seo-services-usa" className="hover:text-white transition-colors">
                   SEO Services USA
                 </Link>
               </li>
               <li>
-                <Link href="/web-development-uk" className="hover:text-[#38bdf8] transition-colors block">
+                <Link href="/web-development-uk" className="hover:text-white transition-colors">
                   Web Development UK
                 </Link>
               </li>
               <li>
-                <Link href="/services/email-marketing" className="hover:text-[#38bdf8] transition-colors block">
-                  Email Marketing &amp; Retention
+                <Link href="/services/backlink-building" className="hover:text-white transition-colors">
+                  Digital PR &amp; Media Links
                 </Link>
               </li>
               <li>
-                <Link href="/services/website-maintenance" className="hover:text-[#38bdf8] transition-colors block">
-                  Website Maintenance &amp; SLAs
+                <Link href="/services/website-maintenance" className="hover:text-white transition-colors">
+                  24/7 SLA Website Maintenance
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Resources & Tools from Navigation */}
-          <div className="space-y-3.5">
-            <span className="font-bebas text-xs sm:text-sm tracking-[0.2em] text-[#38bdf8] uppercase block">
-              Resources &amp; Tools
+          {/* Column 3: Tools & Verification */}
+          <div className="space-y-4">
+            <span className="font-mono text-xs tracking-widest text-sky-400 uppercase block font-bold">
+              // VERIFICATION
             </span>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-neutral-300">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-300">
               <li>
-                <Link href="/audit" className="hover:text-[#38bdf8] transition-colors flex items-center justify-between">
-                  <span>Free SEO Audit Tool</span>
-                  <span className="text-[10px] px-1.5 py-0.5 rounded bg-[#5b9bd5]/20 text-[#a855f7] font-mono">Instant</span>
+                <Link href="/audit" className="hover:text-white transition-colors">
+                  Free 20-Point SEO Audit Terminal
                 </Link>
               </li>
               <li>
-                <Link href="/schedule-meeting" className="hover:text-[#38bdf8] transition-colors block">
-                  Schedule Strategy Meeting
+                <Link href="/faq" className="hover:text-white transition-colors">
+                  Technical Clarity &amp; FAQs
                 </Link>
               </li>
               <li>
-                <Link href="/faq" className="hover:text-[#38bdf8] transition-colors block">
-                  Frequently Asked Questions
+                <Link href="/about-us#founders" className="hover:text-white transition-colors">
+                  Leadership: Rahul Swami
                 </Link>
               </li>
               <li>
-                <Link href="/help-center" className="hover:text-[#38bdf8] transition-colors block">
-                  Client Help Center
+                <Link href="/about-us#principles" className="hover:text-white transition-colors">
+                  Our Engineering Principles
                 </Link>
               </li>
               <li>
-                <Link href="/feedback" className="hover:text-[#38bdf8] transition-colors block">
-                  Client Reviews &amp; Feedback
+                <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                  Data Privacy &amp; Governance
                 </Link>
               </li>
               <li>
-                <Link href="/pay" className="hover:text-[#38bdf8] transition-colors flex items-center justify-between">
-                  <span>Client Invoices &amp; Pay</span>
-                  <span className="text-xs">💳</span>
-                </Link>
-              </li>
-              <li>
-                <Link href="/sitemap.xml" target="_blank" className="hover:text-[#38bdf8] transition-colors flex items-center gap-1.5 text-neutral-400">
-                  <span>XML Sitemap</span>
-                  <span className="text-xs">↗</span>
+                <Link href="/terms" className="hover:text-white transition-colors">
+                  Terms of Service SLA
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Clean Location & Direct Contact */}
-          <div className="space-y-3.5">
-            <span className="font-bebas text-xs sm:text-sm tracking-[0.2em] text-[#38bdf8] uppercase block">
-              Headquarters
+          {/* Column 4: Newsletter & Direct Contact */}
+          <div className="space-y-4">
+            <span className="font-mono text-xs tracking-widest text-sky-400 uppercase block font-bold">
+              // TELEMETRY RADAR
             </span>
-            <div className="space-y-3 text-xs sm:text-sm text-neutral-300">
-              <div>
-                <span className="text-neutral-400 block text-xs">Office Location:</span>
-                <p className="text-white font-medium mt-0.5">
-                  Jaipur, Rajasthan 302017, India
-                </p>
-                <a
-                  href="https://maps.google.com/?q=14/82,+Malviya+Nagar,+Jaipur,+Rajasthan+302017"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#38bdf8] hover:underline text-xs inline-flex items-center gap-1 mt-1 font-mono"
-                >
-                  <span>View on Google Maps</span>
-                  <span>↗</span>
-                </a>
-              </div>
+            <p className="text-xs text-slate-300 leading-relaxed font-normal">
+              Subscribe to weekly search algorithm debriefs and headless Next.js benchmarks. Zero spam.
+            </p>
 
-              <div className="pt-2 border-t border-white/10 space-y-1.5">
-                <div>
-                  <span className="text-neutral-400 block text-xs">Direct Email:</span>
-                  <a href="mailto:support@balajiprimemedia.in" className="text-white hover:text-[#38bdf8] transition-colors font-mono text-xs">
-                    support@balajiprimemedia.in
-                  </a>
-                </div>
-                <div>
-                  <span className="text-neutral-400 block text-xs">Phone / WhatsApp:</span>
-                  <a href="tel:+917690868932" className="text-white hover:text-[#38bdf8] transition-colors font-mono text-xs">
-                    +91 76908 68932
-                  </a>
-                </div>
+            <form onSubmit={handleSubscribe} className="space-y-2">
+              <div className="relative">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="name@company.com"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-white/10 border border-white/15 text-white text-xs placeholder:text-slate-400 focus:outline-none focus:border-sky-400 font-mono"
+                  required
+                />
               </div>
+              <button
+                type="submit"
+                disabled={loading}
+                className="w-full py-2.5 px-4 rounded-xl bg-sky-500 hover:bg-sky-400 text-white font-bold text-xs tracking-wider transition-all shadow-md cursor-pointer disabled:opacity-50"
+              >
+                {loading ? "TRANSMITTING..." : subscribed ? "✓ SUBSCRIBED" : "JOIN RADAR →"}
+              </button>
+            </form>
 
-              {/* Social Channels in Clean Sharp Buttons */}
-              <div className="pt-3">
-                <span className="text-neutral-400 block text-xs mb-2">Connect With Us:</span>
-                <div className="flex items-center gap-2">
-                  {[
-                    { name: "LinkedIn", href: "https://www.linkedin.com/company/balajiprimemedia", label: "LI" },
-                    { name: "Twitter/X", href: "https://x.com/balajiprimemedia", label: "X" },
-                    { name: "Telegram", href: "https://t.me/balajiprimemedia", label: "TG" },
-                    { name: "WhatsApp", href: "https://wa.me/917690868932", label: "WA" },
-                  ].map((s) => (
-                    <a
-                      key={s.name}
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="w-8 h-8 rounded-[4px] border border-white/15 hover:border-[#38bdf8] hover:bg-[#38bdf8]/10 flex items-center justify-center font-bebas text-xs text-neutral-300 hover:text-white transition-all"
-                      title={s.name}
-                    >
-                      {s.label}
-                    </a>
-                  ))}
-                </div>
-              </div>
+            <div className="pt-2 text-[11px] font-mono text-slate-400 space-y-1">
+              <div>📍 Mansarovar, Jaipur, Rajasthan 302020</div>
+              <div>⚡ Headless Core: Next.js 16.4.6</div>
             </div>
           </div>
-
         </div>
 
-        {/* Newsletter Subscription Bar */}
-        <div className="py-6 sm:py-8 border-b border-white/10 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+        {/* Bottom Technical Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-slate-400">
           <div>
-            <span className="font-bebas text-xs tracking-[0.18em] text-[#38bdf8] uppercase block">
-              Search Intelligence Newsletter
-            </span>
-            <p className="text-xs text-neutral-400 mt-0.5">
-              Actionable briefings on Google core algorithm updates, technical SEO benchmarks, and digital PR.
-            </p>
+            © 2026 Balaji Prime Media. All rights reserved.
           </div>
-          <form onSubmit={handleSubscribe} className="flex items-center gap-2 w-full md:w-auto min-w-[280px] sm:min-w-[340px]">
-            <input
-              type="email"
-              value={email}
-              onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter work email"
-              required
-              className="w-full bg-white/5 border border-white/20 rounded-[4px] px-3.5 py-2 text-white placeholder-neutral-500 focus:border-[#38bdf8] outline-none text-xs transition-colors"
-            />
-            <button
-              type="submit"
-              disabled={loading}
-              className="px-4 py-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white rounded-[4px] font-bebas text-xs tracking-[0.14em] uppercase transition-colors shrink-0 disabled:opacity-50"
-            >
-              {loading ? "..." : subscribed ? "Subscribed!" : "Subscribe"}
-            </button>
-          </form>
-        </div>
-
-        {/* Bottom Bar: Legal Links & Copyright */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-neutral-400 font-satoshi">
-          <p>© 2026 Balaji Prime Media. All rights reserved.</p>
-          <div className="flex items-center gap-4 sm:gap-6">
-            <Link href="/privacy-policy" className="hover:text-white transition-colors">
-              Privacy Policy
-            </Link>
-            <Link href="/terms" className="hover:text-white transition-colors">
-              Terms of Service
-            </Link>
-            <Link href="/sitemap.xml" target="_blank" className="hover:text-white transition-colors">
-              Sitemap
-            </Link>
+          <div className="flex items-center gap-4">
+            <span>[SYS_STATUS: OPTIMAL]</span>
+            <span>[ISO 27001 SECURED]</span>
           </div>
         </div>
-
       </div>
     </footer>
   );

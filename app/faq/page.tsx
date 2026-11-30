@@ -89,23 +89,23 @@ export default function FAQPage() {
   });
 
   return (
-    <div className="relative min-h-screen bg-[#07030d] text-white selection:bg-[#0284c7] selection:text-white font-satoshi bg-grid-white-240">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#0284c7] selection:text-white font-satoshi bg-grid-white-240">
       {/* Top Navbar */}
-      <div className="relative z-50 bg-[#07030d]/90 backdrop-blur-md">
+      <div className="relative z-50 bg-[#f8fafc]/90 backdrop-blur-md">
         <Navbar />
       </div>
 
       {/* Hero Header */}
-      <section className="relative z-10 pt-32 sm:pt-40 pb-16 max-w-5xl mx-auto px-4 sm:px-6 text-center border-b border-white/10">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] bg-white/5 border border-white/10 text-xs font-bebas tracking-[0.2em] uppercase text-[#38bdf8] mb-4">
+      <section className="relative z-10 pt-32 sm:pt-40 pb-16 max-w-5xl mx-auto px-4 sm:px-6 text-center border-b border-[#bfdbfe]">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-xs font-bebas tracking-[0.2em] uppercase text-[#38bdf8] mb-4">
           <HelpCircle className="w-3.5 h-3.5 text-[#38bdf8]" />
           <span>Knowledge &amp; Clarity • FAQ</span>
         </div>
 
-        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.16em] uppercase text-white mb-4 leading-none">
+        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.16em] uppercase text-[#0f172a] mb-4 leading-none">
           FREQUENTLY ASKED <span className="text-[#38bdf8]">QUESTIONS</span>
         </h1>
-        <p className="font-satoshi text-sm sm:text-base text-neutral-300 max-w-2xl mx-auto leading-relaxed font-normal">
+        <p className="font-satoshi text-sm sm:text-base text-[#475569] max-w-2xl mx-auto leading-relaxed font-normal">
           Clear, direct answers about our white-hat search methodology, editorial outreach, Next.js engineering standards, pricing, and client reporting.
         </p>
 
@@ -124,7 +124,7 @@ export default function FAQPage() {
               className={`px-4 py-2 rounded-[4px] text-xs font-bebas tracking-[0.14em] uppercase transition-all cursor-pointer ${
                 activeCategory === cat.id
                   ? "bg-[#0284c7] hover:bg-[#0369a1] text-white shadow-[0_4px_14px_rgba(14,165,233,0.35)] border border-[#38bdf8]/40"
-                  : "bg-white/5 text-neutral-300 hover:text-white border border-white/10 hover:bg-white/10"
+                  : "bg-[#edf5fd] text-[#475569] hover:text-white border border-[#bfdbfe] hover:bg-[#edf5fd]"
               }`}
             >
               {cat.label}
@@ -139,7 +139,7 @@ export default function FAQPage() {
           <span className="font-bebas text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.24em] text-[#38bdf8] uppercase block mb-2">
             Agency Search &amp; Development FAQs
           </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bebas tracking-[0.04em] sm:tracking-[0.06em] text-white uppercase leading-none">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bebas tracking-[0.04em] sm:tracking-[0.06em] text-[#0f172a] uppercase leading-none">
             FREQUENTLY ASKED QUESTIONS
           </h2>
         </div>
@@ -151,7 +151,7 @@ export default function FAQPage() {
               return (
                 <div
                   key={faq.id}
-                  className="border border-white/10 rounded-[4px] bg-white/[0.02] overflow-hidden transition-all hover:border-[#38bdf8]/30"
+                  className="border border-[#bfdbfe] rounded-[4px] bg-[#f8fafc] overflow-hidden transition-all hover:border-[#38bdf8]/30"
                 >
                   <button
                     onClick={() => toggleItem(faq.id)}
@@ -171,7 +171,7 @@ export default function FAQPage() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <div className="px-4 pb-4 sm:px-6 sm:pb-6 text-xs sm:text-sm text-neutral-300 leading-relaxed border-t border-white/5 pt-3 sm:pt-4 font-normal font-satoshi">
+                      <div className="px-4 pb-4 sm:px-6 sm:pb-6 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-slate-100 pt-3 sm:pt-4 font-normal font-satoshi">
                         {faq.answer}
                       </div>
                     </div>
@@ -180,8 +180,8 @@ export default function FAQPage() {
               );
             })
           ) : (
-            <div className="text-center py-12 bg-white/[0.02] rounded-[4px] border border-white/10">
-              <p className="text-sm text-neutral-400 font-satoshi">No questions in this category.</p>
+            <div className="text-center py-12 bg-[#f8fafc] rounded-[4px] border border-[#bfdbfe]">
+              <p className="text-sm text-[#64748b] font-satoshi">No questions in this category.</p>
               <button
                 onClick={() => {
                   setActiveCategory("all");
@@ -195,15 +195,15 @@ export default function FAQPage() {
         </div>
 
         {/* Quick CTA Card */}
-        <div className="mt-14 bg-white/[0.02] rounded-[4px] p-6 sm:p-8 border border-white/10 shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <div className="mt-14 bg-[#f8fafc] rounded-[4px] p-6 sm:p-8 border border-[#bfdbfe] shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
             <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#38bdf8] block mb-1">
               HAVE A SPECIFIC QUESTION?
             </span>
-            <h3 className="font-bebas text-xl sm:text-2xl text-white tracking-[0.12em] uppercase">
+            <h3 className="font-bebas text-xl sm:text-2xl text-[#0f172a] tracking-[0.12em] uppercase">
               Talk directly with our lead growth strategist.
             </h3>
-            <p className="text-xs sm:text-sm text-neutral-400 mt-1 font-normal font-satoshi">
+            <p className="text-xs sm:text-sm text-[#64748b] mt-1 font-normal font-satoshi">
               We respond to inquiries within 5 minutes on WhatsApp &amp; Email.
             </p>
           </div>

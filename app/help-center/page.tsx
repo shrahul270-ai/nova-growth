@@ -109,7 +109,7 @@ export default function HelpCenterPage() {
   });
 
   return (
-    <div className="relative min-h-screen bg-[#07030d] text-white selection:bg-[#5b9bd5] selection:text-white font-satoshi">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi">
       {/* Background Grid Pattern & Ambient Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(rgba(91, 155, 213,0.18),transparent_60%)] pointer-events-none" />
       <div className="absolute inset-0 bg-grid-white-240 opacity-40 pointer-events-none" />
@@ -121,27 +121,27 @@ export default function HelpCenterPage() {
 
       {/* Hero Header */}
       <section className="relative z-10 pt-28 sm:pt-36 pb-12 max-w-5xl mx-auto px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-white/[0.04] border border-white/10 text-xs font-mono uppercase tracking-[0.2em] text-[#5b9bd5] mb-4">
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono uppercase tracking-[0.2em] text-[#5b9bd5] mb-4">
           <LifeBuoy className="w-3.5 h-3.5 text-[#5b9bd5]" />
           <span>// KNOWLEDGE BASE &amp; CLIENT ASSISTANCE</span>
         </div>
 
-        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-white uppercase leading-none mb-4">
+        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-[#0f172a] uppercase leading-none mb-4">
           BALAJI PRIME MEDIA HELP CENTER
         </h1>
-        <p className="text-neutral-400 text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        <p className="text-[#64748b] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
           Find onboarding documentation, dashboard instructions, billing FAQs, and direct engineering escalation paths.
         </p>
 
         {/* Global Search */}
         <div className="mt-8 max-w-xl mx-auto relative">
-          <Search className="w-4 h-4 text-neutral-400 absolute left-4 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[#64748b] absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search help topics (e.g. Looker Studio, GSC access, invoices)..."
-            className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-[4px] bg-white/[0.04] border border-white/10 focus:border-[#5b9bd5] focus:outline-none transition-all text-white placeholder-neutral-500 font-satoshi shadow-xs"
+            className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none transition-all text-white placeholder-neutral-500 font-satoshi shadow-xs"
           />
         </div>
       </section>
@@ -152,7 +152,7 @@ export default function HelpCenterPage() {
           <span className="font-bebas text-xs tracking-[0.24em] uppercase text-[#5b9bd5] block mb-1">
             // DOCUMENTATION DIRECTORY
           </span>
-          <h2 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-white uppercase leading-none">
+          <h2 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
             KNOWLEDGE BASE CATEGORIES
           </h2>
         </div>
@@ -163,24 +163,24 @@ export default function HelpCenterPage() {
             return (
               <div
                 key={idx}
-                className="bg-[#0c0818] rounded-[4px] p-8 border border-white/10 shadow-lg flex flex-col justify-between"
+                className="bg-white rounded-[4px] p-8 border border-[#bfdbfe] shadow-lg flex flex-col justify-between"
               >
                 <div>
                   <div className="flex items-center gap-3.5 mb-4">
                     <div className="w-10 h-10 rounded-[4px] bg-[#5b9bd5] text-white flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(91, 155, 213,0.35)]">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="font-bebas text-xl tracking-[0.14em] text-white uppercase">
+                    <h3 className="font-bebas text-xl tracking-[0.14em] text-[#0f172a] uppercase">
                       {cat.title}
                     </h3>
                   </div>
-                  <p className="text-xs sm:text-sm text-neutral-400 leading-relaxed mb-6 font-normal">
+                  <p className="text-xs sm:text-sm text-[#64748b] leading-relaxed mb-6 font-normal">
                     {cat.desc}
                   </p>
                 </div>
 
-                <div className="pt-4 border-t border-white/10">
-                  <span className="font-bebas text-xs tracking-[0.18em] uppercase text-neutral-500 block mb-3">
+                <div className="pt-4 border-t border-[#bfdbfe]">
+                  <span className="font-bebas text-xs tracking-[0.18em] uppercase text-[#64748b] block mb-3">
                     KEY GUIDES:
                   </span>
                   <ul className="space-y-2.5">
@@ -188,10 +188,10 @@ export default function HelpCenterPage() {
                       <li key={aIdx}>
                         <Link
                           href="/contact-us"
-                          className="text-xs font-mono text-neutral-300 hover:text-[#5b9bd5] flex items-center justify-between group py-0.5 transition-colors"
+                          className="text-xs font-mono text-[#475569] hover:text-[#5b9bd5] flex items-center justify-between group py-0.5 transition-colors"
                         >
                           <span>{art}</span>
-                          <ArrowRight className="w-3 h-3 text-neutral-500 group-hover:text-[#5b9bd5] transition-transform group-hover:translate-x-1" />
+                          <ArrowRight className="w-3 h-3 text-[#64748b] group-hover:text-[#5b9bd5] transition-transform group-hover:translate-x-1" />
                         </Link>
                       </li>
                     ))}
@@ -209,7 +209,7 @@ export default function HelpCenterPage() {
           <span className="font-bebas text-xs tracking-[0.24em] uppercase text-[#5b9bd5] block mb-1">
             // PRIORITY ESCALATION
           </span>
-          <h2 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-white uppercase leading-none">
+          <h2 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
             DIRECT ESCALATION &amp; PRIORITY TICKET
           </h2>
         </div>
@@ -217,15 +217,15 @@ export default function HelpCenterPage() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left: Direct Support Channels */}
-          <div className="lg:col-span-5 bg-[#0c0818] rounded-[4px] p-8 border border-white/10 shadow-lg space-y-6">
+          <div className="lg:col-span-5 bg-white rounded-[4px] p-8 border border-[#bfdbfe] shadow-lg space-y-6">
             <div>
               <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#5b9bd5] block mb-1">
                 // DIRECT ESCALATION
               </span>
-              <h3 className="font-bebas text-2xl tracking-[0.14em] text-white uppercase">
+              <h3 className="font-bebas text-2xl tracking-[0.14em] text-[#0f172a] uppercase">
                 LIVE CLIENT SUPPORT CHANNELS
               </h3>
-              <p className="text-xs text-neutral-400 mt-1 leading-relaxed font-mono">
+              <p className="text-xs text-[#64748b] mt-1 leading-relaxed font-mono">
                 Operating across US, UK &amp; Australian business hours for enterprise SLA clients.
               </p>
             </div>
@@ -236,7 +236,7 @@ export default function HelpCenterPage() {
                 href="https://wa.me/917690868932"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center gap-3.5 p-4 rounded-[4px] bg-white/[0.04] border border-white/10 hover:border-[#25D366] hover:bg-[#25D366]/10 transition-all group cursor-pointer"
+                className="flex items-center gap-3.5 p-4 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] hover:border-[#25D366] hover:bg-[#25D366]/10 transition-all group cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-[4px] bg-[#25D366] text-white flex items-center justify-center shrink-0">
                   <MessageCircle className="w-5 h-5" />
@@ -245,14 +245,14 @@ export default function HelpCenterPage() {
                   <div className="font-bebas text-sm tracking-[0.14em] uppercase text-white group-hover:text-[#25D366]">
                     WhatsApp Lead Support
                   </div>
-                  <div className="text-xs text-neutral-400 font-mono">+91 76908 68932 (Under 5-min response)</div>
+                  <div className="text-xs text-[#64748b] font-mono">+91 76908 68932 (Under 5-min response)</div>
                 </div>
               </a>
 
               {/* Email Card */}
               <a
                 href="mailto:support@balajiprimemedia.in"
-                className="flex items-center gap-3.5 p-4 rounded-[4px] bg-white/[0.04] border border-white/10 hover:border-[#EA4335] hover:bg-[#EA4335]/10 transition-all group cursor-pointer"
+                className="flex items-center gap-3.5 p-4 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] hover:border-[#EA4335] hover:bg-[#EA4335]/10 transition-all group cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-[4px] bg-[#EA4335] text-white flex items-center justify-center shrink-0">
                   <Mail className="w-5 h-5" />
@@ -261,14 +261,14 @@ export default function HelpCenterPage() {
                   <div className="font-bebas text-sm tracking-[0.14em] uppercase text-white group-hover:text-[#EA4335]">
                     Email Desk
                   </div>
-                  <div className="text-xs text-neutral-400 font-mono">support@balajiprimemedia.in</div>
+                  <div className="text-xs text-[#64748b] font-mono">support@balajiprimemedia.in</div>
                 </div>
               </a>
 
               {/* Client Portal Card */}
               <Link
                 href="/pay"
-                className="flex items-center gap-3.5 p-4 rounded-[4px] bg-white/[0.04] border border-white/10 hover:border-[#5b9bd5] hover:bg-[#5b9bd5]/10 transition-all group cursor-pointer"
+                className="flex items-center gap-3.5 p-4 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] hover:border-[#5b9bd5] hover:bg-[#5b9bd5]/10 transition-all group cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-[4px] bg-[#5b9bd5] text-white flex items-center justify-center shrink-0">
                   <CreditCard className="w-5 h-5" />
@@ -277,21 +277,21 @@ export default function HelpCenterPage() {
                   <div className="font-bebas text-sm tracking-[0.14em] uppercase text-white group-hover:text-[#5b9bd5]">
                     Client Portal &amp; Invoices
                   </div>
-                  <div className="text-xs text-neutral-400 font-mono">Manage retainers, receipts &amp; payments</div>
+                  <div className="text-xs text-[#64748b] font-mono">Manage retainers, receipts &amp; payments</div>
                 </div>
               </Link>
             </div>
           </div>
 
           {/* Right: Submit Support Ticket Form */}
-          <div className="lg:col-span-7 bg-[#0c0818] rounded-[4px] p-8 border border-white/10 shadow-lg">
+          <div className="lg:col-span-7 bg-white rounded-[4px] p-8 border border-[#bfdbfe] shadow-lg">
             <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#5b9bd5] block mb-1">
               // TICKET SUBMISSION
             </span>
-            <h3 className="font-bebas text-2xl tracking-[0.14em] text-white uppercase mb-1">
+            <h3 className="font-bebas text-2xl tracking-[0.14em] text-[#0f172a] uppercase mb-1">
               SUBMIT A SUPPORT REQUEST
             </h3>
-            <p className="text-xs text-neutral-400 mb-6 font-mono">
+            <p className="text-xs text-[#64748b] mb-6 font-mono">
               Fill out this ticket and our engineering or campaign strategist will reply within 2 hours.
             </p>
 
@@ -300,8 +300,8 @@ export default function HelpCenterPage() {
                 <div className="w-12 h-12 rounded-[4px] bg-[#5b9bd5]/20 text-[#5b9bd5] border border-[#5b9bd5]/40 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h4 className="font-bebas text-2xl tracking-[0.14em] text-white uppercase">Support Ticket Created!</h4>
-                <p className="text-xs text-neutral-300 max-w-sm mx-auto font-mono">
+                <h4 className="font-bebas text-2xl tracking-[0.14em] text-[#0f172a] uppercase">Support Ticket Created!</h4>
+                <p className="text-xs text-[#475569] max-w-sm mx-auto font-mono">
                   We have logged your ticket in our priority queue. A strategist will contact you via email shortly.
                 </p>
                 <button
@@ -319,7 +319,7 @@ export default function HelpCenterPage() {
               <form onSubmit={handleTicketSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase mb-1">
+                    <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1">
                       Your Name *
                     </label>
                     <input
@@ -328,11 +328,11 @@ export default function HelpCenterPage() {
                       value={ticketName}
                       onChange={(e) => setTicketName(e.target.value)}
                       placeholder="e.g. Jordan Smith"
-                      className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-white/[0.04] border border-white/10 focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
+                      className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
                     />
                   </div>
                   <div>
-                    <label className="block font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase mb-1">
+                    <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1">
                       Your Email *
                     </label>
                     <input
@@ -341,13 +341,13 @@ export default function HelpCenterPage() {
                       value={ticketEmail}
                       onChange={(e) => setTicketEmail(e.target.value)}
                       placeholder="jordan@company.com"
-                      className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-white/[0.04] border border-white/10 focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
+                      className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase mb-1">
+                  <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1">
                     Subject / Topic
                   </label>
                   <input
@@ -355,12 +355,12 @@ export default function HelpCenterPage() {
                     value={ticketSubject}
                     onChange={(e) => setTicketSubject(e.target.value)}
                     placeholder="e.g. Looker Studio dashboard access or link indexing question"
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-white/[0.04] border border-white/10 focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-neutral-300 uppercase mb-1">
+                  <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1">
                     Issue Details / Description *
                   </label>
                   <textarea
@@ -369,7 +369,7 @@ export default function HelpCenterPage() {
                     value={ticketMessage}
                     onChange={(e) => setTicketMessage(e.target.value)}
                     placeholder="Provide website domain, specific question, or description of assistance needed..."
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-white/[0.04] border border-white/10 focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
                   />
                 </div>
 

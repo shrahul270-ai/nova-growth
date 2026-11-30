@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { BookOpen, Sparkles, Terminal } from "lucide-react";
 
 interface VexorBlogHeroProps {
   onSearch?: (query: string) => void;
@@ -8,70 +9,41 @@ interface VexorBlogHeroProps {
 }
 
 export default function VexorBlogHero({}: VexorBlogHeroProps) {
-  const scrollToArticles = () => {
-    const el = document.getElementById("articles-grid");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth" });
-    }
-  };
-
   return (
-    <section className="relative w-full min-h-[550px] lg:min-h-[620px] bg-[#07030d] text-white flex flex-col justify-end overflow-hidden selection:bg-[#5b9bd5] selection:text-white pt-32 pb-12">
-      {/* Background Grid Pattern & Ambient Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(91, 155, 213,0.22),transparent_65%)] pointer-events-none" />
-      <div className="absolute inset-0 bg-grid-white-240 opacity-40 pointer-events-none" />
-
-      {/* Hero Content Positioned with Modern Industrial Elegance */}
-      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-12 flex flex-col justify-end items-start text-left">
-        <div className="max-w-4xl space-y-6">
-          {/* Eyebrow Badge */}
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-white/[0.04] border border-white/10 font-mono text-xs uppercase tracking-[0.2em] text-[#5b9bd5]">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#5b9bd5] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#5b9bd5]" />
-            </span>
-            <span>BALAJI PRIME MEDIA // EDITORIAL DISPATCH</span>
-            <span className="text-white/20">|</span>
-            <span className="text-neutral-400">FIELD MANUALS</span>
-          </div>
-
-          {/* Main Headline */}
-          <h1 className="font-bebas text-5xl sm:text-7xl md:text-8xl tracking-[0.14em] text-white uppercase leading-[0.9]">
-            THE GROWTH <br />
-            <span className="text-[#5b9bd5]">JOURNAL.</span>
-          </h1>
-
-          {/* Subcopy */}
-          <p className="font-satoshi text-neutral-300 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl font-normal">
-            Actionable search engine optimization field manuals, international digital PR frameworks, and technical Core Web Vitals blueprints tested across growing enterprise brands.
-          </p>
-
-          {/* Quick Metrics / Quality Proof Tags */}
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 text-xs font-mono text-neutral-400">
-            <span className="flex items-center gap-2">
-              <span className="text-[#5b9bd5]">■</span> Enterprise Growth Case Studies
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="text-[#5b9bd5]">■</span> White-Hat Editorial Digital PR
-            </span>
-            <span className="flex items-center gap-2">
-              <span className="text-[#5b9bd5]">■</span> Google Core Update Blueprints
-            </span>
-          </div>
-        </div>
+    <section className="relative w-full min-h-[500px] sm:min-h-[580px] bg-gradient-to-br from-[#70a9ec] via-[#5b9bd5] to-[#3f88c8] text-white flex flex-col justify-center items-center text-center overflow-hidden border-b border-blue-200/50 shadow-inner pt-32 pb-16 px-4 sm:px-8 lg:px-12 font-satoshi">
+      {/* Background Blueprint Grid & Waves */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-white/15 rounded-full blur-3xl transform rotate-12" />
+        <div className="absolute top-1/4 -right-24 w-[700px] h-[700px] bg-blue-300/25 rounded-full blur-3xl transform -rotate-12" />
+        <div className="absolute inset-0 bg-grid-white-240 opacity-20" />
       </div>
 
-      {/* Seamless Transition Border to Articles Section */}
-      <div className="relative z-10 w-full max-w-[1320px] mx-auto px-6 sm:px-12 pt-8">
-        <div className="flex items-center justify-between border-t border-white/10 pt-4 text-xs font-mono text-neutral-500">
-          <span className="text-neutral-300 tracking-[0.2em] uppercase">// EDITORIAL ARCHIVE</span>
-          <button
-            onClick={scrollToArticles}
-            className="text-[#5b9bd5] hover:text-white transition-colors cursor-pointer flex items-center gap-1.5 uppercase font-mono"
-          >
-            <span>SCROLL DOWN TO READ</span>
-            <span>↓</span>
-          </button>
+      <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center">
+        {/* Category Pill */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-white text-xs font-mono tracking-wider uppercase mb-5 backdrop-blur-md font-bold">
+          <BookOpen className="w-3.5 h-3.5" />
+          <span>TECHNICAL SEARCH &amp; WEB ARCHITECTURE JOURNAL</span>
+        </div>
+
+        {/* Master Heading */}
+        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold uppercase text-white tracking-tight leading-[1.08] max-w-4xl mx-auto mb-4 drop-shadow-sm">
+          Engineering Intelligence &amp; <br className="hidden sm:inline" />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-50 to-blue-200 underline decoration-white/40 underline-offset-8">
+            Algorithm Debriefs
+          </span>.
+        </h1>
+
+        {/* Descriptive Subtitle */}
+        <p className="text-blue-50 text-sm sm:text-base md:text-lg max-w-2xl mx-auto mt-2 leading-relaxed font-normal px-2 drop-shadow-sm">
+          Unfiltered technical guides, Next.js performance benchmarks, schema architecture deep-dives, and algorithm breakdown by practitioners.
+        </p>
+
+        {/* Quick Topics */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 text-xs font-mono text-white/90">
+          <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20">#NEXTJS16</span>
+          <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20">#TECHNICAL_SEO</span>
+          <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20">#TOPICAL_AUTHORITY</span>
+          <span className="px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20">#CORE_WEB_VITALS</span>
         </div>
       </div>
     </section>

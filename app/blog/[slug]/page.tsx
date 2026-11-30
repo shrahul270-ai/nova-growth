@@ -125,7 +125,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#07030d] text-white selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-hidden">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -145,7 +145,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         {/* Breadcrumb Navigation in Sharp Mono Style */}
         <nav
           aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-neutral-400 mb-8"
+          className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#64748b] mb-8"
         >
           <Link href="/" className="hover:text-white transition-colors">
             HOME
@@ -157,28 +157,28 @@ export default async function BlogPostPage({ params }: PageProps) {
           <span className="text-neutral-600">/</span>
           <span className="text-[#5b9bd5]">{post.category}</span>
           <span className="text-neutral-600">/</span>
-          <span className="text-neutral-300 truncate max-w-[200px] sm:max-w-xs">{post.title}</span>
+          <span className="text-[#475569] truncate max-w-[200px] sm:max-w-xs">{post.title}</span>
         </nav>
 
         {/* 1. Article Header Meta Wrapper */}
         <header className="mb-10 text-left">
           <div className="flex flex-wrap items-center gap-2.5 mb-4">
-            <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#5b9bd5] bg-white/[0.04] border border-white/10 px-3 py-1 rounded-[2px]">
+            <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#5b9bd5] bg-[#edf5fd] border border-[#bfdbfe] px-3 py-1 rounded-[2px]">
               {post.category}
             </span>
             {post.tag && (
-              <span className="text-xs font-mono uppercase tracking-[0.16em] text-neutral-400 bg-white/[0.02] border border-white/10 px-3 py-1 rounded-[2px]">
+              <span className="text-xs font-mono uppercase tracking-[0.16em] text-[#64748b] bg-[#f8fafc] border border-[#bfdbfe] px-3 py-1 rounded-[2px]">
                 {post.tag}
               </span>
             )}
           </div>
 
-          <h1 className="entry-title font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-white uppercase leading-[0.95] mb-6">
+          <h1 className="entry-title font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-[#0f172a] uppercase leading-[0.95] mb-6">
             {post.title}
           </h1>
 
           {/* Post Meta Line */}
-          <p className="post-meta flex flex-wrap items-center gap-3 text-xs font-mono text-neutral-400 pb-6 border-b border-white/10">
+          <p className="post-meta flex flex-wrap items-center gap-3 text-xs font-mono text-[#64748b] pb-6 border-b border-[#bfdbfe]">
             <time dateTime={post.isoDate} className="published text-white">
               {post.date}
             </time>
@@ -198,7 +198,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         </header>
 
         {/* 2. Large High-Resolution Cover Image with Grayscale Filter */}
-        <div className="overflow-hidden rounded-[4px] border border-white/10 shadow-2xl aspect-[16/9] max-h-[500px] w-full mb-14 relative bg-black">
+        <div className="overflow-hidden rounded-[4px] border border-[#bfdbfe] shadow-2xl aspect-[16/9] max-h-[500px] w-full mb-14 relative bg-black">
           <img
             src={post.coverImage}
             alt={post.title}
@@ -211,22 +211,22 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Main Article Body (8 Columns) */}
           <article className="lg:col-span-8 text-left">
             {/* Excerpt Lead Paragraph */}
-            <div className="p-8 rounded-[4px] bg-[#0c0818] border border-white/10 mb-10 text-base sm:text-lg text-neutral-200 leading-relaxed italic">
+            <div className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] mb-10 text-base sm:text-lg text-neutral-200 leading-relaxed italic">
               {post.excerpt}
             </div>
 
             {/* Sections & Headings */}
-            <div className="space-y-12 text-neutral-300">
+            <div className="space-y-12 text-[#475569]">
               {post.sections.map((section, idx) => (
                 <section key={idx} className="space-y-4">
-                  <h2 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-white uppercase pt-4 pb-3 border-b border-white/10 leading-none">
+                  <h2 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase pt-4 pb-3 border-b border-[#bfdbfe] leading-none">
                     {section.heading}
                   </h2>
 
                   {section.paragraphs.map((p, pIdx) => (
                     <p
                       key={pIdx}
-                      className="text-sm sm:text-base text-neutral-300 leading-[1.8] font-normal"
+                      className="text-sm sm:text-base text-[#475569] leading-[1.8] font-normal"
                     >
                       {p}
                     </p>
@@ -234,7 +234,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                   {/* Editorial Key Quote */}
                   {section.keyQuote && (
-                    <blockquote className="my-8 p-6 sm:p-8 rounded-[4px] bg-[#0c0818] border-l-4 border-[#5b9bd5] text-neutral-100 italic text-base sm:text-lg leading-relaxed shadow-lg">
+                    <blockquote className="my-8 p-6 sm:p-8 rounded-[4px] bg-white border-l-4 border-[#5b9bd5] text-neutral-100 italic text-base sm:text-lg leading-relaxed shadow-lg">
                       &ldquo;{section.keyQuote}&rdquo;
                     </blockquote>
                   )}
@@ -243,13 +243,13 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             {/* Key Strategic Takeaways */}
-            <div className="mt-14 p-8 sm:p-10 rounded-[4px] bg-[#0c0818] border border-white/10 shadow-xl">
+            <div className="mt-14 p-8 sm:p-10 rounded-[4px] bg-white border border-[#bfdbfe] shadow-xl">
               <div className="flex items-center gap-3 mb-6">
                 <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#5b9bd5]">
                   // STRATEGIC RECAP
                 </span>
               </div>
-              <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.14em] text-white uppercase mb-6 leading-none">
+              <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.14em] text-[#0f172a] uppercase mb-6 leading-none">
                 KEY STRATEGIC TAKEAWAYS
               </h3>
               <ul className="space-y-4">
@@ -270,7 +270,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#38bdf8] block mb-2">
                   // INQUIRIES &amp; CLARIFICATIONS
                 </span>
-                <h3 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-white uppercase mb-6 leading-none">
+                <h3 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase mb-6 leading-none">
                   FREQUENTLY ASKED QUESTIONS
                 </h3>
                 <FaqAccordion items={post.faqs} />
@@ -278,7 +278,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             )}
 
             {/* Author Bio Box */}
-            <div className="mt-14 p-8 rounded-[4px] bg-[#0c0818] border border-white/10 flex flex-col sm:flex-row items-center sm:items-start gap-6">
+            <div className="mt-14 p-8 rounded-[4px] bg-white border border-[#bfdbfe] flex flex-col sm:flex-row items-center sm:items-start gap-6">
               <div className="w-16 h-16 rounded-[4px] bg-[#5b9bd5] text-white font-bebas text-2xl flex items-center justify-center shrink-0 shadow-lg">
                 {post.author.slice(0, 1)}
               </div>
@@ -286,20 +286,20 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <span className="font-bebas text-xs uppercase tracking-[0.2em] text-[#5b9bd5] block mb-1">
                   // ABOUT THE STRATEGIST
                 </span>
-                <h4 className="font-bebas text-2xl tracking-[0.14em] uppercase text-white mb-1">{post.author}</h4>
-                <p className="text-xs font-mono text-neutral-400 mb-3">{post.authorRole}</p>
-                <p className="text-xs text-neutral-300 leading-relaxed">
+                <h4 className="font-bebas text-2xl tracking-[0.14em] uppercase text-[#0f172a] mb-1">{post.author}</h4>
+                <p className="text-xs font-mono text-[#64748b] mb-3">{post.authorRole}</p>
+                <p className="text-xs text-[#475569] leading-relaxed">
                   Specializing in full-funnel search architecture, DR 50-90+ backlink syndication, and high-velocity programmatic Next.js infrastructure for global enterprise brands.
                 </p>
               </div>
             </div>
 
             {/* Next / Previous Article Navigation Links */}
-            <div className="mt-14 pt-8 border-t border-white/10 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
+            <div className="mt-14 pt-8 border-t border-[#bfdbfe] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
               {prevPost ? (
                 <Link
                   href={`/blog/${prevPost.id}`}
-                  className="flex-1 p-5 rounded-[4px] bg-[#0c0818] hover:bg-[#100b22] border border-white/10 hover:border-[#5b9bd5] transition-colors text-left group"
+                  className="flex-1 p-5 rounded-[4px] bg-white hover:bg-[#100b22] border border-[#bfdbfe] hover:border-[#5b9bd5] transition-colors text-left group"
                 >
                   <span className="font-bebas text-xs tracking-[0.16em] uppercase text-[#5b9bd5] block mb-1">
                     « PREVIOUS ARTICLE
@@ -315,7 +315,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               {nextPost && (
                 <Link
                   href={`/blog/${nextPost.id}`}
-                  className="flex-1 p-5 rounded-[4px] bg-[#0c0818] hover:bg-[#100b22] border border-white/10 hover:border-[#5b9bd5] transition-colors text-right group"
+                  className="flex-1 p-5 rounded-[4px] bg-white hover:bg-[#100b22] border border-[#bfdbfe] hover:border-[#5b9bd5] transition-colors text-right group"
                 >
                   <span className="font-bebas text-xs tracking-[0.16em] uppercase text-[#5b9bd5] block mb-1">
                     NEXT ARTICLE »
@@ -331,14 +331,14 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Editorial Sticky Sidebar (4 Columns) */}
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28 self-start">
             {/* Widget 1: Free Audit / Call CTA */}
-            <div className="p-8 rounded-[4px] bg-[#0c0818] border border-white/10 shadow-xl text-center">
+            <div className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] shadow-xl text-center">
               <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#5b9bd5] block mb-2">
                 // ACCELERATE GROWTH
               </span>
-              <h3 className="font-bebas text-2xl tracking-[0.14em] text-white uppercase mb-2 leading-tight">
+              <h3 className="font-bebas text-2xl tracking-[0.14em] text-[#0f172a] uppercase mb-2 leading-tight">
                 WANT THIS STRATEGY FOR YOUR SITE?
               </h3>
-              <p className="text-xs text-neutral-400 mb-6 leading-relaxed font-normal">
+              <p className="text-xs text-[#64748b] mb-6 leading-relaxed font-normal">
                 Run an instant free domain audit or speak with our enterprise SEO and Next.js engineers.
               </p>
               <div className="flex flex-col gap-3">
@@ -350,7 +350,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </Link>
                 <Link
                   href="/schedule-meeting"
-                  className="w-full text-center py-2.5 px-4 rounded-[4px] font-bebas text-xs tracking-[0.14em] uppercase text-neutral-300 bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 transition-colors"
+                  className="w-full text-center py-2.5 px-4 rounded-[4px] font-bebas text-xs tracking-[0.14em] uppercase text-[#475569] bg-[#edf5fd] hover:bg-white/[0.08] border border-[#bfdbfe] transition-colors"
                 >
                   SCHEDULE STRATEGY CALL 📅
                 </Link>
@@ -358,8 +358,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             {/* Widget 2: Social Share Buttons */}
-            <div className="p-6 rounded-[4px] bg-[#0c0818] border border-white/10 shadow-lg">
-              <h4 className="font-bebas text-sm tracking-[0.18em] uppercase text-neutral-400 mb-3">
+            <div className="p-6 rounded-[4px] bg-white border border-[#bfdbfe] shadow-lg">
+              <h4 className="font-bebas text-sm tracking-[0.18em] uppercase text-[#64748b] mb-3">
                 SHARE THIS ARTICLE
               </h4>
               <div className="grid grid-cols-2 gap-2">
@@ -367,7 +367,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-[4px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-xs text-neutral-300 transition-colors font-mono"
+                  className="flex items-center gap-2 p-2.5 rounded-[4px] bg-[#edf5fd] hover:bg-white/[0.08] border border-[#bfdbfe] text-xs text-[#475569] transition-colors font-mono"
                 >
                   <span className="font-bold text-xs">𝕏</span>
                   <span>Twitter/X</span>
@@ -403,9 +403,9 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             {/* Widget 3: Related Field Insights */}
-            <div className="p-6 rounded-[4px] bg-[#0c0818] border border-white/10 shadow-lg">
+            <div className="p-6 rounded-[4px] bg-white border border-[#bfdbfe] shadow-lg">
               <div className="flex items-center justify-between mb-4">
-                <h4 className="font-bebas text-sm tracking-[0.18em] uppercase text-neutral-400">
+                <h4 className="font-bebas text-sm tracking-[0.18em] uppercase text-[#64748b]">
                   RECENT INSIGHTS
                 </h4>
                 <Link href="/blog" className="font-bebas text-xs tracking-[0.14em] uppercase text-[#5b9bd5] hover:underline">
@@ -418,9 +418,9 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <Link
                     key={rPost.id}
                     href={`/blog/${rPost.id}`}
-                    className="flex items-start gap-3 p-2 rounded-[4px] hover:bg-white/[0.04] transition-colors group"
+                    className="flex items-start gap-3 p-2 rounded-[4px] hover:bg-[#edf5fd] transition-colors group"
                   >
-                    <div className="w-16 h-12 rounded-[2px] overflow-hidden shrink-0 bg-black border border-white/10">
+                    <div className="w-16 h-12 rounded-[2px] overflow-hidden shrink-0 bg-black border border-[#bfdbfe]">
                       <img
                         src={rPost.coverImage}
                         alt={rPost.title}
@@ -432,7 +432,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                       <span className="text-[10px] text-[#5b9bd5] font-mono uppercase block mb-0.5">
                         {rPost.category}
                       </span>
-                      <h5 className="font-bebas text-base tracking-[0.1em] uppercase text-neutral-200 group-hover:text-white line-clamp-2 leading-tight">
+                      <h5 className="font-bebas text-base tracking-[0.1em] uppercase text-neutral-200 group-hover:text-[#0f172a] line-clamp-2 leading-tight">
                         {rPost.title}
                       </h5>
                     </div>
@@ -442,8 +442,8 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             {/* Widget 4: Topics / Categories */}
-            <div className="p-6 rounded-[4px] bg-[#0c0818] border border-white/10 shadow-lg">
-              <h4 className="font-bebas text-sm tracking-[0.18em] uppercase text-neutral-400 mb-3">
+            <div className="p-6 rounded-[4px] bg-white border border-[#bfdbfe] shadow-lg">
+              <h4 className="font-bebas text-sm tracking-[0.18em] uppercase text-[#64748b] mb-3">
                 TOPICS &amp; FOCUS
               </h4>
               <div className="flex flex-wrap gap-2">
@@ -460,7 +460,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="font-bebas text-xs tracking-[0.14em] uppercase text-neutral-300 bg-white/[0.04] hover:bg-[#5b9bd5] border border-white/10 px-3 py-1 rounded-[2px] transition-colors"
+                    className="font-bebas text-xs tracking-[0.14em] uppercase text-[#475569] bg-[#edf5fd] hover:bg-[#5b9bd5] border border-[#bfdbfe] px-3 py-1 rounded-[2px] transition-colors"
                   >
                     {item.label}
                   </Link>

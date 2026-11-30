@@ -93,7 +93,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#07030d] text-white overflow-hidden font-satoshi selection:bg-[#5b9bd5] selection:text-white">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] overflow-hidden font-satoshi selection:bg-[#5b9bd5] selection:text-white">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -110,7 +110,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       {/* Breadcrumb Navigation in Sharp Mono */}
       <div className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 pt-28 sm:pt-36">
-        <nav className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-neutral-400">
+        <nav className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#64748b]">
           <Link href="/" className="hover:text-white transition-colors">
             HOME
           </Link>
@@ -129,28 +129,28 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           
           <div className="lg:col-span-7">
             {/* Category badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-white/[0.04] border border-white/10 font-mono text-xs uppercase tracking-[0.2em] text-[#5b9bd5] mb-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] font-mono text-xs uppercase tracking-[0.2em] text-[#5b9bd5] mb-5">
               <span className="w-2 h-2 rounded-[2px] bg-[#5b9bd5] animate-pulse" />
               <span>{service.category}</span>
             </div>
 
-            <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-white uppercase leading-[0.95] mb-6">
+            <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-[#0f172a] uppercase leading-[0.95] mb-6">
               {service.headline}
             </h1>
 
-            <p className="font-satoshi text-neutral-300 text-sm sm:text-base md:text-lg leading-relaxed mb-8 max-w-2xl font-normal">
+            <p className="font-satoshi text-[#475569] text-sm sm:text-base md:text-lg leading-relaxed mb-8 max-w-2xl font-normal">
               {service.tagline}
             </p>
 
             {/* Pricing & TAT Pill in Sharp 4px Box */}
-            <div className="inline-flex flex-wrap items-center gap-4 p-3 rounded-[4px] bg-[#0c0818] border border-white/10 mb-2 font-mono">
+            <div className="inline-flex flex-wrap items-center gap-4 p-3 rounded-[4px] bg-white border border-[#bfdbfe] mb-2 font-mono">
               <div className="flex items-baseline gap-2 px-2">
                 <span className="text-2xl font-bold text-white">{service.priceUSD}</span>
-                <span className="text-xs text-neutral-400">({service.priceINR})</span>
-                <span className="text-xs text-neutral-500 ml-1">/ {service.billingPeriod}</span>
+                <span className="text-xs text-[#64748b]">({service.priceINR})</span>
+                <span className="text-xs text-[#64748b] ml-1">/ {service.billingPeriod}</span>
               </div>
               <div className="h-5 w-px bg-white/20 hidden sm:block" />
-              <div className="flex items-center gap-2 px-2 text-xs text-neutral-300">
+              <div className="flex items-center gap-2 px-2 text-xs text-[#475569]">
                 <Clock className="w-3.5 h-3.5 text-[#5b9bd5]" />
                 <span>TAT: {service.tat}</span>
               </div>
@@ -159,7 +159,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
           {/* Hero Featured Photo Card with Grayscale Filter */}
           <div className="lg:col-span-5 relative">
-            <div className="relative rounded-[4px] overflow-hidden border border-white/10 shadow-2xl group bg-black">
+            <div className="relative rounded-[4px] overflow-hidden border border-[#bfdbfe] shadow-2xl group bg-black">
               <img
                 src={service.heroImage}
                 alt={service.name}
@@ -167,7 +167,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#07030d] via-transparent to-transparent opacity-80" />
               
-              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-[4px] bg-[#0c0818]/90 border border-white/10 backdrop-blur-md">
+              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-[4px] bg-white/90 border border-[#bfdbfe] backdrop-blur-md">
                 <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em] text-[#5b9bd5] mb-1">
                   <span>GUARANTEED STANDARD</span>
                   <span>100% VERIFIED</span>
@@ -188,44 +188,44 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {service.stats.map((stat, i) => (
             <div
               key={i}
-              className="p-6 rounded-[4px] bg-[#0c0818] border border-white/10 hover:border-[#5b9bd5] transition-colors"
+              className="p-6 rounded-[4px] bg-white border border-[#bfdbfe] hover:border-[#5b9bd5] transition-colors"
             >
               <div className="font-bebas text-3xl sm:text-5xl text-[#5b9bd5] tracking-[0.1em] mb-1 leading-none">
                 {stat.value}
               </div>
               <div className="font-bebas text-base tracking-[0.14em] uppercase text-white mb-2">{stat.label}</div>
-              <div className="text-xs text-neutral-400 font-normal leading-relaxed">{stat.detail}</div>
+              <div className="text-xs text-[#64748b] font-normal leading-relaxed">{stat.detail}</div>
             </div>
           ))}
         </div>
       </section>
 
       {/* 3. OVERVIEW & PROBLEM SOLVED */}
-      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-14 sm:py-20 border-t border-white/10">
+      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-14 sm:py-20 border-t border-[#bfdbfe]">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12">
           
-          <div className="lg:col-span-6 bg-[#0c0818] border border-white/10 rounded-[4px] p-8 sm:p-10">
+          <div className="lg:col-span-6 bg-white border border-[#bfdbfe] rounded-[4px] p-8 sm:p-10">
             <div className="flex items-center gap-2 text-[#5b9bd5] font-bebas text-xs tracking-[0.2em] uppercase mb-3">
               <Sparkles className="w-3.5 h-3.5" />
               <span>// STRATEGIC OVERVIEW</span>
             </div>
-            <h3 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-white uppercase mb-4 leading-tight">
+            <h3 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase mb-4 leading-tight">
               WHY THIS SERVICE DRIVES DISPROPORTIONATE ROI
             </h3>
-            <p className="text-xs sm:text-sm text-neutral-300 font-normal leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#475569] font-normal leading-relaxed">
               {service.overview}
             </p>
           </div>
 
-          <div className="lg:col-span-6 bg-[#0c0818] border border-white/10 rounded-[4px] p-8 sm:p-10">
+          <div className="lg:col-span-6 bg-white border border-[#bfdbfe] rounded-[4px] p-8 sm:p-10">
             <div className="flex items-center gap-2 text-[#5b9bd5] font-bebas text-xs tracking-[0.2em] uppercase mb-3">
               <ShieldCheck className="w-3.5 h-3.5" />
               <span>// PROBLEM ARCHITECTURE</span>
             </div>
-            <h3 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-white uppercase mb-4 leading-tight">
+            <h3 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase mb-4 leading-tight">
               ELIMINATING TECHNICAL BOTTLENECKS
             </h3>
-            <p className="text-xs sm:text-sm text-neutral-300 font-normal leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#475569] font-normal leading-relaxed">
               {service.problemSolved}
             </p>
           </div>
@@ -234,15 +234,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </section>
 
       {/* 4. DELIVERABLES & FEATURES */}
-      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-14 sm:py-20 border-t border-white/10">
+      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-14 sm:py-20 border-t border-[#bfdbfe]">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-1">
             // INCLUSIONS
           </span>
-          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-white uppercase leading-none mb-3">
+          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase leading-none mb-3">
             COMPREHENSIVE DELIVERABLES &amp; SCOPE
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-400 font-normal">
+          <p className="text-xs sm:text-sm text-[#64748b] font-normal">
             Complete transparency with zero hidden fees. Every deliverable is verified and tracked live.
           </p>
         </div>
@@ -251,7 +251,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {service.deliverables.map((item, i) => (
             <div
               key={i}
-              className="flex items-start gap-3.5 p-5 rounded-[4px] bg-[#0c0818] border border-white/10 hover:border-white/20 transition-colors"
+              className="flex items-start gap-3.5 p-5 rounded-[4px] bg-white border border-[#bfdbfe] hover:border-blue-200 transition-colors"
             >
               <CheckCircle2 className="w-4 h-4 text-[#5b9bd5] shrink-0 mt-0.5" />
               <span className="text-xs sm:text-sm text-neutral-200 font-normal leading-relaxed">{item}</span>
@@ -264,11 +264,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {service.features.map((feat, i) => (
             <div
               key={i}
-              className="p-8 rounded-[4px] bg-[#0c0818] border border-white/10 shadow-lg"
+              className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] shadow-lg"
             >
               <div className="text-3xl mb-4">{feat.icon}</div>
-              <h3 className="font-bebas text-xl tracking-[0.14em] uppercase text-white mb-2">{feat.title}</h3>
-              <p className="text-xs sm:text-sm text-neutral-400 font-normal leading-relaxed">
+              <h3 className="font-bebas text-xl tracking-[0.14em] uppercase text-[#0f172a] mb-2">{feat.title}</h3>
+              <p className="text-xs sm:text-sm text-[#64748b] font-normal leading-relaxed">
                 {feat.desc}
               </p>
             </div>
@@ -277,12 +277,12 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </section>
 
       {/* 5. 4-STEP PROCESS WORKFLOW */}
-      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-14 sm:py-20 border-t border-white/10">
+      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-14 sm:py-20 border-t border-[#bfdbfe]">
         <div className="text-center max-w-2xl mx-auto mb-14">
           <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-1">
             // EXECUTION ROADMAP
           </span>
-          <h3 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-white uppercase leading-none">
+          <h3 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
             OUR 4-STEP PROVEN EXECUTION PROCESS
           </h3>
         </div>
@@ -291,14 +291,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {service.process.map((p, i) => (
             <div
               key={i}
-              className="relative p-8 rounded-[4px] bg-[#0c0818] border border-white/10 flex flex-col justify-between shadow-lg"
+              className="relative p-8 rounded-[4px] bg-white border border-[#bfdbfe] flex flex-col justify-between shadow-lg"
             >
               <div>
                 <span className="font-bebas text-3xl text-[#5b9bd5] tracking-[0.14em] mb-2 block leading-none">
                   {p.step}
                 </span>
-                <h3 className="font-bebas text-xl tracking-[0.14em] uppercase text-white mb-2">{p.title}</h3>
-                <p className="text-xs sm:text-sm text-neutral-400 font-normal leading-relaxed">
+                <h3 className="font-bebas text-xl tracking-[0.14em] uppercase text-[#0f172a] mb-2">{p.title}</h3>
+                <p className="text-xs sm:text-sm text-[#64748b] font-normal leading-relaxed">
                   {p.desc}
                 </p>
               </div>
@@ -323,20 +323,20 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       )}
 
       {/* 6. TECH STACK & TOOLS */}
-      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-10 border-t border-white/10">
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-8 rounded-[4px] bg-[#0c0818] border border-white/10">
+      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-10 border-t border-[#bfdbfe]">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-6 p-8 rounded-[4px] bg-white border border-[#bfdbfe]">
           <div className="flex items-center gap-3">
             <Cpu className="w-5 h-5 text-[#5b9bd5]" />
             <div>
-              <h3 className="font-bebas text-xl tracking-[0.14em] uppercase text-white">ENTERPRISE TOOLING &amp; STACK</h3>
-              <p className="text-xs font-mono text-neutral-400">Industry-leading platforms powering this service</p>
+              <h3 className="font-bebas text-xl tracking-[0.14em] uppercase text-[#0f172a]">ENTERPRISE TOOLING &amp; STACK</h3>
+              <p className="text-xs font-mono text-[#64748b]">Industry-leading platforms powering this service</p>
             </div>
           </div>
           <div className="flex flex-wrap gap-2 justify-center sm:justify-end">
             {service.technologies.map((tech, i) => (
               <span
                 key={i}
-                className="px-3 py-1.5 rounded-[2px] bg-white/[0.04] border border-white/10 text-xs font-mono text-neutral-300"
+                className="px-3 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono text-[#475569]"
               >
                 {tech}
               </span>
@@ -346,13 +346,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </section>
 
       {/* 7. FREQUENTLY ASKED QUESTIONS */}
-      <section className="relative z-10 max-w-4xl mx-auto px-6 py-14 sm:py-20 border-t border-white/10">
+      <section className="relative z-10 max-w-4xl mx-auto px-6 py-14 sm:py-20 border-t border-[#bfdbfe]">
         <div className="text-center mb-12">
           <div className="inline-flex items-center gap-2 text-[#38bdf8] font-bebas text-xs tracking-[0.2em] uppercase mb-2">
             <HelpCircle className="w-3.5 h-3.5 text-[#38bdf8]" />
             <span>// GOT QUESTIONS?</span>
           </div>
-          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-white uppercase leading-none">
+          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
             FREQUENTLY ASKED QUESTIONS
           </h2>
         </div>
@@ -362,14 +362,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
 
       {/* 8. BOTTOM DIRECT ACTION BANNER */}
       <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-14">
-        <div className="relative rounded-[4px] p-10 sm:p-14 overflow-hidden border border-white/10 bg-[#0c0818] text-center shadow-2xl">
+        <div className="relative rounded-[4px] p-10 sm:p-14 overflow-hidden border border-[#bfdbfe] bg-white text-center shadow-2xl">
           <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
             // INITIATE CAMPAIGN
           </span>
-          <h3 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-white uppercase mb-3 leading-none">
+          <h3 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase mb-3 leading-none">
             READY TO SCALE WITH {service.name}?
           </h3>
-          <p className="text-xs sm:text-sm text-neutral-400 font-normal max-w-xl mx-auto mb-8 leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#64748b] font-normal max-w-xl mx-auto mb-8 leading-relaxed">
             Speak directly with our technical lead. We analyze your website and provide a customized growth plan within 12 hours.
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -381,7 +381,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </Link>
             <Link
               href="/pay"
-              className="group inline-flex items-center justify-center gap-2.5 h-12 px-8 rounded-[4px] bg-white/[0.04] hover:bg-white/[0.08] border border-white/10 text-white font-bebas text-sm tracking-[0.16em] uppercase transition-all cursor-pointer whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-2.5 h-12 px-8 rounded-[4px] bg-[#edf5fd] hover:bg-white/[0.08] border border-[#bfdbfe] text-white font-bebas text-sm tracking-[0.16em] uppercase transition-all cursor-pointer whitespace-nowrap"
             >
               <CreditCard className="w-4 h-4 text-[#5b9bd5]" />
               <span>CLIENT PAYMENT PORTAL 💳</span>
@@ -391,13 +391,13 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </section>
 
       {/* 9. EXPLORE OTHER SERVICES */}
-      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-14 border-t border-white/10">
+      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-14 border-t border-[#bfdbfe]">
         <div className="flex items-center justify-between mb-8">
           <div>
             <span className="font-bebas text-xs tracking-[0.2em] text-[#5b9bd5] uppercase block mb-1">
               // SERVICE DIRECTORY
             </span>
-            <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.14em] uppercase text-white leading-none">
+            <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.14em] uppercase text-[#0f172a] leading-none">
               OTHER CORE GROWTH SERVICES
             </h3>
           </div>
@@ -415,18 +415,18 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             <Link
               key={other.id}
               href={`/services/${other.id}`}
-              className="p-8 rounded-[4px] bg-[#0c0818] border border-white/10 hover:border-[#5b9bd5] transition-all hover:-translate-y-1 group flex flex-col justify-between"
+              className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] hover:border-[#5b9bd5] transition-all hover:-translate-y-1 group flex flex-col justify-between"
             >
               <div>
                 <span className="font-mono text-[10px] text-[#5b9bd5] uppercase tracking-wider block mb-1">{other.category}</span>
-                <h3 className="font-bebas text-xl tracking-[0.14em] uppercase text-white mb-2 group-hover:text-[#5b9bd5] transition-colors">
+                <h3 className="font-bebas text-xl tracking-[0.14em] uppercase text-[#0f172a] mb-2 group-hover:text-[#5b9bd5] transition-colors">
                   {other.name}
                 </h3>
-                <p className="text-xs text-neutral-400 font-normal line-clamp-2 leading-relaxed">
+                <p className="text-xs text-[#64748b] font-normal line-clamp-2 leading-relaxed">
                   {other.tagline}
                 </p>
               </div>
-              <div className="mt-6 pt-4 border-t border-white/10 flex items-center justify-between text-xs font-mono text-neutral-400">
+              <div className="mt-6 pt-4 border-t border-[#bfdbfe] flex items-center justify-between text-xs font-mono text-[#64748b]">
                 <span>VIEW FULL DETAILS</span>
                 <span className="group-hover:translate-x-1 transition-transform text-[#5b9bd5]">→</span>
               </div>

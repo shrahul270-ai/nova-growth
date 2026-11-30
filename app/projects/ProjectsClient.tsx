@@ -94,7 +94,7 @@ export default function ProjectsClient() {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[#07030d] text-white selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-x-hidden">
       
       {/* 240px x 240px White Gridlines at 4.5% Opacity */}
       <div className="absolute inset-0 bg-grid-white-240 pointer-events-none" />
@@ -104,14 +104,14 @@ export default function ProjectsClient() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-24 right-6 z-50 bg-[#0c0617] text-white border border-[#5b9bd5] px-5 py-3 rounded-[4px] shadow-2xl flex items-center gap-3 animate-fadeIn text-xs font-mono backdrop-blur-xl"
+          className="fixed top-24 right-6 z-50 bg-white text-white border border-[#5b9bd5] px-5 py-3 rounded-[4px] shadow-2xl flex items-center gap-3 animate-fadeIn text-xs font-mono backdrop-blur-xl"
         >
           <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-ping" />
           <span>{toast}</span>
           <button
             type="button"
             onClick={() => setToast(null)}
-            className="ml-2 text-neutral-400 hover:text-white text-xs cursor-pointer p-0.5"
+            className="ml-2 text-[#64748b] hover:text-white text-xs cursor-pointer p-0.5"
             aria-label="Close notification"
           >
             ✕
@@ -127,7 +127,7 @@ export default function ProjectsClient() {
          ========================================================================= */}
       <section
         id="projects-hero"
-        className="relative w-full pt-16 sm:pt-24 pb-20 px-6 sm:px-12 text-center z-10 overflow-hidden border-b border-white/10"
+        className="relative w-full pt-16 sm:pt-24 pb-20 px-6 sm:px-12 text-center z-10 overflow-hidden border-b border-[#bfdbfe]"
       >
         {/* Radial Purple Glow in Top Center */}
         <div
@@ -140,19 +140,19 @@ export default function ProjectsClient() {
         <div className="max-w-5xl mx-auto relative z-20 mb-16 text-left sm:text-center">
           
           {/* Micro-badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[4px] bg-white/5 border border-white/10 text-[#5b9bd5] text-xs font-bebas tracking-[0.24em] mb-6 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] text-[#5b9bd5] text-xs font-bebas tracking-[0.24em] mb-6 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
             <span>Verified Commercial Case Studies &amp; Outcomes</span>
           </div>
 
           {/* Bebas Neue All-Caps Display H1 Heading */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bebas tracking-[0.05em] text-white leading-[0.92] uppercase mb-6 drop-shadow-md">
+          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bebas tracking-[0.05em] text-[#0f172a] leading-[0.92] uppercase mb-6 drop-shadow-md">
             PROVEN DIGITAL GROWTH &amp; <br />
             <span className="text-[#5b9bd5]">VERIFIED CLIENT RESULTS.</span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-sm sm:text-base md:text-lg text-neutral-300 max-w-2xl mx-auto font-normal leading-[2rem] mb-10">
+          <p className="text-sm sm:text-base md:text-lg text-[#475569] max-w-2xl mx-auto font-normal leading-[2rem] mb-10">
             Explore 6 comprehensive case studies showcasing compounding organic search traffic, international search dominance, and high-converting headless Next.js web applications across US, UK &amp; GCC brands.
           </p>
 
@@ -167,7 +167,7 @@ export default function ProjectsClient() {
             </a>
             <Link
               href="/contact-us"
-              className="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-[4px] bg-transparent hover:bg-white/5 border border-white/20 text-white font-bebas text-base sm:text-lg tracking-[0.18em] transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-[4px] bg-transparent hover:bg-[#edf5fd] border border-blue-200 text-white font-bebas text-base sm:text-lg tracking-[0.18em] transition-all cursor-pointer"
             >
               <span>REQUEST GROWTH AUDIT →</span>
             </Link>
@@ -180,7 +180,7 @@ export default function ProjectsClient() {
             <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-white/60 uppercase">
               Quick Client Switcher (Click Any Card To Preview)
             </span>
-            <span className="font-mono text-xs text-neutral-500 hidden sm:inline">
+            <span className="font-mono text-xs text-[#64748b] hidden sm:inline">
               6 VERIFIED DEPLOYMENTS
             </span>
           </div>
@@ -201,7 +201,7 @@ export default function ProjectsClient() {
                   className={`p-4 rounded-[4px] border text-left transition-all duration-200 cursor-pointer flex flex-col justify-between ${
                     isSelected
                       ? "bg-[#5b9bd5]/15 border-[#5b9bd5] shadow-lg shadow-[#5b9bd5]/20"
-                      : "bg-[#0c0617] hover:bg-white/5 border-white/10 hover:border-white/25"
+                      : "bg-white hover:bg-[#edf5fd] border-[#bfdbfe] hover:border-white/25"
                   }`}
                 >
                   <div>
@@ -209,25 +209,25 @@ export default function ProjectsClient() {
                       <span className="font-bebas text-[11px] tracking-[0.18em] text-[#5b9bd5] truncate">
                         {card.tag}
                       </span>
-                      <span className="font-bebas text-xs tracking-[0.12em] text-white bg-white/10 px-1.5 py-0.5 rounded-[2px] shrink-0">
+                      <span className="font-bebas text-xs tracking-[0.12em] text-white bg-[#edf5fd] px-1.5 py-0.5 rounded-[2px] shrink-0">
                         {card.stat}
                       </span>
                     </div>
-                    <h3 className="font-bebas text-base tracking-[0.12em] text-white leading-tight truncate">
+                    <h3 className="font-bebas text-base tracking-[0.12em] text-[#0f172a] leading-tight truncate">
                       {card.title}
                     </h3>
-                    <p className="text-xs text-neutral-400 leading-tight mt-1 line-clamp-1">
+                    <p className="text-xs text-[#64748b] leading-tight mt-1 line-clamp-1">
                       {card.subtitle}
                     </p>
                   </div>
 
-                  <div className="mt-4 pt-2.5 border-t border-white/10 flex items-center justify-between">
-                    <span className="text-[11px] font-mono text-neutral-400 truncate">
+                  <div className="mt-4 pt-2.5 border-t border-[#bfdbfe] flex items-center justify-between">
+                    <span className="text-[11px] font-mono text-[#64748b] truncate">
                       {card.country}
                     </span>
                     <span
                       className={`font-bold text-xs transition-transform ${
-                        isSelected ? "text-[#5b9bd5] translate-x-1" : "text-neutral-500"
+                        isSelected ? "text-[#5b9bd5] translate-x-1" : "text-[#64748b]"
                       }`}
                     >
                       →
@@ -243,10 +243,10 @@ export default function ProjectsClient() {
             FEATURED BROWSER WINDOW SHOWCASE
            ===================================================================== */}
         <div className="relative max-w-5xl mx-auto text-left">
-          <div className="w-full rounded-[4px] border border-white/10 bg-[#0c0617] shadow-2xl overflow-hidden">
+          <div className="w-full rounded-[4px] border border-[#bfdbfe] bg-white shadow-2xl overflow-hidden">
             
             {/* macOS Browser Chrome Bar */}
-            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-white/10 bg-[#07030d]">
+            <div className="flex items-center justify-between px-4 sm:px-6 py-3 border-b border-[#bfdbfe] bg-[#f8fafc]">
               {/* Window Controls */}
               <div className="flex items-center gap-2">
                 <span className="w-3 h-3 rounded-full bg-rose-500" />
@@ -256,33 +256,33 @@ export default function ProjectsClient() {
 
               {/* URL Address Bar */}
               <div className="flex-1 max-w-md mx-3">
-                <div className="flex items-center justify-center gap-2 bg-white/5 border border-white/10 rounded-[2px] px-3 py-1 text-xs text-neutral-300 font-mono">
+                <div className="flex items-center justify-center gap-2 bg-[#edf5fd] border border-[#bfdbfe] rounded-[2px] px-3 py-1 text-xs text-[#475569] font-mono">
                   <span className="text-[#5b9bd5]">🔒</span>
                   <span className="truncate">balajiprimemedia.in/projects/{activeProject.id}</span>
                 </div>
               </div>
 
               {/* Status Indicator */}
-              <div className="flex items-center gap-2 text-xs font-mono text-neutral-400">
+              <div className="flex items-center gap-2 text-xs font-mono text-[#64748b]">
                 <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
                 <span className="hidden sm:inline">LIVE CLIENT SYSTEM</span>
               </div>
             </div>
 
             {/* Inner Browser Viewport Content */}
-            <div className="p-6 sm:p-10 bg-[#07030d]">
+            <div className="p-6 sm:p-10 bg-[#f8fafc]">
               
               {/* Inner Website Nav */}
-              <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-6">
+              <div className="flex items-center justify-between pb-4 border-b border-[#bfdbfe] mb-6">
                 <div className="text-center w-full">
-                  <span className="font-bebas text-sm sm:text-base tracking-[0.24em] text-white/80 uppercase">
+                  <span className="font-bebas text-sm sm:text-base tracking-[0.24em] text-[#334155] uppercase">
                     {activeProject.shortTitle.toUpperCase()} // {activeProject.country}
                   </span>
                 </div>
               </div>
 
               {/* Inner Website Hero Banner with 100% Grayscale Image */}
-              <div className="relative rounded-[4px] overflow-hidden min-h-[260px] sm:min-h-[340px] flex items-center p-6 sm:p-10 border border-white/10">
+              <div className="relative rounded-[4px] overflow-hidden min-h-[260px] sm:min-h-[340px] flex items-center p-6 sm:p-10 border border-[#bfdbfe]">
                 <img
                   src={
                     activeProject.id === "fashion-brand"
@@ -310,7 +310,7 @@ export default function ProjectsClient() {
                     Verified Case Study • {activeProject.category}
                   </span>
                   
-                  <h2 className="font-bebas text-3xl sm:text-4xl md:text-5xl tracking-[0.06em] leading-tight mb-4 text-white uppercase">
+                  <h2 className="font-bebas text-3xl sm:text-4xl md:text-5xl tracking-[0.06em] leading-tight mb-4 text-[#0f172a] uppercase">
                     {activeProject.heroMetric}
                   </h2>
                   
@@ -325,11 +325,11 @@ export default function ProjectsClient() {
                 </div>
 
                 {/* Floating Metric Callout on right side */}
-                <div className="absolute right-4 bottom-4 bg-[#0c0617]/95 backdrop-blur-md p-5 rounded-[4px] border border-white/15 shadow-2xl text-white text-right hidden sm:block">
+                <div className="absolute right-4 bottom-4 bg-white/95 backdrop-blur-md p-5 rounded-[4px] border border-[#bfdbfe] shadow-2xl text-white text-right hidden sm:block">
                   <span className="font-bebas text-3xl sm:text-4xl tracking-[0.06em] text-[#5b9bd5] block leading-none">
                     {activeProject.stat}
                   </span>
-                  <span className="font-bebas text-xs tracking-[0.18em] text-neutral-300 block mt-1 uppercase">
+                  <span className="font-bebas text-xs tracking-[0.18em] text-[#475569] block mt-1 uppercase">
                     {activeProject.statLabel}
                   </span>
                 </div>
@@ -338,7 +338,7 @@ export default function ProjectsClient() {
               {/* Core Metrics & Proven Outcomes */}
               <div className="pt-8 sm:pt-10">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                  <h3 className="font-bebas text-sm sm:text-base tracking-[0.24em] text-white uppercase">
+                  <h3 className="font-bebas text-sm sm:text-base tracking-[0.24em] text-[#0f172a] uppercase">
                     Core Metrics &amp; Proven Outcomes
                   </h3>
                   <Link
@@ -354,12 +354,12 @@ export default function ProjectsClient() {
                   {activeProject.metrics.map((m, mIdx) => (
                     <div
                       key={mIdx}
-                      className="bg-[#0c0617] p-5 rounded-[4px] border border-white/10 text-left hover:border-[#5b9bd5]/60 transition-all"
+                      className="bg-white p-5 rounded-[4px] border border-[#bfdbfe] text-left hover:border-[#5b9bd5]/60 transition-all"
                     >
                       <span className="font-bebas text-2xl sm:text-3xl tracking-[0.06em] text-[#5b9bd5] block leading-tight">
                         {m.value}
                       </span>
-                      <span className="text-xs text-neutral-300 block leading-snug mt-1 font-medium">
+                      <span className="text-xs text-[#475569] block leading-snug mt-1 font-medium">
                         {m.label}
                       </span>
                     </div>
@@ -370,8 +370,8 @@ export default function ProjectsClient() {
             </div>
 
             {/* Quick Interactive Project Selector Strip below the browser */}
-            <div className="px-4 sm:px-6 py-4 bg-[#07030d] border-t border-white/10 flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
-              <span className="text-neutral-400">
+            <div className="px-4 sm:px-6 py-4 bg-[#f8fafc] border-t border-[#bfdbfe] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
+              <span className="text-[#64748b]">
                 ACTIVE PREVIEW: <strong className="text-white font-bold">{activeProject.title}</strong>
               </span>
 
@@ -387,7 +387,7 @@ export default function ProjectsClient() {
                     className={`px-3 py-1 rounded-[2px] font-bebas text-xs tracking-[0.14em] transition-all cursor-pointer ${
                       activeProjectIndex === idx
                         ? "bg-[#5b9bd5] text-white shadow-xs"
-                        : "bg-white/5 text-neutral-300 border border-white/10 hover:bg-white/10"
+                        : "bg-[#edf5fd] text-[#475569] border border-[#bfdbfe] hover:bg-[#edf5fd]"
                     }`}
                   >
                     {study.shortTitle.toUpperCase()}
@@ -419,15 +419,15 @@ export default function ProjectsClient() {
           <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
             Client Archive
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bebas tracking-[0.06em] text-white uppercase leading-none mb-3">
+          <h2 className="text-3xl sm:text-5xl font-bebas tracking-[0.06em] text-[#0f172a] uppercase leading-none mb-3">
             ALL 6 CASE STUDIES &amp; COMMERCIAL RESULTS
           </h2>
-          <p className="text-xs sm:text-sm text-neutral-400 max-w-xl leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#64748b] max-w-xl leading-relaxed">
             Click on any case study below to inspect full challenges, technical architecture, and verified return on investment.
           </p>
 
           {/* Category Filter Buttons in Underlined Bebas Neue Style */}
-          <div className="mt-8 flex flex-wrap items-center gap-6 sm:gap-8 pb-3 border-b border-white/10">
+          <div className="mt-8 flex flex-wrap items-center gap-6 sm:gap-8 pb-3 border-b border-[#bfdbfe]">
             {[
               { id: "all", label: "ALL PROJECTS (6)" },
               { id: "ecommerce", label: "E-COMMERCE (2)" },
@@ -445,7 +445,7 @@ export default function ProjectsClient() {
                 className={`font-bebas text-base sm:text-lg tracking-[0.18em] transition-all cursor-pointer pb-1 ${
                   filter === tab.id
                     ? "text-[#5b9bd5] border-b-2 border-[#5b9bd5]"
-                    : "text-neutral-400 hover:text-white border-b-2 border-transparent"
+                    : "text-[#64748b] hover:text-white border-b-2 border-transparent"
                 }`}
               >
                 {tab.label}
@@ -459,7 +459,7 @@ export default function ProjectsClient() {
           {filteredStudies.map((study) => (
             <article
               key={study.id}
-              className="bg-[#0c0617] hover:bg-white/[0.03] rounded-[4px] border border-white/10 hover:border-[#5b9bd5]/60 shadow-xl transition-all duration-300 flex flex-col justify-between group overflow-hidden"
+              className="bg-white hover:bg-white/[0.03] rounded-[4px] border border-[#bfdbfe] hover:border-[#5b9bd5]/60 shadow-xl transition-all duration-300 flex flex-col justify-between group overflow-hidden"
             >
               <div>
                 {/* 1. Cover Image with hover zoom (16:10 aspect ratio, grayscale) */}
@@ -477,21 +477,21 @@ export default function ProjectsClient() {
                   <div className="absolute inset-0 bg-gradient-to-t from-[#0c0617] via-transparent to-transparent pointer-events-none" />
                   
                   {/* Floating Category Badge */}
-                  <span className="absolute top-3.5 left-3.5 font-bebas text-xs tracking-[0.18em] bg-[#07030d]/90 text-[#5b9bd5] border border-white/10 px-3 py-1 rounded-[2px] shadow-xs">
+                  <span className="absolute top-3.5 left-3.5 font-bebas text-xs tracking-[0.18em] bg-[#f8fafc]/90 text-[#5b9bd5] border border-[#bfdbfe] px-3 py-1 rounded-[2px] shadow-xs">
                     {study.category.toUpperCase()}
                   </span>
 
                   {/* Floating Country Flag Badge */}
-                  <span className="absolute top-3.5 right-3.5 font-mono text-xs bg-black/80 text-white px-2.5 py-1 rounded-[2px] border border-white/10 shadow-xs font-medium">
+                  <span className="absolute top-3.5 right-3.5 font-mono text-xs bg-black/80 text-white px-2.5 py-1 rounded-[2px] border border-[#bfdbfe] shadow-xs font-medium">
                     {study.country}
                   </span>
 
                   {/* Floating Bottom Metric Pill */}
-                  <div className="absolute bottom-3 left-3 bg-[#07030d]/95 px-3.5 py-1.5 rounded-[2px] border border-white/15 flex items-center gap-2 shadow-md">
+                  <div className="absolute bottom-3 left-3 bg-[#f8fafc]/95 px-3.5 py-1.5 rounded-[2px] border border-[#bfdbfe] flex items-center gap-2 shadow-md">
                     <span className="font-bebas text-base tracking-[0.08em] text-[#5b9bd5] leading-none">
                       {study.stat}
                     </span>
-                    <span className="text-[11px] font-mono text-neutral-300 leading-tight">
+                    <span className="text-[11px] font-mono text-[#475569] leading-tight">
                       {study.statLabel}
                     </span>
                   </div>
@@ -500,37 +500,37 @@ export default function ProjectsClient() {
                 {/* 2. Content Details */}
                 <div className="p-6 sm:p-7">
                   {/* Badge & Timeline Meta */}
-                  <div className="flex items-center gap-2 text-xs font-mono text-neutral-400 mb-2.5">
+                  <div className="flex items-center gap-2 text-xs font-mono text-[#64748b] mb-2.5">
                     <span className="text-[#5b9bd5] font-semibold">{study.badge}</span>
                     <span>•</span>
                     <span>{study.timeline}</span>
                   </div>
 
                   {/* Semantic H3 Heading */}
-                  <h3 className="font-bebas text-xl sm:text-2xl tracking-[0.1em] text-white group-hover:text-[#5b9bd5] transition-colors leading-tight line-clamp-2 mb-2 uppercase">
+                  <h3 className="font-bebas text-xl sm:text-2xl tracking-[0.1em] text-[#0f172a] group-hover:text-[#5b9bd5] transition-colors leading-tight line-clamp-2 mb-2 uppercase">
                     <Link href={`/projects/${study.id}`} prefetch={false} className="hover:underline">
                       {study.title}
                     </Link>
                   </h3>
 
                   {/* Client Info */}
-                  <p className="text-xs font-mono text-neutral-400 mb-3">
+                  <p className="text-xs font-mono text-[#64748b] mb-3">
                     {study.client}
                   </p>
 
                   {/* Overview Excerpt */}
-                  <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed mb-5 line-clamp-3 font-normal">
+                  <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-5 line-clamp-3 font-normal">
                     {study.overview}
                   </p>
 
                   {/* Key Metrics Grid (3 cols) */}
-                  <div className="grid grid-cols-3 gap-2 bg-white/[0.03] p-3 rounded-[2px] border border-white/5 mb-5 text-center">
+                  <div className="grid grid-cols-3 gap-2 bg-white/[0.03] p-3 rounded-[2px] border border-slate-100 mb-5 text-center">
                     {study.metrics.slice(0, 3).map((m, mIdx) => (
                       <div key={mIdx}>
                         <span className="font-bebas text-lg tracking-[0.06em] text-[#5b9bd5] block leading-tight">
                           {m.value}
                         </span>
-                        <span className="text-[10px] font-mono text-neutral-400 leading-tight block mt-0.5">
+                        <span className="text-[10px] font-mono text-[#64748b] leading-tight block mt-0.5">
                           {m.label}
                         </span>
                       </div>
@@ -542,7 +542,7 @@ export default function ProjectsClient() {
                     {study.tech.slice(0, 4).map((t, tIdx) => (
                       <span
                         key={tIdx}
-                        className="text-[10px] font-mono bg-white/5 text-neutral-300 px-2.5 py-1 rounded-[2px] border border-white/10"
+                        className="text-[10px] font-mono bg-[#edf5fd] text-[#475569] px-2.5 py-1 rounded-[2px] border border-[#bfdbfe]"
                       >
                         {t}
                       </span>
@@ -571,7 +571,7 @@ export default function ProjectsClient() {
           BOTTOM CTA BANNER (Diagonal Split Aesthetic)
          ========================================================================= */}
       <section className="relative py-20 px-6 sm:px-12 z-10 text-center">
-        <div className="max-w-4xl mx-auto bg-[#0c0617] p-8 sm:p-14 rounded-[4px] border border-white/10 shadow-2xl relative overflow-hidden">
+        <div className="max-w-4xl mx-auto bg-white p-8 sm:p-14 rounded-[4px] border border-[#bfdbfe] shadow-2xl relative overflow-hidden">
           <div
             className="absolute top-0 right-0 w-[40%] h-full bg-[#172554] clip-diagonal-split pointer-events-none opacity-60"
             aria-hidden="true"
@@ -581,10 +581,10 @@ export default function ProjectsClient() {
             <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
               Compounding Growth Blueprint
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bebas tracking-[0.06em] text-white uppercase leading-none mb-4">
+            <h2 className="text-3xl sm:text-5xl font-bebas tracking-[0.06em] text-[#0f172a] uppercase leading-none mb-4">
               WANT TO SEE SIMILAR REVENUE EXPANSION FOR YOUR BRAND?
             </h2>
-            <p className="text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto mb-8 leading-relaxed font-normal">
+            <p className="text-xs sm:text-sm text-[#475569] max-w-xl mx-auto mb-8 leading-relaxed font-normal">
               Let our senior technical architects conduct an in-depth audit of your digital presence and provide an actionable growth blueprint.
             </p>
             <Link

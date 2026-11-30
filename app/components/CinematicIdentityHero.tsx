@@ -2,74 +2,51 @@
 
 import React from "react";
 import Link from "next/link";
+import { ArrowRight, ShieldCheck, Zap, Globe2 } from "lucide-react";
 
 export default function CinematicIdentityHero() {
   return (
-    <section className="relative w-full min-h-screen min-h-[100svh] overflow-hidden select-none bg-[#07030d] bg-grid-white-240 text-white isolate flex flex-col justify-between">
-      {/* Subtle Violet Ambient Radial Glow */}
-      <div
-        className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden"
-        aria-hidden="true"
-      >
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 w-[750px] h-[450px] bg-[radial-gradient(ellipse_at_center,rgba(91, 155, 213,0.18)_0%,transparent_70%)]" />
-        <div className="absolute top-10 right-10 w-96 h-96 bg-[#172554]/25 rounded-full blur-3xl pointer-events-none" />
+    <section className="relative w-full min-h-[580px] sm:min-h-[660px] overflow-hidden select-none bg-gradient-to-br from-[#70a9ec] via-[#5b9bd5] to-[#3f88c8] text-white flex flex-col justify-center items-center text-center px-4 sm:px-8 lg:px-12 border-b border-blue-200/50 shadow-inner font-satoshi pt-32 pb-16">
+      {/* Background Blueprint Grid & Waves */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-white/15 rounded-full blur-3xl transform rotate-12" />
+        <div className="absolute top-1/4 -right-24 w-[700px] h-[700px] bg-blue-300/25 rounded-full blur-3xl transform -rotate-12" />
+        <div className="absolute inset-0 bg-grid-white-240 opacity-20" />
       </div>
 
-      {/* Row 1: Top spacing padding for overlaid transparent Navbar */}
-      <div className="w-full pt-[clamp(80px,12vh,120px)] pointer-events-none" />
+      <div className="relative z-10 max-w-4xl mx-auto flex flex-col items-center">
+        {/* Category Pill */}
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-white text-xs font-mono tracking-wider uppercase mb-5 backdrop-blur-md font-bold">
+          <Globe2 className="w-3.5 h-3.5" />
+          <span>[ DIGITAL IDENTITY &amp; AGENCY HISTORY // V4.8 ]</span>
+        </div>
 
-      {/* Row 2: Right-aligned Identity Panel */}
-      <div className="relative z-10 w-full flex-1 flex items-center justify-end max-md:justify-center px-[clamp(20px,5vw,100px)] py-6 sm:py-8 overflow-visible">
-        <div className="w-[min(48vw,720px)] min-w-[340px] max-lg:w-[min(80vw,580px)] max-sm:w-full max-sm:min-w-0 flex flex-col items-start text-left">
-          
-          {/* 1) Chip: [ DIGITAL IDENTITY ] */}
-          <div className="inline-block text-xs font-bebas tracking-[0.24em] uppercase text-white bg-white/5 border border-white/10 px-4 py-2 leading-none rounded-[2px]">
-            [ DIGITAL IDENTITY // 01 ]
+        {/* Master Heading */}
+        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold uppercase text-white tracking-tight leading-[1.08] max-w-4xl mx-auto mb-4 drop-shadow-sm">
+          Balaji Prime Media <br className="hidden sm:inline" />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-50 to-blue-200 underline decoration-white/40 underline-offset-8">
+            Global Growth Firm
+          </span>.
+        </h1>
+
+        {/* Descriptive Subtitle */}
+        <p className="text-blue-50 text-sm sm:text-base md:text-lg max-w-2xl mx-auto mt-2 leading-relaxed font-normal px-2 drop-shadow-sm">
+          Founded in Jaipur to replace bloated agency retainers with mathematical search architecture, high-authority digital PR, and headless Next.js web applications.
+        </p>
+
+        {/* Quick Stats Pill */}
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+          <div className="px-4 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-xs font-mono text-white flex items-center gap-2">
+            <span className="text-white font-bold text-sm">850+</span> VERIFIED MEDIA PUBLICATIONS
           </div>
-
-          {/* 2) H1: BALAJI PRIME MEDIA */}
-          <h1 className="font-bebas text-5xl sm:text-7xl md:text-8xl lg:text-9xl tracking-[0.16em] leading-[0.9] text-white mt-6 uppercase">
-            BALAJI PRIME <span className="text-[#5b9bd5]">MEDIA</span>
-          </h1>
-
-          {/* 3) Tagline */}
-          <p className="font-satoshi text-neutral-300 text-sm sm:text-base md:text-lg leading-relaxed mt-4 max-w-xl font-normal">
-            Your digital growth &amp; organic identity to the global network. Engineering-grade search architecture and high-authority verified media placements.
-          </p>
-
-          {/* Quick Stats Pill */}
-          <div className="mt-8 flex flex-wrap items-center gap-3">
-            <div className="px-3.5 py-1.5 rounded-[2px] bg-[#0c0818] border border-white/10 text-xs font-mono text-neutral-300">
-              <span className="text-[#5b9bd5] font-bold">850+</span> VERIFIED MEDIA NETWORK
-            </div>
-            <div className="px-3.5 py-1.5 rounded-[2px] bg-[#0c0818] border border-white/10 text-xs font-mono text-neutral-300">
-              <span className="text-[#5b9bd5] font-bold">7+ YEARS</span> SEARCH MASTERY
-            </div>
+          <div className="px-4 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-xs font-mono text-white flex items-center gap-2">
+            <span className="text-white font-bold text-sm">7+ YEARS</span> SEARCH ARCHITECTURE
           </div>
-
+          <div className="px-4 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-xs font-mono text-white flex items-center gap-2">
+            <span className="text-white font-bold text-sm">100%</span> DIRECT FOUNDER ACCESS
+          </div>
         </div>
       </div>
-
-      {/* Row 3: Legal Notice Pinned to bottom */}
-      <footer className="relative z-10 w-full border-t border-white/10 py-4 px-[clamp(20px,5vw,100px)] text-center font-satoshi">
-        <p className="text-xs text-neutral-400 leading-relaxed max-w-4xl mx-auto font-normal">
-          Connecting with Balaji Prime Media signals that you accept our{" "}
-          <Link
-            href="/privacy-policy"
-            className="text-white underline underline-offset-4 hover:text-[#5b9bd5] transition-colors"
-          >
-            Privacy Notice
-          </Link>{" "}
-          and{" "}
-          <Link
-            href="/terms"
-            className="text-white underline underline-offset-4 hover:text-[#5b9bd5] transition-colors"
-          >
-            Service Contract
-          </Link>
-          .
-        </p>
-      </footer>
     </section>
   );
 }

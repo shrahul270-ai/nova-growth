@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 
 export default function AboutUsPage() {
   return (
-    <div className="relative min-h-screen bg-[#07030d] text-white overflow-x-clip selection:bg-[#5b9bd5] selection:text-white font-satoshi bg-grid-white-240">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] overflow-x-clip selection:bg-[#5b9bd5] selection:text-white font-satoshi bg-grid-white-240">
       {/* 100% Transparent Navbar Overlay */}
       <div className="absolute top-0 left-0 right-0 z-40 bg-transparent pointer-events-auto">
         <Navbar activePage="about" />
@@ -54,14 +54,14 @@ export default function AboutUsPage() {
 
       {/* CTA Section */}
       <section className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-12 z-10 text-center">
-        <div className="max-w-4xl mx-auto bg-[#0c0818] p-8 sm:p-14 rounded-[4px] border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.8)] text-white">
+        <div className="max-w-4xl mx-auto bg-white p-8 sm:p-14 rounded-[4px] border border-[#bfdbfe] shadow-[0_20px_50px_rgba(0,0,0,0.8)] text-white">
           <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-3">
             Accelerate Your Growth
           </span>
-          <h2 className="font-bebas text-3xl sm:text-5xl lg:text-6xl text-white mb-4 tracking-[0.16em] uppercase leading-tight">
+          <h2 className="font-bebas text-3xl sm:text-5xl lg:text-6xl text-[#0f172a] mb-4 tracking-[0.16em] uppercase leading-tight">
             READY TO ACCELERATE YOUR BRAND?
           </h2>
-          <p className="font-satoshi text-xs sm:text-sm text-neutral-300 max-w-xl mx-auto mb-8 leading-relaxed font-normal">
+          <p className="font-satoshi text-xs sm:text-sm text-[#475569] max-w-xl mx-auto mb-8 leading-relaxed font-normal">
             Schedule a conversation with our growth team and discover how we can help you capture international market share.
           </p>
           <Link

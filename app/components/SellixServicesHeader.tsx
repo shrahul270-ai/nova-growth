@@ -2,7 +2,7 @@
 
 import React, { useRef, useEffect } from "react";
 import Link from "next/link";
-import { ArrowDown, CreditCard, CheckCircle2 } from "lucide-react";
+import { ArrowDown, CreditCard, CheckCircle2, Globe2, Cpu, Zap } from "lucide-react";
 
 const GLOBAL_COUNTRIES = [
   { code: "US", name: "United States", flag: "🇺🇸", city: "New York • SF", pos: "top-[14%] left-[4%] sm:left-[8%]" },
@@ -15,144 +15,71 @@ const GLOBAL_COUNTRIES = [
 ];
 
 export default function SellixServicesHeader() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    let animationId: number;
-
-    const handleResize = () => {
-      const dpr = window.devicePixelRatio || 1;
-      const rect = canvas.getBoundingClientRect();
-      canvas.width = rect.width * dpr;
-      canvas.height = rect.height * dpr;
-      ctx.scale(dpr, dpr);
-    };
-
-    handleResize();
-    window.addEventListener("resize", handleResize);
-
-    const render = () => {
-      const rect = canvas.getBoundingClientRect();
-      const width = rect.width;
-      const height = rect.height;
-
-      ctx.clearRect(0, 0, width, height);
-
-      // Subtle violet ambient ring
-      const cx = width / 2;
-      const cy = height / 2;
-      const radius = Math.min(width, height) * 0.42;
-
-      const grad = ctx.createRadialGradient(cx, cy, radius * 0.7, cx, cy, radius * 1.2);
-      grad.addColorStop(0, "rgba(91, 155, 213, 0.12)");
-      grad.addColorStop(0.6, "rgba(23, 37, 84, 0.05)");
-      grad.addColorStop(1, "transparent");
-
-      ctx.fillStyle = grad;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.2, 0, Math.PI * 2);
-      ctx.fill();
-
-      animationId = requestAnimationFrame(render);
-    };
-
-    render();
-
-    return () => {
-      cancelAnimationFrame(animationId);
-      window.removeEventListener("resize", handleResize);
-    };
-  }, []);
-
   return (
-    <section className="relative w-full min-h-[600px] pt-32 pb-16 sm:pt-40 sm:pb-24 px-4 sm:px-6 md:px-12 flex flex-col items-center justify-center text-center overflow-hidden bg-[#07030d] bg-grid-white-240 border-b border-white/10 select-none">
-      
-      {/* Canvas Ambient Glow */}
-      <canvas
-        ref={canvasRef}
-        className="absolute inset-0 w-full h-full pointer-events-none z-0"
-      />
+    <section className="relative w-full min-h-[560px] sm:min-h-[620px] pt-32 pb-16 sm:pt-40 sm:pb-24 px-4 sm:px-6 md:px-12 flex flex-col items-center justify-center text-center overflow-hidden bg-gradient-to-br from-[#70a9ec] via-[#5b9bd5] to-[#3f88c8] text-white border-b border-blue-200/50 shadow-inner select-none font-satoshi">
+      {/* Background Blueprint Grid & Waves */}
+      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+        <div className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-white/15 rounded-full blur-3xl transform rotate-12" />
+        <div className="absolute top-1/4 -right-24 w-[700px] h-[700px] bg-blue-300/25 rounded-full blur-3xl transform -rotate-12" />
+        <div className="absolute inset-0 bg-grid-white-240 opacity-20" />
+      </div>
 
-      {/* Floating Global Network Badges (Modern Industrial Elegance) */}
+      {/* Floating Global Network Badges */}
       <div className="absolute inset-0 pointer-events-none z-10 overflow-hidden hidden sm:block">
         {GLOBAL_COUNTRIES.map((country) => (
           <div
             key={country.code}
-            className={`absolute ${country.pos} flex items-center gap-2 px-3 py-1.5 rounded-[4px] bg-[#0c0818]/90 border border-white/10 shadow-lg backdrop-blur-md transition-all`}
+            className={`absolute ${country.pos} flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/20 backdrop-blur-md border border-white/30 shadow-md text-white transition-all`}
           >
             <span className="text-base">{country.flag}</span>
             <div className="flex flex-col text-left">
-              <span className="text-[11px] font-bebas tracking-[0.14em] text-white uppercase leading-tight">
+              <span className="text-[11px] font-bold tracking-wider text-white uppercase leading-tight">
                 {country.name}
               </span>
-              <span className="text-[10px] text-[#5b9bd5] font-mono leading-tight">
+              <span className="text-[10px] text-blue-100 font-mono leading-tight">
                 {country.city}
               </span>
             </div>
-            <span className="w-1.5 h-1.5 rounded-full bg-[#5b9bd5] animate-pulse ml-0.5" />
+            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse ml-0.5" />
           </div>
         ))}
       </div>
 
       {/* Hero Content Container */}
-      <div className="relative z-10 w-full max-w-4xl mx-auto flex flex-col items-center">
+      <div className="relative z-20 w-full max-w-4xl mx-auto flex flex-col items-center">
         {/* Category Pill */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-[4px] bg-white/5 border border-white/10 text-white/90 text-xs font-bebas tracking-[0.2em] uppercase mb-5 backdrop-blur-md">
-          <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-white text-xs font-mono tracking-wider uppercase mb-5 backdrop-blur-md font-bold">
+          <Globe2 className="w-3.5 h-3.5" />
           <span>GLOBAL CROSS-BORDER DIGITAL SERVICES DIRECTORY</span>
         </div>
 
         {/* Master Heading */}
-        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl lg:text-8xl tracking-[0.16em] uppercase text-white leading-[0.92] max-w-4xl mx-auto mb-4">
-          BALAJI PRIME{" "}
-          <span className="text-[#5b9bd5]">
-            MEDIA SERVICES
-          </span>
+        <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold uppercase text-white tracking-tight leading-[1.08] max-w-4xl mx-auto mb-4 drop-shadow-sm">
+          Precision Engineering <br className="hidden sm:inline" />
+          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-50 to-blue-200 underline decoration-white/40 underline-offset-8">
+            Digital Services
+          </span>.
         </h1>
 
         {/* Descriptive Subtitle */}
-        <p className="font-satoshi text-sm sm:text-base md:text-lg text-neutral-300 max-w-2xl mx-auto mt-2 leading-relaxed font-normal px-2">
-          Full-funnel digital growth, enterprise web engineering, high-DA editorial link building, and algorithmic search optimization serving clients across the US, UK, Europe, Australia, and worldwide.
+        <p className="text-blue-50 text-sm sm:text-base md:text-lg max-w-2xl mx-auto mt-2 leading-relaxed font-normal px-2 drop-shadow-sm">
+          Full-funnel organic search growth, Next.js headless web engineering, editorial digital PR, and technical SLA maintenance serving enterprises across the US, UK, Europe, Australia, and worldwide.
         </p>
 
-        {/* Dual Primary Action Buttons */}
-        <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3.5 w-full max-w-md px-2">
-          <a
-            href="#services-grid"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bebas text-sm sm:text-base tracking-[0.16em] px-7 py-3.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer whitespace-nowrap uppercase"
-          >
-            <span>EXPLORE SERVICES DIRECTORY</span>
-            <ArrowDown className="w-4 h-4" />
-          </a>
-
-          <a
-            href="#payment-portal"
-            className="w-full sm:w-auto inline-flex items-center justify-center gap-2 font-bebas text-sm sm:text-base tracking-[0.16em] px-6 py-3.5 rounded-[4px] bg-white/5 hover:bg-white/10 text-white border border-white/15 transition-all cursor-pointer whitespace-nowrap uppercase"
-          >
-            <CreditCard className="w-4 h-4 text-[#5b9bd5]" />
-            <span>CLIENT PAYMENT PORTAL</span>
-          </a>
-        </div>
-
         {/* Trust Badges */}
-        <div className="mt-10 flex flex-wrap items-center justify-center gap-6 text-xs font-bebas tracking-[0.14em] text-neutral-400 uppercase">
-          <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-[#5b9bd5]" />
-            <span>Escrow Milestone Protection</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-[#5b9bd5]" />
-            <span>Multi-Currency Domestic Settlements</span>
-          </span>
-          <span className="inline-flex items-center gap-1.5">
-            <CheckCircle2 className="w-4 h-4 text-[#5b9bd5]" />
-            <span>Guaranteed Production Deliverables</span>
-          </span>
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-white/90">
+          <div className="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 flex items-center gap-1.5">
+            <Zap className="w-3.5 h-3.5 text-white" />
+            <span>SUB-SECOND CWV</span>
+          </div>
+          <div className="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 flex items-center gap-1.5">
+            <CheckCircle2 className="w-3.5 h-3.5 text-white" />
+            <span>100% WHITE-HAT PROTOCOLS</span>
+          </div>
+          <div className="px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-md border border-white/20 flex items-center gap-1.5">
+            <Cpu className="w-3.5 h-3.5 text-white" />
+            <span>HEADLESS NEXT.JS 16</span>
+          </div>
         </div>
       </div>
     </section>
