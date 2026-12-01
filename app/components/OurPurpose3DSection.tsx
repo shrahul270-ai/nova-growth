@@ -10,7 +10,7 @@ export default function OurPurpose3DSection() {
       className="relative py-14 sm:py-20 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto"
     >
       {/* Outer Card with Modern Industrial styling */}
-      <div className="relative rounded-[4px] overflow-hidden border border-[#bfdbfe] shadow-[0_25px_70px_rgba(0,0,0,0.85)] bg-white p-6 sm:p-10 lg:p-14 text-white font-satoshi">
+      <div className="relative rounded-[4px] overflow-hidden border border-[#bfdbfe] shadow-xl bg-white p-6 sm:p-10 lg:p-14 text-[#0f172a] font-satoshi">
         {/* Ambient Violet Highlights */}
         <div 
           className="absolute -top-24 -right-24 w-[500px] h-[500px] bg-[radial-gradient(circle,rgba(91, 155, 213,0.18)_0%,transparent_70%)] pointer-events-none" 
@@ -27,7 +27,7 @@ export default function OurPurpose3DSection() {
           <div className="lg:col-span-6 flex flex-col items-start">
             
             {/* Pill Badge */}
-            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-white text-xs font-bebas tracking-[0.2em] uppercase mb-5">
+            <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-bebas tracking-[0.2em] uppercase mb-5 font-bold">
               <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
               <span>OUR PURPOSE // 02</span>
             </div>
@@ -65,10 +65,10 @@ export default function OurPurpose3DSection() {
                   />
                 </div>
                 <div className="text-left">
-                  <span className="font-bebas text-3xl text-white block leading-none tracking-[0.08em]">
+                  <span className="font-bebas text-3xl text-[#0f172a] block leading-none tracking-[0.08em]">
                     850+
                   </span>
-                  <span className="font-bebas text-xs tracking-[0.14em] text-white uppercase block mt-1">
+                  <span className="font-bebas text-xs tracking-[0.14em] text-[#0f172a] uppercase block mt-1">
                     Vetted Media Outlets
                   </span>
                   <span className="text-[10px] font-mono text-[#5b9bd5] block">
@@ -89,10 +89,10 @@ export default function OurPurpose3DSection() {
                   />
                 </div>
                 <div className="text-left">
-                  <span className="font-bebas text-3xl text-white block leading-none tracking-[0.08em]">
+                  <span className="font-bebas text-3xl text-[#0f172a] block leading-none tracking-[0.08em]">
                     100%
                   </span>
-                  <span className="font-bebas text-xs tracking-[0.14em] text-white uppercase block mt-1">
+                  <span className="font-bebas text-xs tracking-[0.14em] text-[#0f172a] uppercase block mt-1">
                     Manual Outreach
                   </span>
                   <span className="text-[10px] font-mono text-[#5b9bd5] block">
@@ -113,10 +113,10 @@ export default function OurPurpose3DSection() {
                   />
                 </div>
                 <div className="text-left">
-                  <span className="font-bebas text-3xl text-white block leading-none tracking-[0.08em]">
+                  <span className="font-bebas text-3xl text-[#0f172a] block leading-none tracking-[0.08em]">
                     7–14d
                   </span>
-                  <span className="font-bebas text-xs tracking-[0.14em] text-white uppercase block mt-1">
+                  <span className="font-bebas text-xs tracking-[0.14em] text-[#0f172a] uppercase block mt-1">
                     Turnaround Time
                   </span>
                   <span className="text-[10px] font-mono text-[#5b9bd5] block">
@@ -137,10 +137,10 @@ export default function OurPurpose3DSection() {
                   />
                 </div>
                 <div className="text-left">
-                  <span className="font-bebas text-3xl text-white block leading-none tracking-[0.08em]">
+                  <span className="font-bebas text-3xl text-[#0f172a] block leading-none tracking-[0.08em]">
                     95+
                   </span>
-                  <span className="font-bebas text-xs tracking-[0.14em] text-white uppercase block mt-1">
+                  <span className="font-bebas text-xs tracking-[0.14em] text-[#0f172a] uppercase block mt-1">
                     Target PageSpeed
                   </span>
                   <span className="text-[10px] font-mono text-[#5b9bd5] block">

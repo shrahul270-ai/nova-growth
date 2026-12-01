@@ -184,7 +184,7 @@ export default function FeedbackPage() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="e.g. Alex Morgan"
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 transition-all font-satoshi"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 transition-all font-satoshi"
                   />
                 </div>
                 <div>
@@ -197,7 +197,7 @@ export default function FeedbackPage() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="e.g. alex@company.com"
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 transition-all font-satoshi"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 transition-all font-satoshi"
                   />
                 </div>
               </div>
@@ -213,7 +213,7 @@ export default function FeedbackPage() {
                     value={company}
                     onChange={(e) => setCompany(e.target.value)}
                     placeholder="e.g. AcmeCorp.com"
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 transition-all font-satoshi"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 transition-all font-satoshi"
                   />
                 </div>
                 <div>
@@ -223,7 +223,7 @@ export default function FeedbackPage() {
                   <select
                     value={service}
                     onChange={(e) => setService(e.target.value)}
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-white border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white transition-all cursor-pointer font-satoshi"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-white border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-[#0f172a] transition-all cursor-pointer font-satoshi"
                   >
                     <option value="SEO Optimization">SEO Optimization (Technical &amp; Content)</option>
                     <option value="High-DA Guest Posting">High-DA Guest Posting (DR 50–90+)</option>
@@ -246,7 +246,7 @@ export default function FeedbackPage() {
                   value={review}
                   onChange={(e) => setReview(e.target.value)}
                   placeholder="Share details about your campaign outcomes, traffic scaling, speed improvements, or team responsiveness..."
-                  className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 transition-all leading-relaxed font-satoshi"
+                  className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 transition-all leading-relaxed font-satoshi"
                 />
               </div>
 
@@ -266,7 +266,7 @@ export default function FeedbackPage() {
                       className={`inline-flex items-center gap-2 px-4 py-2 rounded-[4px] text-xs font-mono uppercase cursor-pointer transition-all border ${
                         recommend === item.id
                           ? "bg-[#5b9bd5] text-white border-[#5b9bd5] shadow-[0_4px_14px_rgba(91, 155, 213,0.35)]"
-                          : "bg-[#edf5fd] text-[#64748b] border-[#bfdbfe] hover:bg-white/[0.08]"
+                          : "bg-[#edf5fd] text-[#475569] border-[#bfdbfe] hover:bg-[#dbeafe] hover:text-[#0f172a]"
                       }`}
                     >
                       <input
@@ -333,7 +333,7 @@ export default function FeedbackPage() {
                 </p>
               </div>
               <div className="pt-4 border-t border-[#bfdbfe]">
-                <div className="font-bebas text-base tracking-[0.14em] uppercase text-white">{rev.name}</div>
+                <div className="font-bebas text-base tracking-[0.14em] uppercase text-[#0f172a]">{rev.name}</div>
                 <div className="text-xs text-[#5b9bd5] font-mono mt-0.5">{rev.company}</div>
                 <div className="text-[11px] text-[#64748b] mt-1 font-mono">{rev.service}</div>
               </div>

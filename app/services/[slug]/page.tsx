@@ -111,15 +111,15 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       {/* Breadcrumb Navigation in Sharp Mono */}
       <div className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 pt-28 sm:pt-36">
         <nav className="flex items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#64748b]">
-          <Link href="/" className="hover:text-white transition-colors">
+          <Link href="/" className="hover:text-[#0f172a] transition-colors">
             HOME
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-          <Link href="/services" className="hover:text-white transition-colors">
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+          <Link href="/services" className="hover:text-[#0f172a] transition-colors">
             SERVICES
           </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-neutral-600" />
-          <span className="text-[#5b9bd5] font-medium truncate max-w-xs">{service.shortTitle}</span>
+          <ChevronRight className="w-3.5 h-3.5 text-slate-400" />
+          <span className="text-[#1d4ed8] font-bold truncate max-w-xs">{service.shortTitle}</span>
         </nav>
       </div>
 
@@ -145,11 +145,11 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             {/* Pricing & TAT Pill in Sharp 4px Box */}
             <div className="inline-flex flex-wrap items-center gap-4 p-3 rounded-[4px] bg-white border border-[#bfdbfe] mb-2 font-mono">
               <div className="flex items-baseline gap-2 px-2">
-                <span className="text-2xl font-bold text-white">{service.priceUSD}</span>
+                <span className="text-2xl font-bold text-[#0f172a]">{service.priceUSD}</span>
                 <span className="text-xs text-[#64748b]">({service.priceINR})</span>
                 <span className="text-xs text-[#64748b] ml-1">/ {service.billingPeriod}</span>
               </div>
-              <div className="h-5 w-px bg-white/20 hidden sm:block" />
+              <div className="h-5 w-px bg-slate-200 hidden sm:block" />
               <div className="flex items-center gap-2 px-2 text-xs text-[#475569]">
                 <Clock className="w-3.5 h-3.5 text-[#5b9bd5]" />
                 <span>TAT: {service.tat}</span>
@@ -172,7 +172,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
                   <span>GUARANTEED STANDARD</span>
                   <span>100% VERIFIED</span>
                 </div>
-                <div className="text-white text-xs sm:text-sm font-medium">
+                <div className="text-[#0f172a] text-xs sm:text-sm font-medium">
                   Deployed by Senior Engineers &amp; SEO Specialists
                 </div>
               </div>
@@ -193,7 +193,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               <div className="font-bebas text-3xl sm:text-5xl text-[#5b9bd5] tracking-[0.1em] mb-1 leading-none">
                 {stat.value}
               </div>
-              <div className="font-bebas text-base tracking-[0.14em] uppercase text-white mb-2">{stat.label}</div>
+              <div className="font-bebas text-base tracking-[0.14em] uppercase text-[#0f172a] mb-2">{stat.label}</div>
               <div className="text-xs text-[#64748b] font-normal leading-relaxed">{stat.detail}</div>
             </div>
           ))}
@@ -254,7 +254,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
               className="flex items-start gap-3.5 p-5 rounded-[4px] bg-white border border-[#bfdbfe] hover:border-blue-200 transition-colors"
             >
               <CheckCircle2 className="w-4 h-4 text-[#5b9bd5] shrink-0 mt-0.5" />
-              <span className="text-xs sm:text-sm text-neutral-200 font-normal leading-relaxed">{item}</span>
+              <span className="text-xs sm:text-sm text-[#475569] font-normal leading-relaxed">{item}</span>
             </div>
           ))}
         </div>
@@ -348,8 +348,8 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       {/* 7. FREQUENTLY ASKED QUESTIONS */}
       <section className="relative z-10 max-w-4xl mx-auto px-6 py-14 sm:py-20 border-t border-[#bfdbfe]">
         <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 text-[#38bdf8] font-bebas text-xs tracking-[0.2em] uppercase mb-2">
-            <HelpCircle className="w-3.5 h-3.5 text-[#38bdf8]" />
+          <div className="inline-flex items-center gap-2 text-[#1d4ed8] font-bebas text-xs tracking-[0.2em] uppercase mb-2 font-bold">
+            <HelpCircle className="w-3.5 h-3.5 text-[#1d4ed8]" />
             <span>// GOT QUESTIONS?</span>
           </div>
           <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
@@ -381,7 +381,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </Link>
             <Link
               href="/pay"
-              className="group inline-flex items-center justify-center gap-2.5 h-12 px-8 rounded-[4px] bg-[#edf5fd] hover:bg-white/[0.08] border border-[#bfdbfe] text-white font-bebas text-sm tracking-[0.16em] uppercase transition-all cursor-pointer whitespace-nowrap"
+              className="group inline-flex items-center justify-center gap-2.5 h-12 px-8 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] font-bold font-bebas text-sm tracking-[0.16em] uppercase transition-all cursor-pointer whitespace-nowrap"
             >
               <CreditCard className="w-4 h-4 text-[#5b9bd5]" />
               <span>CLIENT PAYMENT PORTAL 💳</span>
@@ -403,7 +403,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </div>
           <Link
             href="/services"
-            className="font-bebas text-xs tracking-[0.14em] uppercase text-[#5b9bd5] hover:text-white flex items-center gap-1 transition-colors"
+            className="font-bebas text-xs tracking-[0.14em] uppercase text-[#5b9bd5] hover:text-[#1d4ed8] flex items-center gap-1 transition-colors"
           >
             <span>VIEW ALL SERVICES</span>
             <ArrowRight className="w-3.5 h-3.5" />

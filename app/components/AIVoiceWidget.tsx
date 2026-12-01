@@ -599,7 +599,7 @@ export default function AIVoiceWidget() {
           />
 
           {/* Inner Dark Glass AI Orb */}
-          <div className="relative w-full h-full rounded-full bg-[#080216] flex items-center justify-center overflow-hidden border border-white/30">
+          <div className="relative w-full h-full rounded-full bg-[#0f172a] flex items-center justify-center overflow-hidden border border-white/30">
             {/* Pulsing Core */}
             <span className="absolute inset-1.5 rounded-full bg-gradient-to-tr from-[#0284c7]/50 to-[#22d3ee]/50 animate-pulse" />
 
@@ -657,7 +657,7 @@ export default function AIVoiceWidget() {
               }
               setIsOpen(true);
             }}
-            className="hidden sm:flex items-center gap-2.5 bg-[#0a0420]/95 hover:bg-[#120738] text-white text-xs font-semibold px-4 py-2.5 rounded-full border border-sky-500/40 shadow-[0_4px_25px_rgba(14, 165, 233,0.4)] backdrop-blur-md cursor-pointer transition-all hover:scale-105 group"
+            className="hidden sm:flex items-center gap-2.5 bg-[#0f172a]/95 hover:bg-[#1e293b] text-white text-xs font-semibold px-4 py-2.5 rounded-full border border-sky-400/40 shadow-xl backdrop-blur-md cursor-pointer transition-all hover:scale-105 group"
           >
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22d3ee] opacity-80" />
@@ -697,7 +697,7 @@ export default function AIVoiceWidget() {
           />
 
           {/* Modal Container Card */}
-          <div className="relative w-full h-full bg-gradient-to-b from-[#13073a] via-[#0c0426] to-[#070218] border border-sky-500/40 rounded-3xl shadow-[0_20px_70px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col z-10 animate-mark-fade-up">
+          <div className="relative w-full h-full bg-gradient-to-b from-[#0f172a] via-[#0b1324] to-[#070d18] border border-sky-500/40 rounded-3xl shadow-2xl overflow-hidden flex flex-col z-10 animate-mark-fade-up">
             {/* Top Glow Accent Bar */}
             <div className="h-1 w-full bg-gradient-to-r from-[#0284c7] via-[#38bdf8] to-[#22d3ee] shrink-0" />
 
@@ -705,7 +705,7 @@ export default function AIVoiceWidget() {
             <div className="px-3.5 py-3 flex items-center justify-between border-b border-white/10 bg-white/[0.02] shrink-0">
               <div className="flex items-center gap-2 min-w-0">
                 <div className="relative w-8 h-8 rounded-full bg-gradient-to-tr from-[#0284c7] to-[#22d3ee] p-[1.5px] shadow-[0_0_12px_rgba(14, 165, 233,0.7)] flex items-center justify-center shrink-0">
-                  <div className="w-full h-full rounded-full bg-[#08021a] flex items-center justify-center">
+                  <div className="w-full h-full rounded-full bg-[#0f172a] flex items-center justify-center">
                     <span className="text-xs">✨</span>
                   </div>
                 </div>
@@ -780,7 +780,7 @@ export default function AIVoiceWidget() {
             </div>
 
             {/* Knowledge Banner */}
-            <div className="bg-[#180838]/80 border-b border-sky-500/25 px-3 py-1.5 flex items-center justify-between text-[10.5px] text-sky-200 shrink-0">
+            <div className="bg-[#1e293b]/90 border-b border-sky-500/25 px-3 py-1.5 flex items-center justify-between text-[10.5px] text-sky-200 shrink-0">
               <span className="truncate">
                 ⚡ {lang === "hi" ? "वेबसाइट ($699) • SEO ($449) • 40K+ बैकलिंक्स" : "Web Dev ($699) • SEO ($449) • 40K+ Links"}
               </span>
@@ -895,7 +895,7 @@ export default function AIVoiceWidget() {
                 e.preventDefault();
                 handleUserMessage(inputText);
               }}
-              className="p-2 sm:p-2.5 border-t border-white/10 bg-[#070219] flex items-center gap-1.5 shrink-0"
+              className="p-2 sm:p-2.5 border-t border-white/10 bg-[#0f172a] flex items-center gap-1.5 shrink-0"
             >
               <input
                 type="text"
@@ -944,7 +944,7 @@ export default function AIVoiceWidget() {
                   rel="noopener noreferrer"
                   className="text-emerald-400 hover:underline font-semibold flex items-center gap-0.5"
                 >
-                  व्हाट्सएप ↗
+                  {lang === "hi" ? "व्हाट्सएप ↗" : "WhatsApp ↗"}
                 </a>
                 <span>•</span>
                 <a

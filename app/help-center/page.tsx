@@ -141,7 +141,7 @@ export default function HelpCenterPage() {
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search help topics (e.g. Looker Studio, GSC access, invoices)..."
-            className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none transition-all text-white placeholder-neutral-500 font-satoshi shadow-xs"
+            className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none transition-all text-[#0f172a] placeholder-neutral-500 font-satoshi shadow-xs"
           />
         </div>
       </section>
@@ -242,7 +242,7 @@ export default function HelpCenterPage() {
                   <MessageCircle className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-bebas text-sm tracking-[0.14em] uppercase text-white group-hover:text-[#25D366]">
+                  <div className="font-bebas text-sm tracking-[0.14em] uppercase text-[#0f172a] group-hover:text-[#25D366]">
                     WhatsApp Lead Support
                   </div>
                   <div className="text-xs text-[#64748b] font-mono">+91 76908 68932 (Under 5-min response)</div>
@@ -258,7 +258,7 @@ export default function HelpCenterPage() {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-bebas text-sm tracking-[0.14em] uppercase text-white group-hover:text-[#EA4335]">
+                  <div className="font-bebas text-sm tracking-[0.14em] uppercase text-[#0f172a] group-hover:text-[#EA4335]">
                     Email Desk
                   </div>
                   <div className="text-xs text-[#64748b] font-mono">support@balajiprimemedia.in</div>
@@ -274,7 +274,7 @@ export default function HelpCenterPage() {
                   <CreditCard className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-bebas text-sm tracking-[0.14em] uppercase text-white group-hover:text-[#5b9bd5]">
+                  <div className="font-bebas text-sm tracking-[0.14em] uppercase text-[#0f172a] group-hover:text-[#5b9bd5]">
                     Client Portal &amp; Invoices
                   </div>
                   <div className="text-xs text-[#64748b] font-mono">Manage retainers, receipts &amp; payments</div>
@@ -310,7 +310,7 @@ export default function HelpCenterPage() {
                     setIsSent(false);
                     setTicketMessage("");
                   }}
-                  className="mt-3 font-bebas text-xs tracking-[0.16em] uppercase text-[#5b9bd5] hover:text-white cursor-pointer transition-colors"
+                  className="mt-3 font-bebas text-xs tracking-[0.16em] uppercase text-[#5b9bd5] hover:text-[#0f172a] cursor-pointer transition-colors"
                 >
                   SUBMIT ANOTHER REQUEST →
                 </button>
@@ -328,7 +328,7 @@ export default function HelpCenterPage() {
                       value={ticketName}
                       onChange={(e) => setTicketName(e.target.value)}
                       placeholder="e.g. Jordan Smith"
-                      className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
+                      className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 font-satoshi shadow-xs"
                     />
                   </div>
                   <div>
@@ -341,7 +341,7 @@ export default function HelpCenterPage() {
                       value={ticketEmail}
                       onChange={(e) => setTicketEmail(e.target.value)}
                       placeholder="jordan@company.com"
-                      className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
+                      className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 font-satoshi shadow-xs"
                     />
                   </div>
                 </div>
@@ -355,7 +355,7 @@ export default function HelpCenterPage() {
                     value={ticketSubject}
                     onChange={(e) => setTicketSubject(e.target.value)}
                     placeholder="e.g. Looker Studio dashboard access or link indexing question"
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 font-satoshi shadow-xs"
                   />
                 </div>
 
@@ -369,7 +369,7 @@ export default function HelpCenterPage() {
                     value={ticketMessage}
                     onChange={(e) => setTicketMessage(e.target.value)}
                     placeholder="Provide website domain, specific question, or description of assistance needed..."
-                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-white placeholder-neutral-500 font-satoshi shadow-xs"
+                    className="w-full px-4 py-3 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:outline-none focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 font-satoshi shadow-xs"
                   />
                 </div>
 

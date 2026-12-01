@@ -145,7 +145,7 @@ export default function LoginPage() {
             className={`flex-1 py-2 font-bebas text-xs tracking-[0.14em] uppercase rounded-[2px] transition-all cursor-pointer ${
               mode === "login"
                 ? "bg-[#5b9bd5] text-white shadow-[0_4px_14px_rgba(91, 155, 213,0.35)]"
-                : "text-[#64748b] hover:text-white"
+                : "text-[#64748b] hover:text-[#0f172a]"
             }`}
           >
             SIGN IN
@@ -159,7 +159,7 @@ export default function LoginPage() {
             className={`flex-1 py-2 font-bebas text-xs tracking-[0.14em] uppercase rounded-[2px] transition-all cursor-pointer ${
               mode === "signup"
                 ? "bg-[#5b9bd5] text-white shadow-[0_4px_14px_rgba(91, 155, 213,0.35)]"
-                : "text-[#64748b] hover:text-white"
+                : "text-[#64748b] hover:text-[#0f172a]"
             }`}
           >
             CREATE ACCOUNT
@@ -189,7 +189,7 @@ export default function LoginPage() {
         )}
 
         {success && (
-          <div className="p-3 mb-4 rounded-[4px] bg-[#5b9bd5]/20 border border-[#5b9bd5]/40 text-xs text-white text-left font-mono">
+          <div className="p-3 mb-4 rounded-[4px] bg-emerald-50 border border-emerald-300 text-xs text-emerald-800 text-left font-mono font-bold">
             ✓ Successfully authenticated! Opening portal...
           </div>
         )}
@@ -207,7 +207,7 @@ export default function LoginPage() {
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="e.g. John Henderson"
-                className="w-full px-4 py-3 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] text-white placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
+                className="w-full px-4 py-3 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
               />
             </div>
           )}
@@ -222,7 +222,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@company.com"
-              className="w-full px-4 py-3 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] text-white placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
+              className="w-full px-4 py-3 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
             />
           </div>
 
@@ -236,7 +236,7 @@ export default function LoginPage() {
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+91 98765 43210"
-                className="w-full px-4 py-3 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] text-white placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
+                className="w-full px-4 py-3 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
               />
             </div>
           )}
@@ -252,12 +252,12 @@ export default function LoginPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
-                className="w-full px-4 py-3 pr-12 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] text-white placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
+                className="w-full px-4 py-3 pr-12 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] text-[#0f172a] placeholder-neutral-500 text-xs outline-none transition-all font-satoshi"
               />
               <button
                 type="button"
                 onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] hover:text-white font-mono text-xs cursor-pointer p-1"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] hover:text-[#0f172a] font-mono text-xs cursor-pointer p-1"
               >
                 {showPassword ? "HIDE" : "SHOW"}
               </button>
@@ -285,7 +285,7 @@ export default function LoginPage() {
         <button
           type="button"
           onClick={handleGoogleLogin}
-          className="w-full py-3 px-4 rounded-[4px] bg-[#edf5fd] hover:bg-white/[0.08] border border-[#bfdbfe] text-white font-mono text-xs transition-all flex items-center justify-center gap-2.5 cursor-pointer uppercase tracking-wider"
+          className="w-full py-3 px-4 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#0f172a] font-bold font-mono text-xs transition-all flex items-center justify-center gap-2.5 cursor-pointer uppercase tracking-wider"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
@@ -312,7 +312,7 @@ export default function LoginPage() {
         <div className="mt-6 text-center">
           <Link
             href="/"
-            className="text-xs font-mono uppercase tracking-wider text-[#5b9bd5] hover:text-white transition-colors"
+            className="text-xs font-mono uppercase tracking-wider text-[#1d4ed8] hover:text-[#0f172a] hover:underline transition-colors font-bold"
           >
             ← RETURN TO BALAJI PRIME MEDIA HOMEPAGE
           </Link>

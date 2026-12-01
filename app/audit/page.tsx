@@ -35,7 +35,7 @@ export default function AuditPage() {
           <div className="flex items-center justify-between mb-8">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-bebas tracking-[0.16em] uppercase text-[#475569] hover:text-white transition-colors bg-[#edf5fd] hover:bg-[#edf5fd] border border-[#bfdbfe] px-3.5 py-1.5 rounded-[2px] cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-bebas tracking-[0.16em] uppercase text-[#475569] hover:text-[#0f172a] transition-colors bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] px-3.5 py-1.5 rounded-[2px] cursor-pointer"
             >
               <span>← Back to Home</span>
             </Link>

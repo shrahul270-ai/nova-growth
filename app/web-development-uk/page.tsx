@@ -116,14 +116,14 @@ export default function WebDevelopmentUkPage() {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 text-xs font-mono uppercase tracking-[0.14em]">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[#64748b] hover:text-white transition-colors bg-[#edf5fd] border border-[#bfdbfe] px-3.5 py-1.5 rounded-[2px]"
+              className="inline-flex items-center gap-1.5 text-[#64748b] hover:text-[#0f172a] transition-colors bg-[#edf5fd] border border-[#bfdbfe] px-3.5 py-1.5 rounded-[2px]"
             >
               <span>←</span>
               <span>BACK TO HOME</span>
             </Link>
             <div className="text-[#64748b]">
-              <Link href="/" className="hover:text-white transition-colors">HOME</Link> /{" "}
-              <Link href="/services" className="hover:text-white transition-colors">SERVICES</Link> /{" "}
+              <Link href="/" className="hover:text-[#0f172a] transition-colors">HOME</Link> /{" "}
+              <Link href="/services" className="hover:text-[#0f172a] transition-colors">SERVICES</Link> /{" "}
               <span className="text-[#5b9bd5]">WEB DEVELOPMENT UK</span>
             </div>
           </div>
@@ -150,7 +150,7 @@ export default function WebDevelopmentUkPage() {
             </Link>
             <Link
               href="/projects"
-              className="inline-flex items-center justify-center gap-2 bg-[#edf5fd] hover:bg-[#edf5fd] border border-[#bfdbfe] text-white font-bebas text-sm tracking-[0.16em] uppercase px-7 py-4 rounded-[4px] transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] font-bold font-bebas text-sm tracking-[0.16em] uppercase px-7 py-4 rounded-[4px] transition-all cursor-pointer"
             >
               <span>EXPLORE CASE STUDIES</span>
             </Link>
@@ -268,7 +268,7 @@ export default function WebDevelopmentUkPage() {
 
       {/* CTA Box */}
       <section className="py-20 px-6 sm:px-12 text-center max-w-[1320px] mx-auto relative z-10">
-        <div className="bg-white p-10 sm:p-14 rounded-[4px] border border-[#bfdbfe] shadow-2xl text-white">
+        <div className="bg-white p-10 sm:p-14 rounded-[4px] border border-[#bfdbfe] shadow-2xl text-[#0f172a]">
           <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
             LAUNCH UK PROJECT
           </span>

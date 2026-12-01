@@ -101,23 +101,23 @@ export default function PhpShowcaseView({
   ];
 
   const keyPoints = [
-    "India mein PHP development sabse economical option hai.",
-    "Foreign clients ke liye same project ki higher pricing possible hai.",
-    "Features, design, security aur experience ke hisaab se cost badh sakti hai.",
-    "Regular maintenance aur support alag se charge hota hai.",
+    "PHP development provides the most cost-effective full-stack engineering tier in India.",
+    "International clients receive scalable enterprise architecture at competitive agency rates.",
+    "Project pricing scales dynamically with custom APIs, security hardening, and UI/UX complexity.",
+    "Dedicated ongoing SLA maintenance and server optimization retainers are available separately.",
   ];
 
   const tipsForDevelopers = [
-    "Modern technologies use karo (PHP 8+, Laravel).",
-    "Good UI/UX design provide karo.",
-    "Security aur performance par dhyan do.",
-    "On-time delivery aur support do.",
+    "Built on modern PHP 8+ JIT & Laravel MVC architecture.",
+    "Clean responsive Tailwind & Blade UI/UX design systems.",
+    "Strict SQL injection prevention, CSRF tokens & query indexing.",
+    "Guaranteed milestone-based on-time delivery & SLA support.",
   ];
 
   const goals = [
-    "India ke clients ke liye PHP applications banana.",
-    "USA, UK, Canada jaise countries se projects lena.",
-    "Outsourcing business shuru karke global market me apni pehchan banana.",
+    "Engineering scalable PHP web applications for domestic Indian enterprises.",
+    "Delivering enterprise backend systems for USA, UK, Canada & UAE brands.",
+    "Maintaining sub-second database performance with global engineering standards.",
   ];
 
   const handleBook = (title: string) => {
@@ -139,51 +139,51 @@ export default function PhpShowcaseView({
       <div className="max-w-7xl mx-auto">
         
         {/* 1. HERO BANNER */}
-        <div className="relative rounded-3xl overflow-hidden p-8 sm:p-12 md:p-14 mb-14 border border-sky-500/30 bg-gradient-to-br from-[#12082b] via-[#09041a] to-[#04020d] shadow-2xl">
+        <div className="relative rounded-3xl overflow-hidden p-8 sm:p-12 md:p-14 mb-14 border border-blue-200 bg-gradient-to-br from-[#70a9ec] via-[#5b9bd5] to-[#2563eb] shadow-xl">
           {/* Ambient Lighting Orbs */}
-          <div className="absolute top-0 right-0 w-[500px] h-[350px] bg-sky-500/15 rounded-full blur-[120px] pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-indigo-500/15 rounded-full blur-[100px] pointer-events-none" />
+          <div className="absolute top-0 right-0 w-[500px] h-[350px] bg-white/15 rounded-full blur-[120px] pointer-events-none" />
+          <div className="absolute bottom-0 left-0 w-[400px] h-[300px] bg-blue-200/20 rounded-full blur-[100px] pointer-events-none" />
 
           <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
               {/* PHP Official Tag */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-950/80 border border-sky-400/40 text-xs font-bold text-sky-300 mb-4 shadow-sm backdrop-blur-md">
-                <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-ping" />
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/20 border border-white/30 text-xs font-bold text-white mb-4 shadow-sm backdrop-blur-md">
+                <span className="w-2 h-2 rounded-full bg-emerald-300 animate-ping" />
                 <span>Build Your Website / Web Application Globally with PHP</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.1] mb-4">
+              <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.1] mb-4 drop-shadow-xs">
                 Full Stack PHP Development <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-400 via-indigo-300 to-cyan-300">
+                <span className="text-blue-100 underline decoration-white/40 underline-offset-8">
                   Cost in India &amp; Other Countries
                 </span>
               </h1>
 
-              <p className="text-sm sm:text-base text-slate-300 leading-relaxed max-w-xl mb-6">
+              <p className="text-sm sm:text-base text-blue-50 leading-relaxed max-w-xl mb-6">
                 Enterprise PHP 8.3 &amp; Laravel backend architecture engineered with normalized MySQL/PostgreSQL databases, secure JWT/OAuth authentication, and sub-second execution speeds worldwide.
               </p>
 
               {/* 4 Feature Badges */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-8">
-                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-center">
-                  <Zap className="w-5 h-5 text-amber-400 mx-auto mb-1" />
+                <div className="p-3 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-center">
+                  <Zap className="w-5 h-5 text-amber-200 mx-auto mb-1" />
                   <span className="text-xs font-bold text-white block">Fast Performance</span>
-                  <span className="text-[10px] text-slate-400">PHP 8.3 JIT</span>
+                  <span className="text-[10px] text-blue-100">PHP 8.3 JIT</span>
                 </div>
-                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-center">
-                  <Layers className="w-5 h-5 text-cyan-400 mx-auto mb-1" />
+                <div className="p-3 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-center">
+                  <Layers className="w-5 h-5 text-white mx-auto mb-1" />
                   <span className="text-xs font-bold text-white block">Beautiful UI/UX</span>
-                  <span className="text-[10px] text-slate-400">Tailwind + Blade</span>
+                  <span className="text-[10px] text-blue-100">Tailwind + Blade</span>
                 </div>
-                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-center">
-                  <Code2 className="w-5 h-5 text-emerald-400 mx-auto mb-1" />
+                <div className="p-3 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-center">
+                  <Code2 className="w-5 h-5 text-emerald-200 mx-auto mb-1" />
                   <span className="text-xs font-bold text-white block">Clean Code</span>
-                  <span className="text-[10px] text-slate-400">Laravel MVC</span>
+                  <span className="text-[10px] text-blue-100">Laravel MVC</span>
                 </div>
-                <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-center">
-                  <Headphones className="w-5 h-5 text-sky-400 mx-auto mb-1" />
+                <div className="p-3 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-center">
+                  <Headphones className="w-5 h-5 text-blue-100 mx-auto mb-1" />
                   <span className="text-xs font-bold text-white block">Ongoing Support</span>
-                  <span className="text-[10px] text-slate-400">Server &amp; DB SLA</span>
+                  <span className="text-[10px] text-blue-100">Server &amp; DB SLA</span>
                 </div>
               </div>
 
@@ -192,7 +192,7 @@ export default function PhpShowcaseView({
                 <button
                   type="button"
                   onClick={() => handleBook("Full Stack PHP Architecture")}
-                  className="px-7 py-3.5 rounded-full bg-gradient-to-r from-sky-600 via-indigo-600 to-cyan-600 hover:brightness-110 active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl shadow-sky-500/25 transition-all cursor-pointer flex items-center gap-2"
+                  className="px-7 py-3.5 rounded-full bg-[#0f172a] hover:bg-[#1e293b] active:scale-95 text-white font-bold text-xs sm:text-sm shadow-xl transition-all cursor-pointer flex items-center gap-2"
                 >
                   <span>Start Your PHP Web Project</span>
                   <ArrowRight className="w-4 h-4" />
@@ -201,7 +201,7 @@ export default function PhpShowcaseView({
                   href="https://wa.me/917690868932?text=Hi%20Balaji%20Prime%20Media%2C%20I%20want%20a%20PHP%20Web%20Application%20estimate."
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-6 py-3.5 rounded-full bg-white/[0.06] hover:bg-white/[0.12] border border-white/20 text-white font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer"
+                  className="px-6 py-3.5 rounded-full bg-white/20 hover:bg-white/30 border border-white/40 text-white font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer backdrop-blur-md"
                 >
                   <span>💬 WhatsApp Fast Quote</span>
                 </a>
@@ -210,40 +210,40 @@ export default function PhpShowcaseView({
 
             {/* Visual PHP Stack Code Card */}
             <div className="lg:col-span-5 flex justify-center">
-              <div className="relative w-full max-w-sm rounded-[32px] p-5 bg-gradient-to-b from-[#1b123d] via-[#100926] to-[#070314] border-2 border-sky-400/40 shadow-[0_20px_60px_rgba(168,85,247,0.25)]">
-                <div className="flex items-center justify-between pb-3 mb-4 border-b border-white/10">
+              <div className="relative w-full max-w-sm rounded-[32px] p-5 bg-white border-2 border-blue-200 shadow-2xl text-[#0f172a]">
+                <div className="flex items-center justify-between pb-3 mb-4 border-b border-slate-200">
                   <div className="flex items-center gap-2">
                     <span className="w-3 h-3 rounded-full bg-rose-500" />
                     <span className="w-3 h-3 rounded-full bg-amber-500" />
                     <span className="w-3 h-3 rounded-full bg-emerald-500" />
                   </div>
-                  <span className="text-[11px] font-mono text-sky-300">server.php • Laravel 11</span>
+                  <span className="text-[11px] font-mono text-[#1d4ed8] font-semibold">server.php • Laravel 11</span>
                 </div>
 
-                <div className="p-4 rounded-2xl bg-[#090518] border border-sky-500/20 text-center mb-4">
-                  <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-sky-500 to-indigo-600 mx-auto flex items-center justify-center text-2xl text-white font-black shadow-lg shadow-sky-500/30 mb-2 font-mono">
+                <div className="p-4 rounded-2xl bg-[#edf5fd] border border-[#bfdbfe] text-center mb-4">
+                  <div className="w-14 h-14 rounded-2xl bg-[#0f172a] mx-auto flex items-center justify-center text-lg text-white font-black shadow-lg mb-2 font-mono">
                     &lt;?php
                   </div>
-                  <h3 className="text-base font-bold text-white">Full-Stack PHP Engine</h3>
-                  <p className="text-[11px] text-sky-300 font-medium">Powers 77%+ of Global Web Applications</p>
+                  <h3 className="text-base font-bold text-[#0f172a]">Full-Stack PHP Engine</h3>
+                  <p className="text-[11px] text-[#1d4ed8] font-semibold">Powers 77%+ of Global Web Applications</p>
                 </div>
 
                 <div className="space-y-2 mb-4 font-mono text-xs">
-                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
-                    <span className="text-slate-400">Framework</span>
-                    <span className="text-sky-300 font-bold">Laravel MVC</span>
+                  <div className="p-2.5 rounded-xl bg-[#f8fafc] border border-slate-200 flex items-center justify-between">
+                    <span className="text-[#64748b]">Framework</span>
+                    <span className="text-[#1d4ed8] font-bold">Laravel MVC</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
-                    <span className="text-slate-400">Database Engine</span>
-                    <span className="text-cyan-300 font-bold">MySQL / PostgreSQL</span>
+                  <div className="p-2.5 rounded-xl bg-[#f8fafc] border border-slate-200 flex items-center justify-between">
+                    <span className="text-[#64748b]">Database Engine</span>
+                    <span className="text-[#0f172a] font-bold">MySQL / PostgreSQL</span>
                   </div>
-                  <div className="p-2.5 rounded-xl bg-white/[0.03] border border-white/10 flex items-center justify-between">
-                    <span className="text-slate-400">Security Layer</span>
-                    <span className="text-emerald-400 font-bold">CSRF + Bcrypt + OAuth</span>
+                  <div className="p-2.5 rounded-xl bg-[#f8fafc] border border-slate-200 flex items-center justify-between">
+                    <span className="text-[#64748b]">Security Layer</span>
+                    <span className="text-emerald-700 font-bold">CSRF + Bcrypt + OAuth</span>
                   </div>
                 </div>
 
-                <div className="p-3 rounded-xl bg-gradient-to-r from-sky-600/30 to-blue-600/30 border border-sky-400/30 text-center">
+                <div className="p-3 rounded-xl bg-[#0f172a] text-center">
                   <span className="text-[11px] font-semibold text-white">
                     Code Smart.. Grow Global..
                   </span>
@@ -254,51 +254,51 @@ export default function PhpShowcaseView({
         </div>
 
         {/* 2. WHAT IS FULL-STACK PHP & HOW IT WORKS */}
-        <div className="mb-14 p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-[#11092e]/90 to-[#070317]/90 border border-sky-500/25 shadow-xl">
-          <div className="flex items-center gap-2.5 text-sky-400 text-xs font-bold uppercase tracking-wider mb-2">
-            <Cpu className="w-4 h-4 text-sky-400" />
+        <div className="mb-14 p-8 sm:p-10 rounded-3xl bg-white border border-[#bfdbfe] shadow-xl">
+          <div className="flex items-center gap-2.5 text-[#1d4ed8] text-xs font-bold uppercase tracking-wider mb-2">
+            <Cpu className="w-4 h-4 text-[#1d4ed8]" />
             <span>Complete Architecture Deep-Dive</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight mb-4">
-            Full-Stack PHP Kya Kaam Karta Hai? (What is PHP &amp; Why It Powers the Web)
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#0f172a] tracking-tight mb-4">
+            What is Full-Stack PHP &amp; Why It Powers the Web
           </h2>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed mb-8 max-w-4xl">
-            PHP (Hypertext Preprocessor) duniya ki **sabse popular aur bharosemand server-side programming language** hai jo internet ki 77% websites ko power karti hai (jinme WordPress, Wikipedia, Slack, aur Canva shaamil hain). <br className="hidden sm:inline" />
-            Full-Stack PHP me frontend, backend logic, aur relational database teeno ko ek sath seamlessly connect kiya jata hai:
+          <p className="text-sm sm:text-base text-[#475569] leading-relaxed mb-8 max-w-4xl">
+            PHP (Hypertext Preprocessor) is one of the world&apos;s <strong>most reliable server-side programming languages</strong> powering 77% of dynamic web infrastructure globally. <br className="hidden sm:inline" />
+            Our Full-Stack PHP engineering connects frontend interfaces, secure backend APIs, and relational databases into one cohesive system:
           </p>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+            <div className="p-5 rounded-2xl bg-[#f8fafc] border border-[#bfdbfe]">
               <span className="text-2xl block mb-2">⚡</span>
-              <h4 className="text-base font-bold text-white mb-2">Modern PHP 8+ &amp; JIT Speed</h4>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Modern PHP 8+ me JIT (Just-In-Time) compiler aur OPcache shaamil hai, jisse dynamic web pages aur database queries milliseconds ke andar render hoti hain.
+              <h4 className="text-base font-bold text-[#0f172a] mb-2">Modern PHP 8+ &amp; JIT Speed</h4>
+              <p className="text-xs text-[#475569] leading-relaxed">
+                Modern PHP 8+ includes the Just-In-Time (JIT) compiler and OPcache so dynamic pages and complex database queries execute in milliseconds.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+            <div className="p-5 rounded-2xl bg-[#f8fafc] border border-[#bfdbfe]">
               <span className="text-2xl block mb-2">🛡️</span>
-              <h4 className="text-base font-bold text-white mb-2">Laravel MVC Architecture</h4>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                Model-View-Controller framework code ko maintainable banata hai. Built-in SQL injection prevention, CSRF tokens, aur secure session management deta hai.
+              <h4 className="text-base font-bold text-[#0f172a] mb-2">Laravel MVC Architecture</h4>
+              <p className="text-xs text-[#475569] leading-relaxed">
+                Clean Model-View-Controller separation ensures long-term maintainability with built-in SQL injection defense, CSRF tokens, and encrypted session handling.
               </p>
             </div>
 
-            <div className="p-5 rounded-2xl bg-white/[0.03] border border-white/10">
+            <div className="p-5 rounded-2xl bg-[#f8fafc] border border-[#bfdbfe]">
               <span className="text-2xl block mb-2">💰</span>
-              <h4 className="text-base font-bold text-white mb-2">Highly Economical &amp; Scalable</h4>
-              <p className="text-xs text-slate-400 leading-relaxed">
-                PHP servers har hosting provider par saste daam me available hote hain. Zero expensive license fees, infinite horizontal scaling, aur easy maintenance.
+              <h4 className="text-base font-bold text-[#0f172a] mb-2">Highly Economical &amp; Scalable</h4>
+              <p className="text-xs text-[#475569] leading-relaxed">
+                Deploy across any cloud or edge infrastructure with zero proprietary licensing fees, horizontal scaling, and straightforward ongoing maintenance.
               </p>
             </div>
           </div>
         </div>
 
         {/* 3. MAIN GLOBAL PRICING TABLE (COUNTRY-WISE) */}
-        <div className="relative rounded-3xl overflow-hidden border border-sky-500/30 bg-gradient-to-b from-[#0f092b]/95 via-[#08041a]/95 to-[#04020f]/95 backdrop-blur-xl shadow-2xl mb-14">
-          <div className="p-4 sm:p-6 border-b border-white/10 flex flex-wrap items-center justify-between gap-3 bg-white/[0.02]">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
-              <span className="w-2 h-2 rounded-full bg-sky-400 animate-pulse" />
+        <div className="relative rounded-3xl overflow-hidden border border-[#bfdbfe] bg-white shadow-xl mb-14">
+          <div className="p-4 sm:p-6 border-b border-[#bfdbfe] flex flex-wrap items-center justify-between gap-3 bg-[#f8fafc]">
+            <div className="flex items-center gap-2 text-xs sm:text-sm font-bold text-[#0f172a]">
+              <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
               <span>Full Stack PHP Development Cost in India &amp; Other Countries</span>
             </div>
 
@@ -308,8 +308,8 @@ export default function PhpShowcaseView({
                 onClick={() => setSelectedCountry("All")}
                 className={`px-3 py-1.5 rounded-lg font-medium transition-all cursor-pointer ${
                   selectedCountry === "All"
-                    ? "bg-sky-600 text-white shadow-md shadow-sky-500/30"
-                    : "bg-white/5 text-slate-300 hover:bg-white/10"
+                    ? "bg-[#0f172a] text-white shadow-sm"
+                    : "bg-[#edf5fd] text-[#475569] hover:text-[#0f172a] border border-[#bfdbfe]"
                 }`}
               >
                 All Countries
@@ -320,8 +320,8 @@ export default function PhpShowcaseView({
                   onClick={() => setSelectedCountry(p.country)}
                   className={`px-3 py-1.5 rounded-lg font-medium transition-all whitespace-nowrap cursor-pointer flex items-center gap-1 ${
                     selectedCountry === p.country
-                      ? "bg-sky-600 text-white shadow-md shadow-sky-500/30"
-                      : "bg-white/5 text-slate-300 hover:bg-white/10"
+                      ? "bg-[#0f172a] text-white shadow-sm"
+                      : "bg-[#edf5fd] text-[#475569] hover:text-[#0f172a] border border-[#bfdbfe]"
                   }`}
                 >
                   <span>{p.flag}</span>
@@ -334,7 +334,7 @@ export default function PhpShowcaseView({
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[680px]">
               <thead>
-                <tr className="border-b border-white/10 bg-sky-950/40 text-[13px] font-bold text-sky-300 uppercase tracking-wider">
+                <tr className="border-b border-[#bfdbfe] bg-[#edf5fd] text-[13px] font-bold text-[#1d4ed8] uppercase tracking-wider">
                   <th className="py-4 px-6">Country</th>
                   <th className="py-4 px-6">Basic Website (Approx.)</th>
                   <th className="py-4 px-6">E-commerce Website (Approx.)</th>
@@ -342,31 +342,31 @@ export default function PhpShowcaseView({
                   <th className="py-4 px-6 text-right">Action</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-white/5 text-sm">
+              <tbody className="divide-y divide-slate-100 text-sm">
                 {filteredPricing.map((item, idx) => (
-                  <tr key={idx} className="hover:bg-white/[0.04] transition-colors">
-                    <td className="py-4 px-6 font-bold text-white flex items-center gap-2.5">
+                  <tr key={idx} className="hover:bg-[#f8fafc] transition-colors">
+                    <td className="py-4 px-6 font-bold text-[#0f172a] flex items-center gap-2.5">
                       <span className="text-xl">{item.flag}</span>
                       <span>{item.country}</span>
                       {item.popular && (
-                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-sky-500/20 text-sky-300 border border-sky-500/30">
+                        <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full bg-[#edf5fd] text-[#1d4ed8] border border-[#bfdbfe]">
                           High Demand
                         </span>
                       )}
                     </td>
-                    <td className="py-4 px-6 font-bold text-emerald-400">
+                    <td className="py-4 px-6 font-bold text-emerald-700">
                       {item.basicWebsite}
                     </td>
-                    <td className="py-4 px-6 font-bold text-amber-400">
+                    <td className="py-4 px-6 font-bold text-[#0f172a]">
                       {item.ecommerceWebsite}
                     </td>
-                    <td className="py-4 px-6 font-bold text-cyan-300">
+                    <td className="py-4 px-6 font-bold text-[#1d4ed8]">
                       {item.hourlyFee}
                     </td>
                     <td className="py-4 px-6 text-right">
                       <button
                         onClick={() => handleBook(item.country)}
-                        className="px-3.5 py-1.5 rounded-lg bg-sky-600/30 hover:bg-sky-600 text-sky-200 hover:text-white font-bold text-xs transition-all cursor-pointer"
+                        className="px-3.5 py-1.5 rounded-lg bg-[#edf5fd] hover:bg-[#0f172a] text-[#1d4ed8] hover:text-white border border-[#bfdbfe] font-bold text-xs transition-all cursor-pointer"
                       >
                         Inquire →
                       </button>
@@ -381,19 +381,19 @@ export default function PhpShowcaseView({
         {/* 4. POPULAR DEVELOPMENT TYPES & CARDS GRID */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-14">
           {/* Card 1: Popular Development Types */}
-          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#140c33]/90 to-[#0a051d]/90 border border-sky-500/25 shadow-xl flex flex-col justify-between">
+          <div className="rounded-2xl p-6 bg-white border border-[#bfdbfe] shadow-lg flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-cyan-400 font-bold text-base mb-4 pb-2 border-b border-white/10">
-                <Sparkles className="w-5 h-5 text-amber-400" />
+              <div className="flex items-center gap-2 text-[#1d4ed8] font-bold text-base mb-4 pb-2 border-b border-slate-100">
+                <Sparkles className="w-5 h-5 text-[#2563eb]" />
                 <span>Popular Development Types</span>
               </div>
               <ul className="space-y-3">
                 {developmentTypes.map((type, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
-                    <CheckCircle2 className="w-4 h-4 text-cyan-400 mt-0.5 shrink-0" />
+                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#475569]">
+                    <CheckCircle2 className="w-4 h-4 text-[#2563eb] mt-0.5 shrink-0" />
                     <div>
-                      <strong className="text-white block">{type.name}</strong>
-                      <span className="text-[11px] text-slate-400">{type.desc}</span>
+                      <strong className="text-[#0f172a] block">{type.name}</strong>
+                      <span className="text-[11px] text-[#64748b]">{type.desc}</span>
                     </div>
                   </li>
                 ))}
@@ -402,16 +402,16 @@ export default function PhpShowcaseView({
           </div>
 
           {/* Card 2: Key Points to Remember */}
-          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#1a1138]/90 to-[#0c0824]/90 border border-sky-500/25 shadow-xl flex flex-col justify-between">
+          <div className="rounded-2xl p-6 bg-white border border-[#bfdbfe] shadow-lg flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-amber-300 font-bold text-base mb-4 pb-2 border-b border-white/10">
-                <Sparkles className="w-5 h-5 text-amber-400" />
+              <div className="flex items-center gap-2 text-[#0f172a] font-bold text-base mb-4 pb-2 border-b border-slate-100">
+                <Sparkles className="w-5 h-5 text-[#2563eb]" />
                 <span>Key Points to Remember</span>
               </div>
               <ul className="space-y-3.5">
                 {keyPoints.map((point, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200 leading-relaxed">
-                    <span className="w-2 h-2 rounded-full bg-amber-400 mt-1.5 shrink-0" />
+                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#475569] leading-relaxed">
+                    <span className="w-2 h-2 rounded-full bg-[#2563eb] mt-1.5 shrink-0" />
                     <span>{point}</span>
                   </li>
                 ))}
@@ -420,30 +420,30 @@ export default function PhpShowcaseView({
           </div>
 
           {/* Card 3: India vs Other Countries – Quick Comparison */}
-          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#0f1733]/90 to-[#070c20]/90 border border-cyan-500/25 shadow-xl flex flex-col justify-between">
+          <div className="rounded-2xl p-6 bg-white border border-[#bfdbfe] shadow-lg flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-cyan-300 font-bold text-base mb-4 pb-2 border-b border-white/10">
-                <Scale className="w-5 h-5 text-cyan-400" />
+              <div className="flex items-center gap-2 text-[#1d4ed8] font-bold text-base mb-4 pb-2 border-b border-slate-100">
+                <Scale className="w-5 h-5 text-[#2563eb]" />
                 <span>India vs Other Countries – Quick Comparison</span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left">
                   <thead>
-                    <tr className="text-slate-400 border-b border-white/10 pb-1">
+                    <tr className="text-[#64748b] border-b border-slate-200 pb-1">
                       <th className="py-2">Country</th>
                       <th className="py-2">Avg. Website</th>
                       <th className="py-2">Avg. E-commerce</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-white/5">
+                  <tbody className="divide-y divide-slate-100">
                     {quickComparison.map((c, i) => (
-                      <tr key={i} className="hover:bg-white/[0.02]">
-                        <td className="py-2 font-bold text-white flex items-center gap-1.5">
+                      <tr key={i} className="hover:bg-[#f8fafc]">
+                        <td className="py-2 font-bold text-[#0f172a] flex items-center gap-1.5">
                           <span>{c.flag}</span>
                           <span>{c.country}</span>
                         </td>
-                        <td className="py-2 text-emerald-400 font-bold">{c.avgWebsite}</td>
-                        <td className="py-2 text-amber-400 font-bold">{c.avgEcommerce}</td>
+                        <td className="py-2 text-emerald-700 font-bold">{c.avgWebsite}</td>
+                        <td className="py-2 text-[#1d4ed8] font-bold">{c.avgEcommerce}</td>
                       </tr>
                     ))}
                   </tbody>
@@ -453,52 +453,52 @@ export default function PhpShowcaseView({
           </div>
 
           {/* Card 4: Business Opportunity */}
-          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#21160b]/90 to-[#120b04]/90 border border-amber-500/30 shadow-xl flex flex-col justify-between">
+          <div className="rounded-2xl p-6 bg-white border border-[#bfdbfe] shadow-lg flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-amber-400 font-bold text-base mb-3 pb-2 border-b border-white/10">
-                <Rocket className="w-5 h-5 text-amber-400" />
-                <span>Business Opportunity</span>
+              <div className="flex items-center gap-2 text-[#0f172a] font-bold text-base mb-3 pb-2 border-b border-slate-100">
+                <Rocket className="w-5 h-5 text-[#2563eb]" />
+                <span>Global Cost Efficiency</span>
               </div>
-              <p className="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
-                Agar aap Jaipur ya India se PHP development start karte hain, to foreign clients ke projects lekar achha profit kama sakte hain.
+              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-4">
+                Partnering with our Jaipur engineering center delivers identical enterprise Laravel architecture at 60–70% lower overhead than Western agencies.
               </p>
               
-              <div className="p-3.5 rounded-xl bg-amber-500/10 border border-amber-500/30">
-                <div className="text-xs font-bold text-amber-300 mb-2 flex items-center gap-1.5">
+              <div className="p-3.5 rounded-xl bg-[#edf5fd] border border-[#bfdbfe]">
+                <div className="text-xs font-bold text-[#1d4ed8] mb-2 flex items-center gap-1.5">
                   <TrendingUp className="w-3.5 h-3.5" />
-                  <span>Example Profit Model:</span>
+                  <span>Typical Budget Comparison:</span>
                 </div>
-                <div className="space-y-1.5 text-xs text-slate-200">
+                <div className="space-y-1.5 text-xs text-[#0f172a]">
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400" />
-                      <span>Indian Client Project :</span>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
+                      <span>Domestic India Project:</span>
                     </span>
-                    <span className="font-bold text-emerald-400">₹20,000</span>
+                    <span className="font-bold text-emerald-700">₹20,000+</span>
                   </div>
                   <div className="flex items-center justify-between">
                     <span className="flex items-center gap-1">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-amber-400" />
-                      <span>Foreign Client Project :</span>
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[#2563eb]" />
+                      <span>Global Enterprise Scope:</span>
                     </span>
-                    <span className="font-bold text-amber-300">₹50,000 – ₹1,00,000 <span className="text-[10px] text-amber-400/80">(Possible)</span></span>
+                    <span className="font-bold text-[#1d4ed8]">₹50,000 – ₹1,00,000+</span>
                   </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Card 5: Tips for Developers */}
-          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#0c1c1a]/90 to-[#061110]/90 border border-emerald-500/25 shadow-xl flex flex-col justify-between">
+          {/* Card 5: Engineering Standards */}
+          <div className="rounded-2xl p-6 bg-white border border-[#bfdbfe] shadow-lg flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-emerald-400 font-bold text-base mb-4 pb-2 border-b border-white/10">
-                <Wrench className="w-5 h-5 text-emerald-400" />
-                <span>Tips for Developers</span>
+              <div className="flex items-center gap-2 text-emerald-700 font-bold text-base mb-4 pb-2 border-b border-slate-100">
+                <Wrench className="w-5 h-5 text-emerald-600" />
+                <span>Engineering Standards</span>
               </div>
               <ul className="space-y-3">
                 {tipsForDevelopers.map((tip, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
-                    <CheckCircle2 className="w-4 h-4 text-emerald-400 mt-0.5 shrink-0" />
+                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#475569]">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 shrink-0" />
                     <span>{tip}</span>
                   </li>
                 ))}
@@ -506,17 +506,17 @@ export default function PhpShowcaseView({
             </div>
           </div>
 
-          {/* Card 6: Your Goal */}
-          <div className="rounded-2xl p-6 bg-gradient-to-b from-[#1a1033]/90 to-[#0d071d]/90 border border-sky-500/30 shadow-xl flex flex-col justify-between relative overflow-hidden">
+          {/* Card 6: Delivery Focus */}
+          <div className="rounded-2xl p-6 bg-white border border-[#bfdbfe] shadow-lg flex flex-col justify-between relative overflow-hidden">
             <div>
-              <div className="flex items-center gap-2 text-sky-300 font-bold text-base mb-4 pb-2 border-b border-white/10">
-                <Target className="w-5 h-5 text-sky-400" />
-                <span>Your Goal</span>
+              <div className="flex items-center gap-2 text-[#1d4ed8] font-bold text-base mb-4 pb-2 border-b border-slate-100">
+                <Target className="w-5 h-5 text-[#2563eb]" />
+                <span>Our Delivery Focus</span>
               </div>
               <ol className="space-y-3">
                 {goals.map((goal, i) => (
-                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-slate-200">
-                    <span className="flex items-center justify-center w-5 h-5 rounded-full bg-sky-500/20 text-sky-300 font-bold text-xs shrink-0 border border-sky-500/40">
+                  <li key={i} className="flex items-start gap-2.5 text-xs sm:text-sm text-[#475569]">
+                    <span className="flex items-center justify-center w-5 h-5 rounded-full bg-[#edf5fd] text-[#1d4ed8] font-bold text-xs shrink-0 border border-[#bfdbfe]">
                       {i + 1}
                     </span>
                     <span>{goal}</span>
@@ -526,9 +526,9 @@ export default function PhpShowcaseView({
             </div>
 
             {/* Stamp Badge */}
-            <div className="mt-5 pt-3 border-t border-white/10 flex items-center justify-between">
-              <span className="text-[11px] text-slate-400">Global Vision</span>
-              <span className="px-3 py-1 rounded-full bg-gradient-to-r from-blue-600 via-sky-600 to-indigo-600 text-white font-black text-xs shadow-md tracking-wider">
+            <div className="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span className="text-[11px] text-[#64748b]">Global Vision</span>
+              <span className="px-3 py-1 rounded-full bg-[#0f172a] text-white font-black text-xs shadow-md tracking-wider">
                 Code Smart.. Grow Global..
               </span>
             </div>
@@ -536,18 +536,18 @@ export default function PhpShowcaseView({
         </div>
 
         {/* 5. BOTTOM DIRECT ACTION BANNER */}
-        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-sky-900/50 via-indigo-900/40 to-blue-900/50 border border-sky-400/30 text-center relative overflow-hidden shadow-2xl">
+        <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-[#5b9bd5] via-[#3f88c8] to-[#2563eb] border border-blue-200 text-center relative overflow-hidden shadow-xl">
           <div className="relative z-10 max-w-2xl mx-auto">
             <h3 className="text-2xl sm:text-3xl font-black text-white mb-3 tracking-tight">
               Ready to Build Your Full-Stack PHP Web Application?
             </h3>
-            <p className="text-xs sm:text-sm text-slate-300 mb-8 leading-relaxed">
+            <p className="text-xs sm:text-sm text-blue-50 mb-8 leading-relaxed">
               Connect with Balaji Prime Media for robust, scalable Laravel &amp; PHP engineering tailored for India, USA, UK, Canada, Australia, and UAE markets.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-4">
               <button
                 onClick={() => handleBook("Consultation Call")}
-                className="px-8 py-3.5 rounded-full bg-white hover:bg-neutral-100 text-black font-bold text-xs sm:text-sm shadow-xl hover:scale-105 transition-all cursor-pointer"
+                className="px-8 py-3.5 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm shadow-xl hover:scale-105 transition-all cursor-pointer"
               >
                 Request Free Architecture Proposal →
               </button>
@@ -555,7 +555,7 @@ export default function PhpShowcaseView({
                 href="https://wa.me/917690868932?text=Hi%20Balaji%20Prime%20Media%2C%20let%27s%20discuss%20my%20PHP%20web%20project."
                 target="_blank"
                 rel="noopener noreferrer"
-                className="px-8 py-3.5 rounded-full bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer"
+                className="px-8 py-3.5 rounded-full bg-white/20 hover:bg-white/30 border border-white/40 text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer backdrop-blur-md"
               >
                 Chat on WhatsApp 💬
               </a>

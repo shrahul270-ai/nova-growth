@@ -50,11 +50,13 @@ export default function AboutUsPage() {
       <OurPrinciples3DSection />
 
       {/* Leadership Showcase */}
-      <Leadership3DCards />
+      <section id="founders" className="relative py-12 sm:py-16 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto">
+        <Leadership3DCards />
+      </section>
 
       {/* CTA Section */}
       <section className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-12 z-10 text-center">
-        <div className="max-w-4xl mx-auto bg-white p-8 sm:p-14 rounded-[4px] border border-[#bfdbfe] shadow-[0_20px_50px_rgba(0,0,0,0.8)] text-white">
+        <div className="max-w-4xl mx-auto bg-white p-8 sm:p-14 rounded-[4px] border border-[#bfdbfe] shadow-xl text-[#0f172a]">
           <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-3">
             Accelerate Your Growth
           </span>

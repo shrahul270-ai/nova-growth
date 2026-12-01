@@ -2390,347 +2390,81 @@ h1, h2, h3, h4, h5, h6, p, span, a, pre, code {
 }
 
 /* =========================================================================
-   GLOBAL TECHNICAL CYBER SKYBLUE THEME (LIVE ACROSS ENTIRE WEBSITE)
-   High-Tech Electric Sky Blue (#0ea5e9 / #38bdf8), Obsidian Slate & Cyan Glow
+   GLOBAL EUROPEAN SKY BLUE DESIGN SYSTEM (LIVE ACROSS ENTIRE WEBSITE)
    ========================================================================= */
 
 :root,
 html {
-  --color-violet-electric: #0ea5e9;
-  --color-violet-deep: #0284c7;
-  --color-ink-black: #020712;
-  --brand-primary: #0284c7;
-  --brand-primary-hover: #0369a1;
-  --brand-navy: #020712;
-  --brand-gold: #38bdf8;
-  --brand-yellow: #7dd3fc;
-  --brand-gold-hover: #0ea5e9;
-  --brand-gold-glow: rgba(56, 189, 248, 0.35);
-  --card-border: rgba(56, 189, 248, 0.25);
+  --color-violet-electric: #5b9bd5;
+  --color-violet-deep: #1d4ed8;
+  --color-ink-black: #0f172a;
+  --brand-primary: #5b9bd5;
+  --brand-primary-hover: #428bca;
+  --brand-navy: #0f172a;
+  --brand-gold: #2563eb;
+  --brand-yellow: #70a9ec;
+  --brand-gold-hover: #1d4ed8;
+  --brand-gold-glow: rgba(91, 155, 213, 0.25);
+  --card-border: #bfdbfe;
 }
 
-/* Global Selection & Scrollbar (Live Everywhere) */
+/* Global Selection & Scrollbar */
 ::selection,
 [class*="selection:bg-"]::selection,
 [class*="selection:bg-[#5b9bd5]"]::selection,
 [class*="selection:bg-purple-"]::selection {
-  background-color: #0ea5e9 !important;
-  color: #ffffff !important;
+  background-color: #5b9bd5;
+  color: #ffffff;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #0ea5e9 !important;
+  background: #5b9bd5;
   border-radius: 4px;
 }
 ::-webkit-scrollbar-track {
-  background: #020712 !important;
+  background: #f1f5f9;
 }
 
-/* 1. Primary Solid Violet / Purple Elements -> High-Tech Electric Sky Blue */
-.bg-\[\#5b9bd5\],
-[class*="bg-[#5b9bd5]"]:not([class*="bg-[#5b9bd5]/"]),
-.bg-\[\#428bca\],
-[class*="bg-[#428bca]"],
-.bg-\[\#70a9ec\],
-[class*="bg-[#70a9ec]"],
-.bg-\[\#2563eb\],
-[class*="bg-[#2563eb]"],
-.bg-\[\#3b82f6\],
-[class*="bg-[#3b82f6]"],
-.bg-\[\#70a9ec\],
-[class*="bg-[#70a9ec]"],
-.bg-\[\#93c5fd\],
-[class*="bg-[#93c5fd]"],
-.bg-\[\#a855f7\],
-[class*="bg-[#a855f7]"],
-.bg-\[\#9333ea\],
-[class*="bg-[#9333ea]"],
-.bg-\[\#4f46e5\],
-[class*="bg-[#4f46e5]"] {
-  background-color: #0284c7 !important;
-  background-image: linear-gradient(135deg, #0284c7 0%, #0ea5e9 100%) !important;
-  color: #ffffff !important;
+/* High-Tech Blueprint Gridlines (Subtle Blue on Light Backgrounds) */
+.bg-grid-white-240 {
+  background-image:
+    linear-gradient(to right, rgba(37, 99, 235, 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(37, 99, 235, 0.045) 1px, transparent 1px);
+  background-size: 240px 240px;
 }
 
-/* Semi-transparent violet accents -> Translucent sky blue glow */
-[class*="bg-[#5b9bd5]/"],
-[class*="bg-[#70a9ec]/"],
-[class*="bg-[#2563eb]/"],
-[class*="bg-[#3b82f6]/"],
-[class*="bg-[#70a9ec]/"],
-[class*="bg-purple-950/"],
-[class*="bg-purple-900/"],
-[class*="bg-blue-600/"] {
-  background-color: rgba(14, 165, 233, 0.18) !important;
-  background-image: none !important;
-}
-
-/* Deep navy / purple accents */
-.bg-\[\#172554\],
-[class*="bg-[#172554]"] {
-  background-color: #034870 !important;
-  background-image: linear-gradient(135deg, #034870 0%, #0284c7 100%) !important;
-}
-
-.bg-\[\#60a5fa\],
-[class*="bg-[#60a5fa]"],
-.bg-\[\#3b82f6\],
-[class*="bg-[#3b82f6]"] {
-  background-color: #38bdf8 !important;
-  color: #020712 !important;
-}
-
-/* 2. Interactive Hover States */
-[class*="hover:bg-[#5b9bd5]"]:hover,
-[class*="hover:bg-[#428bca]"]:hover,
-[class*="hover:bg-[#3b82f6]"]:hover,
-[class*="hover:bg-blue-600"]:hover,
-[class*="hover:bg-purple-700"]:hover {
-  background-color: #0369a1 !important;
-  background-image: linear-gradient(135deg, #0369a1 0%, #0284c7 100%) !important;
-  box-shadow: 0 0 20px rgba(14, 165, 233, 0.45) !important;
-}
-
-/* 3. Text Colors -> Vibrant Cyber Sky / Electric Cyan */
-.text-\[\#5b9bd5\],
-[class*="text-[#5b9bd5]"],
-.text-\[\#70a9ec\],
-[class*="text-[#70a9ec]"],
-.text-\[\#60a5fa\],
-[class*="text-[#60a5fa]"],
-.text-\[\#2563eb\],
-[class*="text-[#2563eb]"],
-.text-\[\#428bca\],
-[class*="text-[#428bca]"],
-.text-\[\#3b82f6\],
-[class*="text-[#3b82f6]"],
-.text-\[\#70a9ec\],
-[class*="text-[#70a9ec]"],
-.text-\[\#93c5fd\],
-[class*="text-[#93c5fd]"],
-.text-\[\#c4b5fd\],
-[class*="text-[#c4b5fd]"],
-.text-\[\#d8b4fe\],
-[class*="text-[#d8b4fe]"],
-[class*="text-sky-300"],
-[class*="text-sky-400"],
-[class*="text-blue-500"] {
-  color: #38bdf8 !important;
-}
-
-[class*="hover:text-[#5b9bd5]"]:hover,
-[class*="group-hover:text-[#5b9bd5]"]:is(:hover, .group:hover *),
-[class*="group-hover/item:text-[#5b9bd5]"]:is(:hover, .group\/item:hover *),
-[class*="hover:text-sky-400"]:hover,
-[class*="group-hover:text-sky-400"]:is(:hover, .group:hover *) {
-  color: #00f0ff !important;
-  text-shadow: 0 0 10px rgba(0, 240, 255, 0.65) !important;
-}
-
-/* 4. Borders & Technical Outlines */
-.border-\[\#5b9bd5\],
-[class*="border-[#5b9bd5]"]:not([class*="border-[#5b9bd5]/"]),
-.border-\[\#70a9ec\],
-[class*="border-[#70a9ec]"],
-.border-\[\#3b82f6\],
-[class*="border-[#3b82f6]"],
-.border-\[\#70a9ec\],
-[class*="border-[#70a9ec]"] {
-  border-color: #0ea5e9 !important;
-}
-
-[class*="border-[#5b9bd5]/"],
-[class*="border-[#70a9ec]/"],
-[class*="border-[#3b82f6]/"],
-[class*="border-[#70a9ec]/"],
-[class*="border-blue-500/"],
-[class*="border-blue-600/"] {
-  border-color: rgba(56, 189, 248, 0.35) !important;
-}
-
-[class*="hover:border-[#5b9bd5]"]:hover,
-[class*="group-hover:border-[#5b9bd5]"]:is(:hover, .group:hover *) {
-  border-color: #38bdf8 !important;
-  box-shadow: 0 0 16px rgba(14, 165, 233, 0.35) !important;
-}
-
-/* 5. Deep Cyber Midnight Backgrounds (Dark Tech Navy / Obsidian) */
-.bg-\[\#07030d\],
-[class*="bg-[#07030d]"] {
-  background-color: #020712 !important;
-}
-
-.bg-\[\#0c0818\],
-[class*="bg-[#0c0818]"] {
-  background-color: #040d1a !important;
-}
-
-.bg-\[\#0c0617\],
-[class*="bg-[#0c0617]"] {
-  background-color: #030a16 !important;
-}
-
-.bg-\[\#08041d\],
-[class*="bg-[#08041d]"],
-.bg-\[\#09041a\],
-[class*="bg-[#09041a]"] {
-  background-color: #030c1e !important;
-}
-
-.bg-\[\#130a38\],
-[class*="bg-[#130a38]"],
-.bg-\[\#0f092e\],
-[class*="bg-[#0f092e]"],
-.bg-\[\#12082b\],
-[class*="bg-[#12082b]"] {
-  background-color: #05152d !important;
-}
-
-.bg-\[\#0b0622\],
-[class*="bg-[#0b0622]"],
-.bg-\[\#0a0420\],
-[class*="bg-[#0a0420]"] {
-  background-color: #041022 !important;
-}
-
-.bg-\[\#080216\],
-[class*="bg-[#080216]"] {
-  background-color: #020814 !important;
-}
-
-/* 6. Gradients: Overlays, Vignettes & Transitions */
-[class*="from-[#07030d]"] {
-  --tw-gradient-from: #020712 var(--tw-gradient-from-position) !important;
-}
-[class*="via-[#07030d]"] {
-  --tw-gradient-via: #020712 var(--tw-gradient-via-position) !important;
-}
-[class*="to-[#07030d]"] {
-  --tw-gradient-to: #020712 var(--tw-gradient-to-position) !important;
-}
-
-[class*="from-[#5b9bd5]"],
-[class*="from-[#2563eb]"],
-[class*="from-[#3b82f6]"] {
-  --tw-gradient-from: #0284c7 var(--tw-gradient-from-position) !important;
-}
-[class*="via-[#5b9bd5]"],
-[class*="via-[#70a9ec]"],
-[class*="via-[#70a9ec]"] {
-  --tw-gradient-via: #0ea5e9 var(--tw-gradient-via-position) !important;
-}
-[class*="to-[#5b9bd5]"],
-[class*="to-[#3b82f6]"],
-[class*="to-[#70a9ec]"] {
-  --tw-gradient-to: #38bdf8 var(--tw-gradient-to-position) !important;
-}
-[class*="to-[#172554]"] {
-  --tw-gradient-to: #034870 var(--tw-gradient-to-position) !important;
-}
-
-[class*="from-[#0f092e]"] {
-  --tw-gradient-from: #05152d var(--tw-gradient-from-position) !important;
-}
-[class*="to-[#09041f]"] {
-  --tw-gradient-to: #030c1e var(--tw-gradient-to-position) !important;
-}
-
-/* 7. Modern Industrial Geometry (Hero Diagonal Slice & Accents) */
+/* Modern Industrial Geometry */
 .clip-hero-accent {
-  background: linear-gradient(135deg, #0284c7 0%, #0ea5e9 50%, #38bdf8 100%) !important;
-  box-shadow: 0 0 100px rgba(14, 165, 233, 0.55) !important;
+  clip-path: polygon(20% 0, 100% 0, 100% 100%, 48% 100%);
+  background: linear-gradient(135deg, #70a9ec 0%, #5b9bd5 50%, #3f88c8 100%);
 }
 
 .clip-diagonal-split {
-  background: linear-gradient(135deg, #034870 0%, #0284c7 100%) !important;
+  clip-path: polygon(36% 0, 100% 0, 100% 100%, 0 100%);
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
 }
 
-/* 8. Ambient Radial Glows & GPU Floating Ribbons */
-[style*="radial-gradient(circle, #5b9bd5"],
-[style*="radial-gradient(circle, rgb(104, 31, 228)"],
-[style*="radial-gradient(circle, #3b82f6"],
-[style*="radial-gradient(circle, rgba(91, 155, 213"],
-[style*="radial-gradient(ellipse_at_center,rgba(91, 155, 213"],
-[style*="radial-gradient(120% 80% at 50% 0%, rgba(124, 77, 255"] {
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.38) 0%, rgba(2, 132, 199, 0.18) 55%, transparent 75%) !important;
-}
-
-.curved-ribbon-left {
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.28) 0%, rgba(2, 132, 199, 0.12) 60%, transparent 80%) !important;
-}
-
-.curved-ribbon-right {
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(14, 165, 233, 0.16) 50%, transparent 75%) !important;
-}
-
-.curved-ribbon-mid-left {
-  background: radial-gradient(circle, rgba(14, 165, 233, 0.24) 0%, rgba(3, 105, 161, 0.12) 70%, transparent 85%) !important;
-}
-
-.curved-ribbon-bottom {
-  background: radial-gradient(circle, rgba(56, 189, 248, 0.25) 0%, rgba(14, 165, 233, 0.15) 60%, transparent 80%) !important;
-}
-
-/* 9. Glowing Tech Shadows */
-[class*="shadow-[#5b9bd5]"],
-[class*="shadow-[0_10px_25px_rgba(91, 155, 213"],
-[class*="shadow-[0_10px_25px_rgba(91, 155, 213"],
-[class*="shadow-[0_10px_30px_rgba(91, 155, 213"],
-[class*="shadow-[0_10px_30px_rgba(91, 155, 213"] {
-  box-shadow: 0 10px 25px rgba(14, 165, 233, 0.4), 0 0 15px rgba(56, 189, 248, 0.25) !important;
-}
-
-[class*="shadow-[0_8px_30px_rgba(160,104,255"],
-[class*="shadow-[0_8px_30px_rgba(160, 104, 255"] {
-  box-shadow: 0 8px 30px rgba(14, 165, 233, 0.55), 0 0 20px rgba(0, 240, 255, 0.35) !important;
-}
-
-[class*="shadow-[0_4px_25px_rgba(160,104,255"],
-[class*="shadow-[0_4px_25px_rgba(160, 104, 255"] {
-  box-shadow: 0 4px 25px rgba(14, 165, 233, 0.35) !important;
-}
-
-/* 10. High-Tech Grid & Telemetry Lines */
-.bg-grid-white-240 {
-  background-image: 
-    linear-gradient(to right, rgba(56, 189, 248, 0.08) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(56, 189, 248, 0.08) 1px, transparent 1px) !important;
-  background-size: 240px 240px !important;
-}
-
-/* 11. Luxury / Brand Text Gradients -> Luminous Diamond Cyan */
-.text-gradient-emerald,
-.text-gradient-navy-gold,
-.text-gradient-gold {
-  background: linear-gradient(135deg, #ffffff 0%, #7dd3fc 45%, #0ea5e9 100%) !important;
-  -webkit-background-clip: text !important;
-  -webkit-text-fill-color: transparent !important;
-}
-
-/* 12. Cards, Bento Items & Interactive Containers */
+/* Cards, Bento Items & Interactive Containers */
 .card-hover:hover {
-  border-color: rgba(56, 189, 248, 0.55) !important;
-  box-shadow: 0 12px 32px -4px rgba(14, 165, 233, 0.25), 0 0 16px rgba(56, 189, 248, 0.2) !important;
+  border-color: rgba(59, 130, 246, 0.45);
+  box-shadow: 0 12px 32px -4px rgba(37, 99, 235, 0.12);
 }
 
-/* 13. High-Impact Statistics Bar */
-section.bg-\[\#5b9bd5\] {
-  background: linear-gradient(135deg, #035388 0%, #0284c7 45%, #0ea5e9 100%) !important;
-  box-shadow: 0 0 40px rgba(14, 165, 233, 0.3) !important;
-}
-
-/* 14. Form Inputs & Select Focus States */
+/* Form Inputs & Select Focus States */
 input:focus,
 select:focus,
 textarea:focus {
-  border-color: #38bdf8 !important;
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.35) !important;
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
 }
 
-/* 15. Progress Skill Bars (Cyber Telemetry Glow) */
-.space-y-2\.5 .bg-\[\#5b9bd5\] {
-  background: linear-gradient(90deg, #0284c7 0%, #38bdf8 100%) !important;
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.6) !important;
+/* Brand Text Gradients */
+.text-gradient-emerald,
+.text-gradient-navy-gold,
+.text-gradient-gold {
+  background: linear-gradient(135deg, #0f172a 0%, #1d4ed8 50%, #5b9bd5 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 

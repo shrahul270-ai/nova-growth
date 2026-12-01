@@ -18,7 +18,7 @@ export default function SignupPage() {
   }, [router]);
 
   return (
-    <div className="min-h-screen bg-[#070319] text-white flex items-center justify-center">
+    <div className="min-h-screen bg-[#f8fafc] text-[#0f172a] bg-grid-white-240 flex items-center justify-center">
       <AuthModal
         isOpen={true}
         onClose={() => router.push("/")}

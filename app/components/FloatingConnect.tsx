@@ -300,7 +300,7 @@ export default function FloatingConnect() {
          ========================================================================= */}
       {modalChannel && (
         <div className="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-          <div className="relative w-full max-w-md rounded-3xl bg-[#0b061e] border border-sky-500/40 p-6 sm:p-7 shadow-[0_20px_60px_rgba(14, 165, 233,0.35)] text-white">
+          <div className="relative w-full max-w-md rounded-3xl bg-[#0f172a] border border-sky-500/40 p-6 sm:p-7 shadow-2xl text-white">
             {/* Close Button */}
             <button
               type="button"
@@ -386,7 +386,7 @@ export default function FloatingConnect() {
                 <select
                   value={leadService}
                   onChange={(e) => setLeadService(e.target.value)}
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#140b30] border border-white/15 focus:border-sky-400 text-white text-xs outline-none transition-colors"
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#1e293b] border border-white/15 focus:border-sky-400 text-white text-xs outline-none transition-colors"
                 >
                   <option value="High-DA Backlinks & Guest Posts">High-DA Backlinks &amp; Guest Posts</option>
                   <option value="Organic SEO & Traffic Growth">Organic SEO &amp; Traffic Growth</option>

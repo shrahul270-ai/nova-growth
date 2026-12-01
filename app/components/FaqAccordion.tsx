@@ -33,24 +33,24 @@ export default function FaqAccordion({ items, accentColor = "#38bdf8", className
         return (
           <div
             key={idx}
-            className="border border-white/10 rounded-[4px] bg-white/[0.02] overflow-hidden transition-all hover:border-[#38bdf8]/30"
+            className="border border-[#bfdbfe] rounded-[4px] bg-white overflow-hidden transition-all hover:border-[#5b9bd5]/50 shadow-sm"
           >
             <button
               type="button"
               onClick={() => toggle(idx)}
-              className="w-full text-left p-4 sm:p-6 font-bebas text-base sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-[0.12em] text-white flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#38bdf8] transition-colors"
+              className="w-full text-left p-4 sm:p-6 font-bebas text-base sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-[0.12em] text-[#0f172a] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#1d4ed8] transition-colors"
               aria-expanded={isOpen}
             >
               <span
                 className={`pr-2 transition-colors ${
-                  isOpen ? "text-[#38bdf8]" : "text-white"
+                  isOpen ? "text-[#1d4ed8]" : "text-[#0f172a]"
                 }`}
               >
                 {question}
               </span>
 
               {/* + / − Indicator matching Homepage FAQ */}
-              <span className="text-lg sm:text-xl text-[#38bdf8] shrink-0 font-mono font-bold">
+              <span className="text-lg sm:text-xl text-[#1d4ed8] shrink-0 font-mono font-bold">
                 {isOpen ? "−" : "+"}
               </span>
             </button>
@@ -62,7 +62,7 @@ export default function FaqAccordion({ items, accentColor = "#38bdf8", className
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-4 pb-4 sm:px-6 sm:pb-6 text-xs sm:text-sm text-neutral-300 font-normal leading-relaxed border-t border-white/5 pt-3 sm:pt-4 font-satoshi">
+                <div className="px-4 pb-4 sm:px-6 sm:pb-6 text-xs sm:text-sm text-[#475569] font-normal leading-relaxed border-t border-slate-100 pt-3 sm:pt-4 font-satoshi">
                   {answer}
                 </div>
               </div>

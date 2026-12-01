@@ -104,7 +104,7 @@ export default function ProjectsClient() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-24 right-6 z-50 bg-white text-white border border-[#5b9bd5] px-5 py-3 rounded-[4px] shadow-2xl flex items-center gap-3 animate-fadeIn text-xs font-mono backdrop-blur-xl"
+          className="fixed top-24 right-6 z-50 bg-[#0f172a] text-white border border-[#5b9bd5] px-5 py-3 rounded-[4px] shadow-2xl flex items-center gap-3 animate-fadeIn text-xs font-mono backdrop-blur-xl"
         >
           <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-ping" />
           <span>{toast}</span>
@@ -167,7 +167,7 @@ export default function ProjectsClient() {
             </a>
             <Link
               href="/contact-us"
-              className="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-[4px] bg-transparent hover:bg-[#edf5fd] border border-blue-200 text-white font-bebas text-base sm:text-lg tracking-[0.18em] transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] font-bold font-bebas text-base sm:text-lg tracking-[0.18em] transition-all cursor-pointer"
             >
               <span>REQUEST GROWTH AUDIT →</span>
             </Link>
@@ -177,7 +177,7 @@ export default function ProjectsClient() {
         {/* Quick Client Switcher Cards */}
         <div className="max-w-[1320px] mx-auto mb-14 text-left">
           <div className="mb-4 flex items-center justify-between">
-            <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-white/60 uppercase">
+            <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#64748b] uppercase">
               Quick Client Switcher (Click Any Card To Preview)
             </span>
             <span className="font-mono text-xs text-[#64748b] hidden sm:inline">
@@ -209,7 +209,7 @@ export default function ProjectsClient() {
                       <span className="font-bebas text-[11px] tracking-[0.18em] text-[#5b9bd5] truncate">
                         {card.tag}
                       </span>
-                      <span className="font-bebas text-xs tracking-[0.12em] text-white bg-[#edf5fd] px-1.5 py-0.5 rounded-[2px] shrink-0">
+                      <span className="font-bebas text-xs tracking-[0.12em] text-[#1d4ed8] font-bold bg-[#edf5fd] px-1.5 py-0.5 rounded-[2px] shrink-0">
                         {card.stat}
                       </span>
                     </div>
@@ -325,7 +325,7 @@ export default function ProjectsClient() {
                 </div>
 
                 {/* Floating Metric Callout on right side */}
-                <div className="absolute right-4 bottom-4 bg-white/95 backdrop-blur-md p-5 rounded-[4px] border border-[#bfdbfe] shadow-2xl text-white text-right hidden sm:block">
+                <div className="absolute right-4 bottom-4 bg-white/95 backdrop-blur-md p-5 rounded-[4px] border border-[#bfdbfe] shadow-2xl text-[#0f172a] text-right hidden sm:block">
                   <span className="font-bebas text-3xl sm:text-4xl tracking-[0.06em] text-[#5b9bd5] block leading-none">
                     {activeProject.stat}
                   </span>
@@ -343,7 +343,7 @@ export default function ProjectsClient() {
                   </h3>
                   <Link
                     href={`/projects/${activeProject.id}`}
-                    className="font-bebas text-xs sm:text-sm tracking-[0.18em] text-[#5b9bd5] hover:text-white transition-colors inline-flex items-center gap-1"
+                    className="font-bebas text-xs sm:text-sm tracking-[0.18em] text-[#5b9bd5] hover:text-[#1d4ed8] transition-colors inline-flex items-center gap-1"
                   >
                     <span>READ COMPLETE TECHNICAL BREAKDOWN</span>
                     <span>→</span>
@@ -372,7 +372,7 @@ export default function ProjectsClient() {
             {/* Quick Interactive Project Selector Strip below the browser */}
             <div className="px-4 sm:px-6 py-4 bg-[#f8fafc] border-t border-[#bfdbfe] flex flex-wrap items-center justify-between gap-3 text-xs font-mono">
               <span className="text-[#64748b]">
-                ACTIVE PREVIEW: <strong className="text-white font-bold">{activeProject.title}</strong>
+                ACTIVE PREVIEW: <strong className="text-[#0f172a] font-bold">{activeProject.title}</strong>
               </span>
 
               <div className="flex items-center gap-1.5 flex-wrap">
@@ -387,7 +387,7 @@ export default function ProjectsClient() {
                     className={`px-3 py-1 rounded-[2px] font-bebas text-xs tracking-[0.14em] transition-all cursor-pointer ${
                       activeProjectIndex === idx
                         ? "bg-[#5b9bd5] text-white shadow-xs"
-                        : "bg-[#edf5fd] text-[#475569] border border-[#bfdbfe] hover:bg-[#edf5fd]"
+                        : "bg-[#edf5fd] text-[#475569] border border-[#bfdbfe] hover:bg-[#dbeafe] hover:text-[#0f172a]"
                     }`}
                   >
                     {study.shortTitle.toUpperCase()}
@@ -397,7 +397,7 @@ export default function ProjectsClient() {
 
               <Link
                 href={`/projects/${activeProject.id}`}
-                className="inline-flex items-center gap-1 text-[#5b9bd5] hover:text-white font-bebas tracking-[0.14em] text-xs"
+                className="inline-flex items-center gap-1 text-[#1d4ed8] hover:text-[#0f172a] hover:underline font-bebas font-bold tracking-[0.14em] text-xs"
               >
                 <span>READ FULL CASE STUDY →</span>
               </Link>
@@ -445,7 +445,7 @@ export default function ProjectsClient() {
                 className={`font-bebas text-base sm:text-lg tracking-[0.18em] transition-all cursor-pointer pb-1 ${
                   filter === tab.id
                     ? "text-[#5b9bd5] border-b-2 border-[#5b9bd5]"
-                    : "text-[#64748b] hover:text-white border-b-2 border-transparent"
+                    : "text-[#64748b] hover:text-[#1d4ed8] border-b-2 border-transparent"
                 }`}
               >
                 {tab.label}

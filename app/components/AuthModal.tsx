@@ -181,13 +181,13 @@ export default function AuthModal({
       }}
     >
       {/* Modal Card - Perfectly Centered, Responsive, Never Cut-off */}
-      <div className="relative w-full max-w-[420px] my-auto rounded-[6px] bg-white border border-[#bfdbfe] p-5 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.95),0_0_40px_rgba(91, 155, 213,0.25)] text-white max-h-[92vh] overflow-y-auto no-scrollbar font-satoshi">
+      <div className="relative w-full max-w-[420px] my-auto rounded-[6px] bg-white border border-[#bfdbfe] p-5 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.15),0_0_40px_rgba(91, 155, 213,0.15)] text-[#0f172a] max-h-[92vh] overflow-y-auto no-scrollbar font-satoshi">
         
         {/* Corner Cross Button (✕) */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-[4px] bg-[#edf5fd] hover:bg-white/15 border border-[#bfdbfe] text-[#64748b] hover:text-white flex items-center justify-center text-sm font-mono transition-all cursor-pointer z-10"
+          className="absolute top-4 right-4 w-8 h-8 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#64748b] hover:text-[#0f172a] flex items-center justify-center text-sm font-mono transition-all cursor-pointer z-10"
           aria-label="Close"
           title="Close modal"
         >
@@ -198,10 +198,10 @@ export default function AuthModal({
         <div className="text-center mb-5">
           <div className="flex items-center justify-center gap-2 mb-2">
             <div className="relative w-5 h-5 flex items-center shrink-0">
-              <span className="w-4 h-4 rounded-full border border-white/90 block" />
-              <span className="w-4 h-4 rounded-full bg-white block -ml-2" />
+              <span className="w-4 h-4 rounded-full border border-[#0f172a] block" />
+              <span className="w-4 h-4 rounded-full bg-[#0f172a] block -ml-2" />
             </div>
-            <span className="font-bebas text-xl sm:text-2xl tracking-[0.18em] text-white">
+            <span className="font-bebas text-xl sm:text-2xl tracking-[0.18em] text-[#0f172a]">
               BALAJI PRIME MEDIA
             </span>
           </div>
@@ -226,7 +226,7 @@ export default function AuthModal({
             className={`flex-1 py-1.5 rounded-[3px] font-bebas text-sm tracking-[0.14em] uppercase transition-all cursor-pointer ${
               mode === "login"
                 ? "bg-[#5b9bd5] text-white shadow-sm"
-                : "text-[#64748b] hover:text-white"
+                : "text-[#64748b] hover:text-[#0f172a]"
             }`}
           >
             Sign in
@@ -240,7 +240,7 @@ export default function AuthModal({
             className={`flex-1 py-1.5 rounded-[3px] font-bebas text-sm tracking-[0.14em] uppercase transition-all cursor-pointer ${
               mode === "signup"
                 ? "bg-[#5b9bd5] text-white shadow-sm"
-                : "text-[#64748b] hover:text-white"
+                : "text-[#64748b] hover:text-[#0f172a]"
             }`}
           >
             Create account
@@ -252,7 +252,7 @@ export default function AuthModal({
           type="button"
           onClick={handleGoogleAuth}
           disabled={loading}
-          className="w-full py-2.5 px-4 rounded-[4px] bg-white/[0.05] hover:bg-white/[0.1] border border-[#bfdbfe] text-white text-xs font-medium flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xs disabled:opacity-50"
+          className="w-full py-2.5 px-4 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#0f172a] font-bold text-xs font-mono flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xs disabled:opacity-50"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
@@ -298,7 +298,7 @@ export default function AuthModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name or business name"
-                className="w-full px-3.5 py-2.5 rounded-[4px] bg-white/[0.05] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-white text-xs placeholder-neutral-500 transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-[#0f172a] text-xs placeholder-neutral-500 transition-colors"
               />
             </div>
           )}
@@ -314,7 +314,7 @@ export default function AuthModal({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@company.com"
-              className="w-full px-3.5 py-2.5 rounded-[4px] bg-white/[0.05] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-white text-xs placeholder-neutral-500 transition-colors"
+              className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-[#0f172a] text-xs placeholder-neutral-500 transition-colors"
             />
           </div>
 
@@ -329,7 +329,7 @@ export default function AuthModal({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+1 555-0199 or +91 ..."
-                className="w-full px-3.5 py-2.5 rounded-[4px] bg-white/[0.05] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-white text-xs placeholder-neutral-500 transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-[#0f172a] text-xs placeholder-neutral-500 transition-colors"
               />
             </div>
           )}
@@ -345,7 +345,7 @@ export default function AuthModal({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-[4px] bg-white/[0.05] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-white text-xs placeholder-neutral-500 transition-colors"
+              className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-[#0f172a] text-xs placeholder-neutral-500 transition-colors"
             />
           </div>
 
@@ -385,7 +385,7 @@ export default function AuthModal({
                   setMode("signup");
                   setError(null);
                 }}
-                className="text-[#5b9bd5] hover:text-white font-semibold transition-colors underline cursor-pointer"
+                className="text-[#1d4ed8] hover:text-[#0f172a] font-semibold transition-colors underline cursor-pointer"
               >
                 Create one
               </button>
@@ -399,7 +399,7 @@ export default function AuthModal({
                   setMode("login");
                   setError(null);
                 }}
-                className="text-[#5b9bd5] hover:text-white font-semibold transition-colors underline cursor-pointer"
+                className="text-[#1d4ed8] hover:text-[#0f172a] font-semibold transition-colors underline cursor-pointer"
               >
                 Sign in
               </button>

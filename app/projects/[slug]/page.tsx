@@ -100,14 +100,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#64748b]"
         >
-          <Link href="/" className="hover:text-white transition-colors">
+          <Link href="/" className="hover:text-[#0f172a] transition-colors">
             HOME
           </Link>
-          <span className="text-white/20">/</span>
-          <Link href="/projects" className="hover:text-white transition-colors">
+          <span className="text-slate-300">/</span>
+          <Link href="/projects" className="hover:text-[#0f172a] transition-colors">
             CASE STUDIES
           </Link>
-          <span className="text-white/20">/</span>
+          <span className="text-slate-300">/</span>
           <span className="text-[#5b9bd5] font-bold truncate max-w-xs">{study.shortTitle.toUpperCase()}</span>
         </nav>
       </div>
@@ -148,7 +148,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         )}
 
         {/* Executive Impact Callout */}
-        <div className="bg-white text-white rounded-[4px] p-8 sm:p-12 shadow-2xl mb-12 border border-[#bfdbfe] relative overflow-hidden text-left">
+        <div className="bg-white text-[#0f172a] rounded-[4px] p-8 sm:p-12 shadow-2xl mb-12 border border-[#bfdbfe] relative overflow-hidden text-left">
           <div
             className="absolute top-0 right-0 w-[40%] h-full bg-[#172554] clip-diagonal-split pointer-events-none opacity-50"
             aria-hidden="true"
@@ -158,7 +158,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-ping" />
               PRIMARY COMMERCIAL MILESTONE
             </div>
-            <div className="text-4xl sm:text-6xl font-bebas tracking-[0.06em] text-white mt-1 uppercase">
+            <div className="text-4xl sm:text-6xl font-bebas tracking-[0.06em] text-[#0f172a] mt-1 uppercase">
               {study.stat}{" "}
               <span className="text-[#5b9bd5] text-3xl sm:text-5xl">
                 {study.statLabel}
@@ -181,7 +181,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 {m.value}
               </div>
               <div>
-                <div className="font-bebas text-sm tracking-[0.14em] text-white uppercase">{m.label}</div>
+                <div className="font-bebas text-sm tracking-[0.14em] text-[#0f172a] uppercase">{m.label}</div>
                 <div className="text-xs font-mono text-[#64748b] mt-1">{m.detail}</div>
               </div>
             </div>
@@ -193,7 +193,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-3">
             // EXECUTIVE SUMMARY
           </span>
-          <p className="text-base sm:text-lg text-neutral-200 leading-[2rem] font-normal">
+          <p className="text-base sm:text-lg text-[#475569] leading-[2rem] font-normal">
             {study.overview}
           </p>
         </div>
@@ -278,8 +278,8 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 ))}
               </div>
               <div className="mt-6 p-4 rounded-[2px] bg-white/[0.03] border border-[#bfdbfe] text-xs font-mono">
-                <div className="text-white/50 mb-1">TARGET MARKET //</div>
-                <div className="text-white font-bold">{study.country}</div>
+                <div className="text-[#64748b] mb-1">TARGET MARKET //</div>
+                <div className="text-[#0f172a] font-bold">{study.country}</div>
               </div>
             </div>
           </div>
@@ -295,7 +295,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               VERIFIED CLIENT REVIEW
             </span>
           </div>
-          <p className="text-base sm:text-xl text-neutral-200 font-normal italic leading-[2rem] mb-6">
+          <p className="text-base sm:text-xl text-[#475569] font-normal italic leading-[2rem] mb-6">
             &ldquo;{study.testimonial.quote}&rdquo;
           </p>
           <div className="flex items-center gap-3.5">
@@ -303,7 +303,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               {study.testimonial.author.slice(0, 2).toUpperCase()}
             </div>
             <div>
-              <div className="font-bebas text-lg tracking-[0.1em] text-white uppercase">{study.testimonial.author}</div>
+              <div className="font-bebas text-lg tracking-[0.1em] text-[#0f172a] uppercase">{study.testimonial.author}</div>
               <div className="text-xs font-mono text-[#64748b]">
                 {study.testimonial.role} • {study.testimonial.company}
               </div>
@@ -312,7 +312,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
 
         {/* Call to Action Banner */}
-        <div className="bg-white rounded-[4px] p-8 sm:p-14 text-center text-white border border-[#bfdbfe] shadow-2xl mb-16 relative overflow-hidden">
+        <div className="bg-white rounded-[4px] p-8 sm:p-14 text-center text-[#0f172a] border border-[#bfdbfe] shadow-2xl mb-16 relative overflow-hidden">
           <div
             className="absolute top-0 right-0 w-[45%] h-full bg-[#172554] clip-diagonal-split pointer-events-none opacity-60"
             aria-hidden="true"
@@ -336,7 +336,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               </Link>
               <Link
                 href="/projects"
-                className="bg-transparent hover:bg-[#edf5fd] text-white font-bebas text-base tracking-[0.18em] px-7 py-4 rounded-[4px] border border-blue-200 transition-all cursor-pointer"
+                className="bg-transparent hover:bg-[#edf5fd] text-[#1d4ed8] font-bold font-bebas text-base tracking-[0.18em] px-7 py-4 rounded-[4px] border border-[#bfdbfe] transition-all cursor-pointer"
               >
                 BROWSE ALL CASE STUDIES
               </Link>
@@ -357,7 +357,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </div>
             <Link
               href="/projects"
-              className="font-bebas text-xs sm:text-sm tracking-[0.18em] text-[#5b9bd5] hover:text-white flex items-center gap-1 transition-colors"
+              className="font-bebas text-xs sm:text-sm tracking-[0.18em] text-[#5b9bd5] hover:text-[#1d4ed8] flex items-center gap-1 transition-colors"
             >
               <span>VIEW ALL</span>
               <span>→</span>
@@ -397,7 +397,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     <span className="font-bold text-[#5b9bd5]">
                       {item.stat} {item.statLabel}
                     </span>
-                    <span className="text-white group-hover:translate-x-1 transition-transform">
+                    <span className="text-[#5b9bd5] font-bold group-hover:translate-x-1 transition-transform">
                       Read Story →
                     </span>
                   </div>

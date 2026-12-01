@@ -159,22 +159,22 @@ export default function GuestPostingClient() {
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
             <div className="p-4 sm:p-5 rounded-[4px] bg-white border border-[#bfdbfe]">
               <div className="text-[#5b9bd5] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">100%</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-white uppercase mt-1">Do-Follow Guaranteed</div>
+              <div className="text-xs font-bebas tracking-[0.14em] text-[#0f172a] uppercase mt-1">Do-Follow Guaranteed</div>
               <div className="text-xs text-[#64748b] mt-0.5 font-satoshi">Permanent in-content links</div>
             </div>
             <div className="p-4 sm:p-5 rounded-[4px] bg-white border border-[#bfdbfe]">
               <div className="text-[#5b9bd5] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">DR 50–90+</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-white uppercase mt-1">Ahrefs Verified Authority</div>
+              <div className="text-xs font-bebas tracking-[0.14em] text-[#0f172a] uppercase mt-1">Ahrefs Verified Authority</div>
               <div className="text-xs text-[#64748b] mt-0.5 font-satoshi">Strict quality benchmarks</div>
             </div>
             <div className="p-4 sm:p-5 rounded-[4px] bg-white border border-[#bfdbfe]">
               <div className="text-[#5b9bd5] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">Real Traffic</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-white uppercase mt-1">Minimum 10k+ Monthly Visits</div>
+              <div className="text-xs font-bebas tracking-[0.14em] text-[#0f172a] uppercase mt-1">Minimum 10k+ Monthly Visits</div>
               <div className="text-xs text-[#64748b] mt-0.5 font-satoshi">Verified organic searchers</div>
             </div>
             <div className="p-4 sm:p-5 rounded-[4px] bg-white border border-[#bfdbfe]">
               <div className="text-[#5b9bd5] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">Editorial Native</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-white uppercase mt-1">Native In-House Writers</div>
+              <div className="text-xs font-bebas tracking-[0.14em] text-[#0f172a] uppercase mt-1">Native In-House Writers</div>
               <div className="text-xs text-[#64748b] mt-0.5 font-satoshi">1,000+ words per article</div>
             </div>
           </div>
@@ -203,16 +203,16 @@ export default function GuestPostingClient() {
           <div className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] flex flex-col justify-between hover:border-blue-200 transition-all">
             <div>
               <span className="font-bebas text-xs tracking-[0.2em] text-[#64748b] uppercase">Starter Pack</span>
-              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-white mt-3 mb-1">$750</div>
+              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-[#0f172a] mt-3 mb-1">$750</div>
               <p className="font-satoshi text-xs text-[#64748b] mb-6 leading-relaxed">Perfect for niche websites and initial keyword tests</p>
               <ul className="space-y-3.5 text-xs text-[#475569] font-satoshi">
                 <li className="flex items-center gap-2.5">
                   <span className="w-4 h-4 rounded-[2px] bg-[#5b9bd5]/20 text-[#5b9bd5] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span><strong className="text-white">3 Editorial Placements</strong></span>
+                  <span><strong className="text-[#0f172a]">3 Editorial Placements</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <span className="w-4 h-4 rounded-[2px] bg-[#5b9bd5]/20 text-[#5b9bd5] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span>Domain Rating <strong className="text-white">DR 50–65+</strong></span>
+                  <span>Domain Rating <strong className="text-[#0f172a]">DR 50–65+</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <span className="w-4 h-4 rounded-[2px] bg-[#5b9bd5]/20 text-[#5b9bd5] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
@@ -226,7 +226,7 @@ export default function GuestPostingClient() {
             </div>
             <Link
               href="/contact-us"
-              className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#edf5fd] text-white font-bebas text-sm tracking-[0.16em] border border-[#bfdbfe] transition-all uppercase"
+              className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] text-[#1d4ed8] font-bold font-bebas text-sm tracking-[0.16em] border border-[#bfdbfe] transition-all uppercase"
             >
               ORDER STARTER PACK →
             </Link>
@@ -239,16 +239,16 @@ export default function GuestPostingClient() {
             </span>
             <div>
               <span className="font-bebas text-xs tracking-[0.2em] text-[#5b9bd5] uppercase">Authority Growth</span>
-              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-white mt-3 mb-1">$1,650</div>
+              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-[#0f172a] mt-3 mb-1">$1,650</div>
               <p className="font-satoshi text-xs text-[#64748b] mb-6 leading-relaxed">Designed for scaleups competing in high-CPC niches</p>
               <ul className="space-y-3.5 text-xs text-[#475569] font-satoshi">
                 <li className="flex items-center gap-2.5">
                   <span className="w-4 h-4 rounded-[2px] bg-[#5b9bd5] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span><strong className="text-white">7 Editorial Placements</strong></span>
+                  <span><strong className="text-[#0f172a]">7 Editorial Placements</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <span className="w-4 h-4 rounded-[2px] bg-[#5b9bd5] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span>Domain Rating <strong className="text-white">DR 65–80+</strong></span>
+                  <span>Domain Rating <strong className="text-[#0f172a]">DR 65–80+</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <span className="w-4 h-4 rounded-[2px] bg-[#5b9bd5] text-white flex items-center justify-center font-bold text-xs shrink-0">✓</span>
@@ -276,16 +276,16 @@ export default function GuestPostingClient() {
           <div className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] flex flex-col justify-between hover:border-blue-200 transition-all">
             <div>
               <span className="font-bebas text-xs tracking-[0.2em] text-[#64748b] uppercase">Enterprise Scale</span>
-              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-white mt-3 mb-1">$3,500</div>
+              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-[#0f172a] mt-3 mb-1">$3,500</div>
               <p className="font-satoshi text-xs text-[#64748b] mb-6 leading-relaxed">Full authority takeover with tier-1 media mentions</p>
               <ul className="space-y-3.5 text-xs text-[#475569] font-satoshi">
                 <li className="flex items-center gap-2.5">
                   <span className="w-4 h-4 rounded-[2px] bg-[#5b9bd5]/20 text-[#5b9bd5] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span><strong className="text-white">15 High-Authority Links</strong></span>
+                  <span><strong className="text-[#0f172a]">15 High-Authority Links</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <span className="w-4 h-4 rounded-[2px] bg-[#5b9bd5]/20 text-[#5b9bd5] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
-                  <span>Domain Rating <strong className="text-white">DR 75–90+</strong></span>
+                  <span>Domain Rating <strong className="text-[#0f172a]">DR 75–90+</strong></span>
                 </li>
                 <li className="flex items-center gap-2.5">
                   <span className="w-4 h-4 rounded-[2px] bg-[#5b9bd5]/20 text-[#5b9bd5] flex items-center justify-center font-bold text-xs shrink-0">✓</span>
@@ -303,7 +303,7 @@ export default function GuestPostingClient() {
             </div>
             <Link
               href="/contact-us"
-              className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#edf5fd] text-white font-bebas text-sm tracking-[0.16em] border border-[#bfdbfe] transition-all uppercase"
+              className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] text-[#1d4ed8] font-bold font-bebas text-sm tracking-[0.16em] border border-[#bfdbfe] transition-all uppercase"
             >
               CUSTOM ENTERPRISE BRIEF →
             </Link>
@@ -315,8 +315,8 @@ export default function GuestPostingClient() {
       <section className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 bg-[#f8fafc] text-[#0f172a] overflow-hidden border-t border-[#bfdbfe] bg-grid-white-240">
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           {/* Pill Tag */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] text-[#38bdf8] text-xs font-bebas tracking-[0.2em] uppercase mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse" />
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] font-bold text-xs font-bebas tracking-[0.2em] uppercase mb-4">
+            <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
             <span>FAQ // QUICK ANSWERS</span>
           </div>
 
@@ -339,16 +339,16 @@ export default function GuestPostingClient() {
                   onClick={() => setSelectedCategory(isSelected ? null : card.key)}
                   className={`group relative flex items-center gap-4 p-4 rounded-[4px] border transition-all duration-300 cursor-pointer ${
                     isSelected
-                      ? "border-[#38bdf8] bg-[#0284c7]/15 shadow-[0_0_20px_rgba(14,165,233,0.25)]"
-                      : "bg-[#f8fafc] border-[#bfdbfe] hover:border-[#38bdf8]/40 hover:bg-[#edf5fd]"
+                      ? "border-[#2563eb] bg-[#edf5fd] shadow-md"
+                      : "bg-white border-[#bfdbfe] hover:border-[#2563eb] hover:bg-[#edf5fd]"
                   }`}
                 >
                   {/* Icon Box */}
                   <div
                     className={`w-11 h-11 rounded-[4px] flex items-center justify-center shrink-0 border transition-all ${
                       isSelected
-                        ? "bg-[#0284c7] border-[#38bdf8] text-white"
-                        : "bg-[#edf5fd] border-[#bfdbfe] text-[#38bdf8]"
+                        ? "bg-[#0f172a] border-[#0f172a] text-white"
+                        : "bg-[#edf5fd] border-[#bfdbfe] text-[#1d4ed8]"
                     }`}
                   >
                     {card.icon}
@@ -356,13 +356,13 @@ export default function GuestPostingClient() {
 
                   {/* Card Info */}
                   <div className="flex flex-col">
-                    <span className="font-bebas text-base sm:text-lg tracking-[0.14em] text-white group-hover:text-[#38bdf8] transition-colors leading-tight uppercase">
+                    <span className="font-bebas text-base sm:text-lg tracking-[0.14em] text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors leading-tight uppercase">
                       {card.title}
                     </span>
                     <span className="text-xs text-[#64748b] font-normal mt-0.5 flex items-center gap-2">
                       <span>{card.articles}</span>
                       {isSelected && (
-                        <span className="text-[10px] text-white font-bebas tracking-[0.16em] uppercase bg-[#0284c7] px-2 py-0.5 rounded-[2px]">
+                        <span className="text-[10px] text-white font-bebas tracking-[0.16em] uppercase bg-[#0f172a] px-2 py-0.5 rounded-[2px]">
                           ACTIVE FILTER
                         </span>
                       )}
@@ -377,12 +377,12 @@ export default function GuestPostingClient() {
           {selectedCategory && (
             <div className="flex items-center justify-center gap-3 mb-8 text-xs font-mono">
               <span className="text-[#64748b]">
-                FILTER: <span className="text-white uppercase font-bold">{selectedCategory}</span>
+                FILTER: <span className="text-[#0f172a] uppercase font-bold">{selectedCategory}</span>
               </span>
               <button
                 type="button"
                 onClick={() => setSelectedCategory(null)}
-                className="text-[#38bdf8] hover:text-white underline cursor-pointer"
+                className="text-[#1d4ed8] hover:text-[#0f172a] font-bold underline cursor-pointer"
               >
                 Clear Filter
               </button>
@@ -396,24 +396,24 @@ export default function GuestPostingClient() {
               return (
                 <div
                   key={faq.id}
-                  className="border border-[#bfdbfe] rounded-[4px] bg-[#f8fafc] overflow-hidden transition-all hover:border-[#38bdf8]/30"
+                  className="border border-[#bfdbfe] rounded-[4px] bg-white overflow-hidden transition-all hover:border-[#2563eb] shadow-xs"
                 >
                   <button
                     type="button"
                     onClick={() => toggleFaq(faq.id)}
-                    className="w-full text-left p-4 sm:p-6 font-bebas text-base sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-[0.12em] text-white flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#38bdf8] transition-colors"
+                    className="w-full text-left p-4 sm:p-6 font-bebas text-base sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-[0.12em] text-[#0f172a] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#1d4ed8] transition-colors"
                     aria-expanded={isOpen}
                   >
                     <span
                       className={`pr-2 transition-colors ${
-                        isOpen ? "text-[#38bdf8]" : "text-white"
+                        isOpen ? "text-[#1d4ed8]" : "text-[#0f172a]"
                       }`}
                     >
                       {faq.q}
                     </span>
 
                     {/* Expand Indicator */}
-                    <span className="text-lg sm:text-xl text-[#38bdf8] shrink-0 font-mono font-bold">
+                    <span className="text-lg sm:text-xl text-[#1d4ed8] shrink-0 font-mono font-bold">
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>

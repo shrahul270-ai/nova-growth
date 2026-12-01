@@ -110,7 +110,7 @@ export default function ScheduleMeetingPage() {
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-[#64748b] font-satoshi">Scheduled Date:</span>
-                <span className="font-bold text-white">{selectedDate}</span>
+                <span className="font-bold text-[#0f172a]">{selectedDate}</span>
               </div>
               <div className="flex items-center justify-between">
                 <span className="text-[#64748b] font-satoshi">Time Slot:</span>
@@ -137,7 +137,7 @@ export default function ScheduleMeetingPage() {
               <button
                 type="button"
                 onClick={() => setIsBooked(false)}
-                className="px-6 py-2.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#edf5fd] text-white text-xs font-bebas tracking-[0.14em] uppercase border border-[#bfdbfe] transition-all cursor-pointer"
+                className="px-6 py-2.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] text-[#1d4ed8] font-bold text-xs font-bebas tracking-[0.14em] uppercase border border-[#bfdbfe] transition-all cursor-pointer"
               >
                 Book Another Time
               </button>
@@ -161,7 +161,7 @@ export default function ScheduleMeetingPage() {
                 <div className="flex items-start gap-3">
                   <Clock className="w-4 h-4 text-[#5b9bd5] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white font-bebas tracking-[0.1em] uppercase block">Duration:</strong>
+                    <strong className="text-[#0f172a] font-bebas tracking-[0.1em] uppercase block">Duration:</strong>
                     30 minutes of focused technical analysis and white-hat outreach review.
                   </div>
                 </div>
@@ -169,7 +169,7 @@ export default function ScheduleMeetingPage() {
                 <div className="flex items-start gap-3">
                   <Video className="w-4 h-4 text-[#5b9bd5] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white font-bebas tracking-[0.1em] uppercase block">Platform:</strong>
+                    <strong className="text-[#0f172a] font-bebas tracking-[0.1em] uppercase block">Platform:</strong>
                     Google Meet or Zoom (calendar invite generated instantly).
                   </div>
                 </div>
@@ -177,7 +177,7 @@ export default function ScheduleMeetingPage() {
                 <div className="flex items-start gap-3">
                   <Globe className="w-4 h-4 text-[#5b9bd5] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white font-bebas tracking-[0.1em] uppercase block">Timezone Adaptive:</strong>
+                    <strong className="text-[#0f172a] font-bebas tracking-[0.1em] uppercase block">Timezone Adaptive:</strong>
                     Operating across US (EST/PST), UK (GMT), and Australia (AEST).
                   </div>
                 </div>
@@ -185,7 +185,7 @@ export default function ScheduleMeetingPage() {
                 <div className="flex items-start gap-3">
                   <Shield className="w-4 h-4 text-[#5b9bd5] shrink-0 mt-0.5" />
                   <div>
-                    <strong className="text-white font-bebas tracking-[0.1em] uppercase block">Zero Obligation:</strong>
+                    <strong className="text-[#0f172a] font-bebas tracking-[0.1em] uppercase block">Zero Obligation:</strong>
                     No high-pressure sales scripts. Strictly strategic insights tailored to your site.
                   </div>
                 </div>
@@ -232,7 +232,7 @@ export default function ScheduleMeetingPage() {
                       value={selectedDate}
                       min={minDate || undefined}
                       onChange={(e) => setSelectedDate(e.target.value)}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-white transition-all cursor-pointer font-mono"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-[#0f172a] transition-all cursor-pointer font-mono"
                     />
                   </div>
 
@@ -243,10 +243,10 @@ export default function ScheduleMeetingPage() {
                     <select
                       value={selectedTimezone}
                       onChange={(e) => setSelectedTimezone(e.target.value)}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-white transition-all cursor-pointer"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-[#0f172a] transition-all cursor-pointer"
                     >
                       {TIMEZONES.map((tz) => (
-                        <option key={tz.id} value={tz.id} className="bg-white text-white">
+                        <option key={tz.id} value={tz.id} className="bg-white text-[#0f172a]">
                           {tz.label}
                         </option>
                       ))}
@@ -289,7 +289,7 @@ export default function ScheduleMeetingPage() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="e.g. Sarah Jenkins"
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-white transition-all placeholder:text-[#64748b]"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-[#0f172a] transition-all placeholder:text-[#64748b]"
                     />
                   </div>
                   <div>
@@ -302,7 +302,7 @@ export default function ScheduleMeetingPage() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="e.g. sarah@company.com"
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-white transition-all placeholder:text-[#64748b]"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-[#0f172a] transition-all placeholder:text-[#64748b]"
                     />
                   </div>
                 </div>
@@ -318,7 +318,7 @@ export default function ScheduleMeetingPage() {
                       value={website}
                       onChange={(e) => setWebsite(e.target.value)}
                       placeholder="https://example.com"
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-white transition-all font-mono placeholder:text-[#64748b]"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-[#0f172a] transition-all font-mono placeholder:text-[#64748b]"
                     />
                   </div>
                   <div>
@@ -328,13 +328,13 @@ export default function ScheduleMeetingPage() {
                     <select
                       value={primaryGoal}
                       onChange={(e) => setPrimaryGoal(e.target.value)}
-                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-white transition-all cursor-pointer"
+                      className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-[#0f172a] transition-all cursor-pointer"
                     >
-                      <option className="bg-white text-white" value="Scaling Organic Search Traffic">Scaling Organic Search Traffic</option>
-                      <option className="bg-white text-white" value="Acquiring DR 50–90+ Editorial Backlinks">Acquiring DR 50–90+ Editorial Backlinks</option>
-                      <option className="bg-white text-white" value="Next.js Headless Re-engineering">Next.js Headless Re-engineering</option>
-                      <option className="bg-white text-white" value="Core Web Vitals & Speed Optimization">Core Web Vitals &amp; Speed Optimization</option>
-                      <option className="bg-white text-white" value="Complete Agency Retainer Strategy">Complete Agency Retainer Strategy</option>
+                      <option className="bg-white text-[#0f172a]" value="Scaling Organic Search Traffic">Scaling Organic Search Traffic</option>
+                      <option className="bg-white text-[#0f172a]" value="Acquiring DR 50–90+ Editorial Backlinks">Acquiring DR 50–90+ Editorial Backlinks</option>
+                      <option className="bg-white text-[#0f172a]" value="Next.js Headless Re-engineering">Next.js Headless Re-engineering</option>
+                      <option className="bg-white text-[#0f172a]" value="Core Web Vitals & Speed Optimization">Core Web Vitals &amp; Speed Optimization</option>
+                      <option className="bg-white text-[#0f172a]" value="Complete Agency Retainer Strategy">Complete Agency Retainer Strategy</option>
                     </select>
                   </div>
                 </div>
@@ -349,7 +349,7 @@ export default function ScheduleMeetingPage() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="e.g. Recently launched a redesign, traffic dropped after Google core update, or target competitor sites..."
-                    className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-white transition-all resize-none placeholder:text-[#64748b]"
+                    className="w-full px-4 py-2.5 text-xs sm:text-sm rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] text-[#0f172a] transition-all resize-none placeholder:text-[#64748b]"
                   />
                 </div>
 

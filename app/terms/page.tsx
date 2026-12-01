@@ -89,7 +89,7 @@ export default function TermsOfServicePage() {
             <div className="space-y-3">
               <h3 className="font-bebas text-lg tracking-[0.12em] uppercase text-[#0f172a]">6. Inquiries &amp; Legal Notices</h3>
               <div className="bg-white p-6 rounded-[4px] border border-[#bfdbfe] space-y-1.5 text-xs font-mono">
-                <p><strong className="text-white font-bebas text-sm tracking-[0.12em] uppercase">Balaji Prime Media Legal Department</strong></p>
+                <p><strong className="text-[#0f172a] font-bebas text-sm tracking-[0.12em] uppercase">Balaji Prime Media Legal Department</strong></p>
                 <p className="text-[#64748b]">Email: <a href="mailto:support@balajiprimemedia.in" className="text-[#5b9bd5] hover:underline">support@balajiprimemedia.in</a></p>
                 <p className="text-[#64748b]">Website: <a href="https://balajiprimemedia.in" className="text-[#5b9bd5] hover:underline">https://balajiprimemedia.in</a></p>
                 <p className="text-[#64748b]">Direct Support: +91 76908 68932</p>

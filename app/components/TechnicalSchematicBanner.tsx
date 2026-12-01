@@ -23,11 +23,11 @@ export default function TechnicalSchematicBanner() {
           </div>
 
           <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
-            Webdesign &amp; Technische Entwicklung
+            Web Design &amp; Technical Engineering
           </h2>
 
           <p className="text-sm sm:text-base md:text-lg text-blue-50 leading-relaxed font-normal max-w-2xl mx-auto">
-            Professionelle, responsive und SEO-optimierte Websites built on Next.js 16, React 19, and cloud-native edge infrastructure.
+            High-performance, responsive, and SEO-engineered web platforms built on Next.js 16, React 19, and cloud-native edge infrastructure.
           </p>
         </div>
 
@@ -40,7 +40,7 @@ export default function TechnicalSchematicBanner() {
               </div>
               <h3 className="text-base font-bold text-white mb-1">Global SEO Hierarchy</h3>
               <p className="text-xs text-blue-100 leading-relaxed">
-                Clean semantic semantic HTML5 architecture, structured schema JSON-LD, and topical authority maps.
+                Clean semantic HTML5 architecture, structured schema JSON-LD, and topical authority maps.
               </p>
             </div>
             <div className="mt-4 pt-3 border-t border-white/20 text-[11px] font-mono text-white/90">
@@ -109,8 +109,8 @@ export default function TechnicalSchematicBanner() {
 
           <div className="flex items-center gap-4">
             <Link
-              href="/contact-us"
-              className="px-5 py-2 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-sans text-xs font-bold transition-all shadow-md cursor-pointer"
+              href="/schedule-meeting"
+              className="px-5 py-2.5 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-sans text-xs font-bold tracking-wider transition-all shadow-md hover:shadow-lg hover:scale-105 active:scale-95 cursor-pointer"
             >
               REQUEST BLUEPRINT AUDIT
             </Link>

@@ -160,34 +160,34 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
         {/* Section Header (if not on pay page) */}
         {!hideHeader && (
           <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-sky-500/15 border border-sky-400/30 text-xs font-semibold text-sky-200 mb-3 backdrop-blur-md">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-bold text-[#1d4ed8] mb-3">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Bank-Grade Escrow &amp; Client Settlement</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-white tracking-tight leading-tight">
+            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0f172a] tracking-tight leading-tight">
               Secure Multi-Currency <br />
-              <span className="bg-gradient-to-r from-[#38bdf8] via-[#38bdf8] to-[#22d3ee] bg-clip-text text-transparent">
+              <span className="text-[#2563eb]">
                 Payment &amp; Invoicing Portal
               </span>
             </h2>
-            <p className="text-sm sm:text-[15px] text-slate-300 mt-3">
+            <p className="text-sm sm:text-[15px] text-[#475569] mt-3">
               Seamless domestic &amp; international settlement across India, North America, the UK, Europe, UAE, and Australia.
             </p>
           </div>
         )}
 
         {/* Currency & Mode Switcher Bar */}
-        <div className="bg-[#0b0522]/90 backdrop-blur-2xl rounded-3xl border border-sky-500/30 shadow-[0_15px_45px_rgba(0,0,0,0.7)] p-4 sm:p-6 mb-8 sm:mb-10 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 text-white">
+        <div className="bg-white rounded-3xl border border-[#bfdbfe] shadow-lg p-4 sm:p-6 mb-8 sm:mb-10 flex flex-col md:flex-row items-center justify-between gap-4 sm:gap-6 text-[#0f172a]">
           
           {/* Mode Toggle Tabs */}
-          <div className="inline-flex flex-col sm:flex-row p-1.5 bg-white/[0.05] rounded-2xl border border-white/10 w-full md:w-auto gap-1">
+          <div className="inline-flex flex-col sm:flex-row p-1.5 bg-[#edf5fd] rounded-2xl border border-[#bfdbfe] w-full md:w-auto gap-1">
             <button
               type="button"
               onClick={() => setPaymentMode("retainer")}
               className={`flex-1 md:flex-initial px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
                 paymentMode === "retainer"
-                  ? "bg-gradient-to-r from-[#0284c7] to-[#38bdf8] text-white shadow-lg shadow-sky-950/80"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-[#0f172a] text-white shadow-md"
+                  : "text-[#475569] hover:text-[#0f172a] hover:bg-white/70"
               }`}
             >
               💼 Monthly Growth Retainer
@@ -197,8 +197,8 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
               onClick={() => setPaymentMode("invoice")}
               className={`flex-1 md:flex-initial px-4 sm:px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer text-center ${
                 paymentMode === "invoice"
-                  ? "bg-gradient-to-r from-[#0284c7] to-[#38bdf8] text-white shadow-lg shadow-sky-950/80"
-                  : "text-slate-400 hover:text-white"
+                  ? "bg-[#0f172a] text-white shadow-md"
+                  : "text-[#475569] hover:text-[#0f172a] hover:bg-white/70"
               }`}
             >
               📄 Pay Custom Invoice
@@ -208,8 +208,8 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
           {/* Currency Dropdown Selector (Featuring India INR prominently) */}
           <div className="flex items-center gap-2 sm:gap-3 w-full md:w-auto justify-between sm:justify-end">
             <div className="flex items-center gap-1.5">
-              <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-              <span className="text-xs font-bold text-slate-300 uppercase tracking-wider whitespace-nowrap">
+              <span className="w-2 h-2 rounded-full bg-emerald-500 animate-ping" />
+              <span className="text-xs font-bold text-[#475569] uppercase tracking-wider whitespace-nowrap">
                 Billing Currency:
               </span>
             </div>
@@ -219,7 +219,7 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                 value={selectedCurrency}
                 onChange={(e) => setSelectedCurrency(e.target.value as Currency)}
                 aria-label="Billing Currency"
-                className="bg-[#120738] border-2 border-sky-400/50 hover:border-sky-400 text-white font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-[#38bdf8] cursor-pointer shadow-lg appearance-none pr-9 transition-colors"
+                className="bg-[#f8fafc] border-2 border-[#bfdbfe] hover:border-[#5b9bd5] text-[#0f172a] font-bold text-xs sm:text-sm px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-xl outline-none focus:ring-2 focus:ring-[#5b9bd5] cursor-pointer shadow-xs appearance-none pr-9 transition-colors"
               >
                 <option value="INR">🇮🇳 INR (₹) - Indian Rupee (India)</option>
                 <option value="USD">🇺🇸 USD ($) - US Dollar</option>
@@ -229,7 +229,7 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                 <option value="CAD">🇨🇦 CAD (C$) - Canadian Dollar</option>
                 <option value="AED">🇦🇪 AED (د.إ) - UAE Dirham</option>
               </select>
-              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 text-xs">
+              <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] text-xs">
                 ▼
               </span>
             </div>
@@ -238,48 +238,48 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
 
         {/* Success Modal Confirmation */}
         {status === "success" && (
-          <div className="bg-gradient-to-b from-[#13073a] via-[#0d0426] to-[#08021a] rounded-3xl border-2 border-sky-500/50 shadow-[0_25px_80px_rgba(0,0,0,0.9)] p-6 sm:p-10 text-center max-w-2xl mx-auto animate-fadeIn text-white">
-            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-white text-3xl font-black flex items-center justify-center mx-auto mb-4 shadow-[0_0_30px_rgba(16,185,129,0.5)]">
+          <div className="bg-white rounded-3xl border-2 border-[#5b9bd5] shadow-2xl p-6 sm:p-10 text-center max-w-2xl mx-auto animate-fadeIn text-[#0f172a]">
+            <div className="w-16 h-16 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-500 text-white text-3xl font-black flex items-center justify-center mx-auto mb-4 shadow-lg">
               ✓
             </div>
             
-            <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold mb-2">
+            <span className="inline-block px-3.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold mb-2">
               Payment Confirmed &amp; Escrow Activated
             </span>
             
-            <h3 className="text-2xl sm:text-3xl font-black text-white mb-2">
+            <h3 className="text-2xl sm:text-3xl font-black text-[#0f172a] mb-2">
               Settlement Successfully Initiated
             </h3>
             
-            <p className="text-xs sm:text-sm text-slate-300 max-w-md mx-auto mb-6">
+            <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto mb-6">
               A formal tax invoice and receipt acknowledgement has been issued for{" "}
-              <strong className="text-white">{clientEmail || "your registered email"}</strong>.
+              <strong className="text-[#0f172a]">{clientEmail || "your registered email"}</strong>.
             </p>
 
             {/* Receipt Summary Box */}
-            <div className="bg-white/[0.04] border border-white/10 rounded-2xl p-5 mb-8 text-left text-xs space-y-3 max-w-md mx-auto backdrop-blur-md">
-              <div className="flex justify-between border-b border-white/10 pb-2.5">
-                <span className="text-slate-400 font-semibold">Transaction Reference:</span>
-                <span className="font-mono font-bold text-[#22d3ee]">{transactionId}</span>
+            <div className="bg-[#f8fafc] border border-[#bfdbfe] rounded-2xl p-5 mb-8 text-left text-xs space-y-3 max-w-md mx-auto">
+              <div className="flex justify-between border-b border-slate-200 pb-2.5">
+                <span className="text-[#64748b] font-semibold">Transaction Reference:</span>
+                <span className="font-mono font-bold text-[#1d4ed8]">{transactionId}</span>
               </div>
-              <div className="flex justify-between border-b border-white/10 pb-2.5">
-                <span className="text-slate-400 font-semibold">Settled Amount:</span>
-                <span className="font-bold text-white text-base">
+              <div className="flex justify-between border-b border-slate-200 pb-2.5">
+                <span className="text-[#64748b] font-semibold">Settled Amount:</span>
+                <span className="font-bold text-[#0f172a] text-base">
                   {curr.symbol}
                   {getSettlementAmount()} {selectedCurrency}
                 </span>
               </div>
-              <div className="flex justify-between border-b border-white/10 pb-2.5">
-                <span className="text-slate-400 font-semibold">Service Scope / Ref:</span>
-                <span className="font-semibold text-slate-200">
+              <div className="flex justify-between border-b border-slate-200 pb-2.5">
+                <span className="text-[#64748b] font-semibold">Service Scope / Ref:</span>
+                <span className="font-semibold text-[#0f172a]">
                   {paymentMode === "retainer"
                     ? retainerPlans.find((p) => p.id === selectedPlanId)?.name
                     : `Invoice ${invoiceNumber || "Standard Milestone"}`}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-400 font-semibold">Payment Channel:</span>
-                <span className="font-semibold text-emerald-400 uppercase">
+                <span className="text-[#64748b] font-semibold">Payment Channel:</span>
+                <span className="font-semibold text-emerald-700 uppercase">
                   {paymentMethod === "upi" ? "🇮🇳 UPI / Instant IMPS" : paymentMethod}
                 </span>
               </div>
@@ -292,7 +292,7 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                   setStatus("idle");
                   setInvoiceNumber("");
                 }}
-                className="bg-gradient-to-r from-[#0284c7] to-[#38bdf8] hover:brightness-110 text-white text-xs font-bold px-7 py-3.5 rounded-full shadow-lg shadow-sky-950/80 transition-all cursor-pointer"
+                className="bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bold px-7 py-3.5 rounded-full shadow-lg transition-all cursor-pointer"
               >
                 Make Another Settlement ↺
               </button>
@@ -301,7 +301,7 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                 href={`https://wa.me/917690868932?text=Hi%20Balaji%20Prime%20Media,%20I%20just%20completed%20settlement%20ref:%20${transactionId}%20for%20${curr.symbol}${getSettlementAmount()}%20${selectedCurrency}.`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-6 py-3.5 rounded-full shadow-lg transition-all flex items-center gap-1.5"
+                className="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-6 py-3.5 rounded-full shadow-lg transition-all flex items-center gap-1.5"
               >
                 <span>Share Receipt on WhatsApp</span>
                 <span>↗</span>
@@ -315,14 +315,14 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             
             {/* Left 7 Cols: Mode Configuration & Client Details */}
-            <div className="lg:col-span-7 bg-[#0c0628]/90 backdrop-blur-2xl rounded-3xl p-6 sm:p-8 border border-sky-500/25 shadow-2xl text-white">
+            <div className="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-[#bfdbfe] shadow-xl text-[#0f172a]">
               
               <form onSubmit={handlePaymentSubmit} className="space-y-6">
                 
                 {/* MODE 1: RETAINER PACKAGE SELECTOR */}
                 {paymentMode === "retainer" && (
                   <div>
-                    <label className="text-xs font-bold text-sky-200 uppercase tracking-wider block mb-3">
+                    <label className="text-xs font-bold text-[#1d4ed8] uppercase tracking-wider block mb-3">
                       Select Retainer Package:
                     </label>
                     <div className="space-y-3">
@@ -334,38 +334,38 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                             onClick={() => setSelectedPlanId(plan.id)}
                             className={`p-4 rounded-2xl border-2 transition-all cursor-pointer flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 ${
                               isSelected
-                                ? "border-[#38bdf8] bg-gradient-to-r from-sky-950/50 via-sky-900/30 to-indigo-950/50 shadow-[0_0_25px_rgba(14, 165, 233,0.3)]"
-                                : "border-white/10 hover:border-white/20 bg-white/[0.02]"
+                                ? "border-[#2563eb] bg-[#edf5fd] shadow-md"
+                                : "border-slate-200 hover:border-[#93c5fd] bg-[#f8fafc]"
                             }`}
                           >
                             <div className="flex items-start sm:items-center gap-3">
                               <div
                                 className={`w-5 h-5 rounded-full border-2 flex items-center justify-center shrink-0 mt-0.5 sm:mt-0 ${
                                   isSelected
-                                    ? "border-[#38bdf8] bg-[#38bdf8]"
-                                    : "border-slate-500"
+                                    ? "border-[#2563eb] bg-[#2563eb]"
+                                    : "border-slate-400 bg-white"
                                 }`}
                               >
                                 {isSelected && <span className="w-2 h-2 rounded-full bg-white" />}
                               </div>
                               <div>
                                 <div className="flex items-center gap-2 flex-wrap">
-                                  <h4 className="text-sm font-bold text-white">{plan.name}</h4>
+                                  <h4 className="text-sm font-bold text-[#0f172a]">{plan.name}</h4>
                                   {plan.popular && (
-                                    <span className="text-[10px] font-extrabold bg-gradient-to-r from-amber-500/20 to-orange-500/20 text-amber-300 border border-amber-400/40 px-2 py-0.5 rounded-full">
+                                    <span className="text-[10px] font-extrabold bg-[#2563eb] text-white px-2.5 py-0.5 rounded-full">
                                       POPULAR
                                     </span>
                                   )}
                                 </div>
-                                <p className="text-[11px] text-slate-300 mt-0.5">{plan.tagline}</p>
+                                <p className="text-[11px] text-[#475569] mt-0.5">{plan.tagline}</p>
                               </div>
                             </div>
                             <div className="text-left sm:text-right pl-8 sm:pl-0">
-                              <span className="text-lg font-black text-white">
+                              <span className="text-lg font-black text-[#0f172a]">
                                 {curr.symbol}
                                 {calculatePrice(plan.usdPrice)}
                               </span>
-                              <span className="text-[10.5px] text-sky-300 block sm:inline sm:ml-1">/month</span>
+                              <span className="text-[10.5px] text-[#1d4ed8] font-semibold block sm:inline sm:ml-1">/month</span>
                             </div>
                           </div>
                         );
@@ -379,7 +379,7 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                   <div className="space-y-4">
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="text-xs font-bold text-sky-200 block mb-1">
+                        <label className="text-xs font-bold text-[#0f172a] block mb-1">
                           Invoice / Ref Number *
                         </label>
                         <input
@@ -388,11 +388,11 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                           placeholder="e.g. BPM-2025-042"
                           value={invoiceNumber}
                           onChange={(e) => setInvoiceNumber(e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-slate-400 text-sm outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition-all"
+                          className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] text-[#0f172a] placeholder-[#64748b] text-sm outline-none focus:border-[#2563eb] focus:bg-white transition-all"
                         />
                       </div>
                       <div>
-                        <label className="text-xs font-bold text-sky-200 block mb-1">
+                        <label className="text-xs font-bold text-[#0f172a] block mb-1">
                           Amount in USD Base ($) *
                         </label>
                         <input
@@ -402,13 +402,13 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                           step="10"
                           value={customAmount}
                           onChange={(e) => setCustomAmount(e.target.value)}
-                          className="w-full px-4 py-3 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-slate-400 text-sm outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition-all"
+                          className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] text-[#0f172a] placeholder-[#64748b] text-sm outline-none focus:border-[#2563eb] focus:bg-white transition-all"
                         />
                       </div>
                     </div>
-                    <div className="p-3 rounded-xl bg-sky-500/10 border border-sky-400/20 text-[11.5px] text-sky-200 flex items-center justify-between">
+                    <div className="p-3 rounded-xl bg-[#edf5fd] border border-[#bfdbfe] text-[11.5px] text-[#1d4ed8] flex items-center justify-between font-medium">
                       <span>Live Settlement Equivalent:</span>
-                      <strong className="text-white text-sm">
+                      <strong className="text-[#0f172a] text-sm">
                         {curr.symbol}
                         {getSettlementAmount()} {selectedCurrency}
                       </strong>
@@ -417,13 +417,13 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                 )}
 
                 {/* Client Identification Fields */}
-                <div className="border-t border-white/10 pt-5">
-                  <span className="text-xs font-bold text-sky-200 uppercase tracking-wider block mb-3">
+                <div className="border-t border-slate-200 pt-5">
+                  <span className="text-xs font-bold text-[#1d4ed8] uppercase tracking-wider block mb-3">
                     Client &amp; Billing Details:
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="text-xs font-semibold text-slate-300 block mb-1">
+                      <label className="text-xs font-semibold text-[#475569] block mb-1">
                         Contact / Authorizing Name *
                       </label>
                       <input
@@ -432,11 +432,11 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                         placeholder="e.g. Rahul Sharma / John Henderson"
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-slate-400 text-sm outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] text-[#0f172a] placeholder-[#64748b] text-sm outline-none focus:border-[#2563eb] focus:bg-white transition-all"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-300 block mb-1">
+                      <label className="text-xs font-semibold text-[#475569] block mb-1">
                         Business Email (For Tax Receipt) *
                       </label>
                       <input
@@ -445,11 +445,11 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                         placeholder="name@company.com"
                         value={clientEmail}
                         onChange={(e) => setClientEmail(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-slate-400 text-sm outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] text-[#0f172a] placeholder-[#64748b] text-sm outline-none focus:border-[#2563eb] focus:bg-white transition-all"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-300 block mb-1">
+                      <label className="text-xs font-semibold text-[#475569] block mb-1">
                         Company / Brand Name (Optional)
                       </label>
                       <input
@@ -457,11 +457,11 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                         placeholder="e.g. Apex Digital / TechCorp"
                         value={companyName}
                         onChange={(e) => setCompanyName(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-slate-400 text-sm outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] text-[#0f172a] placeholder-[#64748b] text-sm outline-none focus:border-[#2563eb] focus:bg-white transition-all"
                       />
                     </div>
                     <div>
-                      <label className="text-xs font-semibold text-slate-300 block mb-1">
+                      <label className="text-xs font-semibold text-[#475569] block mb-1">
                         WhatsApp / Phone (For Instant Updates)
                       </label>
                       <input
@@ -469,20 +469,20 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                         placeholder="+91 98765 43210"
                         value={clientPhone}
                         onChange={(e) => setClientPhone(e.target.value)}
-                        className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-slate-400 text-sm outline-none focus:border-[#38bdf8] focus:ring-2 focus:ring-[#38bdf8]/30 transition-all"
+                        className="w-full px-4 py-2.5 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] text-[#0f172a] placeholder-[#64748b] text-sm outline-none focus:border-[#2563eb] focus:bg-white transition-all"
                       />
                     </div>
                   </div>
                 </div>
 
                 {/* Payment Gateway Channel Selector */}
-                <div className="border-t border-white/10 pt-5">
+                <div className="border-t border-slate-200 pt-5">
                   <div className="flex items-center justify-between mb-3">
-                    <span className="text-xs font-bold text-sky-200 uppercase tracking-wider">
+                    <span className="text-xs font-bold text-[#1d4ed8] uppercase tracking-wider">
                       Select Payment Gateway / Method:
                     </span>
                     {selectedCurrency === "INR" && (
-                      <span className="text-[10px] font-bold text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-full border border-emerald-400/40">
+                      <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2.5 py-0.5 rounded-full border border-emerald-200">
                         🇮🇳 UPI Instant Active
                       </span>
                     )}
@@ -495,13 +495,13 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                       onClick={() => setPaymentMethod("upi")}
                       className={`p-3 rounded-2xl border-2 text-center cursor-pointer transition-all ${
                         paymentMethod === "upi"
-                          ? "border-[#38bdf8] bg-gradient-to-b from-[#0284c7]/40 to-[#38bdf8]/20 shadow-[0_0_20px_rgba(14, 165, 233,0.4)] font-bold text-white"
-                          : "border-white/10 hover:border-white/20 bg-white/[0.02] text-slate-300"
+                          ? "border-[#2563eb] bg-[#edf5fd] shadow-sm font-bold text-[#0f172a]"
+                          : "border-slate-200 hover:border-[#93c5fd] bg-[#f8fafc] text-[#475569]"
                       }`}
                     >
                       <div className="text-xl mb-0.5">🇮🇳</div>
-                      <span className="text-xs block font-bold text-white">UPI &amp; QR</span>
-                      <span className="text-[9.5px] text-emerald-400">GPay / PhonePe</span>
+                      <span className="text-xs block font-bold text-[#0f172a]">UPI &amp; QR</span>
+                      <span className="text-[9.5px] text-emerald-700 font-semibold">GPay / PhonePe</span>
                     </div>
 
                     {/* 2. Stripe Cards */}
@@ -509,13 +509,13 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                       onClick={() => setPaymentMethod("stripe")}
                       className={`p-3 rounded-2xl border-2 text-center cursor-pointer transition-all ${
                         paymentMethod === "stripe"
-                          ? "border-[#38bdf8] bg-gradient-to-b from-[#0284c7]/40 to-[#38bdf8]/20 shadow-[0_0_20px_rgba(14, 165, 233,0.4)] font-bold text-white"
-                          : "border-white/10 hover:border-white/20 bg-white/[0.02] text-slate-300"
+                          ? "border-[#2563eb] bg-[#edf5fd] shadow-sm font-bold text-[#0f172a]"
+                          : "border-slate-200 hover:border-[#93c5fd] bg-[#f8fafc] text-[#475569]"
                       }`}
                     >
                       <div className="text-xl mb-0.5">💳</div>
-                      <span className="text-xs block font-bold text-white">Cards</span>
-                      <span className="text-[9.5px] text-slate-400">Visa / Mastercard</span>
+                      <span className="text-xs block font-bold text-[#0f172a]">Cards</span>
+                      <span className="text-[9.5px] text-[#64748b]">Visa / Mastercard</span>
                     </div>
 
                     {/* 3. Wire Transfer */}
@@ -523,13 +523,13 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                       onClick={() => setPaymentMethod("wire")}
                       className={`p-3 rounded-2xl border-2 text-center cursor-pointer transition-all ${
                         paymentMethod === "wire"
-                          ? "border-[#38bdf8] bg-gradient-to-b from-[#0284c7]/40 to-[#38bdf8]/20 shadow-[0_0_20px_rgba(14, 165, 233,0.4)] font-bold text-white"
-                          : "border-white/10 hover:border-white/20 bg-white/[0.02] text-slate-300"
+                          ? "border-[#2563eb] bg-[#edf5fd] shadow-sm font-bold text-[#0f172a]"
+                          : "border-slate-200 hover:border-[#93c5fd] bg-[#f8fafc] text-[#475569]"
                       }`}
                     >
                       <div className="text-xl mb-0.5">🏦</div>
-                      <span className="text-xs block font-bold text-white">Bank Wire</span>
-                      <span className="text-[9.5px] text-slate-400">NEFT / RTGS / ACH</span>
+                      <span className="text-xs block font-bold text-[#0f172a]">Bank Wire</span>
+                      <span className="text-[9.5px] text-[#64748b]">NEFT / RTGS / ACH</span>
                     </div>
 
                     {/* 4. Wise */}
@@ -537,13 +537,13 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                       onClick={() => setPaymentMethod("wise")}
                       className={`p-3 rounded-2xl border-2 text-center cursor-pointer transition-all ${
                         paymentMethod === "wise"
-                          ? "border-[#38bdf8] bg-gradient-to-b from-[#0284c7]/40 to-[#38bdf8]/20 shadow-[0_0_20px_rgba(14, 165, 233,0.4)] font-bold text-white"
-                          : "border-white/10 hover:border-white/20 bg-white/[0.02] text-slate-300"
+                          ? "border-[#2563eb] bg-[#edf5fd] shadow-sm font-bold text-[#0f172a]"
+                          : "border-slate-200 hover:border-[#93c5fd] bg-[#f8fafc] text-[#475569]"
                       }`}
                     >
                       <div className="text-xl mb-0.5">🌐</div>
-                      <span className="text-xs block font-bold text-white">Wise</span>
-                      <span className="text-[9.5px] text-slate-400">Zero FX Markup</span>
+                      <span className="text-xs block font-bold text-[#0f172a]">Wise</span>
+                      <span className="text-[9.5px] text-[#64748b]">Zero FX Markup</span>
                     </div>
 
                     {/* 5. PayPal */}
@@ -551,48 +551,48 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                       onClick={() => setPaymentMethod("paypal")}
                       className={`p-3 rounded-2xl border-2 text-center cursor-pointer transition-all col-span-2 sm:col-span-1 ${
                         paymentMethod === "paypal"
-                          ? "border-[#38bdf8] bg-gradient-to-b from-[#0284c7]/40 to-[#38bdf8]/20 shadow-[0_0_20px_rgba(14, 165, 233,0.4)] font-bold text-white"
-                          : "border-white/10 hover:border-white/20 bg-white/[0.02] text-slate-300"
+                          ? "border-[#2563eb] bg-[#edf5fd] shadow-sm font-bold text-[#0f172a]"
+                          : "border-slate-200 hover:border-[#93c5fd] bg-[#f8fafc] text-[#475569]"
                       }`}
                     >
                       <div className="text-xl mb-0.5">🅿️</div>
-                      <span className="text-xs block font-bold text-white">PayPal</span>
-                      <span className="text-[9.5px] text-slate-400">Buyer Protection</span>
+                      <span className="text-xs block font-bold text-[#0f172a]">PayPal</span>
+                      <span className="text-[9.5px] text-[#64748b]">Buyer Protection</span>
                     </div>
 
                   </div>
 
                   {/* UPI Details Box if UPI is selected */}
                   {paymentMethod === "upi" && (
-                    <div className="mt-4 p-4 rounded-2xl bg-gradient-to-r from-sky-950/60 via-indigo-950/60 to-sky-950/60 border border-sky-400/40 space-y-3">
+                    <div className="mt-4 p-4 rounded-2xl bg-[#edf5fd] border border-[#bfdbfe] space-y-3">
                       <div className="flex items-center justify-between">
                         <div className="flex items-center gap-2">
                           <span className="text-lg">⚡</span>
-                          <span className="text-xs font-bold text-white uppercase tracking-wider">
+                          <span className="text-xs font-bold text-[#0f172a] uppercase tracking-wider">
                             Direct Agency UPI ID:
                           </span>
                         </div>
-                        <span className="text-[10px] text-emerald-300 bg-emerald-500/20 px-2 py-0.5 rounded-full font-bold">
+                        <span className="text-[10px] text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full font-bold">
                           Zero Convenience Fee
                         </span>
                       </div>
 
-                      <div className="flex items-center justify-between bg-black/40 border border-white/15 px-3.5 py-2.5 rounded-xl">
-                        <span className="font-mono text-sm sm:text-base font-bold text-[#22d3ee]">
+                      <div className="flex items-center justify-between bg-white border border-[#bfdbfe] px-3.5 py-2.5 rounded-xl">
+                        <span className="font-mono text-sm sm:text-base font-bold text-[#1d4ed8]">
                           balajiprimemedia@icici
                         </span>
                         <button
                           type="button"
                           onClick={copyUpiId}
-                          className="px-3 py-1 bg-sky-500/30 hover:bg-sky-500/50 text-white text-xs font-bold rounded-lg border border-sky-400/40 transition-colors cursor-pointer"
+                          className="px-3 py-1 bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bold rounded-lg transition-colors cursor-pointer"
                         >
                           {copiedUpi ? "✓ Copied!" : "Copy UPI"}
                         </button>
                       </div>
 
-                      <div className="text-[11px] text-slate-300 flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-white/10">
+                      <div className="text-[11px] text-[#475569] flex flex-wrap items-center justify-between gap-2 pt-1 border-t border-blue-200/70">
                         <span>Accepted Apps: Google Pay • PhonePe • Paytm • BHIM • Any Bank UPI</span>
-                        <span className="text-sky-300 font-semibold">ICICI Bank A/C: 769086893201</span>
+                        <span className="text-[#1d4ed8] font-semibold">ICICI Bank A/C: 769086893201</span>
                       </div>
                     </div>
                   )}
@@ -602,7 +602,7 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                 <button
                   type="submit"
                   disabled={status === "processing"}
-                  className="w-full bg-gradient-to-r from-[#0284c7] via-[#38bdf8] to-[#6366f1] hover:brightness-110 text-white font-black py-4 rounded-2xl text-sm sm:text-base shadow-[0_10px_35px_rgba(14, 165, 233,0.5)] transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2 border border-white/20"
+                  className="w-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-black py-4 rounded-2xl text-sm sm:text-base shadow-lg hover:shadow-xl transition-all hover:scale-[1.01] active:scale-[0.99] cursor-pointer flex items-center justify-center gap-2"
                 >
                   {status === "processing" ? (
                     <>
@@ -626,21 +626,21 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
             <div className="lg:col-span-5 space-y-6 text-left">
               
               {/* Order Summary Card */}
-              <div className="bg-gradient-to-br from-[#120738] via-[#0d0426] to-[#08021a] text-white rounded-3xl p-6 sm:p-7 border border-sky-500/40 shadow-2xl relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-36 h-36 bg-[#38bdf8]/15 rounded-full blur-2xl pointer-events-none" />
+              <div className="bg-gradient-to-br from-[#5b9bd5] via-[#3f88c8] to-[#2563eb] text-white rounded-3xl p-6 sm:p-7 border border-blue-300 shadow-xl relative overflow-hidden">
+                <div className="absolute top-0 right-0 w-36 h-36 bg-white/15 rounded-full blur-2xl pointer-events-none" />
                 
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-sky-500/20 text-[#7dd3fc] text-xs font-bold mb-4 border border-sky-400/30">
-                  <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold mb-4 border border-white/30 backdrop-blur-md">
+                  <span className="w-2 h-2 rounded-full bg-emerald-300 animate-pulse" />
                   <span>🔒 Escrow-Protected Settlement</span>
                 </div>
 
                 <h2 className="text-xl font-black mb-1 text-white">Billing Summary &amp; Escrow Verification</h2>
-                <p className="text-xs text-slate-300 mb-5">
+                <p className="text-xs text-blue-50 mb-5">
                   Review invoice line items and payment terms before authorization.
                 </p>
 
-                <div className="space-y-3 text-xs border-y border-white/10 py-4 mb-5">
-                  <div className="flex justify-between text-slate-300">
+                <div className="space-y-3 text-xs border-y border-white/20 py-4 mb-5">
+                  <div className="flex justify-between text-blue-50">
                     <span>Selected Plan / Scope:</span>
                     <span className="font-bold text-white">
                       {paymentMode === "retainer"
@@ -648,79 +648,79 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                         : invoiceNumber || "Custom Scope Settlement"}
                     </span>
                   </div>
-                  <div className="flex justify-between text-slate-300">
+                  <div className="flex justify-between text-blue-50">
                     <span>Base Currency Conversion:</span>
-                    <span className="font-bold text-sky-200">
+                    <span className="font-bold text-white">
                       1 USD = {curr.rate} {selectedCurrency}
                     </span>
                   </div>
-                  <div className="flex justify-between text-slate-300">
+                  <div className="flex justify-between text-blue-50">
                     <span>Processing &amp; Gateway Fee:</span>
-                    <span className="font-bold text-emerald-400">0% (Absorbed by Agency)</span>
+                    <span className="font-bold text-emerald-200">0% (Absorbed by Agency)</span>
                   </div>
-                  <div className="flex justify-between text-slate-300">
+                  <div className="flex justify-between text-blue-50">
                     <span>Tax Invoice / GST:</span>
                     <span className="font-bold text-white">Included (Official B2B Invoice)</span>
                   </div>
                 </div>
 
                 <div className="flex items-baseline justify-between mb-2">
-                  <span className="text-sm font-semibold text-slate-300">Total Settlement:</span>
+                  <span className="text-sm font-semibold text-blue-50">Total Settlement:</span>
                   <div className="text-right">
-                    <span className="text-3xl font-black bg-gradient-to-r from-white via-sky-200 to-[#22d3ee] bg-clip-text text-transparent">
+                    <span className="text-3xl font-black text-white">
                       {curr.symbol}
                       {getSettlementAmount()}
                     </span>
-                    <span className="text-xs text-sky-300 block font-bold">{selectedCurrency} ({curr.label})</span>
+                    <span className="text-xs text-blue-100 block font-bold">{selectedCurrency} ({curr.label})</span>
                   </div>
                 </div>
               </div>
 
-              {/* 4 Trust & Security Badges in Luxury Dark Glass */}
-              <div className="bg-[#0b0522]/80 rounded-3xl p-6 border border-sky-500/20 shadow-xl space-y-4">
+              {/* 4 Trust & Security Badges */}
+              <div className="bg-white rounded-3xl p-6 border border-[#bfdbfe] shadow-lg space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-sky-500/20 text-[#38bdf8] border border-sky-400/30 flex items-center justify-center text-sm font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-[#edf5fd] text-[#1d4ed8] border border-[#bfdbfe] flex items-center justify-center text-sm font-bold shrink-0">
                     🛡️
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-white">256-Bit SSL Bank-Grade Security</h4>
-                    <p className="text-[11px] text-slate-400">
+                    <h4 className="text-xs font-bold text-[#0f172a]">256-Bit SSL Bank-Grade Security</h4>
+                    <p className="text-[11px] text-[#64748b]">
                       Tokenized end-to-end encryption with Level 1 PCI-DSS and RBI compliant gateways.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-sky-500/20 text-[#22d3ee] border border-sky-400/30 flex items-center justify-center text-sm font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-[#edf5fd] text-[#1d4ed8] border border-[#bfdbfe] flex items-center justify-center text-sm font-bold shrink-0">
                     📜
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-white">Instant GST &amp; Tax Receipt</h4>
-                    <p className="text-[11px] text-slate-400">
+                    <h4 className="text-xs font-bold text-[#0f172a]">Instant GST &amp; Tax Receipt</h4>
+                    <p className="text-[11px] text-[#64748b]">
                       Automated legal invoices dispatched via email and WhatsApp upon clearance.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-sky-500/20 text-emerald-400 border border-sky-400/30 flex items-center justify-center text-sm font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-[#edf5fd] text-emerald-700 border border-[#bfdbfe] flex items-center justify-center text-sm font-bold shrink-0">
                     🤝
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-white">100% Milestone Delivery SLA</h4>
-                    <p className="text-[11px] text-slate-400">
+                    <h4 className="text-xs font-bold text-[#0f172a]">100% Milestone Delivery SLA</h4>
+                    <p className="text-[11px] text-[#64748b]">
                       Escrow-backed deliverables under our mutual service level contract.
                     </p>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-xl bg-sky-500/20 text-amber-300 border border-sky-400/30 flex items-center justify-center text-sm font-bold shrink-0">
+                  <div className="w-8 h-8 rounded-xl bg-[#edf5fd] text-[#1d4ed8] border border-[#bfdbfe] flex items-center justify-center text-sm font-bold shrink-0">
                     🌍
                   </div>
                   <div>
-                    <h4 className="text-xs font-bold text-white">Zero Hidden FX Surcharges</h4>
-                    <p className="text-[11px] text-slate-400">
+                    <h4 className="text-xs font-bold text-[#0f172a]">Zero Hidden FX Surcharges</h4>
+                    <p className="text-[11px] text-[#64748b]">
                       Transparent conversion rates for INR, USD, GBP, EUR, AUD, CAD, and AED.
                     </p>
                   </div>
@@ -739,7 +739,7 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
 
 export default function PaymentSection({ hideHeader = false }: { hideHeader?: boolean } = {}) {
   return (
-    <Suspense fallback={<div className="py-24 text-center text-sm font-semibold text-sky-300">Loading Secure Payment Gateway...</div>}>
+    <Suspense fallback={<div className="py-24 text-center text-sm font-semibold text-[#1d4ed8]">Loading Secure Payment Gateway...</div>}>
       <PaymentSectionInner hideHeader={hideHeader} />
     </Suspense>
   );

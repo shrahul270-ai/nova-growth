@@ -48,7 +48,7 @@ export default function OurPrinciples3DSection() {
       className="relative py-14 sm:py-20 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto font-satoshi"
     >
       {/* Outer Card with Modern Industrial styling */}
-      <div className="relative rounded-[4px] overflow-hidden border border-[#bfdbfe] shadow-[0_25px_70px_rgba(0,0,0,0.85)] bg-white p-6 sm:p-10 lg:p-14 text-white">
+      <div className="relative rounded-[4px] overflow-hidden border border-[#bfdbfe] shadow-xl bg-white p-6 sm:p-10 lg:p-14 text-[#0f172a]">
         {/* Ambient Violet Highlights */}
         <div 
           className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(91, 155, 213,0.18)_0%,transparent_70%)] pointer-events-none" 
@@ -63,7 +63,7 @@ export default function OurPrinciples3DSection() {
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 relative z-10">
           
           {/* Glowing Pill Badge */}
-          <div className="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-white text-xs font-bebas tracking-[0.2em] uppercase mb-4">
+          <div className="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-bebas tracking-[0.2em] uppercase mb-4 font-bold">
             <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
             <span>OUR CORE PRINCIPLES // 03</span>
             <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />

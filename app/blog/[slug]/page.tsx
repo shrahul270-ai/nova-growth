@@ -147,16 +147,16 @@ export default async function BlogPostPage({ params }: PageProps) {
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#64748b] mb-8"
         >
-          <Link href="/" className="hover:text-white transition-colors">
+          <Link href="/" className="hover:text-[#0f172a] transition-colors">
             HOME
           </Link>
-          <span className="text-neutral-600">/</span>
-          <Link href="/blog" className="hover:text-white transition-colors">
+          <span className="text-slate-400">/</span>
+          <Link href="/blog" className="hover:text-[#0f172a] transition-colors">
             BLOG
           </Link>
-          <span className="text-neutral-600">/</span>
-          <span className="text-[#5b9bd5]">{post.category}</span>
-          <span className="text-neutral-600">/</span>
+          <span className="text-slate-400">/</span>
+          <span className="text-[#1d4ed8] font-bold">{post.category}</span>
+          <span className="text-slate-400">/</span>
           <span className="text-[#475569] truncate max-w-[200px] sm:max-w-xs">{post.title}</span>
         </nav>
 
@@ -179,16 +179,16 @@ export default async function BlogPostPage({ params }: PageProps) {
 
           {/* Post Meta Line */}
           <p className="post-meta flex flex-wrap items-center gap-3 text-xs font-mono text-[#64748b] pb-6 border-b border-[#bfdbfe]">
-            <time dateTime={post.isoDate} className="published text-white">
+            <time dateTime={post.isoDate} className="published text-[#0f172a]">
               {post.date}
             </time>
-            <span className="text-neutral-600">|</span>
-            <span>BY <strong className="text-neutral-200 uppercase">{post.author}</strong></span>
-            <span className="text-neutral-600">|</span>
+            <span className="text-neutral-400">|</span>
+            <span>BY <strong className="text-[#0f172a] uppercase">{post.author}</strong></span>
+            <span className="text-neutral-400">|</span>
             <span>⏱ {post.readTime}</span>
             {post.statBadge && (
               <>
-                <span className="text-neutral-600">|</span>
+                <span className="text-neutral-400">|</span>
                 <span className="text-[#5b9bd5]">
                   {post.statBadge.value} {post.statBadge.label}
                 </span>
@@ -211,7 +211,7 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Main Article Body (8 Columns) */}
           <article className="lg:col-span-8 text-left">
             {/* Excerpt Lead Paragraph */}
-            <div className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] mb-10 text-base sm:text-lg text-neutral-200 leading-relaxed italic">
+            <div className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] mb-10 text-base sm:text-lg text-[#475569] leading-relaxed italic">
               {post.excerpt}
             </div>
 
@@ -234,7 +234,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                   {/* Editorial Key Quote */}
                   {section.keyQuote && (
-                    <blockquote className="my-8 p-6 sm:p-8 rounded-[4px] bg-white border-l-4 border-[#5b9bd5] text-neutral-100 italic text-base sm:text-lg leading-relaxed shadow-lg">
+                    <blockquote className="my-8 p-6 sm:p-8 rounded-[4px] bg-white border-l-4 border-[#5b9bd5] text-[#0f172a] italic text-base sm:text-lg leading-relaxed shadow-lg">
                       &ldquo;{section.keyQuote}&rdquo;
                     </blockquote>
                   )}
@@ -254,7 +254,7 @@ export default async function BlogPostPage({ params }: PageProps) {
               </h3>
               <ul className="space-y-4">
                 {post.takeaways.map((item, tIdx) => (
-                  <li key={tIdx} className="flex items-start gap-3.5 text-sm text-neutral-200 leading-relaxed">
+                  <li key={tIdx} className="flex items-start gap-3.5 text-sm text-[#475569] leading-relaxed">
                     <span className="w-5 h-5 rounded-[2px] bg-[#5b9bd5]/20 text-[#5b9bd5] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 border border-[#5b9bd5]/40 font-mono">
                       ✓
                     </span>
@@ -267,7 +267,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             {/* FAQs if available */}
             {post.faqs && post.faqs.length > 0 && (
               <div className="mt-14">
-                <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#38bdf8] block mb-2">
+                <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#1d4ed8] font-bold block mb-2">
                   // INQUIRIES &amp; CLARIFICATIONS
                 </span>
                 <h3 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase mb-6 leading-none">
@@ -299,12 +299,12 @@ export default async function BlogPostPage({ params }: PageProps) {
               {prevPost ? (
                 <Link
                   href={`/blog/${prevPost.id}`}
-                  className="flex-1 p-5 rounded-[4px] bg-white hover:bg-[#100b22] border border-[#bfdbfe] hover:border-[#5b9bd5] transition-colors text-left group"
+                  className="flex-1 p-5 rounded-[4px] bg-white hover:bg-[#edf5fd] border border-[#bfdbfe] hover:border-[#5b9bd5] transition-colors text-left group"
                 >
                   <span className="font-bebas text-xs tracking-[0.16em] uppercase text-[#5b9bd5] block mb-1">
                     « PREVIOUS ARTICLE
                   </span>
-                  <span className="font-bebas text-lg tracking-[0.1em] uppercase text-neutral-200 group-hover:text-white line-clamp-1">
+                  <span className="font-bebas text-lg tracking-[0.1em] uppercase text-[#0f172a] group-hover:text-[#1d4ed8] line-clamp-1">
                     {prevPost.title}
                   </span>
                 </Link>
@@ -315,12 +315,12 @@ export default async function BlogPostPage({ params }: PageProps) {
               {nextPost && (
                 <Link
                   href={`/blog/${nextPost.id}`}
-                  className="flex-1 p-5 rounded-[4px] bg-white hover:bg-[#100b22] border border-[#bfdbfe] hover:border-[#5b9bd5] transition-colors text-right group"
+                  className="flex-1 p-5 rounded-[4px] bg-white hover:bg-[#edf5fd] border border-[#bfdbfe] hover:border-[#5b9bd5] transition-colors text-right group"
                 >
                   <span className="font-bebas text-xs tracking-[0.16em] uppercase text-[#5b9bd5] block mb-1">
                     NEXT ARTICLE »
                   </span>
-                  <span className="font-bebas text-lg tracking-[0.1em] uppercase text-neutral-200 group-hover:text-white line-clamp-1">
+                  <span className="font-bebas text-lg tracking-[0.1em] uppercase text-[#0f172a] group-hover:text-[#1d4ed8] line-clamp-1">
                     {nextPost.title}
                   </span>
                 </Link>
@@ -350,7 +350,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </Link>
                 <Link
                   href="/schedule-meeting"
-                  className="w-full text-center py-2.5 px-4 rounded-[4px] font-bebas text-xs tracking-[0.14em] uppercase text-[#475569] bg-[#edf5fd] hover:bg-white/[0.08] border border-[#bfdbfe] transition-colors"
+                  className="w-full text-center py-2.5 px-4 rounded-[4px] font-bebas text-xs tracking-[0.14em] uppercase text-[#1d4ed8] font-bold bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] transition-colors"
                 >
                   SCHEDULE STRATEGY CALL 📅
                 </Link>
@@ -367,7 +367,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   href={`https://twitter.com/intent/tweet?text=${encodedTitle}&url=${encodedUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-[4px] bg-[#edf5fd] hover:bg-white/[0.08] border border-[#bfdbfe] text-xs text-[#475569] transition-colors font-mono"
+                  className="flex items-center gap-2 p-2.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-xs text-[#0f172a] font-bold transition-colors font-mono"
                 >
                   <span className="font-bold text-xs">𝕏</span>
                   <span>Twitter/X</span>
@@ -376,7 +376,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-[4px] bg-[#0077b5]/15 hover:bg-[#0077b5]/25 border border-[#0077b5]/40 text-xs text-sky-200 transition-colors font-mono"
+                  className="flex items-center gap-2 p-2.5 rounded-[4px] bg-[#0077b5]/10 hover:bg-[#0077b5]/20 border border-[#0077b5]/30 text-xs text-[#005885] font-bold transition-colors font-mono"
                 >
                   <span>in</span>
                   <span>LinkedIn</span>
@@ -385,7 +385,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   href={`https://www.facebook.com/sharer/sharer.php?u=${encodedUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-[4px] bg-[#1877f2]/15 hover:bg-[#1877f2]/25 border border-[#1877f2]/40 text-xs text-blue-200 transition-colors font-mono"
+                  className="flex items-center gap-2 p-2.5 rounded-[4px] bg-[#1877f2]/10 hover:bg-[#1877f2]/20 border border-[#1877f2]/30 text-xs text-[#155ec1] font-bold transition-colors font-mono"
                 >
                   <span>f</span>
                   <span>Facebook</span>
@@ -394,7 +394,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   href={`https://wa.me/?text=${encodedTitle}%20${encodedUrl}`}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center gap-2 p-2.5 rounded-[4px] bg-[#25d366]/15 hover:bg-[#25d366]/25 border border-[#25d366]/40 text-xs text-emerald-200 transition-colors font-mono"
+                  className="flex items-center gap-2 p-2.5 rounded-[4px] bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs text-emerald-700 font-bold transition-colors font-mono"
                 >
                   <span>💬</span>
                   <span>WhatsApp</span>
@@ -432,7 +432,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                       <span className="text-[10px] text-[#5b9bd5] font-mono uppercase block mb-0.5">
                         {rPost.category}
                       </span>
-                      <h5 className="font-bebas text-base tracking-[0.1em] uppercase text-neutral-200 group-hover:text-[#0f172a] line-clamp-2 leading-tight">
+                      <h5 className="font-bebas text-base tracking-[0.1em] uppercase text-[#0f172a] group-hover:text-[#1d4ed8] line-clamp-2 leading-tight">
                         {rPost.title}
                       </h5>
                     </div>
@@ -460,7 +460,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="font-bebas text-xs tracking-[0.14em] uppercase text-[#475569] bg-[#edf5fd] hover:bg-[#5b9bd5] border border-[#bfdbfe] px-3 py-1 rounded-[2px] transition-colors"
+                    className="font-bebas text-xs tracking-[0.14em] uppercase text-[#475569] bg-[#edf5fd] hover:bg-[#2563eb] hover:text-white hover:border-[#2563eb] border border-[#bfdbfe] px-3 py-1 rounded-[2px] transition-colors"
                   >
                     {item.label}
                   </Link>
