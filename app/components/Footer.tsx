@@ -120,24 +120,6 @@ export default function Footer() {
             <p className="text-xs sm:text-sm text-blue-50 max-w-lg leading-relaxed font-normal drop-shadow-xs">
               High-performance 3D web engineering &amp; enterprise search architecture firm based in Jaipur. Building mathematically verified search monopolies for global brands.
             </p>
-
-            {/* Social Media & Direct Channels */}
-            <div className="mt-4 flex flex-wrap items-center gap-2">
-              {SOCIAL_LINKS.map((item) => (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  target={item.external ? "_blank" : undefined}
-                  rel={item.external ? "noopener noreferrer" : undefined}
-                  aria-label={item.name}
-                  title={item.name}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 text-white text-xs font-medium transition-all backdrop-blur-md shadow-xs hover:-translate-y-0.5"
-                >
-                  {item.icon}
-                  <span>{item.name}</span>
-                </a>
-              ))}
-            </div>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
@@ -318,6 +300,24 @@ export default function Footer() {
             <div className="pt-2 text-[11px] font-mono text-blue-100 space-y-1">
               <div>📍 Mansarovar, Jaipur, Rajasthan 302020</div>
               <div>⚡ Headless Core: Next.js 16.4.6</div>
+            </div>
+
+            {/* Social Media & Direct Channels */}
+            <div className="pt-2 flex flex-wrap items-center gap-2">
+              {SOCIAL_LINKS.map((item) => (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  target={item.external ? "_blank" : undefined}
+                  rel={item.external ? "noopener noreferrer" : undefined}
+                  aria-label={item.name}
+                  title={item.name}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-white/15 hover:bg-white/30 border border-white/30 text-white text-[11px] font-medium transition-all backdrop-blur-md shadow-xs hover:-translate-y-0.5"
+                >
+                  {item.icon}
+                  <span>{item.name}</span>
+                </a>
+              ))}
             </div>
           </div>
         </div>
