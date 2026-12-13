@@ -37,11 +37,11 @@ export default function BrandLogo({
         <div className="absolute -inset-1 rounded-2xl bg-gradient-to-tr from-amber-500 via-yellow-500 to-amber-600 opacity-60 blur-[6px] group-hover:opacity-100 transition-opacity duration-300" />
 
         {/* Outer Faceted Glass Hexagon */}
-        <div className="relative w-full h-full rounded-2xl bg-gradient-to-br from-[#091427] via-[#111f38] to-[#091427] p-[1.5px] border border-amber-300/40 shadow-md overflow-hidden flex items-center justify-center">
+        <div className="relative w-full h-full rounded-full bg-gradient-to-br from-[#091427] via-[#111f38] to-[#091427] p-[1.5px] border border-amber-300/40 shadow-md overflow-hidden flex items-center justify-center">
           <img
-            src="/images/bpm-complete-logo.png"
+            src="/images/logo-symbol.png"
             alt="Balaji Prime Media"
-            className="w-full h-full object-contain p-1 relative z-10 transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_0_10px_rgba(245,158,11,0.6)]"
+            className="w-full h-full object-cover rounded-full relative z-10 transition-transform duration-300 group-hover:scale-110 drop-shadow-[0_0_10px_rgba(245,158,11,0.6)]"
           />
         </div>
       </div>

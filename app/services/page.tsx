@@ -5,6 +5,19 @@ export const metadata: Metadata = {
   title: "SEO, Web Development & Growth Services | Balaji Prime Media",
   description:
     "Explore our full-funnel digital growth services: Data-Driven SEO, ultra-fast Next.js web development, editorial link building, and digital PR for global brands.",
+  keywords: [
+    "SEO Agency & Web Development Jaipur",
+    "Technical & Semantic SEO",
+    "Next.js web architecture",
+    "E-Commerce SEO",
+    "Programmatic SEO",
+    "Local SEO Jaipur",
+    "Core Web Vitals optimization",
+    "Flutter mobile engineering",
+    "Full-stack PHP applications",
+    "24/7 SLA website maintenance",
+    "Balaji Prime Media services",
+  ],
   alternates: {
     canonical: "https://balajiprimemedia.in/services",
   },

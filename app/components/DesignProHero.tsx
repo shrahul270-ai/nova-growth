@@ -6,7 +6,7 @@ import { ArrowDown, ShieldCheck, CheckCircle2, Cpu, Zap, FolderGit2 } from "luci
 
 export default function DesignProHero() {
   return (
-    <section className="relative w-full min-h-[560px] sm:min-h-[620px] pt-32 pb-16 sm:pt-40 sm:pb-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#70a9ec] via-[#5b9bd5] to-[#3f88c8] text-white border-b border-blue-200/50 shadow-inner overflow-hidden flex flex-col justify-center items-center text-center font-satoshi">
+    <section className="relative w-full min-h-[420px] sm:min-h-[480px] pt-24 sm:pt-28 pb-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-[#70a9ec] via-[#5b9bd5] to-[#3f88c8] text-white border-b border-blue-200/50 shadow-inner overflow-hidden flex flex-col justify-center items-center text-center font-satoshi">
       {/* Background Blueprint Grid & Waves */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
         <div className="absolute -top-32 -left-32 w-[600px] h-[600px] bg-white/15 rounded-full blur-3xl transform rotate-12" />
@@ -16,22 +16,22 @@ export default function DesignProHero() {
 
       <div className="relative z-10 max-w-4xl mx-auto w-full text-center flex flex-col items-center">
         {/* Category Pill */}
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-white text-xs font-mono tracking-wider uppercase mb-5 backdrop-blur-md font-bold">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-white text-xs font-mono tracking-normal uppercase mb-4 backdrop-blur-md font-bold">
           <FolderGit2 className="w-3.5 h-3.5" />
-          <span>PRODUCTION ARCHITECTURE REGISTRY</span>
+          <span>Digital PR &amp; Guest Posting DR 50–90+</span>
         </div>
 
         {/* Master Heading */}
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase text-white tracking-tight leading-[1.15] max-w-4xl mx-auto mb-4 drop-shadow-sm">
-          Client Case Studies &amp; <br className="hidden sm:inline" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-50 to-blue-200 underline decoration-white/40 underline-offset-8">
-            Engineering Sprints
-          </span>.
+        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white tracking-tight leading-[1.15] max-w-4xl mx-auto mb-4 drop-shadow-sm">
+          White-Hat Digital PR &amp;{" "}
+          <span className="bg-gradient-to-r from-[#fef08a] via-[#bae6fd] to-[#ffffff] bg-clip-text text-transparent">
+            Editorial Guest Posting.
+          </span>
         </h1>
 
         {/* Descriptive Subtitle */}
-        <p className="text-blue-50 text-sm sm:text-base md:text-lg max-w-2xl mx-auto mt-2 leading-relaxed font-normal px-2 drop-shadow-sm">
-          Explore real-world production architectures, sub-second headless storefronts, and topical SEO cluster deployments scaling client revenues globally.
+        <p className="text-blue-50 text-sm sm:text-base md:text-lg max-w-2xl mx-auto mt-1 leading-relaxed font-normal px-2 drop-shadow-sm">
+          Secure high-authority editorial backlinks (DR 50–90+) on real traffic publications complying strictly with Google Search Essentials.
         </p>
 
         {/* Quick Trust Badges */}

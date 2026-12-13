@@ -96,21 +96,24 @@ export default function FAQPage() {
       </div>
 
       {/* Hero Header */}
-      <section className="relative z-10 pt-32 sm:pt-40 pb-16 max-w-5xl mx-auto px-4 sm:px-6 text-center border-b border-[#bfdbfe]">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-xs font-bebas tracking-[0.2em] uppercase text-[#1d4ed8] font-bold mb-4">
+      <section className="relative z-10 pt-24 sm:pt-28 pb-12 max-w-5xl mx-auto px-4 sm:px-6 text-center border-b border-[#bfdbfe]">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal uppercase text-[#1d4ed8] font-bold mb-4">
           <HelpCircle className="w-3.5 h-3.5 text-[#1d4ed8]" />
           <span>Knowledge &amp; Clarity • FAQ</span>
         </div>
 
-        <h1 className="font-bebas text-3xl sm:text-4xl tracking-[0.16em] uppercase text-[#0f172a] mb-4 leading-tight">
-          FREQUENTLY ASKED <span className="text-[#2563eb]">QUESTIONS</span>
+        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] mb-4 leading-[1.15]">
+          Frequently Asked{" "}
+          <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+            Questions
+          </span>
         </h1>
         <p className="font-satoshi text-sm sm:text-base text-[#475569] max-w-2xl mx-auto leading-relaxed font-normal">
           Clear, direct answers about our white-hat search methodology, editorial outreach, Next.js engineering standards, pricing, and client reporting.
         </p>
 
         {/* Category Filter Pills */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-2">
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
           {[
             { id: "all", label: "All Questions" },
             { id: "seo", label: "SEO & Rankings" },
@@ -121,7 +124,7 @@ export default function FAQPage() {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-[4px] text-xs font-bebas tracking-[0.14em] uppercase transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-lg text-xs font-bold tracking-normal transition-all cursor-pointer ${
                 activeCategory === cat.id
                   ? "bg-[#0f172a] hover:bg-[#1e293b] text-white shadow-md"
                   : "bg-[#edf5fd] text-[#475569] hover:text-[#1d4ed8] border border-[#bfdbfe] hover:bg-[#dbeafe]"
@@ -134,28 +137,28 @@ export default function FAQPage() {
       </section>
 
       {/* FAQ Accordion List */}
-      <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-16">
-        <div className="mb-10 sm:mb-14 text-center sm:text-left">
-          <span className="font-bebas text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.24em] text-[#1d4ed8] font-bold uppercase block mb-2">
+      <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <div className="mb-8 sm:mb-10 text-center sm:text-left">
+          <span className="text-xs font-mono text-[#1d4ed8] font-bold uppercase block mb-1.5">
             Agency Search &amp; Development FAQs
           </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bebas tracking-[0.04em] sm:tracking-[0.06em] text-[#0f172a] uppercase leading-none">
-            FREQUENTLY ASKED QUESTIONS
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+            Answers to Common Client Questions
           </h2>
         </div>
 
-        <div className="space-y-3 sm:space-y-4">
+        <div className="space-y-3">
           {filteredFaqs.length > 0 ? (
             filteredFaqs.map((faq) => {
               const isOpen = !!openIds[faq.id];
               return (
                 <div
                   key={faq.id}
-                  className="border border-[#bfdbfe] rounded-[4px] bg-white overflow-hidden transition-all hover:border-[#2563eb] shadow-xs"
+                  className="border border-[#bfdbfe] rounded-xl bg-white overflow-hidden transition-all hover:border-[#2563eb] shadow-xs"
                 >
                   <button
                     onClick={() => toggleItem(faq.id)}
-                    className="w-full text-left p-4 sm:p-6 font-bebas text-base sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-[0.12em] text-[#0f172a] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#1d4ed8] transition-colors"
+                    className="w-full text-left p-4 sm:p-5 text-base sm:text-lg font-bold tracking-tight text-[#0f172a] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#1d4ed8] transition-colors"
                   >
                     <span className={`pr-2 transition-colors ${isOpen ? "text-[#1d4ed8]" : "text-[#0f172a]"}`}>
                       {faq.question}
@@ -186,7 +189,7 @@ export default function FAQPage() {
                 onClick={() => {
                   setActiveCategory("all");
                 }}
-                className="mt-3 text-xs font-bebas tracking-[0.14em] uppercase text-[#1d4ed8] font-bold hover:underline cursor-pointer"
+                className="mt-3 text-xs font-bold tracking-normal uppercase text-[#1d4ed8] font-bold hover:underline cursor-pointer"
               >
                 View all questions
               </button>
@@ -197,10 +200,10 @@ export default function FAQPage() {
         {/* Quick CTA Card */}
         <div className="mt-14 bg-white rounded-[4px] p-6 sm:p-8 border border-[#bfdbfe] shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
-            <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#1d4ed8] font-bold block mb-1">
+            <span className="font-bold text-xs tracking-[0.2em] uppercase text-[#1d4ed8] font-bold block mb-1">
               HAVE A SPECIFIC QUESTION?
             </span>
-            <h3 className="font-bebas text-xl sm:text-2xl text-[#0f172a] tracking-[0.12em] uppercase">
+            <h3 className="font-bold text-xl sm:text-2xl text-[#0f172a] tracking-normal uppercase">
               Talk directly with our lead growth strategist.
             </h3>
             <p className="text-xs sm:text-sm text-[#64748b] mt-1 font-normal font-satoshi">
@@ -212,7 +215,7 @@ export default function FAQPage() {
               href="https://wa.me/917690868932"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-[4px] bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bebas tracking-[0.16em] uppercase transition-all shadow-md flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3 rounded-[4px] bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bold tracking-normal uppercase transition-all shadow-md flex items-center gap-2 cursor-pointer"
             >
               <span>WHATSAPP DIRECT</span>
               <ArrowRight className="w-3.5 h-3.5" />

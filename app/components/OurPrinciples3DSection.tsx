@@ -45,10 +45,10 @@ export default function OurPrinciples3DSection() {
   return (
     <section 
       id="about-principles" 
-      className="relative py-14 sm:py-20 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto font-satoshi"
+      className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto font-satoshi"
     >
       {/* Outer Card with Modern Industrial styling */}
-      <div className="relative rounded-[4px] overflow-hidden border border-[#bfdbfe] shadow-xl bg-white p-6 sm:p-10 lg:p-14 text-[#0f172a]">
+      <div className="relative rounded-2xl overflow-hidden border border-[#bfdbfe] shadow-xl bg-white p-6 sm:p-10 text-[#0f172a]">
         {/* Ambient Violet Highlights */}
         <div 
           className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(91, 155, 213,0.18)_0%,transparent_70%)] pointer-events-none" 
@@ -60,18 +60,18 @@ export default function OurPrinciples3DSection() {
         />
 
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 relative z-10">
+        <div className="text-center max-w-3xl mx-auto mb-10 relative z-10">
           
           {/* Glowing Pill Badge */}
-          <div className="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-bebas tracking-[0.2em] uppercase mb-4 font-bold">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-mono tracking-normal uppercase mb-3 font-bold">
             <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
-            <span>OUR CORE PRINCIPLES // 03</span>
+            <span>Our Core Principles</span>
             <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
           </div>
 
           {/* Heading */}
-          <h2 className="font-bebas text-3xl sm:text-5xl lg:text-6xl text-[#0f172a] tracking-[0.16em] uppercase leading-tight">
-            HOW WE DELIVER <span className="text-[#5b9bd5]">CONSISTENT EXCELLENCE</span>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
+            How We Deliver <span className="text-[#2563eb]">Consistent Excellence</span>
           </h2>
         </div>
 
@@ -80,7 +80,7 @@ export default function OurPrinciples3DSection() {
           {PRINCIPLES.map((card, idx) => (
             <div
               key={idx}
-              className="relative p-6 sm:p-7 rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] hover:border-[#5b9bd5] transition-all flex flex-col justify-start"
+              className="relative p-6 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] hover:border-[#5b9bd5] transition-all flex flex-col justify-start"
             >
               {/* Icon */}
               <div className="relative w-20 h-20 mx-auto mb-4 flex items-center justify-center">
@@ -89,7 +89,7 @@ export default function OurPrinciples3DSection() {
                   alt={card.iconAlt}
                   width={80}
                   height={80}
-                  className="object-contain filter grayscale"
+                  className="object-contain"
                   priority
                 />
               </div>
@@ -101,7 +101,7 @@ export default function OurPrinciples3DSection() {
               />
 
               {/* Card Title */}
-              <h3 className="font-bebas text-lg sm:text-xl text-[#0f172a] mb-2.5 text-center leading-snug tracking-[0.12em] uppercase">
+              <h3 className="text-lg font-bold text-[#0f172a] mb-2 text-center leading-snug tracking-tight">
                 {card.title}
               </h3>
 

@@ -228,7 +228,7 @@ export default function ContactClient() {
                   <span className="font-mono text-xs font-bold tracking-widest uppercase text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-3.5 py-1 rounded-full">
                     DISCOVERY &amp; STRATEGY
                   </span>
-                  <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0f172a] mt-3">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mt-3 leading-tight">
                     Start Your Project
                   </h2>
                   <p className="text-xs sm:text-sm text-[#475569] mt-2 font-normal leading-relaxed">

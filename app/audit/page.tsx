@@ -29,31 +29,33 @@ export default function AuditPage() {
       <Navbar activePage="services" />
 
       {/* 1. Header Banner */}
-      <section className="relative w-full pt-32 pb-14 sm:pt-40 sm:pb-20 px-4 sm:px-6 md:px-12 z-10 overflow-hidden border-b border-[#bfdbfe]">
+      <section className="relative w-full pt-24 sm:pt-28 pb-12 px-4 sm:px-6 md:px-12 z-10 overflow-hidden border-b border-[#bfdbfe]">
         <div className="max-w-4xl mx-auto relative z-10">
           {/* Top Back Navigation Bar */}
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center justify-between mb-6">
             <Link
               href="/"
-              className="inline-flex items-center gap-2 text-xs font-bebas tracking-[0.16em] uppercase text-[#475569] hover:text-[#0f172a] transition-colors bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] px-3.5 py-1.5 rounded-[2px] cursor-pointer"
+              className="inline-flex items-center gap-2 text-xs font-bold tracking-normal uppercase text-[#475569] hover:text-[#0f172a] transition-colors bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] px-3.5 py-1.5 rounded-lg cursor-pointer"
             >
               <span>← Back to Home</span>
             </Link>
             <div className="text-[11px] font-mono text-[#64748b]">
-              <Link href="/" className="hover:underline text-[#475569]">Home</Link> / <span className="text-[#5b9bd5] font-semibold">Free SEO Audit</span>
+              <Link href="/" className="hover:underline text-[#475569]">Home</Link> / <span className="text-[#1d4ed8] font-semibold">Free SEO Audit</span>
             </div>
           </div>
 
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-xs font-bebas tracking-[0.2em] text-[#5b9bd5] uppercase mb-4">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold uppercase mb-4">
               <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
               <span>Real-Time Technical &amp; On-Page Audit</span>
             </div>
-            <h1 className="font-bebas text-3xl sm:text-4xl text-[#0f172a] tracking-[0.16em] uppercase leading-[1.05]">
-              INSTANT WEBSITE &amp; <br />
-              <span className="text-[#5b9bd5]">SEO HEALTH DIAGNOSTIC</span>
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0f172a] tracking-tight leading-[1.15] mb-3">
+              Instant Website &amp;{" "}
+              <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+                SEO Health Diagnostic
+              </span>
             </h1>
-            <p className="text-xs sm:text-sm text-[#475569] mt-4 max-w-xl mx-auto leading-relaxed font-normal">
+            <p className="text-sm sm:text-base text-[#475569] mt-2 max-w-xl mx-auto leading-relaxed font-normal">
               Scan page speed, metadata, Core Web Vitals, and indexing health in seconds.
             </p>
           </div>
@@ -61,33 +63,33 @@ export default function AuditPage() {
       </section>
 
       {/* 2. Main Tool Section */}
-      <main className="relative py-12 sm:py-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto z-10">
+      <main className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto z-10">
         {/* Audit Tool Section */}
-        <div className="my-4">
+        <div className="my-2">
           <SeoAuditWidget />
         </div>
 
         {/* Feature Highlights */}
-        <div className="max-w-4xl mx-auto mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="bg-white p-6 rounded-[4px] border border-[#bfdbfe] shadow-xl">
+        <div className="max-w-4xl mx-auto mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div className="bg-white p-6 rounded-xl border border-[#bfdbfe] shadow-xl">
             <span className="text-2xl mb-2 block">🏆</span>
-            <h3 className="font-bebas text-lg text-[#0f172a] tracking-[0.12em] uppercase mb-1">Google Ranking Forecast</h3>
+            <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mb-1">Google Ranking Forecast</h3>
             <p className="text-xs text-[#475569] leading-relaxed font-normal">
               Calculates your live SERP placement tier based on on-page depth, schema structured data, and technical indexing signals.
             </p>
           </div>
 
-          <div className="bg-white p-6 rounded-[4px] border border-[#bfdbfe] shadow-xl">
+          <div className="bg-white p-6 rounded-xl border border-[#bfdbfe] shadow-xl">
             <span className="text-2xl mb-2 block">⚡</span>
-            <h3 className="font-bebas text-lg text-[#0f172a] tracking-[0.12em] uppercase mb-1">Live Server Latency (TTFB)</h3>
+            <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mb-1">Live Server Latency (TTFB)</h3>
             <p className="text-xs text-[#475569] leading-relaxed font-normal">
               Measures real millisecond Time to First Byte across global infrastructure to identify server and hosting bottlenecks.
             </p>
           </div>
 
-          <div className="bg-white p-6 rounded-[4px] border border-[#bfdbfe] shadow-xl">
+          <div className="bg-white p-6 rounded-xl border border-[#bfdbfe] shadow-xl">
             <span className="text-2xl mb-2 block">🔍</span>
-            <h3 className="font-bebas text-lg text-[#0f172a] tracking-[0.12em] uppercase mb-1">Technical Crawlability</h3>
+            <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mb-1">Technical Crawlability</h3>
             <p className="text-xs text-[#475569] leading-relaxed font-normal">
               Live checks for robots.txt files, XML sitemaps, canonical tags, and mobile-friendly responsive viewports.
             </p>

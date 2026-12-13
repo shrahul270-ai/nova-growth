@@ -584,18 +584,18 @@ export default function ServicesClient() {
       <SellixServicesHeader />
 
       {/* Master Services Section */}
-      <section id="services-grid" className="relative py-16 sm:py-24 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto bg-grid-white-240">
+      <section id="services-grid" className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto bg-grid-white-240">
         
         {/* Section Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-10">
           {/* Tagline Badge */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-bebas tracking-[0.2em] uppercase mb-3 font-bold">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-mono tracking-normal uppercase mb-3 font-bold">
             <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
-            <span>FULL-FUNNEL ORGANIC GROWTH DIRECTORY</span>
+            <span>Full-Funnel Organic Growth Directory</span>
           </div>
 
-          <h2 className="font-bebas text-4xl sm:text-6xl text-[#0f172a] tracking-[0.16em] uppercase leading-none mb-3">
-            MASTER SERVICE DIRECTORY
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight mb-3">
+            Master Service Directory
           </h2>
           <p className="font-satoshi text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
             16 production-grade agency services &amp; website engineering solutions calibrated dynamically by country and local settlement currency.
@@ -1027,18 +1027,18 @@ export default function ServicesClient() {
          ========================================================================= */}
       <section
         id="payment-portal"
-        className="relative py-12 sm:py-20 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto scroll-mt-24 font-satoshi"
+        className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto scroll-mt-24 font-satoshi"
       >
-        <div className="bg-white border border-[#bfdbfe] rounded-[4px] p-6 sm:p-10 md:p-12 text-[#0f172a] shadow-2xl relative overflow-hidden">
+        <div className="bg-white border border-[#bfdbfe] rounded-2xl p-6 sm:p-10 text-[#0f172a] shadow-2xl relative overflow-hidden">
           
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#bfdbfe]">
             <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#edf5fd] text-[#5b9bd5] text-xs font-bebas tracking-[0.16em] uppercase border border-[#bfdbfe] mb-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#edf5fd] text-[#1d4ed8] text-xs font-mono tracking-normal font-bold uppercase border border-[#bfdbfe] mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
                 <span>Balaji Prime Media • Direct In-Page Escrow Settlement</span>
               </div>
-              <h2 className="font-bebas text-3xl sm:text-5xl text-[#0f172a] tracking-[0.16em] uppercase">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
                 Client Payment &amp; Service Authorization
               </h2>
               <p className="text-xs sm:text-sm text-[#475569] mt-2 max-w-2xl leading-relaxed">

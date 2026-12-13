@@ -193,8 +193,12 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
             
             {/* Brand Logo (European Sky Blue Agency Style) */}
             <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#5b9bd5] to-[#2563eb] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
-                <span className="font-bold text-sm tracking-tighter">BP</span>
+              <div className="w-9 h-9 rounded-full overflow-hidden border border-[#bfdbfe] bg-[#090d1f] flex items-center justify-center shrink-0 shadow-md group-hover:scale-105 transition-transform">
+                <img
+                  src="/images/logo-symbol.png"
+                  alt="Balaji Prime Media Logo"
+                  className="w-full h-full object-cover"
+                />
               </div>
               <div className="flex flex-col text-left min-w-0">
                 <span className="font-bold text-base sm:text-lg tracking-tight text-[#0f172a] leading-none group-hover:text-[#2563eb] transition-colors">

@@ -152,12 +152,12 @@ export default function PhpShowcaseView({
                 <span>Build Your Website / Web Application Globally with PHP</span>
               </div>
 
-              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight leading-[1.15] mb-4 drop-shadow-xs">
-                Full Stack PHP Development <br />
-                <span className="text-blue-100 underline decoration-white/40 underline-offset-8">
+              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight mb-4 drop-shadow-xs">
+                Full Stack PHP Development{" "}
+                <span className="bg-gradient-to-r from-[#fef08a] via-[#bae6fd] to-[#ffffff] bg-clip-text text-transparent">
                   Cost in India &amp; Other Countries
                 </span>
-              </h1>
+              </h2>
 
               <p className="text-sm sm:text-base text-blue-50 leading-relaxed max-w-xl mb-6">
                 Enterprise PHP 8.3 &amp; Laravel backend architecture engineered with normalized MySQL/PostgreSQL databases, secure JWT/OAuth authentication, and sub-second execution speeds worldwide.

@@ -90,36 +90,39 @@ export default function FeedbackPage() {
       </div>
 
       {/* Hero Header */}
-      <section className="relative z-10 pt-28 sm:pt-36 pb-12 max-w-5xl mx-auto px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono uppercase tracking-[0.2em] text-[#5b9bd5] mb-4">
+      <section className="relative z-10 pt-24 sm:pt-28 pb-10 max-w-5xl mx-auto px-6 text-center">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold mb-4">
           <Sparkles className="w-3.5 h-3.5 text-[#5b9bd5]" />
-          <span>// CLIENT VOICE &amp; TRANSPARENCY</span>
+          <span>Client Voice &amp; Transparency</span>
         </div>
 
-        <h1 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-tight mb-4">
-          CLIENT FEEDBACK &amp; REVIEWS
+        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-3">
+          Client Feedback &amp;{" "}
+          <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+            Verified Reviews
+          </span>
         </h1>
-        <p className="text-[#64748b] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        <p className="text-[#475569] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
           Your feedback directly drives our engineering and campaign quality. Share your experience working with Balaji Prime Media.
         </p>
       </section>
 
       {/* Main Feedback Form Container */}
-      <section className="relative z-10 max-w-3xl mx-auto px-6 pb-20">
-        <div className="bg-white rounded-[4px] p-8 sm:p-12 border border-[#bfdbfe] shadow-2xl">
-          <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block text-center mb-1">
-            // SUBMIT VERIFIED EVALUATION
+      <section className="relative z-10 max-w-3xl mx-auto px-6 pb-14">
+        <div className="bg-white rounded-2xl p-8 sm:p-10 border border-[#bfdbfe] shadow-2xl">
+          <span className="text-xs font-mono font-bold tracking-wide text-[#2563eb] uppercase block text-center mb-1">
+            Submit Verified Evaluation
           </span>
-          <h2 className="font-bebas text-2xl sm:text-3xl tracking-[0.14em] text-[#0f172a] uppercase mb-2 text-center">
-            SHARE YOUR CLIENT EXPERIENCE
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-2 text-center">
+            Share Your Client Experience
           </h2>
-          <p className="text-xs text-[#64748b] text-center mb-8 font-mono">Every submission is reviewed by our leadership team.</p>
+          <p className="text-xs text-[#64748b] text-center mb-6 font-mono">Every submission is reviewed by our leadership team.</p>
           {isSubmitted ? (
-            <div className="text-center py-12 space-y-4">
-              <div className="w-16 h-16 rounded-[4px] bg-[#5b9bd5]/20 text-[#5b9bd5] border border-[#5b9bd5]/40 flex items-center justify-center mx-auto">
+            <div className="text-center py-10 space-y-4">
+              <div className="w-16 h-16 rounded-xl bg-[#5b9bd5]/20 text-[#5b9bd5] border border-[#5b9bd5]/40 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="font-bebas text-3xl tracking-[0.14em] text-[#0f172a] uppercase">Thank You for Your Feedback!</h3>
+              <h3 className="text-xl font-bold tracking-tight text-[#0f172a]">Thank You for Your Feedback!</h3>
               <p className="text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
                 We appreciate you taking the time to share your perspective. Your feedback has been safely logged in our client portal and team review digest.
               </p>
@@ -129,7 +132,7 @@ export default function FeedbackPage() {
                   setIsSubmitted(false);
                   setReview("");
                 }}
-                className="mt-4 px-6 py-3 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm tracking-[0.16em] uppercase transition-all cursor-pointer shadow-[0_10px_25px_rgba(91, 155, 213,0.35)]"
+                className="mt-4 px-6 py-3 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-sm tracking-normal uppercase transition-all cursor-pointer shadow-[0_10px_25px_rgba(91, 155, 213,0.35)]"
               >
                 SUBMIT ANOTHER REVIEW →
               </button>
@@ -138,7 +141,7 @@ export default function FeedbackPage() {
             <form onSubmit={handleSubmit} className="space-y-6">
               {/* Rating Selector */}
               <div className="text-center pb-2">
-                <label className="block font-bebas text-xs tracking-[0.2em] uppercase text-[#64748b] mb-2.5">
+                <label className="block font-bold text-xs tracking-[0.2em] uppercase text-[#64748b] mb-2.5">
                   OVERALL RATING
                 </label>
                 <div className="flex items-center justify-center gap-2">
@@ -175,7 +178,7 @@ export default function FeedbackPage() {
               {/* Two Column Name & Email */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1.5">
+                  <label className="block font-bold text-xs tracking-normal text-[#475569] uppercase mb-1.5">
                     Your Name *
                   </label>
                   <input
@@ -188,7 +191,7 @@ export default function FeedbackPage() {
                   />
                 </div>
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1.5">
+                  <label className="block font-bold text-xs tracking-normal text-[#475569] uppercase mb-1.5">
                     Your Email *
                   </label>
                   <input
@@ -205,7 +208,7 @@ export default function FeedbackPage() {
               {/* Company / Website & Service Selected */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1.5">
+                  <label className="block font-bold text-xs tracking-normal text-[#475569] uppercase mb-1.5">
                     Company / Website Domain
                   </label>
                   <input
@@ -217,7 +220,7 @@ export default function FeedbackPage() {
                   />
                 </div>
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1.5">
+                  <label className="block font-bold text-xs tracking-normal text-[#475569] uppercase mb-1.5">
                     Primary Service Utilized
                   </label>
                   <select
@@ -237,7 +240,7 @@ export default function FeedbackPage() {
 
               {/* Feedback Textarea */}
               <div>
-                <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1.5">
+                <label className="block font-bold text-xs tracking-normal text-[#475569] uppercase mb-1.5">
                   Detailed Review &amp; Experience *
                 </label>
                 <textarea
@@ -252,7 +255,7 @@ export default function FeedbackPage() {
 
               {/* Recommendation Choice */}
               <div>
-                <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-2">
+                <label className="block font-bold text-xs tracking-normal text-[#475569] uppercase mb-2">
                   Would you recommend Balaji Prime Media to another founder or marketing team?
                 </label>
                 <div className="flex flex-wrap items-center gap-3">
@@ -288,7 +291,7 @@ export default function FeedbackPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-base tracking-[0.18em] uppercase transition-all shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
+                  className="w-full py-4 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-base tracking-normal uppercase transition-all shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <span>Submitting feedback...</span>
@@ -306,13 +309,13 @@ export default function FeedbackPage() {
       </section>
 
       {/* Showcase of Verified Client Reviews */}
-      <section className="relative z-10 max-w-6xl mx-auto px-6 pb-24">
-        <div className="text-center mb-12">
-          <span className="font-bebas text-xs tracking-[0.24em] uppercase text-[#5b9bd5] block mb-2">
-            // CLIENT PROOF
+      <section className="relative z-10 max-w-6xl mx-auto px-6 pb-14">
+        <div className="text-center mb-10">
+          <span className="text-xs font-mono font-bold tracking-wide uppercase text-[#1d4ed8] block mb-1.5">
+            Client Proof
           </span>
-          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
-            WHAT FOUNDERS &amp; ENTERPRISE CLIENTS SAY
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+            What Founders &amp; Enterprise Clients Say
           </h2>
         </div>
 
@@ -333,7 +336,7 @@ export default function FeedbackPage() {
                 </p>
               </div>
               <div className="pt-4 border-t border-[#bfdbfe]">
-                <div className="font-bebas text-base tracking-[0.14em] uppercase text-[#0f172a]">{rev.name}</div>
+                <div className="font-bold text-base tracking-normal uppercase text-[#0f172a]">{rev.name}</div>
                 <div className="text-xs text-[#5b9bd5] font-mono mt-0.5">{rev.company}</div>
                 <div className="text-[11px] text-[#64748b] mt-1 font-mono">{rev.service}</div>
               </div>

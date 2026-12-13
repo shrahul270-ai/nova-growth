@@ -33,8 +33,8 @@ export default function Home() {
   const [auditGoal, setAuditGoal] = useState("traffic");
   const [auditSuccess, setAuditSuccess] = useState(false);
 
-  // State for FAQ Accordion
-  const [openFaq, setOpenFaq] = useState<number | null>(0);
+  // State for FAQ Accordion (collapsed by default until user clicks +)
+  const [openFaq, setOpenFaq] = useState<number | null>(null);
 
   // Work Showcase Bento Items
   const workItems = [
@@ -105,26 +105,26 @@ export default function Home() {
       ? workItems
       : workItems.filter((item) => item.categoryGroup === workFilter);
 
-  // FAQs
+  // FAQs (Normal Sentence Case)
   const faqs = [
     {
-      q: "HOW LONG DOES IT TAKE TO SEE REAL ORGANIC SEARCH REVENUE?",
+      q: "How long does it take to see real organic search revenue?",
       a: "Technical audits, indexation repairs, and Core Web Vitals fixes deploy within 14 days. Measurable organic ranking movements generally materialize within 60 to 90 days as Google recrawls structured clusters.",
     },
     {
-      q: "WHY DO YOU BUILD HEADLESS NEXT.JS RATHER THAN WORDPRESS?",
+      q: "Why do you build headless Next.js rather than WordPress?",
       a: "WordPress relies on bloated database queries, unvetted PHP plugins, and slow server response times that degrade Core Web Vitals. Headless Next.js pre-renders static HTML globally on edge networks, delivering sub-second TTFB, zero SQL injection vulnerabilities, and unmatched conversion rates.",
     },
     {
-      q: "ARE YOUR GUEST POSTING & BACKLINK PLACEMENTS PERMANENT?",
+      q: "Are your guest posting and backlink placements permanent?",
       a: "Yes. Every media placement is secured through direct editorial outreach on authentic publications with real organic readership. We enforce contractual minimum 12-month do-follow indexation guarantees with automated weekly monitoring.",
     },
     {
-      q: "DO YOU OFFER CUSTOM SERVICE CONTRACTS AND MONTHLY RETAINERS?",
+      q: "Do you offer custom service contracts and monthly retainers?",
       a: "Yes. We offer both modular one-off engineering sprints and comprehensive monthly growth retainers combining technical SEO, editorial link building, and Next.js continuous development.",
     },
     {
-      q: "HOW DO WE MONITOR LIVE PERFORMANCE AND PROGRESS?",
+      q: "How do we monitor live performance and progress?",
       a: "Clients receive 24/7 access to our real-time analytics portal with weekly automated email summaries, direct Slack connectivity with leadership, and bi-weekly executive review calls.",
     },
   ];
@@ -134,17 +134,21 @@ export default function Home() {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
     name: "Balaji Prime Media",
-    image: "https://balajiprimemedia.in/images/projects/fashion-brand.jpg",
+    description:
+      "SEO agency in Jaipur & global Next.js web development studio specializing in Technical & Semantic SEO, White-Hat Digital PR, Guest Posting DR 50-90+, E-Commerce SEO, Local SEO Jaipur, and Core Web Vitals optimization.",
+    keywords:
+      "SEO Agency & Web Development Jaipur, Balaji Prime Media, Technical & Semantic SEO, Next.js web architecture, White-Hat Digital PR, Guest Posting DR 50-90+, Editorial Backlinks, Core Web Vitals optimization, Programmatic SEO, E-Commerce SEO, Local SEO Jaipur, SEO Services USA, Web Development UK",
+    image: "https://balajiprimemedia.in/images/logo-symbol.png",
     "@id": "https://balajiprimemedia.in/#organization",
     url: "https://balajiprimemedia.in",
     telephone: "+91-7690868932",
     priceRange: "$$$",
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Mansarovar",
+      streetAddress: "RR64+7JH, Sheopur Rd, opp. Pinjarapol Goushala, Sanganer, Pratap Nagar",
       addressLocality: "Jaipur",
       addressRegion: "Rajasthan",
-      postalCode: "302020",
+      postalCode: "302029",
       addressCountry: "IN",
     },
     geo: {
@@ -201,31 +205,54 @@ export default function Home() {
         {/* =========================================================================
             3. BLUEPRINT CORE CAPABILITIES ("Stutber Prespsion" 3D Tech Cards)
            ========================================================================= */}
-        <section id="services" className="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-white relative">
+        <section id="services" className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-white relative">
           <div className="max-w-7xl mx-auto">
             
             {/* Section Header */}
-            <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-18">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] font-mono text-xs tracking-wider uppercase mb-3.5 font-bold">
+            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] font-mono text-xs tracking-normal uppercase mb-3 font-bold">
                 <Cpu className="w-3.5 h-3.5" />
-                <span>CORE ENGINEERING CAPABILITIES</span>
+                <span>Core Engineering Capabilities</span>
               </div>
 
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0f172a] mb-4">
-                Precision Search &amp; Web Systems
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-3 leading-tight">
+                Precision SEO &amp; Next.js Web Systems
               </h2>
 
               <p className="text-sm sm:text-base md:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto">
-                Every service module is built with engineering rigor, sub-second edge performance, and verified commercial impact.
+                Every Technical &amp; Semantic SEO, Guest Posting DR 50–90+, and Next.js web architecture module is engineered for Core Web Vitals optimization and measurable organic revenue.
               </p>
+
+              {/* Visible Search & Ranking Focus Specialties */}
+              <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
+                {[
+                  { label: "Technical & Semantic SEO", href: "/services/seo-optimization" },
+                  { label: "Next.js Web Development", href: "/services/website-development" },
+                  { label: "White-Hat Digital PR", href: "/guest-posting" },
+                  { label: "Guest Posting DR 50–90+", href: "/guest-posting" },
+                  { label: "Editorial Backlinks", href: "/services/backlink-building" },
+                  { label: "E-Commerce & Programmatic SEO", href: "/projects" },
+                  { label: "Local SEO Jaipur", href: "/contact-us" },
+                  { label: "SEO Services USA", href: "/seo-services-usa" },
+                  { label: "Web Development UK", href: "/web-development-uk" },
+                ].map((tag) => (
+                  <Link
+                    key={tag.label}
+                    href={tag.href}
+                    className="px-3 py-1 rounded-full bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-medium transition-colors"
+                  >
+                    {tag.label}
+                  </Link>
+                ))}
+              </div>
             </div>
 
             {/* 6 Real 3D Interactive Tilt Cards */}
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
               <Real3DTechCard
                 id="seo-optimization"
-                title="Search Engine Optimization"
-                description="Technical on-page architecture, topical clusters, entity graphs, and algorithmic search optimization that scales enterprise organic revenue."
+                title="Technical & Semantic SEO"
+                description="Technical on-page architecture, E-Commerce SEO, Programmatic SEO, Local SEO Jaipur, and entity graphs that scale organic traffic and revenue."
                 badge="ENTERPRISE SEO"
                 metric="+340%"
                 metricLabel="Avg Search Acceleration"
@@ -236,7 +263,7 @@ export default function Home() {
               <Real3DTechCard
                 id="website-development"
                 title="Next.js Web Architecture"
-                description="Decoupled headless web applications engineered with Next.js 16, React 19, and edge caching for sub-0.8s Largest Contentful Paint."
+                description="Decoupled headless web applications engineered with Next.js 16, React 19, and Core Web Vitals optimization for sub-0.8s Largest Contentful Paint."
                 badge="HEADLESS REACT"
                 metric="99/100"
                 metricLabel="Core Web Vitals Score"
@@ -246,8 +273,8 @@ export default function Home() {
 
               <Real3DTechCard
                 id="guest-posting"
-                title="Editorial PR & Outreach"
-                description="White-hat digital PR and permanent editorial placements on verified high-authority publications with authentic search readership."
+                title="White-Hat Digital PR & Guest Posting"
+                description="Editorial media outreach, Guest Posting DR 50–90+, and permanent editorial backlinks on verified high-authority publications."
                 badge="DIGITAL PR"
                 metric="850+"
                 metricLabel="Verified Media Tier"
@@ -299,16 +326,16 @@ export default function Home() {
         {/* =========================================================================
             5. WORK SHOWCASE (Clean European Agency Bento Grid)
            ========================================================================= */}
-        <section id="work" className="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-white border-b border-slate-100">
+        <section id="work" className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-white border-b border-slate-100">
           <div className="max-w-7xl mx-auto">
             
             {/* Header + Filter Tabs */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 sm:mb-16">
+            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-12">
               <div>
-                <span className="font-mono text-xs font-bold tracking-widest text-[#2563eb] uppercase block mb-2">
-                  // PROVEN IMPACT
+                <span className="font-mono text-xs font-bold tracking-wide text-[#2563eb] uppercase block mb-1.5">
+                  Proven Impact
                 </span>
-                <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0f172a]">
+                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
                   Selected Client Systems
                 </h2>
               </div>
@@ -319,7 +346,7 @@ export default function Home() {
                   <button
                     key={filter}
                     onClick={() => setWorkFilter(filter)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-wider transition-all cursor-pointer ${
+                    className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-normal transition-all cursor-pointer ${
                       workFilter === filter
                         ? "bg-[#0f172a] text-white shadow-sm"
                         : "text-[#475569] hover:text-[#0f172a]"
@@ -338,12 +365,22 @@ export default function Home() {
                   key={item.id}
                   className={`group relative rounded-2xl overflow-hidden border border-[#bfdbfe]/80 bg-[#f8fafc] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${item.span}`}
                 >
-                  {/* Image Background Container */}
-                  <div className="relative w-full h-64 sm:h-72 overflow-hidden bg-slate-100">
+                  {/* Image Background Container - Full Portrait Visible Without Face Crop */}
+                  <div
+                    className={`relative w-full overflow-hidden flex items-center justify-center ${
+                      item.id === "fashion-brand"
+                        ? "h-80 sm:h-96 lg:h-[420px] shrink-0 bg-gradient-to-b from-[#b4b7da] to-[#9fa4cf]"
+                        : "h-64 sm:h-72 shrink-0 bg-slate-100"
+                    }`}
+                  >
                     <img
                       src={item.image}
                       alt={item.alt}
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                      className={
+                        item.id === "fashion-brand"
+                          ? "max-h-full max-w-full w-auto h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                          : "w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+                      }
                     />
                     <div className="absolute top-4 left-4 z-10">
                       <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#0f172a] font-mono text-xs font-bold border border-white/40 shadow-xs">
@@ -353,12 +390,12 @@ export default function Home() {
                   </div>
 
                   {/* Content Container */}
-                  <div className="p-6 sm:p-8 flex flex-col justify-between flex-1">
+                  <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
                     <div>
-                      <div className="text-xs font-mono font-bold text-[#2563eb] uppercase tracking-wider mb-2">
+                      <div className="text-xs font-mono font-bold text-[#2563eb] uppercase tracking-normal mb-1.5">
                         {item.category}
                       </div>
-                      <h3 className="text-xl sm:text-2xl font-bold text-[#0f172a] mb-2 group-hover:text-[#2563eb] transition-colors">
+                      <h3 className="text-lg sm:text-xl font-bold text-[#0f172a] mb-2 group-hover:text-[#2563eb] transition-colors">
                         {item.title}
                       </h3>
                       <p className="text-sm text-[#475569] leading-relaxed mb-6 font-normal">
@@ -388,13 +425,13 @@ export default function Home() {
         {/* =========================================================================
             6. FOUNDER & LEADERSHIP SHOWCASE (E-E-A-T Signal for Google & Clients)
            ========================================================================= */}
-        <section id="leadership" className="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-[#f0f7ff] border-y border-blue-100 relative overflow-hidden">
+        <section id="leadership" className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#f0f7ff] border-y border-blue-100 relative overflow-hidden">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-14">
-              <span className="font-mono text-xs font-bold tracking-widest text-[#2563eb] uppercase block mb-2">
-                // EXECUTIVE ARCHITECTURE
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <span className="font-mono text-xs font-bold tracking-wide text-[#2563eb] uppercase block mb-1.5">
+                Executive Leadership
               </span>
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0f172a] mb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-2.5 leading-tight">
                 Direct Founder Accountability
               </h2>
               <p className="text-sm sm:text-base text-[#475569] max-w-xl mx-auto">
@@ -409,14 +446,14 @@ export default function Home() {
         {/* =========================================================================
             7. INTERACTIVE 20-POINT SEO & GROWTH AUDIT TERMINAL
            ========================================================================= */}
-        <section id="audit-tool" className="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-white relative">
-          <div className="max-w-4xl mx-auto bg-gradient-to-br from-[#f8fafc] to-[#edf5fd] rounded-3xl p-6 sm:p-12 border border-[#bfdbfe] shadow-xl">
-            <div className="text-center max-w-2xl mx-auto mb-10">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/70 border border-blue-200 text-[#1d4ed8] font-mono text-xs tracking-wider uppercase mb-3 font-bold">
+        <section id="audit-tool" className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-white relative">
+          <div className="max-w-4xl mx-auto bg-gradient-to-br from-[#f8fafc] to-[#edf5fd] rounded-3xl p-6 sm:p-10 border border-[#bfdbfe] shadow-xl">
+            <div className="text-center max-w-2xl mx-auto mb-8">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/70 border border-blue-200 text-[#1d4ed8] font-mono text-xs tracking-normal uppercase mb-3 font-bold">
                 <Terminal className="w-3.5 h-3.5" />
-                <span>INSTANT 20-POINT TECHNICAL AUDIT</span>
+                <span>Instant 20-Point Technical Audit</span>
               </div>
-              <h2 className="text-2xl sm:text-4xl font-extrabold text-[#0f172a] mb-3">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-2.5 leading-tight">
                 Diagnose Your Website&apos;s Bottlenecks
               </h2>
               <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
@@ -446,7 +483,7 @@ export default function Home() {
                 className="space-y-4 max-w-xl mx-auto"
               >
                 <div>
-                  <label className="block text-xs font-mono font-bold text-[#0f172a] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-mono font-bold text-[#0f172a] uppercase tracking-normal mb-1.5">
                     Target Domain URL
                   </label>
                   <input
@@ -460,7 +497,7 @@ export default function Home() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-mono font-bold text-[#0f172a] uppercase tracking-wider mb-1.5">
+                  <label className="block text-xs font-mono font-bold text-[#0f172a] uppercase tracking-normal mb-1.5">
                     Report Destination Email
                   </label>
                   <input
@@ -475,17 +512,17 @@ export default function Home() {
 
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-sm tracking-wider uppercase transition-all shadow-md hover:shadow-xl cursor-pointer"
+                  className="w-full py-4 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-sm tracking-wide uppercase transition-all shadow-md hover:shadow-xl cursor-pointer"
                 >
-                  EXECUTE 3D AUDIT ENGINE →
+                  Run Free SEO Audit →
                 </button>
               </form>
             )}
 
-            <div className="flex flex-wrap items-center justify-center gap-6 mt-8 text-xs font-mono text-[#64748b]">
-              <span>✓ 100% FREE AUTOMATED SCAN</span>
-              <span>✓ ZERO SALES HARASSMENT</span>
-              <span>✓ NDA SECURED DATA</span>
+            <div className="flex flex-wrap items-center justify-center gap-6 mt-7 text-xs font-mono text-[#64748b]">
+              <span>✓ 100% Free Automated Scan</span>
+              <span>✓ Zero Sales Harassment</span>
+              <span>✓ NDA Secured Data</span>
             </div>
           </div>
         </section>
@@ -493,18 +530,18 @@ export default function Home() {
         {/* =========================================================================
             8. FREQUENTLY ASKED QUESTIONS
            ========================================================================= */}
-        <section className="py-20 sm:py-28 px-4 sm:px-8 lg:px-12 bg-white overflow-hidden border-t border-slate-100">
+        <section className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-white overflow-hidden border-t border-slate-100">
           <div className="max-w-4xl mx-auto">
-            <div className="mb-12">
-              <span className="font-mono text-xs font-bold tracking-widest text-[#2563eb] uppercase block mb-2">
-                // SYSTEM TRANSPARENCY
+            <div className="mb-8 sm:mb-10">
+              <span className="font-mono text-xs font-bold tracking-wide text-[#2563eb] uppercase block mb-1.5">
+                Clear Answers
               </span>
-              <h2 className="text-3xl sm:text-5xl font-extrabold tracking-tight text-[#0f172a]">
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
                 Frequently Asked Questions
               </h2>
             </div>
 
-            <div className="space-y-4">
+            <div className="space-y-3.5">
               {faqs.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -515,7 +552,7 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full text-left p-5 sm:p-6 text-base sm:text-lg font-bold text-[#0f172a] flex items-center justify-between gap-4 cursor-pointer hover:text-[#2563eb] transition-colors"
+                      className="w-full text-left p-5 text-base sm:text-lg font-bold text-[#0f172a] flex items-center justify-between gap-4 cursor-pointer hover:text-[#2563eb] transition-colors"
                       aria-expanded={isOpen}
                     >
                       <span>{faq.q}</span>

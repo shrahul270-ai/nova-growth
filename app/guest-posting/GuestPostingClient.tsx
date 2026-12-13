@@ -137,44 +137,44 @@ export default function GuestPostingClient() {
       {/* 1. On-Topic Industrial Hero Section */}
       <DesignProHero />
 
-      {/* 2. Curated Editorial Overview Banner (Modern Industrial Elegance) */}
-      <section className="relative w-full py-16 sm:py-20 px-4 sm:px-6 md:px-12 text-center bg-[#f8fafc] border-b border-[#bfdbfe] bg-grid-white-240">
+      {/* 2. Curated Editorial Overview Banner */}
+      <section className="relative w-full py-12 sm:py-16 px-4 sm:px-6 md:px-12 text-center bg-[#f8fafc] border-b border-[#bfdbfe] bg-grid-white-240">
         <div className="max-w-7xl mx-auto relative z-10">
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] text-xs font-bebas tracking-[0.2em] text-[#5b9bd5] mb-4">
+          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold mb-4">
             <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
-            <span>WHITE-HAT EDITORIAL PR &amp; MEDIA OUTREACH</span>
+            <span>White-Hat Editorial PR &amp; Media Outreach</span>
           </div>
 
-          <h2 className="font-bebas text-3xl sm:text-5xl md:text-6xl text-[#0f172a] tracking-[0.16em] uppercase leading-none mb-4">
-            AUTHORITY GUEST POSTS ON{" "}
-            <span className="text-[#5b9bd5]">
-              REAL DR 50–90+ PUBLICATIONS
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight mb-3">
+            Authority Guest Posts on{" "}
+            <span className="text-[#2563eb]">
+              Real DR 50–90+ Publications
             </span>
           </h2>
-          <p className="font-satoshi text-[#475569] text-sm sm:text-base max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
+          <p className="font-satoshi text-[#475569] text-sm sm:text-base max-w-2xl mx-auto mb-8 leading-relaxed font-normal">
             Zero PBNs. Zero automated link schemes. Contextual editorial placements aligned with Google Search Essentials and Link Spam Guidelines.
           </p>
 
           {/* Feature Pill Highlights */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto text-left">
-            <div className="p-4 sm:p-5 rounded-[4px] bg-white border border-[#bfdbfe]">
-              <div className="text-[#5b9bd5] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">100%</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-[#0f172a] uppercase mt-1">Do-Follow Guaranteed</div>
+            <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#bfdbfe]">
+              <div className="text-[#2563eb] font-extrabold text-2xl sm:text-3xl tracking-tight">100%</div>
+              <div className="text-xs font-bold text-[#0f172a] mt-1">Do-Follow Guaranteed</div>
               <div className="text-xs text-[#64748b] mt-0.5 font-satoshi">Permanent in-content links</div>
             </div>
-            <div className="p-4 sm:p-5 rounded-[4px] bg-white border border-[#bfdbfe]">
-              <div className="text-[#5b9bd5] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">DR 50–90+</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-[#0f172a] uppercase mt-1">Ahrefs Verified Authority</div>
+            <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#bfdbfe]">
+              <div className="text-[#2563eb] font-extrabold text-2xl sm:text-3xl tracking-tight">DR 50–90+</div>
+              <div className="text-xs font-bold text-[#0f172a] mt-1">Ahrefs Verified Authority</div>
               <div className="text-xs text-[#64748b] mt-0.5 font-satoshi">Strict quality benchmarks</div>
             </div>
-            <div className="p-4 sm:p-5 rounded-[4px] bg-white border border-[#bfdbfe]">
-              <div className="text-[#5b9bd5] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">Real Traffic</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-[#0f172a] uppercase mt-1">Minimum 10k+ Monthly Visits</div>
+            <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#bfdbfe]">
+              <div className="text-[#2563eb] font-extrabold text-2xl sm:text-3xl tracking-tight">Real Traffic</div>
+              <div className="text-xs font-bold text-[#0f172a] mt-1">Minimum 10k+ Monthly Visits</div>
               <div className="text-xs text-[#64748b] mt-0.5 font-satoshi">Verified organic searchers</div>
             </div>
-            <div className="p-4 sm:p-5 rounded-[4px] bg-white border border-[#bfdbfe]">
-              <div className="text-[#5b9bd5] font-bebas text-2xl sm:text-3xl tracking-[0.1em]">Editorial Native</div>
-              <div className="text-xs font-bebas tracking-[0.14em] text-[#0f172a] uppercase mt-1">Native In-House Writers</div>
+            <div className="p-4 sm:p-5 rounded-xl bg-white border border-[#bfdbfe]">
+              <div className="text-[#2563eb] font-extrabold text-2xl sm:text-3xl tracking-tight">Editorial Native</div>
+              <div className="text-xs font-bold text-[#0f172a] mt-1">Native In-House Writers</div>
               <div className="text-xs text-[#64748b] mt-0.5 font-satoshi">1,000+ words per article</div>
             </div>
           </div>
@@ -184,15 +184,15 @@ export default function GuestPostingClient() {
       {/* 3. Advanced 40,000+ Publisher Inventory & Filtering Marketplace Section */}
       <GuestPostMarketplace />
 
-      {/* 4. Packages / Pricing Tier (Modern Industrial Elegance) */}
-      <section className="py-20 sm:py-28 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[#bfdbfe]">
-        <div className="text-center mb-14 sm:mb-16">
-          <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
+      {/* 4. Packages / Pricing Tier */}
+      <section className="py-12 sm:py-16 px-4 sm:px-6 md:px-12 max-w-7xl mx-auto border-t border-[#bfdbfe]">
+        <div className="text-center mb-10 sm:mb-12">
+          <span className="text-xs sm:text-sm font-mono font-bold tracking-wide text-[#2563eb] uppercase block mb-2">
             Pricing Tiers
           </span>
-          <h3 className="font-bebas text-3xl sm:text-5xl md:text-6xl text-[#0f172a] tracking-[0.16em] uppercase">
-            TRANSPARENT DIGITAL PR &amp; EDITORIAL TIERS
-          </h3>
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
+            Transparent Digital PR &amp; Editorial Tiers
+          </h2>
           <p className="font-satoshi text-[#475569] text-sm sm:text-base mt-2 max-w-xl mx-auto leading-relaxed">
             All tiers include dedicated content research, manual journalist outreach, and permanent live placement guarantee adhering to Google Search Essentials.
           </p>
@@ -202,8 +202,8 @@ export default function GuestPostingClient() {
           {/* Starter Pack */}
           <div className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] flex flex-col justify-between hover:border-blue-200 transition-all">
             <div>
-              <span className="font-bebas text-xs tracking-[0.2em] text-[#64748b] uppercase">Starter Pack</span>
-              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-[#0f172a] mt-3 mb-1">$750</div>
+              <span className="font-bold text-xs tracking-[0.2em] text-[#64748b] uppercase">Starter Pack</span>
+              <div className="font-bold text-4xl sm:text-5xl tracking-[0.08em] text-[#0f172a] mt-3 mb-1">$750</div>
               <p className="font-satoshi text-xs text-[#64748b] mb-6 leading-relaxed">Perfect for niche websites and initial keyword tests</p>
               <ul className="space-y-3.5 text-xs text-[#475569] font-satoshi">
                 <li className="flex items-center gap-2.5">
@@ -226,7 +226,7 @@ export default function GuestPostingClient() {
             </div>
             <Link
               href="/contact-us"
-              className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] text-[#1d4ed8] font-bold font-bebas text-sm tracking-[0.16em] border border-[#bfdbfe] transition-all uppercase"
+              className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] text-[#1d4ed8] font-bold font-bold text-sm tracking-normal border border-[#bfdbfe] transition-all uppercase"
             >
               ORDER STARTER PACK →
             </Link>
@@ -234,12 +234,12 @@ export default function GuestPostingClient() {
 
           {/* Growth Pack (Featured) */}
           <div className="p-8 rounded-[4px] bg-white border-2 border-[#5b9bd5] shadow-[0_10px_35px_rgba(91, 155, 213,0.25)] flex flex-col justify-between relative transition-all">
-            <span className="absolute -top-3.5 right-6 px-3 py-0.5 bg-[#5b9bd5] text-white text-[11px] font-bebas tracking-[0.2em] uppercase rounded-[2px]">
+            <span className="absolute -top-3.5 right-6 px-3 py-0.5 bg-[#5b9bd5] text-white text-[11px] font-bold tracking-[0.2em] uppercase rounded-[2px]">
               MOST POPULAR
             </span>
             <div>
-              <span className="font-bebas text-xs tracking-[0.2em] text-[#5b9bd5] uppercase">Authority Growth</span>
-              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-[#0f172a] mt-3 mb-1">$1,650</div>
+              <span className="font-bold text-xs tracking-[0.2em] text-[#5b9bd5] uppercase">Authority Growth</span>
+              <div className="font-bold text-4xl sm:text-5xl tracking-[0.08em] text-[#0f172a] mt-3 mb-1">$1,650</div>
               <p className="font-satoshi text-xs text-[#64748b] mb-6 leading-relaxed">Designed for scaleups competing in high-CPC niches</p>
               <ul className="space-y-3.5 text-xs text-[#475569] font-satoshi">
                 <li className="flex items-center gap-2.5">
@@ -266,7 +266,7 @@ export default function GuestPostingClient() {
             </div>
             <Link
               href="/contact-us"
-              className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm tracking-[0.16em] transition-all shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] uppercase"
+              className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-sm tracking-normal transition-all shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] uppercase"
             >
               ORDER GROWTH PACK →
             </Link>
@@ -275,8 +275,8 @@ export default function GuestPostingClient() {
           {/* Enterprise Pack */}
           <div className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] flex flex-col justify-between hover:border-blue-200 transition-all">
             <div>
-              <span className="font-bebas text-xs tracking-[0.2em] text-[#64748b] uppercase">Enterprise Scale</span>
-              <div className="font-bebas text-4xl sm:text-5xl tracking-[0.08em] text-[#0f172a] mt-3 mb-1">$3,500</div>
+              <span className="font-bold text-xs tracking-[0.2em] text-[#64748b] uppercase">Enterprise Scale</span>
+              <div className="font-bold text-4xl sm:text-5xl tracking-[0.08em] text-[#0f172a] mt-3 mb-1">$3,500</div>
               <p className="font-satoshi text-xs text-[#64748b] mb-6 leading-relaxed">Full authority takeover with tier-1 media mentions</p>
               <ul className="space-y-3.5 text-xs text-[#475569] font-satoshi">
                 <li className="flex items-center gap-2.5">
@@ -303,7 +303,7 @@ export default function GuestPostingClient() {
             </div>
             <Link
               href="/contact-us"
-              className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] text-[#1d4ed8] font-bold font-bebas text-sm tracking-[0.16em] border border-[#bfdbfe] transition-all uppercase"
+              className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] text-[#1d4ed8] font-bold font-bold text-sm tracking-normal border border-[#bfdbfe] transition-all uppercase"
             >
               CUSTOM ENTERPRISE BRIEF →
             </Link>
@@ -311,20 +311,20 @@ export default function GuestPostingClient() {
         </div>
       </section>
 
-      {/* 5. FAQ SECTION (Modern Industrial Elegance) */}
-      <section className="relative py-20 sm:py-28 px-4 sm:px-6 md:px-12 bg-[#f8fafc] text-[#0f172a] overflow-hidden border-t border-[#bfdbfe] bg-grid-white-240">
+      {/* 5. FAQ SECTION */}
+      <section className="relative py-12 sm:py-16 px-4 sm:px-6 md:px-12 bg-[#f8fafc] text-[#0f172a] overflow-hidden border-t border-[#bfdbfe] bg-grid-white-240">
         <div className="relative z-10 max-w-5xl mx-auto text-center">
           {/* Pill Tag */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] font-bold text-xs font-bebas tracking-[0.2em] uppercase mb-4">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] font-bold text-xs font-mono tracking-normal uppercase mb-3">
             <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
-            <span>FAQ // QUICK ANSWERS</span>
+            <span>Quick Answers • FAQ</span>
           </div>
 
-          <h2 className="font-bebas text-3xl sm:text-5xl md:text-6xl text-[#0f172a] tracking-[0.16em] uppercase mb-4 leading-none">
-            FREQUENTLY ASKED QUESTIONS
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight mb-3 leading-tight">
+            Frequently Asked Questions
           </h2>
 
-          <p className="font-satoshi text-[#475569] text-sm sm:text-base max-w-2xl mx-auto mb-12 leading-relaxed font-normal">
+          <p className="font-satoshi text-[#475569] text-sm sm:text-base max-w-2xl mx-auto mb-10 leading-relaxed font-normal">
             Find answers to the most common questions about Balaji Prime Media&apos;s guest posting platforms, editorial rules, lifetime warranties, and link building deliverables.
           </p>
 
@@ -356,13 +356,13 @@ export default function GuestPostingClient() {
 
                   {/* Card Info */}
                   <div className="flex flex-col">
-                    <span className="font-bebas text-base sm:text-lg tracking-[0.14em] text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors leading-tight uppercase">
+                    <span className="font-bold text-base sm:text-lg tracking-normal text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors leading-tight uppercase">
                       {card.title}
                     </span>
                     <span className="text-xs text-[#64748b] font-normal mt-0.5 flex items-center gap-2">
                       <span>{card.articles}</span>
                       {isSelected && (
-                        <span className="text-[10px] text-white font-bebas tracking-[0.16em] uppercase bg-[#0f172a] px-2 py-0.5 rounded-[2px]">
+                        <span className="text-[10px] text-white font-bold tracking-normal uppercase bg-[#0f172a] px-2 py-0.5 rounded-[2px]">
                           ACTIVE FILTER
                         </span>
                       )}
@@ -401,7 +401,7 @@ export default function GuestPostingClient() {
                   <button
                     type="button"
                     onClick={() => toggleFaq(faq.id)}
-                    className="w-full text-left p-4 sm:p-6 font-bebas text-base sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-[0.12em] text-[#0f172a] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#1d4ed8] transition-colors"
+                    className="w-full text-left p-4 sm:p-6 font-bold text-base sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-normal text-[#0f172a] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#1d4ed8] transition-colors"
                     aria-expanded={isOpen}
                   >
                     <span

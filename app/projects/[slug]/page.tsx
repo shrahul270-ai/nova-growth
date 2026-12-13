@@ -129,21 +129,24 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             </span>
           </div>
 
-          {/* Title in Bebas Neue */}
-          <h1 className="text-3xl sm:text-4xl font-bebas tracking-[0.06em] text-[#0f172a] leading-[1.05] mb-6 uppercase">
-            {study.title}
+          {/* Title - Unified H1 Size & Half Colorful */}
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-4">
+            <span className="text-[#0f172a]">{study.title.split(" ").slice(0, Math.ceil(study.title.split(" ").length / 2)).join(" ")} </span>
+            <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+              {study.title.split(" ").slice(Math.ceil(study.title.split(" ").length / 2)).join(" ")}
+            </span>
           </h1>
         </header>
 
-        {/* Featured Cover Image (100% Grayscale) */}
+        {/* Featured Full-Color Cover Image */}
         {study.coverImage && (
-          <div className="overflow-hidden rounded-[4px] border border-[#bfdbfe] shadow-2xl aspect-[16/9] max-h-[500px] w-full mb-12 relative bg-black">
+          <div className="overflow-hidden rounded-2xl border border-[#bfdbfe] shadow-2xl aspect-[16/9] max-h-[500px] w-full mb-10 relative bg-slate-100">
             <img
               src={study.coverImage}
               alt={study.title}
-              className="w-full h-full object-cover filter grayscale contrast-125"
+              className={`w-full h-full ${study.id === "fashion-brand" ? "object-contain bg-gradient-to-b from-[#b4b7da] to-[#9fa4cf]" : "object-cover"}`}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-[#f8fafc] via-transparent to-transparent pointer-events-none" />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#f8fafc]/40 via-transparent to-transparent pointer-events-none" />
           </div>
         )}
 
@@ -318,27 +321,27 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             aria-hidden="true"
           />
           <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
-              // SPRINT CAPACITY AVAILABLE
+            <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-2">
+              Sprint Capacity Available
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bebas tracking-[0.06em] uppercase mb-4 text-[#0f172a]">
-              READY TO ACHIEVE SIMILAR RESULTS FOR YOUR BUSINESS?
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-4 text-[#0f172a] leading-tight">
+              Ready to Achieve Similar Results for Your Business?
             </h2>
-            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-8">
+            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-7">
               We engineer custom digital marketing, technical SEO, and Next.js platforms tailored to high-growth brands. Let us audit your website and propose an actionable roadmap.
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Link
                 href="/contact-us"
-                className="bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-base tracking-[0.18em] px-8 py-4 rounded-[4px] shadow-lg transition-all cursor-pointer"
+                className="bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-sm tracking-wide px-7 py-3.5 rounded-xl shadow-lg transition-all cursor-pointer"
               >
-                BOOK FREE GROWTH CONSULTATION →
+                Book Free Growth Consultation →
               </Link>
               <Link
                 href="/projects"
-                className="bg-transparent hover:bg-[#edf5fd] text-[#1d4ed8] font-bold font-bebas text-base tracking-[0.18em] px-7 py-4 rounded-[4px] border border-[#bfdbfe] transition-all cursor-pointer"
+                className="bg-transparent hover:bg-[#edf5fd] text-[#1d4ed8] font-bold text-sm tracking-wide px-7 py-3.5 rounded-xl border border-[#bfdbfe] transition-all cursor-pointer"
               >
-                BROWSE ALL CASE STUDIES
+                Browse All Case Studies
               </Link>
             </div>
           </div>
@@ -346,10 +349,10 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
         {/* Related Case Studies Grid */}
         <div className="text-left">
-          <div className="flex items-center justify-between mb-8">
+          <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-2xl sm:text-4xl font-bebas tracking-[0.06em] text-[#0f172a] uppercase">
-                EXPLORE MORE CASE STUDIES
+              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+                Explore More Case Studies
               </h2>
               <p className="text-xs font-mono text-[#64748b] mt-1">
                 See how other companies scale organic search with Balaji Prime Media
@@ -372,20 +375,20 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                 className="group bg-white rounded-[4px] border border-[#bfdbfe] overflow-hidden flex flex-col justify-between transition-all hover:border-[#5b9bd5]/60 cursor-pointer"
               >
                 {item.coverImage && (
-                  <div className="aspect-[16/10] w-full overflow-hidden bg-black">
+                  <div className={`aspect-[16/10] w-full overflow-hidden ${item.id === "fashion-brand" ? "bg-gradient-to-b from-[#b4b7da] to-[#9fa4cf]" : "bg-slate-100"}`}>
                     <img
                       src={item.coverImage}
                       alt={item.title}
-                      className="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-300"
+                      className={`w-full h-full ${item.id === "fashion-brand" ? "object-contain" : "object-cover"} group-hover:scale-105 transition-transform duration-300`}
                     />
                   </div>
                 )}
                 <div className="p-6 flex-1 flex flex-col justify-between">
                   <div>
-                    <span className="font-bebas text-[11px] tracking-[0.18em] text-[#5b9bd5] bg-[#edf5fd] px-2.5 py-0.5 rounded-[2px] border border-[#bfdbfe] inline-block mb-2">
-                      {item.category.toUpperCase()}
+                    <span className="text-[11px] font-mono font-bold tracking-normal text-[#1d4ed8] bg-[#edf5fd] px-2.5 py-0.5 rounded border border-[#bfdbfe] inline-block mb-2">
+                      {item.category}
                     </span>
-                    <h3 className="font-bebas text-xl tracking-[0.1em] text-[#0f172a] group-hover:text-[#5b9bd5] transition-colors mb-2 uppercase">
+                    <h3 className="text-lg font-bold tracking-tight text-[#0f172a] group-hover:text-[#2563eb] transition-colors mb-2">
                       {item.shortTitle}
                     </h3>
                     <p className="text-xs text-[#64748b] line-clamp-2 leading-relaxed mb-4">

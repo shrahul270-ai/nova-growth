@@ -201,11 +201,11 @@ export default function AuthModal({
               <span className="w-4 h-4 rounded-full border border-[#0f172a] block" />
               <span className="w-4 h-4 rounded-full bg-[#0f172a] block -ml-2" />
             </div>
-            <span className="font-bebas text-xl sm:text-2xl tracking-[0.18em] text-[#0f172a]">
+            <span className="font-bold text-xl sm:text-2xl tracking-normal text-[#0f172a]">
               BALAJI PRIME MEDIA
             </span>
           </div>
-          <span className="font-bebas text-[11px] tracking-[0.24em] text-[#5b9bd5] uppercase block">
+          <span className="font-bold text-[11px] tracking-normal text-[#5b9bd5] uppercase block">
             // CLIENT PORTAL &amp; ENTERPRISE ACCESS
           </span>
           <p className="text-xs text-[#64748b] mt-1">
@@ -223,7 +223,7 @@ export default function AuthModal({
               setMode("login");
               setError(null);
             }}
-            className={`flex-1 py-1.5 rounded-[3px] font-bebas text-sm tracking-[0.14em] uppercase transition-all cursor-pointer ${
+            className={`flex-1 py-1.5 rounded-[3px] font-bold text-sm tracking-normal uppercase transition-all cursor-pointer ${
               mode === "login"
                 ? "bg-[#5b9bd5] text-white shadow-sm"
                 : "text-[#64748b] hover:text-[#0f172a]"
@@ -237,7 +237,7 @@ export default function AuthModal({
               setMode("signup");
               setError(null);
             }}
-            className={`flex-1 py-1.5 rounded-[3px] font-bebas text-sm tracking-[0.14em] uppercase transition-all cursor-pointer ${
+            className={`flex-1 py-1.5 rounded-[3px] font-bold text-sm tracking-normal uppercase transition-all cursor-pointer ${
               mode === "signup"
                 ? "bg-[#5b9bd5] text-white shadow-sm"
                 : "text-[#64748b] hover:text-[#0f172a]"
@@ -364,7 +364,7 @@ export default function AuthModal({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 px-4 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-base tracking-[0.16em] uppercase transition-all shadow-md shadow-[#5b9bd5]/30 cursor-pointer disabled:opacity-50 hover:scale-[1.01]"
+            className="w-full py-3 px-4 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-base tracking-normal uppercase transition-all shadow-md shadow-[#5b9bd5]/30 cursor-pointer disabled:opacity-50 hover:scale-[1.01]"
           >
             {loading
               ? "AUTHENTICATING..."

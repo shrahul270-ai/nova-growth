@@ -216,7 +216,7 @@ export default function SeoAuditWidget() {
             <span className="text-[#2563eb]">⚡</span>
             <span>Instant Global Performance &amp; Ranking Checker</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#0f172a] tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
             Audit Your Website&apos;s SEO, Speed &amp; Ranking in 30 Seconds
           </h2>
           <p className="text-xs sm:text-sm text-[#475569] mt-2.5 max-w-xl mx-auto leading-relaxed">

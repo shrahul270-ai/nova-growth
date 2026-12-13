@@ -97,7 +97,7 @@ export default function GoogleAnalytics() {
       trackAnalyticsEvent("form_submit", "lead", formId.toString().slice(0, 40));
     };
 
-    document.addEventListener("click", handleClick, { passive: true });
+    document.addEventListener("click", handleClick, false);
     document.addEventListener("submit", handleSubmit, { passive: true });
 
     return () => {
@@ -110,14 +110,14 @@ export default function GoogleAnalytics() {
 
   return (
     <>
-      {/* Global Site Tag (gtag.js) - Google Analytics with lazyOnload to prevent blocking initial load */}
+      {/* Global Site Tag (gtag.js) - Google Analytics */}
       <Script
-        strategy="lazyOnload"
+        strategy="afterInteractive"
         src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
       />
       <Script
         id="google-analytics-init"
-        strategy="lazyOnload"
+        strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `
             window.dataLayer = window.dataLayer || [];

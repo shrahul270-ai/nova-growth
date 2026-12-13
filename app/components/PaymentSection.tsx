@@ -154,18 +154,18 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
   };
 
   return (
-    <section id="payment" className={`relative ${hideHeader ? "pt-4 pb-16 sm:pb-24" : "py-16 sm:py-24"} px-4 sm:px-6 md:px-12 z-10`}>
+    <section id="payment" className={`relative ${hideHeader ? "pt-4 pb-12 sm:pb-16" : "py-10 sm:py-14"} px-4 sm:px-6 md:px-12 z-10`}>
       <div className="max-w-6xl mx-auto">
         
         {/* Section Header (if not on pay page) */}
         {!hideHeader && (
-          <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-14">
+          <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10">
             <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-bold text-[#1d4ed8] mb-3">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Bank-Grade Escrow &amp; Client Settlement</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-black text-[#0f172a] tracking-tight leading-tight">
-              Secure Multi-Currency <br />
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
+              Secure Multi-Currency{" "}
               <span className="text-[#2563eb]">
                 Payment &amp; Invoicing Portal
               </span>

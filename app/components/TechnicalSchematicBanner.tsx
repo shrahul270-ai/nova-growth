@@ -6,7 +6,7 @@ import { CheckCircle2, Cpu, Globe2, ShieldCheck, Zap } from "lucide-react";
 
 export default function TechnicalSchematicBanner() {
   return (
-    <section className="relative py-16 sm:py-20 px-4 sm:px-8 lg:px-12 bg-gradient-to-r from-[#6aa2e5] via-[#5295dd] to-[#3a84cf] text-white overflow-hidden shadow-inner border-y border-blue-200/60">
+    <section className="relative py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-gradient-to-r from-[#6aa2e5] via-[#5295dd] to-[#3a84cf] text-white overflow-hidden shadow-inner border-y border-blue-200/60">
       {/* Background Technical Gridlines */}
       <div className="absolute inset-0 bg-grid-white-240 opacity-20 pointer-events-none" />
 
@@ -16,17 +16,17 @@ export default function TechnicalSchematicBanner() {
 
       <div className="relative max-w-7xl mx-auto">
         {/* Top Header Badge */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white font-mono text-xs tracking-widest uppercase mb-4 font-bold">
+        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white font-mono text-xs tracking-wide uppercase mb-3 font-bold">
             <Cpu className="w-3.5 h-3.5" />
-            <span>ENTERPRISE BLUEPRINT ARCHITECTURE</span>
+            <span>Enterprise Blueprint Architecture</span>
           </div>
 
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-extrabold tracking-tight text-white mb-4 leading-tight">
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-3 leading-tight">
             Web Design &amp; Technical Engineering
           </h2>
 
-          <p className="text-sm sm:text-base md:text-lg text-blue-50 leading-relaxed font-normal max-w-2xl mx-auto">
+          <p className="text-sm sm:text-base text-blue-50 leading-relaxed font-normal max-w-2xl mx-auto">
             High-performance, responsive, and SEO-engineered web platforms built on Next.js 16, React 19, and cloud-native edge infrastructure.
           </p>
         </div>

@@ -120,40 +120,43 @@ export default function HelpCenterPage() {
       </div>
 
       {/* Hero Header */}
-      <section className="relative z-10 pt-28 sm:pt-36 pb-12 max-w-5xl mx-auto px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono uppercase tracking-[0.2em] text-[#5b9bd5] mb-4">
+      <section className="relative z-10 pt-24 sm:pt-28 pb-10 max-w-5xl mx-auto px-6 text-center">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold mb-4">
           <LifeBuoy className="w-3.5 h-3.5 text-[#5b9bd5]" />
-          <span>// KNOWLEDGE BASE &amp; CLIENT ASSISTANCE</span>
+          <span>Knowledge Base &amp; Client Assistance</span>
         </div>
 
-        <h1 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-tight mb-4">
-          BALAJI PRIME MEDIA HELP CENTER
+        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-3">
+          Balaji Prime Media{" "}
+          <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+            Help Center
+          </span>
         </h1>
-        <p className="text-[#64748b] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        <p className="text-[#475569] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
           Find onboarding documentation, dashboard instructions, billing FAQs, and direct engineering escalation paths.
         </p>
 
         {/* Global Search */}
-        <div className="mt-8 max-w-xl mx-auto relative">
+        <div className="mt-7 max-w-xl mx-auto relative">
           <Search className="w-4 h-4 text-[#64748b] absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search help topics (e.g. Looker Studio, GSC access, invoices)..."
-            className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none transition-all text-[#0f172a] placeholder-neutral-500 font-satoshi shadow-xs"
+            className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-xl bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none transition-all text-[#0f172a] placeholder-neutral-500 font-satoshi shadow-xs"
           />
         </div>
       </section>
 
       {/* 4 Core Category Cards */}
-      <section className="relative z-10 max-w-6xl mx-auto px-6 py-12">
+      <section className="relative z-10 max-w-6xl mx-auto px-6 py-10">
         <div className="mb-8">
-          <span className="font-bebas text-xs tracking-[0.24em] uppercase text-[#5b9bd5] block mb-1">
-            // DOCUMENTATION DIRECTORY
+          <span className="text-xs font-mono font-bold tracking-wide uppercase text-[#2563eb] block mb-1">
+            Documentation Directory
           </span>
-          <h2 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
-            KNOWLEDGE BASE CATEGORIES
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+            Knowledge Base Categories
           </h2>
         </div>
 
@@ -170,7 +173,7 @@ export default function HelpCenterPage() {
                     <div className="w-10 h-10 rounded-[4px] bg-[#5b9bd5] text-white flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(91, 155, 213,0.35)]">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="font-bebas text-xl tracking-[0.14em] text-[#0f172a] uppercase">
+                    <h3 className="font-bold text-xl tracking-normal text-[#0f172a] uppercase">
                       {cat.title}
                     </h3>
                   </div>
@@ -180,7 +183,7 @@ export default function HelpCenterPage() {
                 </div>
 
                 <div className="pt-4 border-t border-[#bfdbfe]">
-                  <span className="font-bebas text-xs tracking-[0.18em] uppercase text-[#64748b] block mb-3">
+                  <span className="font-bold text-xs tracking-normal uppercase text-[#64748b] block mb-3">
                     KEY GUIDES:
                   </span>
                   <ul className="space-y-2.5">
@@ -204,26 +207,26 @@ export default function HelpCenterPage() {
       </section>
 
       {/* Fast Help Ticket Submission & Direct Channels */}
-      <section className="relative z-10 max-w-6xl mx-auto px-6 py-14">
+      <section className="relative z-10 max-w-6xl mx-auto px-6 py-10">
         <div className="mb-8">
-          <span className="font-bebas text-xs tracking-[0.24em] uppercase text-[#5b9bd5] block mb-1">
-            // PRIORITY ESCALATION
+          <span className="text-xs font-mono font-bold tracking-wide uppercase text-[#1d4ed8] block mb-1">
+            Priority Escalation
           </span>
-          <h2 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
-            DIRECT ESCALATION &amp; PRIORITY TICKET
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+            Direct Escalation &amp; Priority Ticket
           </h2>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           
           {/* Left: Direct Support Channels */}
-          <div className="lg:col-span-5 bg-white rounded-[4px] p-8 border border-[#bfdbfe] shadow-lg space-y-6">
+          <div className="lg:col-span-5 bg-white rounded-2xl p-8 border border-[#bfdbfe] shadow-lg space-y-6">
             <div>
-              <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#5b9bd5] block mb-1">
-                // DIRECT ESCALATION
+              <span className="text-xs font-mono font-bold tracking-wide uppercase text-[#1d4ed8] block mb-1">
+                Direct Escalation
               </span>
-              <h3 className="font-bebas text-2xl tracking-[0.14em] text-[#0f172a] uppercase">
-                LIVE CLIENT SUPPORT CHANNELS
+              <h3 className="text-lg font-bold tracking-tight text-[#0f172a]">
+                Live Client Support Channels
               </h3>
               <p className="text-xs text-[#64748b] mt-1 leading-relaxed font-mono">
                 Operating across US, UK &amp; Australian business hours for enterprise SLA clients.
@@ -242,7 +245,7 @@ export default function HelpCenterPage() {
                   <MessageCircle className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-bebas text-sm tracking-[0.14em] uppercase text-[#0f172a] group-hover:text-[#25D366]">
+                  <div className="font-bold text-sm tracking-normal uppercase text-[#0f172a] group-hover:text-[#25D366]">
                     WhatsApp Lead Support
                   </div>
                   <div className="text-xs text-[#64748b] font-mono">+91 76908 68932 (Under 5-min response)</div>
@@ -258,7 +261,7 @@ export default function HelpCenterPage() {
                   <Mail className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-bebas text-sm tracking-[0.14em] uppercase text-[#0f172a] group-hover:text-[#EA4335]">
+                  <div className="font-bold text-sm tracking-normal uppercase text-[#0f172a] group-hover:text-[#EA4335]">
                     Email Desk
                   </div>
                   <div className="text-xs text-[#64748b] font-mono">support@balajiprimemedia.in</div>
@@ -274,7 +277,7 @@ export default function HelpCenterPage() {
                   <CreditCard className="w-5 h-5" />
                 </div>
                 <div>
-                  <div className="font-bebas text-sm tracking-[0.14em] uppercase text-[#0f172a] group-hover:text-[#5b9bd5]">
+                  <div className="font-bold text-sm tracking-normal uppercase text-[#0f172a] group-hover:text-[#5b9bd5]">
                     Client Portal &amp; Invoices
                   </div>
                   <div className="text-xs text-[#64748b] font-mono">Manage retainers, receipts &amp; payments</div>
@@ -285,10 +288,10 @@ export default function HelpCenterPage() {
 
           {/* Right: Submit Support Ticket Form */}
           <div className="lg:col-span-7 bg-white rounded-[4px] p-8 border border-[#bfdbfe] shadow-lg">
-            <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#5b9bd5] block mb-1">
+            <span className="font-bold text-xs tracking-[0.2em] uppercase text-[#5b9bd5] block mb-1">
               // TICKET SUBMISSION
             </span>
-            <h3 className="font-bebas text-2xl tracking-[0.14em] text-[#0f172a] uppercase mb-1">
+            <h3 className="font-bold text-2xl tracking-normal text-[#0f172a] uppercase mb-1">
               SUBMIT A SUPPORT REQUEST
             </h3>
             <p className="text-xs text-[#64748b] mb-6 font-mono">
@@ -300,7 +303,7 @@ export default function HelpCenterPage() {
                 <div className="w-12 h-12 rounded-[4px] bg-[#5b9bd5]/20 text-[#5b9bd5] border border-[#5b9bd5]/40 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h4 className="font-bebas text-2xl tracking-[0.14em] text-[#0f172a] uppercase">Support Ticket Created!</h4>
+                <h4 className="font-bold text-2xl tracking-normal text-[#0f172a] uppercase">Support Ticket Created!</h4>
                 <p className="text-xs text-[#475569] max-w-sm mx-auto font-mono">
                   We have logged your ticket in our priority queue. A strategist will contact you via email shortly.
                 </p>
@@ -310,7 +313,7 @@ export default function HelpCenterPage() {
                     setIsSent(false);
                     setTicketMessage("");
                   }}
-                  className="mt-3 font-bebas text-xs tracking-[0.16em] uppercase text-[#5b9bd5] hover:text-[#0f172a] cursor-pointer transition-colors"
+                  className="mt-3 font-bold text-xs tracking-normal uppercase text-[#5b9bd5] hover:text-[#0f172a] cursor-pointer transition-colors"
                 >
                   SUBMIT ANOTHER REQUEST →
                 </button>
@@ -319,7 +322,7 @@ export default function HelpCenterPage() {
               <form onSubmit={handleTicketSubmit} className="space-y-4">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1">
+                    <label className="block font-bold text-xs tracking-normal text-[#475569] uppercase mb-1">
                       Your Name *
                     </label>
                     <input
@@ -332,7 +335,7 @@ export default function HelpCenterPage() {
                     />
                   </div>
                   <div>
-                    <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1">
+                    <label className="block font-bold text-xs tracking-normal text-[#475569] uppercase mb-1">
                       Your Email *
                     </label>
                     <input
@@ -347,7 +350,7 @@ export default function HelpCenterPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1">
+                  <label className="block font-bold text-xs tracking-normal text-[#475569] uppercase mb-1">
                     Subject / Topic
                   </label>
                   <input
@@ -360,7 +363,7 @@ export default function HelpCenterPage() {
                 </div>
 
                 <div>
-                  <label className="block font-bebas text-xs tracking-[0.14em] text-[#475569] uppercase mb-1">
+                  <label className="block font-bold text-xs tracking-normal text-[#475569] uppercase mb-1">
                     Issue Details / Description *
                   </label>
                   <textarea
@@ -376,7 +379,7 @@ export default function HelpCenterPage() {
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full py-4 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-base tracking-[0.18em] uppercase transition-all shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
+                  className="w-full py-4 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-base tracking-normal uppercase transition-all shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] flex items-center justify-center gap-3 cursor-pointer disabled:opacity-50"
                 >
                   {isSubmitting ? (
                     <span>Submitting ticket...</span>

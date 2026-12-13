@@ -5,7 +5,7 @@ import { ShieldCheck, Zap, Globe, MessageSquare } from "lucide-react";
 
 export default function NextLayerContactHero() {
   return (
-    <section className="relative pt-32 sm:pt-40 pb-16 sm:pb-24 px-4 sm:px-8 lg:px-12 text-center overflow-hidden bg-gradient-to-br from-[#70a9ec] via-[#5b9bd5] to-[#3f88c8] text-white flex flex-col justify-center min-h-[460px] sm:min-h-[520px] border-b border-blue-200/50 font-satoshi shadow-inner">
+    <section className="relative pt-24 sm:pt-28 pb-12 px-4 sm:px-8 lg:px-12 text-center overflow-hidden bg-gradient-to-br from-[#70a9ec] via-[#5b9bd5] to-[#3f88c8] text-white flex flex-col justify-center min-h-[420px] sm:min-h-[480px] border-b border-blue-200/50 font-satoshi shadow-inner">
       {/* Organic fluid waves in background */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
         <div className="absolute -top-24 -left-24 w-96 h-96 bg-white/15 rounded-full blur-3xl transform rotate-12" />
@@ -17,17 +17,17 @@ export default function NextLayerContactHero() {
       <div className="relative z-10 max-w-4xl mx-auto my-auto select-none">
         
         {/* Trust Badge Pill */}
-        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-white text-xs font-mono tracking-wider uppercase mb-5 backdrop-blur-md font-bold">
+        <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/20 border border-white/30 text-white text-xs font-mono tracking-normal uppercase mb-4 backdrop-blur-md font-bold">
           <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-          <span>BALAJI PRIME MEDIA // TECHNICAL CONSULTATION TERMINAL</span>
+          <span>Balaji Prime Media Contact</span>
         </div>
 
         {/* Heading */}
-        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase text-white tracking-tight leading-[1.15] max-w-4xl mx-auto mb-4 drop-shadow-sm">
-          Engineering Your Next <br className="hidden sm:inline" />
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-100 to-white underline decoration-white/40 underline-offset-8">
-            Digital Growth Engine
-          </span>.
+        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white tracking-tight leading-[1.15] max-w-4xl mx-auto mb-4 drop-shadow-sm">
+          Engineering Your Next{" "}
+          <span className="bg-gradient-to-r from-[#fef08a] via-[#bae6fd] to-[#ffffff] bg-clip-text text-transparent">
+            Digital Growth Engine.
+          </span>
         </h1>
 
         {/* Subtext */}

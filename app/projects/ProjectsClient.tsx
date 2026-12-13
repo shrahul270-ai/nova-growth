@@ -127,9 +127,9 @@ export default function ProjectsClient() {
          ========================================================================= */}
       <section
         id="projects-hero"
-        className="relative w-full pt-16 sm:pt-24 pb-20 px-6 sm:px-12 text-center z-10 overflow-hidden border-b border-[#bfdbfe]"
+        className="relative w-full pt-24 sm:pt-28 pb-12 px-6 sm:px-12 text-center z-10 overflow-hidden border-b border-[#bfdbfe]"
       >
-        {/* Radial Purple Glow in Top Center */}
+        {/* Radial Glow in Top Center */}
         <div
           className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full pointer-events-none blur-[140px] opacity-25"
           style={{ background: "radial-gradient(circle, #5b9bd5 0%, #172554 50%, transparent 75%)" }}
@@ -137,39 +137,41 @@ export default function ProjectsClient() {
         />
 
         {/* Master Heading Block */}
-        <div className="max-w-5xl mx-auto relative z-20 mb-16 text-left sm:text-center">
+        <div className="max-w-4xl mx-auto relative z-20 mb-10 text-left sm:text-center">
           
           {/* Micro-badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] text-[#5b9bd5] text-xs font-bebas tracking-[0.24em] mb-6 shadow-xs">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-mono tracking-normal font-bold mb-4 shadow-xs">
             <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
             <span>Verified Commercial Case Studies &amp; Outcomes</span>
           </div>
 
-          {/* Bebas Neue All-Caps Display H1 Heading */}
-          <h1 className="text-3xl sm:text-4xl font-bebas tracking-[0.05em] text-[#0f172a] leading-[1.05] uppercase mb-6 drop-shadow-md">
-            PROVEN DIGITAL GROWTH &amp; <br />
-            <span className="text-[#5b9bd5]">VERIFIED CLIENT RESULTS.</span>
+          {/* Unified H1 Heading (Half Simple, Half Colorful) */}
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-4 drop-shadow-sm">
+            Proven Digital Growth &amp;{" "}
+            <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+              Verified Client Results.
+            </span>
           </h1>
 
           {/* Subtitle */}
-          <p className="text-sm sm:text-base md:text-lg text-[#475569] max-w-2xl mx-auto font-normal leading-[2rem] mb-10">
+          <p className="text-sm sm:text-base md:text-lg text-[#475569] max-w-2xl mx-auto font-normal leading-relaxed mb-7">
             Explore 6 comprehensive case studies showcasing compounding organic search traffic, international search dominance, and high-converting headless Next.js web applications across US, UK &amp; GCC brands.
           </p>
 
-          {/* Sharp 4px Action Buttons */}
+          {/* Action Buttons */}
           <div className="flex flex-wrap items-center justify-start sm:justify-center gap-4">
             <a
               href="#case-studies-archive"
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-base sm:text-lg tracking-[0.18em] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-sm tracking-wide shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
             >
-              <span>EXPLORE ALL 6 CASE STUDIES</span>
+              <span>Explore All 6 Case Studies</span>
               <span>↓</span>
             </a>
             <Link
               href="/contact-us"
-              className="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] font-bold font-bebas text-base sm:text-lg tracking-[0.18em] transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] font-bold text-sm tracking-wide transition-all cursor-pointer"
             >
-              <span>REQUEST GROWTH AUDIT →</span>
+              <span>Request Growth Audit →</span>
             </Link>
           </div>
         </div>
@@ -177,7 +179,7 @@ export default function ProjectsClient() {
         {/* Quick Client Switcher Cards */}
         <div className="max-w-[1320px] mx-auto mb-14 text-left">
           <div className="mb-4 flex items-center justify-between">
-            <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#64748b] uppercase">
+            <span className="font-bold text-xs sm:text-sm tracking-normal text-[#64748b] uppercase">
               Quick Client Switcher (Click Any Card To Preview)
             </span>
             <span className="font-mono text-xs text-[#64748b] hidden sm:inline">
@@ -206,14 +208,14 @@ export default function ProjectsClient() {
                 >
                   <div>
                     <div className="flex items-center justify-between gap-1 mb-2">
-                      <span className="font-bebas text-[11px] tracking-[0.18em] text-[#5b9bd5] truncate">
+                      <span className="font-bold text-[11px] tracking-normal text-[#5b9bd5] truncate">
                         {card.tag}
                       </span>
-                      <span className="font-bebas text-xs tracking-[0.12em] text-[#1d4ed8] font-bold bg-[#edf5fd] px-1.5 py-0.5 rounded-[2px] shrink-0">
+                      <span className="font-bold text-xs tracking-normal text-[#1d4ed8] font-bold bg-[#edf5fd] px-1.5 py-0.5 rounded-[2px] shrink-0">
                         {card.stat}
                       </span>
                     </div>
-                    <h3 className="font-bebas text-base tracking-[0.12em] text-[#0f172a] leading-tight truncate">
+                    <h3 className="font-bold text-base tracking-normal text-[#0f172a] leading-tight truncate">
                       {card.title}
                     </h3>
                     <p className="text-xs text-[#64748b] leading-tight mt-1 line-clamp-1">
@@ -275,14 +277,14 @@ export default function ProjectsClient() {
               {/* Inner Website Nav */}
               <div className="flex items-center justify-between pb-4 border-b border-[#bfdbfe] mb-6">
                 <div className="text-center w-full">
-                  <span className="font-bebas text-sm sm:text-base tracking-[0.24em] text-[#334155] uppercase">
+                  <span className="font-bold text-sm sm:text-base tracking-normal text-[#334155] uppercase">
                     {activeProject.shortTitle.toUpperCase()} // {activeProject.country}
                   </span>
                 </div>
               </div>
 
-              {/* Inner Website Hero Banner with 100% Grayscale Image */}
-              <div className="relative rounded-[4px] overflow-hidden min-h-[260px] sm:min-h-[340px] flex items-center p-6 sm:p-10 border border-[#bfdbfe]">
+              {/* Inner Website Full-Color Hero Banner */}
+              <div className="relative rounded-xl overflow-hidden min-h-[260px] sm:min-h-[340px] flex items-center p-6 sm:p-10 border border-[#bfdbfe] bg-slate-100">
                 <img
                   src={
                     activeProject.id === "fashion-brand"
@@ -298,26 +300,26 @@ export default function ProjectsClient() {
                       : "/images/projects/fintech-app.jpg"
                   }
                   alt={activeProject.title}
-                  className="absolute inset-0 w-full h-full object-cover filter grayscale contrast-125"
+                  className={`absolute inset-0 w-full h-full ${activeProject.id === "fashion-brand" ? "object-contain bg-gradient-to-b from-[#b4b7da] to-[#9fa4cf]" : "object-cover object-top"}`}
                 />
                 
-                {/* Dark Vignette Overlay */}
-                <div className="absolute inset-0 bg-gradient-to-r from-[#f8fafc] via-[#f8fafc]/70 to-transparent" />
+                {/* Soft Light Vignette Overlay */}
+                <div className="absolute inset-0 bg-gradient-to-r from-[#f8fafc]/95 via-[#f8fafc]/75 to-transparent" />
 
                 {/* Content Overlay */}
-                <div className="relative z-10 max-w-md text-white">
-                  <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
+                <div className="relative z-10 max-w-md">
+                  <span className="text-xs font-mono font-bold tracking-normal text-[#1d4ed8] uppercase block mb-2">
                     Verified Case Study • {activeProject.category}
                   </span>
                   
-                  <h2 className="font-bebas text-3xl sm:text-4xl md:text-5xl tracking-[0.06em] leading-tight mb-4 text-[#0f172a] uppercase">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight mb-4 text-[#0f172a]">
                     {activeProject.heroMetric}
                   </h2>
                   
                   {/* Primary CTA button linking to deep dive */}
                   <Link
                     href={`/projects/${activeProject.id}`}
-                    className="inline-flex items-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm tracking-[0.18em] uppercase px-6 py-3 rounded-[4px] shadow-lg transition-all cursor-pointer"
+                    className="inline-flex items-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-sm tracking-normal uppercase px-6 py-3 rounded-[4px] shadow-lg transition-all cursor-pointer"
                   >
                     <span>EXPLORE FULL CASE STUDY</span>
                     <span>→</span>
@@ -326,10 +328,10 @@ export default function ProjectsClient() {
 
                 {/* Floating Metric Callout on right side */}
                 <div className="absolute right-4 bottom-4 bg-white/95 backdrop-blur-md p-5 rounded-[4px] border border-[#bfdbfe] shadow-2xl text-[#0f172a] text-right hidden sm:block">
-                  <span className="font-bebas text-3xl sm:text-4xl tracking-[0.06em] text-[#5b9bd5] block leading-none">
+                  <span className="font-bold text-3xl sm:text-4xl tracking-[0.06em] text-[#5b9bd5] block leading-none">
                     {activeProject.stat}
                   </span>
-                  <span className="font-bebas text-xs tracking-[0.18em] text-[#475569] block mt-1 uppercase">
+                  <span className="font-bold text-xs tracking-normal text-[#475569] block mt-1 uppercase">
                     {activeProject.statLabel}
                   </span>
                 </div>
@@ -338,12 +340,12 @@ export default function ProjectsClient() {
               {/* Core Metrics & Proven Outcomes */}
               <div className="pt-8 sm:pt-10">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                  <h3 className="font-bebas text-sm sm:text-base tracking-[0.24em] text-[#0f172a] uppercase">
+                  <h3 className="font-bold text-sm sm:text-base tracking-normal text-[#0f172a] uppercase">
                     Core Metrics &amp; Proven Outcomes
                   </h3>
                   <Link
                     href={`/projects/${activeProject.id}`}
-                    className="font-bebas text-xs sm:text-sm tracking-[0.18em] text-[#5b9bd5] hover:text-[#1d4ed8] transition-colors inline-flex items-center gap-1"
+                    className="font-bold text-xs sm:text-sm tracking-normal text-[#5b9bd5] hover:text-[#1d4ed8] transition-colors inline-flex items-center gap-1"
                   >
                     <span>READ COMPLETE TECHNICAL BREAKDOWN</span>
                     <span>→</span>
@@ -356,7 +358,7 @@ export default function ProjectsClient() {
                       key={mIdx}
                       className="bg-white p-5 rounded-[4px] border border-[#bfdbfe] text-left hover:border-[#5b9bd5]/60 transition-all"
                     >
-                      <span className="font-bebas text-2xl sm:text-3xl tracking-[0.06em] text-[#5b9bd5] block leading-tight">
+                      <span className="font-bold text-2xl sm:text-3xl tracking-[0.06em] text-[#5b9bd5] block leading-tight">
                         {m.value}
                       </span>
                       <span className="text-xs text-[#475569] block leading-snug mt-1 font-medium">
@@ -384,7 +386,7 @@ export default function ProjectsClient() {
                       setActiveProjectIndex(idx);
                       showToast(`Switched to: ${study.shortTitle}`);
                     }}
-                    className={`px-3 py-1 rounded-[2px] font-bebas text-xs tracking-[0.14em] transition-all cursor-pointer ${
+                    className={`px-3 py-1 rounded-[2px] font-bold text-xs tracking-normal transition-all cursor-pointer ${
                       activeProjectIndex === idx
                         ? "bg-[#5b9bd5] text-white shadow-xs"
                         : "bg-[#edf5fd] text-[#475569] border border-[#bfdbfe] hover:bg-[#dbeafe] hover:text-[#0f172a]"
@@ -397,7 +399,7 @@ export default function ProjectsClient() {
 
               <Link
                 href={`/projects/${activeProject.id}`}
-                className="inline-flex items-center gap-1 text-[#1d4ed8] hover:text-[#0f172a] hover:underline font-bebas font-bold tracking-[0.14em] text-xs"
+                className="inline-flex items-center gap-1 text-[#1d4ed8] hover:text-[#0f172a] hover:underline font-bold font-bold tracking-normal text-xs"
               >
                 <span>READ FULL CASE STUDY →</span>
               </Link>
@@ -413,14 +415,14 @@ export default function ProjectsClient() {
          ========================================================================= */}
       <section
         id="case-studies-archive"
-        className="relative py-20 sm:py-28 px-6 sm:px-12 z-10 max-w-[1320px] mx-auto text-left"
+        className="relative py-12 sm:py-16 px-6 sm:px-12 z-10 max-w-[1320px] mx-auto text-left"
       >
-        <div className="mb-12">
-          <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
+        <div className="mb-10">
+          <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-2">
             Client Archive
           </span>
-          <h2 className="text-3xl sm:text-5xl font-bebas tracking-[0.06em] text-[#0f172a] uppercase leading-none mb-3">
-            ALL 6 CASE STUDIES &amp; COMMERCIAL RESULTS
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight mb-3">
+            All 6 Case Studies &amp; Commercial Results
           </h2>
           <p className="text-xs sm:text-sm text-[#64748b] max-w-xl leading-relaxed">
             Click on any case study below to inspect full challenges, technical architecture, and verified return on investment.
@@ -442,7 +444,7 @@ export default function ProjectsClient() {
                   setFilter(tab.id);
                   showToast(`Filter: ${tab.label}`);
                 }}
-                className={`font-bebas text-base sm:text-lg tracking-[0.18em] transition-all cursor-pointer pb-1 ${
+                className={`font-bold text-base sm:text-lg tracking-normal transition-all cursor-pointer pb-1 ${
                   filter === tab.id
                     ? "text-[#5b9bd5] border-b-2 border-[#5b9bd5]"
                     : "text-[#64748b] hover:text-[#1d4ed8] border-b-2 border-transparent"
@@ -462,23 +464,22 @@ export default function ProjectsClient() {
               className="bg-white hover:bg-white/[0.03] rounded-[4px] border border-[#bfdbfe] hover:border-[#5b9bd5]/60 shadow-xl transition-all duration-300 flex flex-col justify-between group overflow-hidden"
             >
               <div>
-                {/* 1. Cover Image with hover zoom (16:10 aspect ratio, grayscale) */}
+                {/* 1. Full-Color Cover Image */}
                 <Link
                   href={`/projects/${study.id}`}
                   prefetch={false}
-                  className="block relative aspect-[16/10] overflow-hidden bg-black"
+                  className={`relative aspect-[16/10] overflow-hidden flex items-center justify-center ${study.id === "fashion-brand" ? "bg-gradient-to-b from-[#b4b7da] to-[#9fa4cf]" : "bg-slate-100"}`}
                 >
                   <img
                     src={study.coverImage || "/images/projects/fashion-brand.jpg"}
                     alt={study.title}
-                    className="w-full h-full object-cover filter grayscale contrast-125 group-hover:scale-105 transition-transform duration-500 ease-out"
-                    loading="lazy"
+                    className={`${study.id === "fashion-brand" ? "max-h-full max-w-full w-auto h-full object-contain" : "w-full h-full object-cover object-top"} group-hover:scale-105 transition-transform duration-500 ease-out`}
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#ffffff] via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#ffffff]/60 via-transparent to-transparent pointer-events-none" />
                   
                   {/* Floating Category Badge */}
-                  <span className="absolute top-3.5 left-3.5 font-bebas text-xs tracking-[0.18em] bg-[#f8fafc]/90 text-[#5b9bd5] border border-[#bfdbfe] px-3 py-1 rounded-[2px] shadow-xs">
-                    {study.category.toUpperCase()}
+                  <span className="absolute top-3.5 left-3.5 text-xs font-mono font-bold tracking-normal bg-[#f8fafc]/95 text-[#1d4ed8] border border-[#bfdbfe] px-3 py-1 rounded shadow-xs">
+                    {study.category}
                   </span>
 
                   {/* Floating Country Flag Badge */}
@@ -488,7 +489,7 @@ export default function ProjectsClient() {
 
                   {/* Floating Bottom Metric Pill */}
                   <div className="absolute bottom-3 left-3 bg-[#f8fafc]/95 px-3.5 py-1.5 rounded-[2px] border border-[#bfdbfe] flex items-center gap-2 shadow-md">
-                    <span className="font-bebas text-base tracking-[0.08em] text-[#5b9bd5] leading-none">
+                    <span className="font-bold text-base tracking-[0.08em] text-[#5b9bd5] leading-none">
                       {study.stat}
                     </span>
                     <span className="text-[11px] font-mono text-[#475569] leading-tight">
@@ -507,7 +508,7 @@ export default function ProjectsClient() {
                   </div>
 
                   {/* Semantic H3 Heading */}
-                  <h3 className="font-bebas text-xl sm:text-2xl tracking-[0.1em] text-[#0f172a] group-hover:text-[#5b9bd5] transition-colors leading-tight line-clamp-2 mb-2 uppercase">
+                  <h3 className="font-bold text-xl sm:text-2xl tracking-[0.1em] text-[#0f172a] group-hover:text-[#5b9bd5] transition-colors leading-tight line-clamp-2 mb-2 uppercase">
                     <Link href={`/projects/${study.id}`} prefetch={false} className="hover:underline">
                       {study.title}
                     </Link>
@@ -527,7 +528,7 @@ export default function ProjectsClient() {
                   <div className="grid grid-cols-3 gap-2 bg-white/[0.03] p-3 rounded-[2px] border border-slate-100 mb-5 text-center">
                     {study.metrics.slice(0, 3).map((m, mIdx) => (
                       <div key={mIdx}>
-                        <span className="font-bebas text-lg tracking-[0.06em] text-[#5b9bd5] block leading-tight">
+                        <span className="font-bold text-lg tracking-[0.06em] text-[#5b9bd5] block leading-tight">
                           {m.value}
                         </span>
                         <span className="text-[10px] font-mono text-[#64748b] leading-tight block mt-0.5">
@@ -556,7 +557,7 @@ export default function ProjectsClient() {
                 <Link
                   href={`/projects/${study.id}`}
                   prefetch={false}
-                  className="w-full inline-flex items-center justify-between px-5 py-3 rounded-[4px] font-bebas text-sm tracking-[0.18em] text-white bg-[#5b9bd5] hover:bg-[#428bca] shadow-xs transition-all cursor-pointer"
+                  className="w-full inline-flex items-center justify-between px-5 py-3 rounded-[4px] font-bold text-sm tracking-normal text-white bg-[#5b9bd5] hover:bg-[#428bca] shadow-xs transition-all cursor-pointer"
                 >
                   <span>VIEW FULL CASE STUDY</span>
                   <span className="group-hover:translate-x-1.5 transition-transform">→</span>
@@ -570,26 +571,26 @@ export default function ProjectsClient() {
       {/* =========================================================================
           BOTTOM CTA BANNER (Diagonal Split Aesthetic)
          ========================================================================= */}
-      <section className="relative py-20 px-6 sm:px-12 z-10 text-center">
-        <div className="max-w-4xl mx-auto bg-white p-8 sm:p-14 rounded-[4px] border border-[#bfdbfe] shadow-2xl relative overflow-hidden">
+      <section className="relative py-12 sm:py-16 px-6 sm:px-12 z-10 text-center">
+        <div className="max-w-4xl mx-auto bg-white p-8 sm:p-12 rounded-2xl border border-[#bfdbfe] shadow-2xl relative overflow-hidden">
           <div
             className="absolute top-0 right-0 w-[40%] h-full bg-[#172554] clip-diagonal-split pointer-events-none opacity-60"
             aria-hidden="true"
           />
 
           <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
+            <span className="text-xs sm:text-sm font-mono font-bold tracking-wide text-[#2563eb] uppercase block mb-2">
               Compounding Growth Blueprint
             </span>
-            <h2 className="text-3xl sm:text-5xl font-bebas tracking-[0.06em] text-[#0f172a] uppercase leading-none mb-4">
-              WANT TO SEE SIMILAR REVENUE EXPANSION FOR YOUR BRAND?
+            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight mb-4">
+              Want to See Similar Revenue Expansion for Your Brand?
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] max-w-xl mx-auto mb-8 leading-relaxed font-normal">
               Let our senior technical architects conduct an in-depth audit of your digital presence and provide an actionable growth blueprint.
             </p>
             <Link
               href="/contact-us"
-              className="inline-flex items-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-base tracking-[0.18em] px-8 py-4 rounded-[4px] shadow-lg shadow-[#5b9bd5]/30 hover:scale-[1.02] transition-all cursor-pointer"
+              className="inline-flex items-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-base tracking-normal px-8 py-4 rounded-[4px] shadow-lg shadow-[#5b9bd5]/30 hover:scale-[1.02] transition-all cursor-pointer"
             >
               <span>BOOK YOUR FREE GROWTH AUDIT →</span>
             </Link>

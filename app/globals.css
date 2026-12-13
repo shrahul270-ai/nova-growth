@@ -2377,10 +2377,12 @@ body {
   overflow-x: hidden;
 }
 
-/* Ensure all images and media are fluid */
-img, video, canvas, svg {
-  max-width: 100%;
-  height: auto;
+/* Ensure all images and media are fluid without overriding Tailwind height utilities */
+@layer base {
+  img, video, canvas, svg {
+    max-width: 100%;
+    height: auto;
+  }
 }
 
 /* Prevent text elements from forcing viewport expansion */

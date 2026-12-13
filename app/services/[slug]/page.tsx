@@ -124,26 +124,29 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </div>
 
       {/* 1. HERO SECTION */}
-      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 pt-8 pb-14 sm:pb-20">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 pt-24 sm:pt-28 pb-12 sm:pb-14">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
           
           <div className="lg:col-span-7">
             {/* Category badge */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] font-mono text-xs uppercase tracking-[0.2em] text-[#5b9bd5] mb-5">
-              <span className="w-2 h-2 rounded-[2px] bg-[#5b9bd5] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#edf5fd] border border-[#bfdbfe] font-mono text-xs uppercase tracking-normal text-[#1d4ed8] mb-4 font-bold">
+              <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
               <span>{service.category}</span>
             </div>
 
-            <h1 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-[1.05] mb-6">
-              {service.headline}
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-4">
+              {service.shortTitle}{" "}
+              <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+                — {service.headline}
+              </span>
             </h1>
 
-            <p className="font-satoshi text-[#475569] text-sm sm:text-base md:text-lg leading-relaxed mb-8 max-w-2xl font-normal">
+            <p className="font-satoshi text-[#475569] text-sm sm:text-base md:text-lg leading-relaxed mb-6 max-w-2xl font-normal">
               {service.tagline}
             </p>
 
-            {/* Pricing & TAT Pill in Sharp 4px Box */}
-            <div className="inline-flex flex-wrap items-center gap-4 p-3 rounded-[4px] bg-white border border-[#bfdbfe] mb-2 font-mono">
+            {/* Pricing & TAT Pill */}
+            <div className="inline-flex flex-wrap items-center gap-4 p-3 rounded-xl bg-white border border-[#bfdbfe] mb-2 font-mono">
               <div className="flex items-baseline gap-2 px-2">
                 <span className="text-2xl font-bold text-[#0f172a]">{service.priceUSD}</span>
                 <span className="text-xs text-[#64748b]">({service.priceINR})</span>
@@ -157,20 +160,20 @@ export default async function ServiceDetailPage({ params }: PageProps) {
             </div>
           </div>
 
-          {/* Hero Featured Photo Card with Grayscale Filter */}
+          {/* Hero Featured Full-Color Photo Card */}
           <div className="lg:col-span-5 relative">
-            <div className="relative rounded-[4px] overflow-hidden border border-[#bfdbfe] shadow-2xl group bg-black">
+            <div className="relative rounded-2xl overflow-hidden border border-[#bfdbfe] shadow-2xl group bg-slate-100">
               <img
                 src={service.heroImage}
                 alt={service.name}
-                className="w-full h-80 sm:h-96 object-cover filter grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-all duration-700 ease-out"
+                className="w-full h-80 sm:h-96 object-cover group-hover:scale-105 transition-all duration-700 ease-out"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-[#f8fafc] via-transparent to-transparent opacity-80" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#f8fafc] via-transparent to-transparent opacity-70" />
               
-              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-[4px] bg-white/90 border border-[#bfdbfe] backdrop-blur-md">
-                <div className="flex items-center justify-between text-xs font-mono uppercase tracking-[0.14em] text-[#5b9bd5] mb-1">
-                  <span>GUARANTEED STANDARD</span>
-                  <span>100% VERIFIED</span>
+              <div className="absolute bottom-4 left-4 right-4 p-4 rounded-xl bg-white/90 border border-[#bfdbfe] backdrop-blur-md">
+                <div className="flex items-center justify-between text-xs font-mono uppercase tracking-normal text-[#1d4ed8] mb-1 font-bold">
+                  <span>Guaranteed Standard</span>
+                  <span>100% Verified</span>
                 </div>
                 <div className="text-[#0f172a] text-xs sm:text-sm font-medium">
                   Deployed by Senior Engineers &amp; SEO Specialists
@@ -234,24 +237,24 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </section>
 
       {/* 4. DELIVERABLES & FEATURES */}
-      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-14 sm:py-20 border-t border-[#bfdbfe]">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-1">
-            // INCLUSIONS
+      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-10 sm:py-14 border-t border-[#bfdbfe]">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-1">
+            Inclusions
           </span>
-          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase leading-none mb-3">
-            COMPREHENSIVE DELIVERABLES &amp; SCOPE
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight mb-2">
+            Comprehensive Deliverables &amp; Scope
           </h2>
           <p className="text-xs sm:text-sm text-[#64748b] font-normal">
             Complete transparency with zero hidden fees. Every deliverable is verified and tracked live.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-14">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10">
           {service.deliverables.map((item, i) => (
             <div
               key={i}
-              className="flex items-start gap-3.5 p-5 rounded-[4px] bg-white border border-[#bfdbfe] hover:border-blue-200 transition-colors"
+              className="flex items-start gap-3.5 p-5 rounded-xl bg-white border border-[#bfdbfe] hover:border-blue-200 transition-colors"
             >
               <CheckCircle2 className="w-4 h-4 text-[#5b9bd5] shrink-0 mt-0.5" />
               <span className="text-xs sm:text-sm text-[#475569] font-normal leading-relaxed">{item}</span>
@@ -264,10 +267,10 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           {service.features.map((feat, i) => (
             <div
               key={i}
-              className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] shadow-lg"
+              className="p-6 rounded-xl bg-white border border-[#bfdbfe] shadow-lg"
             >
-              <div className="text-3xl mb-4">{feat.icon}</div>
-              <h3 className="font-bebas text-xl tracking-[0.14em] uppercase text-[#0f172a] mb-2">{feat.title}</h3>
+              <div className="text-3xl mb-3">{feat.icon}</div>
+              <h3 className="text-lg font-bold tracking-tight text-[#0f172a] mb-2">{feat.title}</h3>
               <p className="text-xs sm:text-sm text-[#64748b] font-normal leading-relaxed">
                 {feat.desc}
               </p>
@@ -277,27 +280,27 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </section>
 
       {/* 5. 4-STEP PROCESS WORKFLOW */}
-      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-14 sm:py-20 border-t border-[#bfdbfe]">
-        <div className="text-center max-w-2xl mx-auto mb-14">
-          <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-1">
-            // EXECUTION ROADMAP
+      <section className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-10 sm:py-14 border-t border-[#bfdbfe]">
+        <div className="text-center max-w-2xl mx-auto mb-10">
+          <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-1">
+            Execution Roadmap
           </span>
-          <h3 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
-            OUR 4-STEP PROVEN EXECUTION PROCESS
-          </h3>
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+            Our 4-Step Proven Execution Process
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {service.process.map((p, i) => (
             <div
               key={i}
-              className="relative p-8 rounded-[4px] bg-white border border-[#bfdbfe] flex flex-col justify-between shadow-lg"
+              className="relative p-6 rounded-xl bg-white border border-[#bfdbfe] flex flex-col justify-between shadow-lg"
             >
               <div>
-                <span className="font-bebas text-3xl text-[#5b9bd5] tracking-[0.14em] mb-2 block leading-none">
+                <span className="text-xl font-extrabold text-[#2563eb] mb-2 block leading-none">
                   {p.step}
                 </span>
-                <h3 className="font-bebas text-xl tracking-[0.14em] uppercase text-[#0f172a] mb-2">{p.title}</h3>
+                <h3 className="text-lg font-bold tracking-tight text-[#0f172a] mb-2">{p.title}</h3>
                 <p className="text-xs sm:text-sm text-[#64748b] font-normal leading-relaxed">
                   {p.desc}
                 </p>
@@ -346,14 +349,14 @@ export default async function ServiceDetailPage({ params }: PageProps) {
       </section>
 
       {/* 7. FREQUENTLY ASKED QUESTIONS */}
-      <section className="relative z-10 max-w-4xl mx-auto px-6 py-14 sm:py-20 border-t border-[#bfdbfe]">
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center gap-2 text-[#1d4ed8] font-bebas text-xs tracking-[0.2em] uppercase mb-2 font-bold">
+      <section className="relative z-10 max-w-4xl mx-auto px-6 py-10 sm:py-14 border-t border-[#bfdbfe]">
+        <div className="text-center mb-10">
+          <div className="inline-flex items-center gap-2 text-[#1d4ed8] text-xs font-mono tracking-normal uppercase mb-2 font-bold">
             <HelpCircle className="w-3.5 h-3.5 text-[#1d4ed8]" />
-            <span>// GOT QUESTIONS?</span>
+            <span>Got Questions?</span>
           </div>
-          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
-            FREQUENTLY ASKED QUESTIONS
+          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+            Frequently Asked Questions
           </h2>
         </div>
 

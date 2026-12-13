@@ -173,8 +173,11 @@ export default async function BlogPostPage({ params }: PageProps) {
             )}
           </div>
 
-          <h1 className="entry-title font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-[1.05] mb-6">
-            {post.title}
+          <h1 className="entry-title text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-4">
+            <span className="text-[#0f172a]">{post.title.split(" ").slice(0, Math.ceil(post.title.split(" ").length / 2)).join(" ")} </span>
+            <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+              {post.title.split(" ").slice(Math.ceil(post.title.split(" ").length / 2)).join(" ")}
+            </span>
           </h1>
 
           {/* Post Meta Line */}
@@ -197,29 +200,29 @@ export default async function BlogPostPage({ params }: PageProps) {
           </p>
         </header>
 
-        {/* 2. Large High-Resolution Cover Image with Grayscale Filter */}
-        <div className="overflow-hidden rounded-[4px] border border-[#bfdbfe] shadow-2xl aspect-[16/9] max-h-[500px] w-full mb-14 relative bg-black">
+        {/* 2. Large Full-Color High-Resolution Cover Image */}
+        <div className="overflow-hidden rounded-2xl border border-[#bfdbfe] shadow-2xl aspect-[16/9] max-h-[500px] w-full mb-10 relative bg-slate-100">
           <img
             src={post.coverImage}
             alt={post.title}
-            className="w-full h-full object-cover filter grayscale contrast-125 hover:grayscale-0 transition-all duration-700"
+            className="w-full h-full object-cover transition-all duration-700"
           />
         </div>
 
         {/* 3. 2-Column Editorial Reading Layout */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Main Article Body (8 Columns) */}
           <article className="lg:col-span-8 text-left">
             {/* Excerpt Lead Paragraph */}
-            <div className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] mb-10 text-base sm:text-lg text-[#475569] leading-relaxed italic">
+            <div className="p-6 sm:p-8 rounded-xl bg-white border border-[#bfdbfe] mb-8 text-base sm:text-lg text-[#475569] leading-relaxed italic">
               {post.excerpt}
             </div>
 
             {/* Sections & Headings */}
-            <div className="space-y-12 text-[#475569]">
+            <div className="space-y-10 text-[#475569]">
               {post.sections.map((section, idx) => (
                 <section key={idx} className="space-y-4">
-                  <h2 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase pt-4 pb-3 border-b border-[#bfdbfe] leading-none">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] pt-3 pb-3 border-b border-[#bfdbfe] leading-tight">
                     {section.heading}
                   </h2>
 
@@ -420,11 +423,11 @@ export default async function BlogPostPage({ params }: PageProps) {
                     href={`/blog/${rPost.id}`}
                     className="flex items-start gap-3 p-2 rounded-[4px] hover:bg-[#edf5fd] transition-colors group"
                   >
-                    <div className="w-16 h-12 rounded-[2px] overflow-hidden shrink-0 bg-black border border-[#bfdbfe]">
+                    <div className="w-16 h-12 rounded-md overflow-hidden shrink-0 bg-slate-100 border border-[#bfdbfe]">
                       <img
                         src={rPost.coverImage}
                         alt={rPost.title}
-                        className="w-full h-full object-cover filter grayscale contrast-125 group-hover:grayscale-0 group-hover:scale-105 transition-transform duration-300"
+                        className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         loading="lazy"
                       />
                     </div>
@@ -432,7 +435,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                       <span className="text-[10px] text-[#5b9bd5] font-mono uppercase block mb-0.5">
                         {rPost.category}
                       </span>
-                      <h5 className="font-bebas text-base tracking-[0.1em] uppercase text-[#0f172a] group-hover:text-[#1d4ed8] line-clamp-2 leading-tight">
+                      <h5 className="text-sm font-bold tracking-tight text-[#0f172a] group-hover:text-[#1d4ed8] line-clamp-2 leading-tight">
                         {rPost.title}
                       </h5>
                     </div>

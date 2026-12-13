@@ -199,7 +199,7 @@ export default function Technical3DHero() {
   }, [mounted]);
 
   return (
-    <section className="relative min-h-[740px] sm:min-h-[820px] lg:min-h-[890px] bg-gradient-to-br from-[#72a9ee] via-[#5295dd] to-[#3a84cf] text-white flex flex-col justify-center overflow-hidden pt-24 sm:pt-28 pb-16 px-4 sm:px-8 lg:px-12 border-b border-blue-200/50 shadow-inner">
+    <section className="relative min-h-[540px] sm:min-h-[600px] bg-gradient-to-br from-[#72a9ee] via-[#5295dd] to-[#3a84cf] text-white flex flex-col justify-center overflow-hidden pt-24 sm:pt-28 pb-12 px-4 sm:px-8 lg:px-12 border-b border-blue-200/50 shadow-inner">
       {/* 1. Subtle Organic Waves & Blueprint Grid Layer */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
         <div className="absolute -top-32 -left-32 w-[650px] h-[650px] bg-white/15 rounded-[40%_60%_70%_30%/40%_50%_60%_50%] blur-3xl transform rotate-12" />
@@ -210,40 +210,39 @@ export default function Technical3DHero() {
       {/* 2. Interactive Three.js 3D Canvas (Absolute in Hero) */}
       <div
         ref={mountRef}
-        className="absolute right-0 top-1/2 -translate-y-1/2 w-full lg:w-[58%] h-[480px] sm:h-[620px] lg:h-[720px] pointer-events-none lg:pointer-events-auto z-10 opacity-75 lg:opacity-100 flex items-center justify-center"
+        className="absolute right-0 top-1/2 -translate-y-1/2 w-full lg:w-[58%] h-[420px] sm:h-[520px] lg:h-[600px] pointer-events-none lg:pointer-events-auto z-10 opacity-75 lg:opacity-100 flex items-center justify-center"
         aria-hidden="true"
       />
 
       {/* 3. Hero Content Container */}
       <div className="relative z-20 max-w-7xl mx-auto w-full">
         {/* Technical HUD Top Badge */}
-        <div className="inline-flex items-center gap-2 sm:gap-3 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm mb-6 sm:mb-8 text-xs sm:text-sm font-mono tracking-wider">
+        <div className="inline-flex items-center gap-2 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm mb-5 text-xs sm:text-sm font-mono tracking-normal">
           <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-          <span className="font-bold uppercase tracking-widest text-[11px] sm:text-xs">
-            TECHNICAL 3D ENGINE // V4.8
+          <span className="font-bold uppercase tracking-wide text-[11px] sm:text-xs">
+            SEO Agency &amp; Web Development Jaipur
           </span>
           <span className="text-white/40">|</span>
           <span className="text-white/90 text-[11px] sm:text-xs hidden xs:inline">
-            CORE WEB VITALS: 99/100
+            Core Web Vitals: 99/100
           </span>
         </div>
 
         {/* Main Display Heading */}
         <div className="max-w-3xl">
-          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-[1.15] drop-shadow-sm mb-6">
-            Architecting High-Performance <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-50 to-blue-200 underline decoration-white/40 underline-offset-8">
-              3D Technical Growth
-            </span>{" "}
-            Engines.
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-[1.15] drop-shadow-sm mb-4">
+            SEO Agency &amp; Next.js{" "}
+            <span className="bg-gradient-to-r from-[#fef08a] via-[#bae6fd] to-[#ffffff] bg-clip-text text-transparent">
+              Web Development in Jaipur.
+            </span>
           </h1>
 
-          <p className="text-sm sm:text-lg md:text-xl text-blue-50 max-w-2xl leading-relaxed font-normal mb-8 sm:mb-10 drop-shadow-sm">
-            Empowering global enterprises with enterprise-grade Next.js web applications, mathematical SEO architecture, and sub-second Core Web Vitals that dominate search algorithms.
+          <p className="text-sm sm:text-base md:text-lg text-blue-50 max-w-2xl leading-relaxed font-normal mb-7 drop-shadow-sm">
+            Balaji Prime Media scales organic traffic for Jaipur, USA, UK &amp; global brands through Technical &amp; Semantic SEO, White-Hat Digital PR, Guest Posting DR 50–90+, E-Commerce &amp; Programmatic SEO, and sub-second Next.js web architecture.
           </p>
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-5 mb-12 sm:mb-14">
+          <div className="flex flex-wrap items-center gap-4 mb-9">
             <Link
               href="#audit-tool"
               className="inline-flex items-center justify-center gap-2 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-sm sm:text-base tracking-wide transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 cursor-pointer"
