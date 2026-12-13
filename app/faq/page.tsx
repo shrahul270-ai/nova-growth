@@ -102,7 +102,7 @@ export default function FAQPage() {
           <span>Knowledge &amp; Clarity • FAQ</span>
         </div>
 
-        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.16em] uppercase text-[#0f172a] mb-4 leading-none">
+        <h1 className="font-bebas text-3xl sm:text-4xl tracking-[0.16em] uppercase text-[#0f172a] mb-4 leading-tight">
           FREQUENTLY ASKED <span className="text-[#2563eb]">QUESTIONS</span>
         </h1>
         <p className="font-satoshi text-sm sm:text-base text-[#475569] max-w-2xl mx-auto leading-relaxed font-normal">

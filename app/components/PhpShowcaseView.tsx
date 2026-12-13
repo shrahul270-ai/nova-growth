@@ -152,7 +152,7 @@ export default function PhpShowcaseView({
                 <span>Build Your Website / Web Application Globally with PHP</span>
               </div>
 
-              <h1 className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.1] mb-4 drop-shadow-xs">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black text-white tracking-tight leading-[1.15] mb-4 drop-shadow-xs">
                 Full Stack PHP Development <br />
                 <span className="text-blue-100 underline decoration-white/40 underline-offset-8">
                   Cost in India &amp; Other Countries

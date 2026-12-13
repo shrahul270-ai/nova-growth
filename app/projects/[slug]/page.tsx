@@ -130,7 +130,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           {/* Title in Bebas Neue */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-bebas tracking-[0.06em] text-[#0f172a] leading-[0.95] mb-6 uppercase">
+          <h1 className="text-3xl sm:text-4xl font-bebas tracking-[0.06em] text-[#0f172a] leading-[1.05] mb-6 uppercase">
             {study.title}
           </h1>
         </header>

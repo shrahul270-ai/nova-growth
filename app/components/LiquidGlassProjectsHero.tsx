@@ -106,7 +106,7 @@ export default function LiquidGlassProjectsHero() {
               </div>
 
               {/* H1 Heading: Website Related */}
-              <h1 className="text-5xl sm:text-6xl lg:text-7xl font-[500] tracking-[-0.05em] text-white leading-[1.08] max-w-xl mb-7">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-[500] tracking-[-0.03em] text-white leading-[1.15] max-w-xl mb-7">
                 Engineering the <br />
                 <span className="font-serif-accent italic text-white/80">
                   future of digital growth

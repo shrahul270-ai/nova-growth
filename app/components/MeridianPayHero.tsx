@@ -21,7 +21,7 @@ export default function MeridianPayHero() {
         </div>
 
         {/* Master Heading */}
-        <h1 className="text-3xl sm:text-5xl md:text-6xl font-extrabold uppercase text-white tracking-tight leading-[1.08] max-w-4xl mx-auto mb-4 drop-shadow-sm">
+        <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold uppercase text-white tracking-tight leading-[1.15] max-w-4xl mx-auto mb-4 drop-shadow-sm">
           Secure Retainer &amp; <br className="hidden sm:inline" />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-50 to-blue-200 underline decoration-white/40 underline-offset-8">
             Invoice Settlement

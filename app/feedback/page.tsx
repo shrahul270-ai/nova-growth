@@ -96,7 +96,7 @@ export default function FeedbackPage() {
           <span>// CLIENT VOICE &amp; TRANSPARENCY</span>
         </div>
 
-        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-[#0f172a] uppercase leading-none mb-4">
+        <h1 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-tight mb-4">
           CLIENT FEEDBACK &amp; REVIEWS
         </h1>
         <p className="text-[#64748b] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">

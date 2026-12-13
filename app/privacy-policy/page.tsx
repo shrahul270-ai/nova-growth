@@ -28,7 +28,7 @@ export default function PrivacyPolicyPage() {
           <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
             // LEGAL &amp; COMPLIANCE
           </span>
-          <h1 className="font-bebas text-4xl sm:text-6xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
+          <h1 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-tight">
             PRIVACY POLICY
           </h1>
           <p className="text-xs font-mono text-[#64748b] mt-3">

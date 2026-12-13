@@ -49,7 +49,7 @@ export default function AuditPage() {
               <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
               <span>Real-Time Technical &amp; On-Page Audit</span>
             </div>
-            <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl text-[#0f172a] tracking-[0.16em] uppercase leading-[0.95]">
+            <h1 className="font-bebas text-3xl sm:text-4xl text-[#0f172a] tracking-[0.16em] uppercase leading-[1.05]">
               INSTANT WEBSITE &amp; <br />
               <span className="text-[#5b9bd5]">SEO HEALTH DIAGNOSTIC</span>
             </h1>

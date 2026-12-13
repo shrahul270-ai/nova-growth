@@ -132,7 +132,7 @@ export default function WebDevelopmentUkPage() {
             <span>🇬🇧 BESPOKE NEXT.JS ENGINEERING FOR UK ENTERPRISES</span>
           </div>
 
-          <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-[#0f172a] uppercase leading-[0.95] mb-6">
+          <h1 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-[1.05] mb-6">
             BESPOKE NEXT.JS &amp; E-COMMERCE <br />
             <span className="text-[#5b9bd5]">WEB DEVELOPMENT UK</span>
           </h1>

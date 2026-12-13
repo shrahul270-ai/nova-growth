@@ -146,7 +146,7 @@ export default function ProjectsClient() {
           </div>
 
           {/* Bebas Neue All-Caps Display H1 Heading */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-bebas tracking-[0.05em] text-[#0f172a] leading-[0.92] uppercase mb-6 drop-shadow-md">
+          <h1 className="text-3xl sm:text-4xl font-bebas tracking-[0.05em] text-[#0f172a] leading-[1.05] uppercase mb-6 drop-shadow-md">
             PROVEN DIGITAL GROWTH &amp; <br />
             <span className="text-[#5b9bd5]">VERIFIED CLIENT RESULTS.</span>
           </h1>

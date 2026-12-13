@@ -230,7 +230,7 @@ export default function Technical3DHero() {
 
         {/* Main Display Heading */}
         <div className="max-w-3xl">
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] drop-shadow-sm mb-6">
+          <h1 className="text-2xl sm:text-3xl md:text-4xl font-extrabold tracking-tight text-white leading-[1.15] drop-shadow-sm mb-6">
             Architecting High-Performance <br className="hidden sm:inline" />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-50 to-blue-200 underline decoration-white/40 underline-offset-8">
               3D Technical Growth

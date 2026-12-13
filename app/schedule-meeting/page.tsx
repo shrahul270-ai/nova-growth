@@ -85,7 +85,7 @@ export default function ScheduleMeetingPage() {
           <span>DIRECT 1-ON-1 CONSULTATION</span>
         </div>
 
-        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl uppercase tracking-[0.16em] text-[#0f172a] mb-4 leading-none">
+        <h1 className="font-bebas text-3xl sm:text-4xl uppercase tracking-[0.16em] text-[#0f172a] mb-4 leading-tight">
           SCHEDULE A GROWTH <span className="text-[#5b9bd5]">STRATEGY MEETING</span>
         </h1>
         <p className="font-satoshi text-sm sm:text-base text-[#475569] max-w-xl mx-auto leading-relaxed font-normal">

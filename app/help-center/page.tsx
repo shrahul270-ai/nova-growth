@@ -126,7 +126,7 @@ export default function HelpCenterPage() {
           <span>// KNOWLEDGE BASE &amp; CLIENT ASSISTANCE</span>
         </div>
 
-        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-[#0f172a] uppercase leading-none mb-4">
+        <h1 className="font-bebas text-3xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase leading-tight mb-4">
           BALAJI PRIME MEDIA HELP CENTER
         </h1>
         <p className="text-[#64748b] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
