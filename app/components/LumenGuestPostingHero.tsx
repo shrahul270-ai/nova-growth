@@ -139,7 +139,7 @@ export default function LumenGuestPostingHero() {
               [ CORE_PUBLICATIONS ]
             </span>
             <p className="font-manrope text-white/50 text-[11px] leading-[14px] mt-[4px] max-w-[160px]">
-              Curated catalog indexing 850+ vetted editorial media houses.
+              Curated editorial outreach catalog across vetted niche media houses.
             </p>
           </div>
 
@@ -181,7 +181,7 @@ export default function LumenGuestPostingHero() {
           >
             <span className="text-black text-[16px] leading-none">&#10022;</span>
             <span className="font-manrope text-black text-[12px] md:text-[13px] leading-[15.6px] uppercase tracking-wide font-medium">
-              Explore 850+ Publications
+              Explore Editorial Catalog
             </span>
           </a>
 

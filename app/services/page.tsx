@@ -2,26 +2,26 @@ import type { Metadata } from "next";
 import ServicesClient from "./ServicesClient";
 
 export const metadata: Metadata = {
-  title: "SEO, Web Development & Growth Services | Balaji Prime Media",
+  title: "SEO, Web Development & Digital Services in Jaipur | Balaji Prime Media",
   description:
-    "Explore our full-funnel digital growth services: Data-Driven SEO, ultra-fast Next.js web development, editorial link building, and digital PR for global brands.",
+    "Explore our SEO, Next.js and WordPress website development, editorial digital PR, and website maintenance services from our Mansarovar, Jaipur office.",
   alternates: {
     canonical: "https://balajiprimemedia.in/services",
   },
   openGraph: {
-    title: "SEO, Web Development & Growth Services | Balaji Prime Media",
+    title: "SEO, Web Development & Digital Services in Jaipur | Balaji Prime Media",
     description:
-      "Full-funnel digital growth services: Data-Driven SEO, ultra-fast Next.js web development, editorial link building, and digital PR.",
+      "Local & technical SEO, fast Next.js website development, editorial digital PR, and maintenance services from Mansarovar, Jaipur.",
     url: "https://balajiprimemedia.in/services",
     siteName: "Balaji Prime Media",
-    locale: "en_US",
+    locale: "en_IN",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SEO, Web Development & Growth Services | Balaji Prime Media",
+    title: "SEO, Web Development & Digital Services in Jaipur | Balaji Prime Media",
     description:
-      "Full-funnel digital growth services: Data-Driven SEO, ultra-fast Next.js web development, editorial link building, and digital PR.",
+      "Local & technical SEO, fast Next.js website development, editorial digital PR, and maintenance services from Mansarovar, Jaipur.",
   },
 };
 

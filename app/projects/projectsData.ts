@@ -43,371 +43,371 @@ export interface CaseStudyData {
 
 export const caseStudiesData: CaseStudyData[] = [
   {
-    id: "fashion-brand",
-    title: "Luxe Fashion US - Headless E-Commerce & Organic SEO Scaling",
-    shortTitle: "Fashion Brand Website",
-    category: "E-Commerce & International SEO",
-    categoryGroup: "ecommerce",
-    badge: "Web Development + SEO",
-    client: "Luxe Fashion Apparel (Los Angeles, USA 🇺🇸)",
-    country: "United States 🇺🇸",
-    timeline: "10 Weeks Build & Optimization",
-    stat: "+340%",
-    statLabel: "Organic Revenue Increase",
-    heroMetric: "$1.4M Incremental ARR in 6 Months",
-    visual: "👗",
-    bgGradient: "from-rose-50 to-amber-50",
-    coverImage: "/images/projects/fashion-brand.jpg",
-    overview:
-      "Luxe Fashion is a fast-growing premium apparel brand based in California. Operating on a bloated monolithic CMS, they struggled with high customer acquisition costs on paid social and sub-optimal mobile conversion rates. Balaji Prime Media re-engineered their entire digital presence with a headless Next.js frontend and an aggressive collection page SEO taxonomy.",
-    challenge: {
-      heading: "The Challenge: Bloated Architecture & Skyrocketing Ad Costs",
-      points: [
-        "Monolithic legacy theme was taking over 4.5 seconds to load on mobile devices across 4G/5G networks, resulting in an estimated 48% checkout abandonment.",
-        "Over-reliance on paid Meta and TikTok ads caused CAC to increase by 55%, eroding net margins as ad prices climbed.",
-        "Faceted navigation and filter URLs created over 12,000 duplicate thin pages that cannibalized organic Google rankings.",
-        "Zero structured Schema data or breadcrumb hierarchy for Google Rich Product Cards."
-      ]
-    },
-    solution: {
-      heading: "The Strategy: Headless Speed & Topical Collection Clustering",
-      description:
-        "We migrated Luxe Fashion to a modern composable commerce stack: a sub-second Next.js App Router frontend connected to Shopify Storefront GraphQL, backed by semantic collection clustering.",
-      keyPoints: [
-        "Built custom Next.js edge-cached storefront achieving 99/100 Core Web Vitals score.",
-        "Engineered server-side faceted filters that maintain static canonical search URLs without spawning duplicate pages.",
-        "Injected automated Product, Offer, and AggregateRating JSON-LD schema across 1,800 SKUs.",
-        "Deployed automated abandoned checkout flows via Klaviyo to re-engage overseas buyers."
-      ]
-    },
-    metrics: [
-      { label: "Mobile Page Load Time", value: "0.8s", detail: "Down from 4.6 seconds previously" },
-      { label: "Google PageSpeed Score", value: "99/100", detail: "Passed all Core Web Vitals in Search Console" },
-      { label: "Organic Revenue Increase", value: "+340%", detail: "Over $1.4M organic pipeline generated" },
-      { label: "Mobile Checkout Lift", value: "+48%", detail: "Direct increase in buyer conversion rate" }
-    ],
-    deliverables: [
-      "Custom Headless Next.js App Router storefront architecture",
-      "Shopify Storefront GraphQL high-speed API integration",
-      "Automated Product & Offer JSON-LD schema markup",
-      "Collection topical clustering & high-intent buyer keyword mapping",
-      "Klaviyo automated behavioral email sequences",
-      "Multi-currency international geo-targeting routing"
-    ],
-    tech: ["Next.js App Router", "Shopify Storefront API", "Tailwind CSS", "TypeScript", "Klaviyo", "Vercel Edge"],
-    testimonial: {
-      quote:
-        "Balaji Prime Media transformed our entire business model. We went from burning tens of thousands every month on Facebook ads to generating 6-figure organic revenue predictably from Google search. Their team understands the US e-commerce market inside out.",
-      author: "Brianna Montgomery",
-      role: "VP of E-Commerce & Growth",
-      company: "Luxe Fashion Apparel, Los Angeles"
-    }
-  },
-  {
-    id: "fitness-app",
-    title: "PulseFit Pro - Global Cross-Platform App & SaaS Conversion Engine",
-    shortTitle: "Fitness App",
-    category: "Mobile App & SaaS CRO",
-    categoryGroup: "mobile",
-    badge: "UI/UX Design + Development",
-    client: "Pulse Technologies (Austin, USA 🇺🇸)",
-    country: "United States & UK 🇺🇸 🇬🇧",
-    timeline: "8 Weeks UX & Cross-Platform Launch",
-    stat: "50,000+",
-    statLabel: "Active Paid Downloads",
-    heroMetric: "Top 10 App Store Fitness Ranking",
-    visual: "⚡",
-    bgGradient: "from-slate-900 to-[#091427]",
-    coverImage: "/images/projects/fitness-app.jpg",
-    overview:
-      "Pulse Technologies engineered an intelligent AI-driven workout tracker but needed a world-class user interface, high-converting onboarding funnel, and global App Store Optimization (ASO) to compete with category leaders like Nike Training and Strava.",
-    challenge: {
-      heading: "The Challenge: Low Retention & High Funnel Drop-off",
-      points: [
-        "First-time onboarding drop-off exceeded 62% due to a lengthy, friction-heavy signup process.",
-        "Lack of cohesive design language and micro-interactions made the app feel dated compared to Silicon Valley competitors.",
-        "Zero international organic visibility on iOS App Store and Google Play for commercial queries.",
-        "Inability to accept localized currencies and Apple Pay in key overseas target markets."
-      ]
-    },
-    solution: {
-      heading: "The Solution: Gamified Micro-Interactions & Streamlined CRO",
-      description:
-        "Balaji Prime Media completely redesigned the user onboarding experience into a 3-step interactive questionnaire, paired with smooth 60fps animations and localized App Store Optimization.",
-      keyPoints: [
-        "Crafted custom dark-mode aesthetic with amber glow micro-interactions using React Native and Reanimated.",
-        "Reduced signup friction to under 90 seconds with one-tap Apple / Google Authentication.",
-        "Implemented ASO keyword clusters targeting fitness seekers across the US, UK, Canada, and Australia.",
-        "Integrated multi-tier Stripe subscription billing with localized currency conversion."
-      ]
-    },
-    metrics: [
-      { label: "Total Paid Downloads", value: "50,000+", detail: "Surpassed launch goal by 210%" },
-      { label: "Day 30 Retention Rate", value: "68%", detail: "Industry benchmark is 24%" },
-      { label: "App Store User Rating", value: "4.9 ★", detail: "Across 4,200+ verified customer reviews" },
-      { label: "Daily Active Users", value: "18,500+", detail: "Compounding month-over-month engagement" }
-    ],
-    deliverables: [
-      "End-to-end UI/UX wireframes, prototypes & design system in Figma",
-      "Cross-platform iOS and Android production release",
-      "App Store & Google Play organic ASO keyword optimization",
-      "Stripe multi-currency subscription and recurring billing integration",
-      "Interactive onboarding funnel with dynamic personalization",
-      "Real-time event tracking and mixpanel user journey attribution"
-    ],
-    tech: ["React Native", "TypeScript", "Tailwind CSS", "Node.js", "Firebase", "Stripe Billing"],
-    testimonial: {
-      quote:
-        "The level of craft Balaji Prime Media brought to PulseFit Pro is exceptional. Their team doesn't just write code; they understand product psychology and conversion funnels. The app shot up into the App Store top charts within weeks.",
-      author: "Marcus Sterling",
-      role: "Co-Founder & Chief Product Officer",
-      company: "Pulse Technologies, Austin"
-    }
-  },
-  {
     id: "local-growth",
-    title: "Apex Dental UK - Multi-Location Local SEO & Map Pack Dominance",
-    shortTitle: "Local Business Growth",
-    category: "Local SEO & Inbound Leads",
+    title: "Jaipur Local Business & Clinic SEO Blueprint",
+    shortTitle: "Local SEO & Maps",
+    category: "Local SEO & Google Maps",
     categoryGroup: "seo",
-    badge: "SEO + Content Marketing",
-    client: "Apex Health & Dental Group (London, UK 🇬🇧)",
-    country: "United Kingdom 🇬🇧",
-    timeline: "Ongoing Growth Retainer (Month 5)",
-    stat: "#1 Rank",
-    statLabel: "Across 18 London Boroughs",
-    heroMetric: "280% Surge in Private Consultations",
+    badge: "Local SEO + GBP",
+    client: "Representative Local Service Blueprint (Jaipur, India)",
+    country: "Jaipur, Rajasthan",
+    timeline: "Typical 8–12 Week Rollout",
+    stat: "Maps + SEO",
+    statLabel: "Local Search Blueprint",
+    heroMetric: "Local SEO & Google Business Profile Architecture",
     visual: "📍",
     bgGradient: "from-amber-50 to-slate-50",
     coverImage: "/images/projects/local-growth.jpg",
     overview:
-      "Apex Health & Dental operates clinics across Central and Greater London. Despite having high-tier surgical facilities, potential patients were choosing competing clinics simply because Apex did not appear in Google's local 3-Pack or on neighborhood map searches.",
+      "Service businesses, clinics, coaching institutes, and showrooms in Jaipur lose nearby buyers when their Google Business Profile is incomplete, directory listings show conflicting phone numbers, or their site lacks dedicated neighborhood and service pages. This blueprint outlines how we structure local search visibility.",
     challenge: {
-      heading: "The Challenge: Inconsistent Local Citations & Zero Map Visibility",
+      heading: "Common Bottlenecks in Local Search",
       points: [
-        "Inconsistent NAP (Name, Address, Phone) citations across 40+ UK directories caused Google algorithm distrust.",
-        "Competitors dominated high-ticket queries like 'invisalign london' and 'emergency dentist marylebone'.",
-        "Patients had to call manually during office hours with no live automated appointment booking.",
-        "Only 14 outdated Google reviews, while rival clinics boasted hundreds of active 5-star testimonials."
-      ]
+        "Inconsistent Name, Address, and Phone (NAP) across Justdial, Sulekha, IndiaMART, Clutch, and website footers.",
+        "Generic homepage copy with buzzwords instead of clear city and service keywords customers type.",
+        "Slow mobile pages and missing click-to-call or WhatsApp buttons for smartphone visitors.",
+        "No LocalBusiness JSON-LD schema or area-specific landing pages for Mansarovar, Malviya Nagar, or Vaishali Nagar.",
+      ],
     },
     solution: {
-      heading: "The Strategy: Hyper-Local Geo-Routing & Automated Review Engine",
+      heading: "Our Local SEO & Google Maps Execution",
       description:
-        "We executed a systematic Local SEO blueprint: full citation normalization, dedicated neighborhood landing pages, and an automated SMS review generation flow for verified patients.",
+        "We align your website, LocalBusiness schema, and Google Business Profile around one verified NAP and real buyer search intent in English and Hinglish.",
       keyPoints: [
-        "Audited and synchronized 65+ tier-1 UK medical directories and Google Business Profiles.",
-        "Engineered programmatic neighborhood landing pages with local Schema markup and clinic directions.",
-        "Launched SMS review funnel that gathered 180+ verified 5-star Google reviews in 60 days.",
-        "Positioned practice in the Google Maps 3-Pack for 18 competitive postal districts."
-      ]
+        "Standardize identical business Name, Address, and Phone across website, schema, and Indian directories.",
+        "Optimize Google Business Profile categories, service lists, real office/team photos, and Q&A.",
+        "Build clear service landing pages with INR pricing, FAQs, and WhatsApp/call inquiry flows.",
+        "Set up ethical post-service review requests and track impressions/clicks in Google Search Console.",
+      ],
     },
     metrics: [
-      { label: "Google Map Pack Position", value: "Top 3", detail: "Ranked in 18 high-income London boroughs" },
-      { label: "Inbound Consultation Calls", value: "+280%", detail: "Over 450 verified patient inquiries monthly" },
-      { label: "Monthly Organic Visitors", value: "45,000+", detail: "Targeted UK searchers seeking dental care" },
-      { label: "Patient Booking ROI", value: "7.4x", detail: "Revenue generated versus retainer spend" }
+      { label: "NAP Consistency", value: "100% Sync", detail: "Website, JSON-LD, GBP & directories" },
+      { label: "Tracking", value: "GSC + GBP", detail: "Search Console & Maps call tracking" },
+      { label: "Schema Markup", value: "LocalBusiness", detail: "Verified Jaipur geo coordinates" },
+      { label: "Mobile UX", value: "Click-to-Call", detail: "Direct phone & WhatsApp inquiry buttons" },
     ],
     deliverables: [
-      "Google Business Profile multi-location audit and citation cleanup",
-      "Hyper-local neighborhood page routing across Central & Greater London",
-      "MedicalBusiness and LocalBusiness schema structured data injection",
-      "Automated SMS review generation funnel for verified patients",
-      "High-authority British medical directory link outreach",
-      "Call rail conversion tracking & real-time revenue dashboard"
+      "Google Business Profile audit and category optimization",
+      "NAP cleanup across Justdial, Sulekha, IndiaMART & Clutch",
+      "LocalBusiness and FAQPage JSON-LD schema setup",
+      "Dedicated Jaipur service & neighborhood landing pages",
+      "Ethical customer review request workflow",
+      "Monthly Google Search Console impression & click report",
     ],
-    tech: ["Local SEO Schema", "Google Business Profile API", "Ahrefs", "Semrush", "Next.js", "CallRail"],
+    tech: ["Google Business Profile", "Google Search Console", "LocalBusiness Schema", "Next.js / WordPress"],
     testimonial: {
       quote:
-        "Our phone rings continuously every day with private patient inquiries. Balaji Prime Media took us from page 3 to the number 1 spot on Google Maps across London. Their transparency and results are unmatched.",
-      author: "Dr. Alistair Finch",
-      role: "Clinical Director",
-      company: "Apex Dental Group, London"
-    }
+        "Consistent NAP details, verified Google Business Profile categories, and helpful local service pages turn nearby Jaipur map searches into real phone calls.",
+      author: "Rahul Swami",
+      role: "Founder & SEO Lead",
+      company: "Balaji Prime Media, Jaipur",
+    },
+  },
+  {
+    id: "fashion-brand",
+    title: "Headless E-Commerce Storefront & Catalog SEO Blueprint",
+    shortTitle: "E-Commerce Storefront",
+    category: "E-Commerce & Technical SEO",
+    categoryGroup: "ecommerce",
+    badge: "Web Development + SEO",
+    client: "Representative E-Commerce Architecture Model",
+    country: "India & Global",
+    timeline: "Typical 6–10 Week Build",
+    stat: "CWV Focus",
+    statLabel: "Headless Storefront Model",
+    heroMetric: "Server-Rendered E-Commerce & Product Schema Architecture",
+    visual: "🛍️",
+    bgGradient: "from-rose-50 to-amber-50",
+    coverImage: "/images/projects/fashion-brand.jpg",
+    overview:
+      "Growing online stores often struggle with heavy storefront themes, slow mobile product grids, and duplicate filter URLs that waste Google crawl budget. This blueprint shows how we structure fast category pages, clean canonicals, and structured Product schema.",
+    challenge: {
+      heading: "Common Storefront Speed & Crawl Bottlenecks",
+      points: [
+        "Bloated storefront themes loading heavy third-party scripts on mobile data connections.",
+        "Faceted filter combinations generating thousands of duplicate thin URLs.",
+        "Missing Product, Offer, and Breadcrumb structured data for rich search snippets.",
+        "Multi-step mobile checkouts without UPI or quick wallet support.",
+      ],
+    },
+    solution: {
+      heading: "The Blueprint: Clean Collection URLs & Fast Rendering",
+      description:
+        "We pair a server-rendered Next.js frontend or streamlined Shopify/WooCommerce theme with clean canonical rules and automated Product JSON-LD.",
+      keyPoints: [
+        "Pre-render primary category and product pages for fast mobile First Contentful Paint.",
+        "Enforce canonical tags on filter parameters so Google indexes only clean collection URLs.",
+        "Add Product, Offer, and BreadcrumbList JSON-LD across catalog templates.",
+        "Streamline mobile cart and checkout with Razorpay/Stripe/UPI support.",
+      ],
+    },
+    metrics: [
+      { label: "Render Architecture", value: "SSR / Edge", detail: "Server-rendered product and collection routes" },
+      { label: "Core Web Vitals", value: "CWV Focus", detail: "Optimized LCP, INP, and layout stability" },
+      { label: "Schema Coverage", value: "JSON-LD", detail: "Product, Offer, and Breadcrumb structured data" },
+      { label: "Crawl Hygiene", value: "Clean Canonicals", detail: "Prevents duplicate filter URL bloat" },
+    ],
+    deliverables: [
+      "Server-rendered storefront or theme speed optimization",
+      "Collection taxonomy & clean canonical URL rules",
+      "Automated Product & Breadcrumb JSON-LD schema",
+      "Mobile-first cart & payment gateway integration",
+      "XML product sitemap & Search Console verification",
+      "Image compression & responsive WebP delivery",
+    ],
+    tech: ["Next.js App Router", "Shopify / WooCommerce", "Tailwind CSS", "TypeScript", "Razorpay / Stripe"],
+    testimonial: {
+      quote:
+        "Combining clean collection URLs, Product schema markup, and fast mobile rendering removes crawl bloat and supports sustainable organic discovery.",
+      author: "Rahul Swami",
+      role: "Founder & SEO Lead",
+      company: "Balaji Prime Media, Jaipur",
+    },
   },
   {
     id: "saas-pipeline",
-    title: "CloudSync Technologies - Technical SEO & Programmatic Pipeline Engine",
-    shortTitle: "B2B SaaS Growth",
-    category: "Technical SEO & CRO",
+    title: "B2B SaaS Programmatic & Comparison SEO Blueprint",
+    shortTitle: "B2B SaaS SEO",
+    category: "Technical SEO & Content",
     categoryGroup: "saas",
-    badge: "Technical SEO + CRO",
-    client: "CloudSync Technologies (San Francisco, USA 🇺🇸)",
-    country: "United States 🇺🇸",
-    timeline: "12 Weeks Re-Architecture",
-    stat: "+420%",
-    statLabel: "Qualified Demo Bookings",
-    heroMetric: "$180,000+ Monthly Organic Pipeline",
+    badge: "Technical SEO + SSR",
+    client: "Representative B2B SaaS Architecture Model",
+    country: "India & Remote",
+    timeline: "Typical 8–12 Week Sprint",
+    stat: "SSR + SEO",
+    statLabel: "Programmatic Content Model",
+    heroMetric: "Server-Rendered Comparison & Integration SEO Architecture",
     visual: "☁️",
     bgGradient: "from-blue-50/50 to-amber-50/50",
     coverImage: "/images/projects/saas-analytics.jpg",
     overview:
-      "CloudSync is a venture-backed B2B SaaS startup providing automated data pipeline integrations. While their software was revolutionary, their website was suffering from JavaScript rendering issues and low domain authority, yielding almost zero organic search demos.",
+      "Software companies often rely on client-side JavaScript SPAs that hide product documentation and integration pages from search crawlers, while writing copy filled with internal jargon instead of practical buyer queries.",
     challenge: {
-      heading: "The Challenge: Client-Side Rendering Traps & High Ad Burn",
+      heading: "Common SaaS Organic Discovery Issues",
       points: [
-        "Heavy client-side React SPA prevented search engine crawlers from indexing dynamic integration pages.",
-        "Organic inbound pipeline was less than 5% of total revenue, forcing over-reliance on expensive LinkedIn outbound.",
-        "Zero presence for high-intent long-tail keywords like '[Software A] to [Software B] sync'.",
-        "Slow Largest Contentful Paint (LCP) of 3.8s caused high bounce rates on product pages."
-      ]
+        "Client-side rendering delays or hides dynamic pages from search crawlers.",
+        "Landing pages use vague buzzwords instead of clear product use cases and comparison queries.",
+        "Missing structured FAQ and SoftwareApplication schema on key solution pages.",
+        "No clear demo or audit conversion path on informational guides.",
+      ],
     },
     solution: {
-      heading: "The Solution: Server-Rendered Programmatic Directory & High-DR Backlinks",
+      heading: "The Blueprint: Server-Rendered Pages & Buyer-Intent Guides",
       description:
-        "We re-platformed their documentation and marketing website to Next.js App Router, programmatically generating 450+ integration landing pages with high-tier editorial backlink outreach.",
+        "We move marketing and integration pages to server-rendered Next.js routes and organize content around real buyer comparisons and workflow queries.",
       keyPoints: [
-        "Generated 450+ static programmatic landing pages comparing specific software connectors.",
-        "Secured editorial backlinks on DA 60+ technology blogs and industry publications.",
-        "Added interactive pricing and ROI calculator widgets that increased demo form submissions by 64%.",
-        "Passed Google Core Web Vitals with 100% green ratings across desktop and mobile."
-      ]
+        "Deliver crawlable server-rendered HTML with unique titles, descriptions, and canonicals.",
+        "Build structured integration and comparison pages focused on real user workflows.",
+        "Add SoftwareApplication and FAQPage schema where appropriate.",
+        "Connect form submissions cleanly to CRM or email notification workflows.",
+      ],
     },
     metrics: [
-      { label: "Organic Monthly ARR", value: "$180K+", detail: "Predictable pipeline from non-brand search" },
-      { label: "Demo Bookings Lift", value: "+420%", detail: "Enterprise decision-makers requesting software trials" },
-      { label: "Domain Authority Growth", value: "DA 32 → 64", detail: "Over 80 high-tier editorial backlinks secured" },
-      { label: "Indexed Landing Pages", value: "450+", detail: "Ranking for over 2,400 commercial long-tail terms" }
+      { label: "Rendering", value: "Server HTML", detail: "Full crawlability without JS-only traps" },
+      { label: "Content Focus", value: "Buyer Intent", detail: "Plain-language use cases and comparisons" },
+      { label: "Internal Linking", value: "Topic Hubs", detail: "Structured hub-and-spoke architecture" },
+      { label: "Metadata", value: "100% Unique", detail: "Distinct titles, canonicals, and OG cards" },
     ],
     deliverables: [
-      "Programmatic SEO directory indexing 450+ tool integrations",
-      "Next.js App Router server-side architecture for sub-second TTFB",
-      "High-authority editorial guest posting on DR 60+ tech publications",
-      "Interactive B2B ROI calculator with HubSpot CRM sync",
-      "Technical Core Web Vitals remediation bringing LCP down to 1.1s",
-      "Full-funnel Looker Studio attribution tracking"
+      "Technical crawl & JavaScript rendering audit",
+      "Next.js App Router server-rendered landing templates",
+      "Comparison and integration page content structure",
+      "XML sitemap & internal link taxonomy",
+      "Lead capture form & CRM webhook integration",
+      "Search Console indexation monitoring",
     ],
-    tech: ["Next.js App Router", "TypeScript", "Sanity Headless CMS", "HubSpot API", "Vercel", "Ahrefs"],
+    tech: ["Next.js App Router", "TypeScript", "Headless CMS", "Google Search Console"],
     testimonial: {
       quote:
-        "Balaji Prime Media built our organic customer acquisition flywheel from scratch. Our sales team now opens their calendar to qualified enterprise demos every morning, all coming organically from Google.",
-      author: "David Chen",
-      role: "VP of Growth & Marketing",
-      company: "CloudSync Technologies, San Francisco"
-    }
+        "Replacing client-only rendering traps with server-rendered comparison pages and clean URLs gives search engines clear signals for commercial software queries.",
+      author: "Rahul Swami",
+      role: "Founder & SEO Lead",
+      company: "Balaji Prime Media, Jaipur",
+    },
+  },
+  {
+    id: "fitness-app",
+    title: "Cross-Platform Mobile App & Web Funnel Blueprint",
+    shortTitle: "Mobile App Funnel",
+    category: "Mobile App & Web Engineering",
+    categoryGroup: "mobile",
+    badge: "Flutter + Web",
+    client: "Representative Mobile Product Architecture Model",
+    country: "India & Remote",
+    timeline: "Typical 6–8 Week Build",
+    stat: "iOS + Android",
+    statLabel: "Cross-Platform Blueprint",
+    heroMetric: "Single-Codebase Mobile App & Companion Web Architecture",
+    visual: "📱",
+    bgGradient: "from-slate-50 to-blue-50",
+    coverImage: "/images/projects/fitness-app.jpg",
+    overview:
+      "Startups launching mobile products often waste budget building separate iOS and Android codebases while neglecting their web landing pages and app store metadata.",
+    challenge: {
+      heading: "Common Mobile Launch Bottlenecks",
+      points: [
+        "Maintaining two separate native apps doubles engineering cost and slows updates.",
+        "Long, multi-screen signup flows cause new users to abandon onboarding.",
+        "App landing pages lack structured metadata, clear screenshots, and store links.",
+        "No unified analytics between web acquisition and mobile app activation.",
+      ],
+    },
+    solution: {
+      heading: "The Blueprint: Unified Flutter App + Fast Web Landing Page",
+      description:
+        "We build one clean Flutter codebase for iOS and Android alongside a fast, SEO-friendly Next.js web landing page for organic discovery.",
+      keyPoints: [
+        "Single Flutter codebase with responsive Material 3 and Cupertino UI patterns.",
+        "Streamlined 2-to-3 step onboarding with email/OTP or social sign-in.",
+        "Companion Next.js website targeting product and category keywords.",
+        "App Store and Google Play store listing preparation and policy review.",
+      ],
+    },
+    metrics: [
+      { label: "Codebase", value: "Single Dart", detail: "Shared business logic for iOS & Android" },
+      { label: "Onboarding", value: "Streamlined", detail: "Minimal-step user registration flow" },
+      { label: "Web Companion", value: "SEO Ready", detail: "Fast Next.js landing & support pages" },
+      { label: "Store Prep", value: "Play + App", detail: "Policy & metadata checklist included" },
+    ],
+    deliverables: [
+      "Wireframes and interactive UI design",
+      "Cross-platform Flutter iOS and Android build",
+      "REST API / Firebase backend integration",
+      "SEO-friendly Next.js companion website",
+      "App Store & Google Play submission support",
+      "Analytics event tracking setup",
+    ],
+    tech: ["Flutter", "Dart", "Next.js", "Firebase", "REST APIs"],
+    testimonial: {
+      quote:
+        "Pairing a single-codebase mobile build with a fast, search-ready companion website keeps launch costs realistic and user onboarding focused.",
+      author: "Rahul Swami",
+      role: "Founder & SEO Lead",
+      company: "Balaji Prime Media, Jaipur",
+    },
   },
   {
     id: "dubai-real-estate",
-    title: "Horizon Luxury Properties - Multilingual Portal for Overseas Investors",
-    shortTitle: "Real Estate Portal",
-    category: "Real Estate Portal & Paid Search",
+    title: "Real Estate Listing Portal & Lead Capture Blueprint",
+    shortTitle: "Property Portal",
+    category: "Web Design & Local SEO",
     categoryGroup: "ecommerce",
-    badge: "Web Design + Paid Strategy",
-    client: "Horizon Real Estate (Dubai, UAE 🇦🇪)",
-    country: "United Arab Emirates 🇦🇪",
-    timeline: "7 Weeks Design & Launch",
-    stat: "$18.5M",
-    statLabel: "Verified Sales Inquiries",
-    heroMetric: "4.2% Lead-to-Inquiry Conversion Rate",
+    badge: "Web Design + SEO",
+    client: "Representative Real Estate Architecture Model",
+    country: "Jaipur & Regional",
+    timeline: "Typical 5–7 Week Build",
+    stat: "Schema + UX",
+    statLabel: "Property Listing Blueprint",
+    heroMetric: "Fast Mobile Property Catalog & Direct WhatsApp Routing",
     visual: "🏢",
     bgGradient: "from-amber-50/80 to-slate-50",
     coverImage: "/images/projects/real-estate.jpg",
     overview:
-      "Horizon Luxury Properties is a premier Dubai real estate firm catering to foreign property investors from the UK, Europe, and India. They required an ultra-fast, prestige multilingual portal to showcase off-plan luxury penthouses and beachfront villas.",
+      "Real estate agencies and builders often publish heavy photo galleries that stall on mobile connections and bury phone/WhatsApp inquiry buttons.",
     challenge: {
-      heading: "The Challenge: High Bounce Rate on Foreign Traffic",
+      heading: "Common Real Estate Website Bottlenecks",
       points: [
-        "Heavy uncompressed 3D tour assets caused bounce rates to exceed 58% on mobile devices from overseas visitors.",
-        "No dedicated multilingual Arabic and English dual-slug architecture for international SEO indexing.",
-        "Inquiries were getting lost in generic email inboxes with delayed response times.",
-        "Ad spend in competitive European markets was yielding unqualified casual browsers rather than accredited investors."
-      ]
+        "Uncompressed multi-megabyte property images slow down mobile loading.",
+        "Missing area and property-type landing pages for high-intent local searches.",
+        "Inquiries go to unmonitored email forms instead of instant WhatsApp follow-up.",
+        "Broken filter URLs create duplicate indexing issues in Google Search Console.",
+      ],
     },
     solution: {
-      heading: "The Solution: Composable 3D Virtual Tours & Direct WhatsApp Lead Routing",
+      heading: "The Blueprint: Lightweight Media & Area Landing Pages",
       description:
-        "We built a luxury-tier web portal with lazy-loaded 3D virtual floor plans, instant currency conversion, and direct qualified WhatsApp routing.",
+        "We pair compressed WebP property galleries with clean area-based URLs and direct WhatsApp + call inquiry buttons on every listing.",
       keyPoints: [
-        "Lazy-loaded high-resolution image and 3D architectural assets, slashing initial load time to 1.2s.",
-        "Implemented instant WhatsApp API integration with automatic language detection and CRM tagging.",
-        "Deployed high-intent search campaigns targeting British and European expatriates looking for tax-free investments.",
-        "Configured dual-language hreflang tags for Arabic and English Google search indexation."
-      ]
+        "Responsive WebP images and lazy-loaded floor plans for mobile 4G/5G visitors.",
+        "Structured locality pages (e.g., Mansarovar, Jagatpura, Vaishali Nagar) with clear maps.",
+        "Instant WhatsApp and callback request CTAs on every property card.",
+        "Clean canonical URLs and sitemap inclusion for active listings.",
+      ],
     },
     metrics: [
-      { label: "Verified Sales Inquiries", value: "$18.5M", detail: "Total pipeline value of verified off-plan buyer leads" },
-      { label: "Lead Conversion Rate", value: "4.2%", detail: "More than double the industry average of 1.8%" },
-      { label: "Average Session Duration", value: "4m 12s", detail: "Deep buyer engagement across property listings" },
-      { label: "Mobile Bounce Rate", value: "24%", detail: "Down from 58% on the previous website" }
+      { label: "Media Delivery", value: "WebP + Lazy", detail: "Optimized gallery loading on mobile" },
+      { label: "Lead Routing", value: "WhatsApp + Form", detail: "Instant inquiry capture per listing" },
+      { label: "Local Pages", value: "Area Hubs", detail: "Clean URLs per locality & property type" },
+      { label: "Map Integration", value: "Verified", detail: "Clear location & direction embeds" },
     ],
     deliverables: [
-      "Multilingual Arabic & English high-speed property catalog",
-      "Interactive 3D virtual tour embed with lazy loading & edge caching",
-      "Direct WhatsApp lead qualification integration with CRM sync",
-      "Ultra-targeted Google search ads targeting UK and European investors",
-      "Dynamic currency switcher (AED, USD, GBP, EUR)",
-      "High-net-worth investor lead capture landing pages"
+      "Responsive property listing and filter UI",
+      "Compressed WebP image optimization pipeline",
+      "Direct WhatsApp & lead form integration",
+      "Area-specific landing pages with LocalBusiness schema",
+      "Dynamic XML sitemap for active property pages",
+      "Google Search Console & Analytics tracking",
     ],
-    tech: ["React", "Next.js", "Tailwind CSS", "Mapbox GL", "WhatsApp Business API", "Google Ads"],
+    tech: ["Next.js", "Tailwind CSS", "PostgreSQL", "WhatsApp Click-to-Chat"],
     testimonial: {
       quote:
-        "International property buyers demand absolute elegance and instant speed. Balaji Prime Media delivered a website that represents the prestige of Dubai luxury real estate and consistently brings us multi-million-dollar foreign transactions.",
-      author: "Tariq Mansoor",
-      role: "Managing Director",
-      company: "Horizon Real Estate, Dubai"
-    }
+        "Real estate portals convert best when property photos load quickly on mobile and buyers can ask for site visits on WhatsApp in one tap.",
+      author: "Rahul Swami",
+      role: "Founder & SEO Lead",
+      company: "Balaji Prime Media, Jaipur",
+    },
   },
   {
     id: "fintech-app",
-    title: "VenturePay Global - Bank-Grade Cross-Border Financial Platform",
-    shortTitle: "Fintech Platform",
-    category: "Fintech Platform & Product Design",
+    title: "Trust-First Business & Fintech Web Portal Blueprint",
+    shortTitle: "Business Web Portal",
+    category: "Web Architecture & UX",
     categoryGroup: "saas",
-    badge: "Product Design & Web App",
-    client: "VenturePay Financial (Toronto, Canada 🇨🇦)",
-    country: "Canada & Global 🇨🇦 🌐",
-    timeline: "14 Weeks Full Engineering",
-    stat: "100K+",
-    statLabel: "Monthly Active Users",
-    heroMetric: "54% Organic Non-Brand Search Share",
+    badge: "Web App + Security",
+    client: "Representative Business Portal Architecture Model",
+    country: "India & Remote",
+    timeline: "Typical 8–10 Week Build",
+    stat: "Accessible UX",
+    statLabel: "Business Portal Blueprint",
+    heroMetric: "Accessible, Server-Rendered Client & Payment Portal Architecture",
     visual: "💳",
-    bgGradient: "from-slate-900 to-[#091427]",
+    bgGradient: "from-slate-50 to-blue-50",
     coverImage: "/images/projects/fintech-app.jpg",
     overview:
-      "VenturePay is a global cross-border remittance and multi-currency business account platform. Competing with established fintech unicorns like Wise and Revolut, VenturePay needed bank-grade trust, sub-2-minute onboarding, and high-ranking organic authority for money transfer keywords.",
+      "Service portals, coaching platforms, and financial tools need transparent navigation, strict server-side input validation, and clear security headers so users feel confident sharing data or settling invoices.",
     challenge: {
-      heading: "The Challenge: Regulatory Compliance & Consumer Trust",
+      heading: "Common Portal & Trust Bottlenecks",
       points: [
-        "Complex KYC (Know Your Customer) compliance caused a 40% drop-off in user verification.",
-        "Fintech requires institutional trust; any UI glitch or sluggish loading immediately scared off corporate treasurers.",
-        "Extreme competition on paid Google Ads ($45+ CPC for remittance keywords) made paid-only acquisition unsustainable.",
-        "Strict PCI-DSS and SOC2 compliance required airtight frontend security and zero third-party leakages."
-      ]
+        "Missing HTTP security headers (HSTS, X-Frame-Options, nosniff) and inconsistent HTTPS redirects.",
+        "Confusing onboarding and payment flows with hidden fees or unclear statuses.",
+        "Poor keyboard accessibility and low-contrast UI components on mobile.",
+        "Unauthenticated admin or internal routes exposed to search crawlers.",
+      ],
     },
     solution: {
-      heading: "The Solution: Bank-Grade Security & High-Intent Currency Calculators",
+      heading: "The Blueprint: Clean Validation, Security Headers & Clear UX",
       description:
-        "Balaji Prime Media designed and engineered a streamlined 2-minute KYC verification flow, coupled with live programmatic exchange rate widgets that dominate high-volume search queries.",
+        "We implement server-validated forms, HTTP security headers, `noindex` / `robots.txt` protection on private routes, and transparent client dashboards.",
       keyPoints: [
-        "Built interactive real-time currency conversion widgets that update with live interbank exchange rates.",
-        "Engineered accessible, bank-grade encrypted signup flows that reduced KYC drop-off by 55%.",
-        "Ranked for thousands of high-volume international money transfer queries organically.",
-        "Achieved 100% passed Core Web Vitals with zero client-side hydration delays."
-      ]
+        "Configure HSTS, nosniff, Referrer-Policy, and SAMEORIGIN frame headers.",
+        "Enforce server-side validation and parameterized database queries.",
+        "Block private dashboard and payment URLs from search indexing cleanly.",
+        "Provide clear multi-currency or INR invoice summaries and confirmation receipts.",
+      ],
     },
     metrics: [
-      { label: "Monthly Active Users", value: "100,000+", detail: "Rapidly scaling global customer base" },
-      { label: "Organic Search Share", value: "54%", detail: "Over half of all new accounts join through organic search" },
-      { label: "KYC Onboarding Time", value: "< 2 Mins", detail: "Frictionless identity verification flow" },
-      { label: "Security Compliance", value: "SOC2 & PCI", detail: "Bank-grade encrypted frontend architecture" }
+      { label: "Security Headers", value: "Configured", detail: "HSTS, nosniff, X-Frame-Options, Referrer" },
+      { label: "Crawl Control", value: "Clean Robots", detail: "Private portal routes excluded from index" },
+      { label: "Accessibility", value: "Contrast + Aria", detail: "Clear labels and keyboard navigation" },
+      { label: "Validation", value: "Server-Side", detail: "Sanitized API inputs and safe DB queries" },
     ],
     deliverables: [
-      "Bank-grade SSL encrypted user onboarding and KYC flow",
-      "Live exchange rate calculation widget with interbank feed",
-      "High-intent keyword positioning for 'cross-border remit' queries",
-      "Full design system in Figma with WCAG AAA accessibility compliance",
-      "SOC2 & PCI-DSS frontend security validation",
-      "Multi-region edge hosting with instant sub-100ms global latency"
+      "Server-rendered Next.js frontend and protected dashboard routes",
+      "Security header and HTTPS canonical redirect configuration",
+      "Server-side API validation and database integration",
+      "Payment gateway integration (UPI / Razorpay / Stripe)",
+      "Accessible form and confirmation UX",
+      "Robots & metadata hygiene for public vs private pages",
     ],
-    tech: ["Next.js App Router", "TypeScript", "Tailwind CSS", "PostgreSQL", "Stripe Connect", "Cloudflare Workers"],
+    tech: ["Next.js App Router", "TypeScript", "Tailwind CSS", "PostgreSQL", "Razorpay / Stripe"],
     testimonial: {
       quote:
-        "In the fintech industry, trust is everything. Balaji Prime Media engineered a platform that looks and feels as secure and fast as the world's biggest digital banks. Their SEO strategy cut our customer acquisition cost in half.",
-      author: "Elena Rostova",
-      role: "Head of Product & Growth",
-      company: "VenturePay Financial, Toronto"
-    }
-  }
+        "Client portals earn trust through plain language, proper security headers, accessible forms, and clean separation between public SEO pages and private dashboards.",
+      author: "Rahul Swami",
+      role: "Founder & SEO Lead",
+      company: "Balaji Prime Media, Jaipur",
+    },
+  },
 ];
 
 export function getCaseStudyById(id: string): CaseStudyData | undefined {

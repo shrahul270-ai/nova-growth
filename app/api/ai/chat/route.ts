@@ -197,7 +197,7 @@ function generateDynamicResponse(
       };
     }
     return {
-      reply: "We provide genuine manual editorial guest posting across vetted DR 50 to DR 90+ publications with permanent contextual dofollow links, full editorial review, and zero private blog networks. Placements start from $30 depending on authority and niche. You can inspect our database at /guest-posting.",
+      reply: "We provide white-hat editorial digital PR and outreach across vetted niche and news publications, with original articles and zero private blog networks in line with Google Search Essentials. You can inspect our editorial catalog at /guest-posting.",
       suggestedPrompts: [
         "Explore Guest Posting Database",
         "What DR tiers are available?",

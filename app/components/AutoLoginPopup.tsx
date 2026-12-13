@@ -9,46 +9,27 @@ export default function AutoLoginPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [mode, setMode] = useState<"login" | "signup">("login");
 
-  // Disable completely on admin pages so admin dashboard is never blocked
-  if (pathname?.startsWith("/admin")) {
-    return null;
-  }
+  const isAdmin = pathname?.startsWith("/admin");
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || isAdmin) return;
 
-    // Check URL parameters for explicit login/signup triggers (e.g. /?auth=login or /?login=true)
+    // Open only on explicit URL query (?auth=login|signup or ?login=true)
     const urlParams = new URLSearchParams(window.location.search);
     const hasAuthParam = urlParams.get("auth") || urlParams.get("login");
 
     if (hasAuthParam === "signup") {
       setMode("signup");
       setIsOpen(true);
-      return;
-    }
-
-    if (hasAuthParam !== null) {
+    } else if (hasAuthParam !== null) {
       setMode("login");
       setIsOpen(true);
-      return;
     }
+  }, [isAdmin]);
 
-    // Auto-popup for visitors without an active authenticated session after 10 seconds
-    const existingSession = localStorage.getItem("nova_buyer_session");
-    const dismissedThisSession = sessionStorage.getItem("bpm_login_popup_dismissed");
-
-    if (!existingSession && !dismissedThisSession) {
-      const timer = setTimeout(() => {
-        setMode("login");
-        setIsOpen(true);
-      }, 10000);
-      return () => clearTimeout(timer);
-    }
-  }, []);
-
-  // Listen for global custom events to open auth popup from any button or component across the app
+  // Listen for explicit auth modal triggers from UI buttons
   useEffect(() => {
-    if (typeof window === "undefined") return;
+    if (typeof window === "undefined" || isAdmin) return;
 
     const handleOpenAuth = (e: Event) => {
       const customEvent = e as CustomEvent<{ mode?: "login" | "signup" }>;
@@ -61,13 +42,16 @@ export default function AutoLoginPopup() {
     return () => {
       window.removeEventListener("open-auth-modal", handleOpenAuth as EventListener);
     };
-  }, []);
+  }, [isAdmin]);
+
+  if (isAdmin) {
+    return null;
+  }
 
   const handleClose = () => {
     setIsOpen(false);
     if (typeof window !== "undefined") {
       sessionStorage.setItem("bpm_login_popup_dismissed", "true");
-      // Clean query parameter if URL has login or auth
       if (window.location.search.includes("auth=") || window.location.search.includes("login")) {
         window.history.replaceState({}, document.title, window.location.pathname);
       }

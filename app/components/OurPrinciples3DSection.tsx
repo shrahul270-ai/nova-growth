@@ -26,11 +26,11 @@ const PRINCIPLES: PrincipleCard[] = [
     iconAlt: "Global Mindset & Reach 3D Globe with Orbital Rings",
   },
   {
-    title: "Uncompromising Performance",
+    title: "Mobile-First Speed",
     description:
-      "We believe digital performance is a competitive advantage. Our web applications consistently score 95+ on Google PageSpeed Insights and pass all Core Web Vitals.",
+      "We build lightweight websites using clean HTML, compressed images, and server-side rendering so local mobile visitors load pages quickly.",
     iconSrc: "/images/principles/3d-rocket.png",
-    iconAlt: "Uncompromising Performance 3D Rocket",
+    iconAlt: "Mobile-First Speed 3D Rocket",
   },
   {
     title: "Complete Transparency",
@@ -47,15 +47,15 @@ export default function OurPrinciples3DSection() {
       id="about-principles" 
       className="relative py-14 sm:py-20 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto font-satoshi"
     >
-      {/* Outer Card with Modern Industrial styling */}
-      <div className="relative rounded-[4px] overflow-hidden border border-[#bfdbfe] shadow-xl bg-white p-6 sm:p-10 lg:p-14 text-[#0f172a]">
-        {/* Ambient Violet Highlights */}
+      {/* Outer Card with Crystal Glass styling */}
+      <div className="relative rounded-3xl overflow-hidden border border-white/85 shadow-[0_18px_40px_rgba(28,52,92,0.07)] bg-white/85 backdrop-blur-md p-6 sm:p-10 lg:p-14 text-[#020C21]">
+        {/* Ambient Highlights */}
         <div 
-          className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(91, 155, 213,0.18)_0%,transparent_70%)] pointer-events-none" 
+          className="absolute -top-32 -right-32 w-[600px] h-[600px] bg-[radial-gradient(circle,rgba(74,120,176,0.14)_0%,transparent_70%)] pointer-events-none" 
           aria-hidden="true" 
         />
         <div 
-          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] bg-[radial-gradient(circle,rgba(23, 37, 84,0.18)_0%,transparent_70%)] pointer-events-none" 
+          className="absolute -bottom-32 -left-32 w-[550px] h-[550px] bg-[radial-gradient(circle,rgba(15,27,49,0.08)_0%,transparent_70%)] pointer-events-none" 
           aria-hidden="true" 
         />
 
@@ -63,15 +63,15 @@ export default function OurPrinciples3DSection() {
         <div className="text-center max-w-3xl mx-auto mb-14 sm:mb-16 relative z-10">
           
           {/* Glowing Pill Badge */}
-          <div className="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-bebas tracking-[0.2em] uppercase mb-4 font-bold">
-            <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
+          <div className="inline-flex items-center gap-2.5 px-5 py-1.5 rounded-full bg-[#E6EDF6] border border-[#DDE4EE] text-[#4A78B0] text-xs font-mono tracking-wider uppercase mb-4 font-bold">
+            <span className="w-2 h-2 rounded-full bg-[#4A78B0] animate-pulse" />
             <span>OUR CORE PRINCIPLES // 03</span>
-            <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#4A78B0] animate-pulse" />
           </div>
 
           {/* Heading */}
-          <h2 className="font-bebas text-3xl sm:text-5xl lg:text-6xl text-[#0f172a] tracking-[0.16em] uppercase leading-tight">
-            HOW WE DELIVER <span className="text-[#5b9bd5]">CONSISTENT EXCELLENCE</span>
+          <h2 className="text-3xl sm:text-5xl font-extrabold text-[#020C21] tracking-tight leading-tight">
+            HOW WE DELIVER <span className="text-[#4A78B0]">CONSISTENT EXCELLENCE</span>
           </h2>
         </div>
 
@@ -80,7 +80,7 @@ export default function OurPrinciples3DSection() {
           {PRINCIPLES.map((card, idx) => (
             <div
               key={idx}
-              className="relative p-6 sm:p-7 rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] hover:border-[#5b9bd5] transition-all flex flex-col justify-start"
+              className="relative p-6 sm:p-7 rounded-2xl bg-[#F3F8FC] border border-[#DDE4EE] hover:border-[#4A78B0]/60 transition-all flex flex-col justify-start"
             >
               {/* Icon */}
               <div className="relative w-20 h-20 mx-auto mb-4 flex items-center justify-center">
@@ -96,17 +96,17 @@ export default function OurPrinciples3DSection() {
 
               {/* Specular Light Bar */}
               <div 
-                className="w-12 h-[1px] bg-gradient-to-r from-transparent via-[#5b9bd5] to-transparent my-3 mx-auto" 
+                className="w-12 h-[1px] bg-gradient-to-r from-transparent via-[#4A78B0] to-transparent my-3 mx-auto" 
                 aria-hidden="true" 
               />
 
               {/* Card Title */}
-              <h3 className="font-bebas text-lg sm:text-xl text-[#0f172a] mb-2.5 text-center leading-snug tracking-[0.12em] uppercase">
+              <h3 className="text-lg sm:text-xl font-bold text-[#020C21] mb-2.5 text-center leading-snug tracking-tight">
                 {card.title}
               </h3>
 
               {/* Card Description */}
-              <p className="text-xs text-[#475569] leading-relaxed font-normal text-center">
+              <p className="text-xs text-[#4D5B77] leading-relaxed font-normal text-center">
                 {card.description}
               </p>
             </div>

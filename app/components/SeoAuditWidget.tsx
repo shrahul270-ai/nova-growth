@@ -189,13 +189,13 @@ export default function SeoAuditWidget() {
   const getImpactBadge = (impact: "High" | "Medium" | "Low") => {
     if (impact === "High") return "bg-rose-50 text-rose-700 border-rose-200";
     if (impact === "Medium") return "bg-amber-50 text-amber-700 border-amber-200";
-    return "bg-[#edf5fd] text-[#1d4ed8] border-[#bfdbfe]";
+    return "bg-[#E6EDF6] text-[#4A78B0] border-[#DDE4EE]";
   };
 
   return (
     <div
       ref={widgetTopRef}
-      className="relative w-full rounded-3xl bg-white border border-[#bfdbfe] p-6 sm:p-10 md:p-12 shadow-xl text-[#0f172a] overflow-hidden"
+      className="relative w-full rounded-3xl bg-white border border-[#DDE4EE] p-6 sm:p-10 md:p-12 shadow-xl text-[#020C21] overflow-hidden"
     >
       {/* Subtle ambient background glow */}
       <div
@@ -212,14 +212,14 @@ export default function SeoAuditWidget() {
          ========================================================================= */}
       {(stage === "idle" || stage === "scanning") && (
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 animate-mark-fade-up relative z-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] text-[#1d4ed8] text-xs font-bold mb-4 border border-[#bfdbfe] shadow-xs">
-            <span className="text-[#2563eb]">⚡</span>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6EDF6] text-[#4A78B0] text-xs font-bold mb-4 border border-[#DDE4EE] shadow-xs">
+            <span className="text-[#4A78B0]">⚡</span>
             <span>Instant Global Performance &amp; Ranking Checker</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#0f172a] tracking-tight leading-tight">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#020C21] tracking-tight leading-tight">
             Audit Your Website&apos;s SEO, Speed &amp; Ranking in 30 Seconds
           </h2>
-          <p className="text-xs sm:text-sm text-[#475569] mt-2.5 max-w-xl mx-auto leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#4D5B77] mt-2.5 max-w-xl mx-auto leading-relaxed">
             Enter your live domain to inspect real-time meta tags, Google SERP ranking position, TTFB speed, Core Web Vitals, and indexing health.
           </p>
         </div>
@@ -234,7 +234,7 @@ export default function SeoAuditWidget() {
           className="flex flex-col sm:flex-row gap-3 max-w-2xl mx-auto animate-mark-fade-up relative z-10"
         >
           <div className="relative flex-1">
-            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#64748b] text-sm">
+            <span className="absolute left-4 top-1/2 -translate-y-1/2 text-[#59627E] text-sm">
               🌐
             </span>
             <input
@@ -243,12 +243,12 @@ export default function SeoAuditWidget() {
               placeholder="e.g. yourcompany.com or https://example.com"
               value={url}
               onChange={(e) => setUrl(e.target.value)}
-              className="w-full pl-11 pr-4 py-4 rounded-2xl bg-[#f8fafc] border border-[#bfdbfe] text-[#0f172a] placeholder-[#64748b] text-sm outline-none focus:border-[#2563eb] focus:bg-white focus:ring-2 focus:ring-[#2563eb]/20 transition-all shadow-inner cursor-pointer"
+              className="w-full pl-11 pr-4 py-4 rounded-2xl bg-[#F3F8FC] border border-[#DDE4EE] text-[#020C21] placeholder-[#64748b] text-sm outline-none focus:border-[#4A78B0] focus:bg-white focus:ring-2 focus:ring-[#4A78B0]/20 transition-all shadow-inner cursor-pointer"
             />
           </div>
           <button
             type="submit"
-            className="bg-[#0f172a] hover:bg-[#1e293b] text-white font-black px-8 py-4 rounded-2xl text-xs sm:text-sm shadow-lg transition-all cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98]"
+            className="bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-black px-8 py-4 rounded-2xl text-xs sm:text-sm shadow-lg transition-all cursor-pointer whitespace-nowrap inline-flex items-center justify-center gap-2 hover:scale-[1.02] active:scale-[0.98]"
           >
             <span>Run Free Audit</span>
             <span>→</span>
@@ -262,20 +262,20 @@ export default function SeoAuditWidget() {
       {stage === "scanning" && (
         <div className="py-10 text-center max-w-md mx-auto animate-mark-fade-up relative z-10">
           <div className="relative w-16 h-16 mx-auto mb-6 flex items-center justify-center">
-            <span className="absolute inset-0 rounded-full border-4 border-[#bfdbfe] border-t-[#2563eb] animate-spin" />
+            <span className="absolute inset-0 rounded-full border-4 border-[#DDE4EE] border-t-[#4A78B0] animate-spin" />
             <span className="text-xl">🔍</span>
           </div>
 
-          <h4 className="text-base font-bold text-[#0f172a] mb-1.5">
+          <h4 className="text-base font-bold text-[#020C21] mb-1.5">
             Auditing {url.replace(/^https?:\/\//, "").replace(/\/.*$/, "")}
           </h4>
-          <p className="text-xs text-[#1d4ed8] font-semibold animate-pulse min-h-[20px]">
+          <p className="text-xs text-[#4A78B0] font-semibold animate-pulse min-h-[20px]">
             {scanSteps[scanStep]}
           </p>
 
-          <div className="w-full bg-[#edf5fd] h-2 rounded-full mt-6 overflow-hidden border border-[#bfdbfe]">
+          <div className="w-full bg-[#E6EDF6] h-2 rounded-full mt-6 overflow-hidden border border-[#DDE4EE]">
             <div
-              className="bg-gradient-to-r from-[#5b9bd5] via-[#2563eb] to-[#1d4ed8] h-full transition-all duration-300"
+              className="bg-gradient-to-r from-[#4A78B0] via-[#4A78B0] to-[#4A78B0] h-full transition-all duration-300"
               style={{ width: `${((scanStep + 1) / scanSteps.length) * 100}%` }}
             />
           </div>
@@ -283,7 +283,7 @@ export default function SeoAuditWidget() {
           <button
             type="button"
             onClick={handleBackToAudit}
-            className="mt-6 text-xs text-[#64748b] hover:text-[#0f172a] font-medium cursor-pointer transition-colors inline-flex items-center gap-1.5"
+            className="mt-6 text-xs text-[#59627E] hover:text-[#020C21] font-medium cursor-pointer transition-colors inline-flex items-center gap-1.5"
           >
             <span>← Cancel &amp; enter different URL</span>
           </button>
@@ -298,14 +298,14 @@ export default function SeoAuditWidget() {
           <div className="w-14 h-14 rounded-full bg-rose-50 text-rose-600 border border-rose-200 flex items-center justify-center text-2xl mx-auto mb-4">
             ⚠️
           </div>
-          <h3 className="text-lg font-bold text-[#0f172a] mb-2">Unable to Complete Audit</h3>
-          <p className="text-xs sm:text-sm text-[#475569] mb-6 leading-relaxed">
+          <h3 className="text-lg font-bold text-[#020C21] mb-2">Unable to Complete Audit</h3>
+          <p className="text-xs sm:text-sm text-[#4D5B77] mb-6 leading-relaxed">
             {errorMessage || "We couldn't analyze that URL. Please verify that the website is online and accessible."}
           </p>
 
           <button
             onClick={handleBackToAudit}
-            className="inline-flex items-center gap-2 bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold px-7 py-3 rounded-2xl text-xs sm:text-sm shadow-md transition-all cursor-pointer hover:scale-105"
+            className="inline-flex items-center gap-2 bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold px-7 py-3 rounded-2xl text-xs sm:text-sm shadow-md transition-all cursor-pointer hover:scale-105"
           >
             <span>← Back &amp; Test Another Website</span>
           </button>
@@ -318,10 +318,10 @@ export default function SeoAuditWidget() {
       {stage === "results" && auditData && (
         <div className="animate-mark-fade-up relative z-10">
           {/* Top Action & Navigation Bar */}
-          <div className="flex flex-wrap items-center justify-between bg-[#f8fafc] border border-[#bfdbfe] px-4 py-3 rounded-2xl mb-6 shadow-xs gap-3">
+          <div className="flex flex-wrap items-center justify-between bg-[#F3F8FC] border border-[#DDE4EE] px-4 py-3 rounded-2xl mb-6 shadow-xs gap-3">
             <button
               onClick={handleBackToAudit}
-              className="inline-flex items-center gap-2 bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bold px-4 py-2 rounded-xl transition-all cursor-pointer shadow-sm group"
+              className="inline-flex items-center gap-2 bg-[#0F1B31] hover:bg-[#1A2B45] text-white text-xs font-bold px-4 py-2 rounded-xl transition-all cursor-pointer shadow-sm group"
             >
               <span className="group-hover:-translate-x-1 transition-transform font-black">←</span>
               <span>Test New Website</span>
@@ -329,14 +329,14 @@ export default function SeoAuditWidget() {
 
             <div className="flex items-center gap-2 text-xs">
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
-              <span className="text-[#64748b] hidden sm:inline">Audited Domain:</span>
-              <span className="font-bold text-[#1d4ed8]">{auditData.domain}</span>
+              <span className="text-[#59627E] hidden sm:inline">Audited Domain:</span>
+              <span className="font-bold text-[#4A78B0]">{auditData.domain}</span>
             </div>
 
             <div className="flex items-center gap-2">
               <button
                 onClick={handlePrint}
-                className="inline-flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#0f172a] font-semibold transition-colors cursor-pointer px-3 py-1.5 rounded-lg bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe]"
+                className="inline-flex items-center gap-1.5 text-xs text-[#4D5B77] hover:text-[#020C21] font-semibold transition-colors cursor-pointer px-3 py-1.5 rounded-lg bg-[#E6EDF6] hover:bg-[#DDE4EE] border border-[#DDE4EE]"
                 title="Print or Save Report as PDF"
               >
                 <span>🖨️</span>
@@ -345,7 +345,7 @@ export default function SeoAuditWidget() {
 
               <button
                 onClick={() => handleStartAudit()}
-                className="inline-flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#0f172a] font-semibold transition-colors cursor-pointer px-3 py-1.5 rounded-lg bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe]"
+                className="inline-flex items-center gap-1.5 text-xs text-[#4D5B77] hover:text-[#020C21] font-semibold transition-colors cursor-pointer px-3 py-1.5 rounded-lg bg-[#E6EDF6] hover:bg-[#DDE4EE] border border-[#DDE4EE]"
               >
                 <span>🔄</span>
                 <span className="hidden sm:inline">Re-run</span>
@@ -361,7 +361,7 @@ export default function SeoAuditWidget() {
                   ✓ Verified Live Scan
                 </span>
                 {auditData.metrics.isHttps ? (
-                  <span className="text-[11px] font-semibold text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-semibold text-[#4A78B0] bg-[#E6EDF6] border border-[#DDE4EE] px-2.5 py-0.5 rounded-full">
                     🔒 SSL HTTPS Encrypted
                   </span>
                 ) : (
@@ -369,24 +369,24 @@ export default function SeoAuditWidget() {
                     ⚠️ Insecure HTTP
                   </span>
                 )}
-                <span className="text-[11px] font-medium text-[#64748b] bg-[#f8fafc] border border-slate-200 px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-medium text-[#59627E] bg-[#F3F8FC] border border-slate-200 px-2.5 py-0.5 rounded-full">
                   Server: {auditData.metrics.serverHeader}
                 </span>
               </div>
-              <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#0f172a] tracking-tight">
+              <h3 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#020C21] tracking-tight">
                 {auditData.domain}
               </h3>
-              <p className="text-xs text-[#475569] truncate max-w-2xl mt-1">
+              <p className="text-xs text-[#4D5B77] truncate max-w-2xl mt-1">
                 {auditData.metrics.title !== "Not set" ? auditData.metrics.title : auditData.url}
               </p>
             </div>
 
             {/* Ranking Position Badge */}
-            <div className="bg-[#edf5fd] border border-[#bfdbfe] rounded-2xl p-3 sm:p-4 text-center sm:text-right shrink-0">
-              <span className="text-[10px] uppercase font-bold text-[#64748b] tracking-wider block">
+            <div className="bg-[#E6EDF6] border border-[#DDE4EE] rounded-2xl p-3 sm:p-4 text-center sm:text-right shrink-0">
+              <span className="text-[10px] uppercase font-bold text-[#59627E] tracking-wider block">
                 Google Search Position
               </span>
-              <span className="text-lg sm:text-xl font-black text-[#1d4ed8] block">
+              <span className="text-lg sm:text-xl font-black text-[#4A78B0] block">
                 {auditData.rankingDetails.estimatedPosition}
               </span>
               <span className="text-[11px] text-amber-700 font-semibold block mt-0.5">
@@ -401,28 +401,28 @@ export default function SeoAuditWidget() {
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-6">
             <div className={`p-4 rounded-2xl border text-center ${getScoreColor(auditData.scores.seo)}`}>
               <span className="text-2xl sm:text-3xl font-black block">{auditData.scores.seo}/100</span>
-              <span className="text-[11px] font-bold uppercase tracking-wider block mt-1 text-[#0f172a]">
+              <span className="text-[11px] font-bold uppercase tracking-wider block mt-1 text-[#020C21]">
                 SEO Health
               </span>
             </div>
 
             <div className={`p-4 rounded-2xl border text-center ${getScoreColor(auditData.scores.speed)}`}>
               <span className="text-2xl sm:text-3xl font-black block">{auditData.scores.speed}/100</span>
-              <span className="text-[11px] font-bold uppercase tracking-wider block mt-1 text-[#0f172a]">
+              <span className="text-[11px] font-bold uppercase tracking-wider block mt-1 text-[#020C21]">
                 Speed &amp; Latency
               </span>
             </div>
 
             <div className={`p-4 rounded-2xl border text-center ${getScoreColor(auditData.scores.security)}`}>
               <span className="text-2xl sm:text-3xl font-black block">{auditData.scores.security}/100</span>
-              <span className="text-[11px] font-bold uppercase tracking-wider block mt-1 text-[#0f172a]">
+              <span className="text-[11px] font-bold uppercase tracking-wider block mt-1 text-[#020C21]">
                 Security &amp; SSL
               </span>
             </div>
 
             <div className={`p-4 rounded-2xl border text-center ${getScoreColor(auditData.scores.ranking)}`}>
               <span className="text-2xl sm:text-3xl font-black block">{auditData.scores.ranking}/100</span>
-              <span className="text-[11px] font-bold uppercase tracking-wider block mt-1 text-[#0f172a]">
+              <span className="text-[11px] font-bold uppercase tracking-wider block mt-1 text-[#020C21]">
                 Overall Ranking
               </span>
             </div>
@@ -436,8 +436,8 @@ export default function SeoAuditWidget() {
               onClick={() => setActiveTab("overview")}
               className={`py-2.5 px-4 text-xs font-bold whitespace-nowrap transition-all border-b-2 cursor-pointer ${
                 activeTab === "overview"
-                  ? "border-[#2563eb] text-[#1d4ed8] bg-[#edf5fd]"
-                  : "border-transparent text-[#64748b] hover:text-[#0f172a]"
+                  ? "border-[#4A78B0] text-[#4A78B0] bg-[#E6EDF6]"
+                  : "border-transparent text-[#59627E] hover:text-[#020C21]"
               }`}
             >
               📊 Overview &amp; SERP
@@ -446,8 +446,8 @@ export default function SeoAuditWidget() {
               onClick={() => setActiveTab("onpage")}
               className={`py-2.5 px-4 text-xs font-bold whitespace-nowrap transition-all border-b-2 cursor-pointer ${
                 activeTab === "onpage"
-                  ? "border-[#2563eb] text-[#1d4ed8] bg-[#edf5fd]"
-                  : "border-transparent text-[#64748b] hover:text-[#0f172a]"
+                  ? "border-[#4A78B0] text-[#4A78B0] bg-[#E6EDF6]"
+                  : "border-transparent text-[#59627E] hover:text-[#020C21]"
               }`}
             >
               🔍 On-Page &amp; Headings
@@ -456,8 +456,8 @@ export default function SeoAuditWidget() {
               onClick={() => setActiveTab("technical")}
               className={`py-2.5 px-4 text-xs font-bold whitespace-nowrap transition-all border-b-2 cursor-pointer ${
                 activeTab === "technical"
-                  ? "border-[#2563eb] text-[#1d4ed8] bg-[#edf5fd]"
-                  : "border-transparent text-[#64748b] hover:text-[#0f172a]"
+                  ? "border-[#4A78B0] text-[#4A78B0] bg-[#E6EDF6]"
+                  : "border-transparent text-[#59627E] hover:text-[#020C21]"
               }`}
             >
               ⚡ Speed &amp; Technical
@@ -466,8 +466,8 @@ export default function SeoAuditWidget() {
               onClick={() => setActiveTab("security")}
               className={`py-2.5 px-4 text-xs font-bold whitespace-nowrap transition-all border-b-2 cursor-pointer ${
                 activeTab === "security"
-                  ? "border-[#2563eb] text-[#1d4ed8] bg-[#edf5fd]"
-                  : "border-transparent text-[#64748b] hover:text-[#0f172a]"
+                  ? "border-[#4A78B0] text-[#4A78B0] bg-[#E6EDF6]"
+                  : "border-transparent text-[#59627E] hover:text-[#020C21]"
               }`}
             >
               🛡️ Security &amp; Social
@@ -476,8 +476,8 @@ export default function SeoAuditWidget() {
               onClick={() => setActiveTab("fixes")}
               className={`py-2.5 px-4 text-xs font-bold whitespace-nowrap transition-all border-b-2 cursor-pointer flex items-center gap-1.5 ${
                 activeTab === "fixes"
-                  ? "border-[#2563eb] text-[#1d4ed8] bg-[#edf5fd]"
-                  : "border-transparent text-[#64748b] hover:text-[#0f172a]"
+                  ? "border-[#4A78B0] text-[#4A78B0] bg-[#E6EDF6]"
+                  : "border-transparent text-[#59627E] hover:text-[#020C21]"
               }`}
             >
               <span>⚠️ Actionable Fixes</span>
@@ -493,13 +493,13 @@ export default function SeoAuditWidget() {
           {activeTab === "overview" && (
             <div className="space-y-6 animate-mark-fade-up">
               {/* Google Live Search Snippet Simulator */}
-              <div className="bg-[#f8fafc] border border-[#bfdbfe] rounded-2xl p-5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8] block mb-3">
+              <div className="bg-[#F3F8FC] border border-[#DDE4EE] rounded-2xl p-5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#4A78B0] block mb-3">
                   Google Search Snippet Preview
                 </span>
                 <div className="bg-white p-4 rounded-xl border border-slate-200 font-sans max-w-xl shadow-xs">
                   <div className="flex items-center gap-2 mb-1">
-                    <div className="w-4 h-4 rounded-full bg-[#edf5fd] border border-[#bfdbfe] flex items-center justify-center text-[10px]">
+                    <div className="w-4 h-4 rounded-full bg-[#E6EDF6] border border-[#DDE4EE] flex items-center justify-center text-[10px]">
                       🌐
                     </div>
                     <span className="text-[12px] text-[#4d5156] truncate">
@@ -517,13 +517,13 @@ export default function SeoAuditWidget() {
 
               {/* Core Web Vitals Metric Cards */}
               <div>
-                <h4 className="text-xs font-bold uppercase tracking-wider text-[#475569] mb-3">
+                <h4 className="text-xs font-bold uppercase tracking-wider text-[#4D5B77] mb-3">
                   Core Web Vitals Metrics (Field &amp; Lab Data)
                 </h4>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                    <span className="text-[11px] text-[#64748b] block font-semibold">LCP (Largest Paint)</span>
-                    <span className="text-lg font-bold text-[#0f172a] block my-1">
+                  <div className="bg-[#F3F8FC] border border-[#DDE4EE] p-3.5 rounded-xl text-center">
+                    <span className="text-[11px] text-[#59627E] block font-semibold">LCP (Largest Paint)</span>
+                    <span className="text-lg font-bold text-[#020C21] block my-1">
                       {auditData.coreWebVitals?.lcp || "1.2s"}
                     </span>
                     <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full inline-block">
@@ -531,9 +531,9 @@ export default function SeoAuditWidget() {
                     </span>
                   </div>
 
-                  <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                    <span className="text-[11px] text-[#64748b] block font-semibold">FID / INP (Latency)</span>
-                    <span className="text-lg font-bold text-[#0f172a] block my-1">
+                  <div className="bg-[#F3F8FC] border border-[#DDE4EE] p-3.5 rounded-xl text-center">
+                    <span className="text-[11px] text-[#59627E] block font-semibold">FID / INP (Latency)</span>
+                    <span className="text-lg font-bold text-[#020C21] block my-1">
                       {auditData.coreWebVitals?.fid || "24ms"}
                     </span>
                     <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full inline-block">
@@ -541,9 +541,9 @@ export default function SeoAuditWidget() {
                     </span>
                   </div>
 
-                  <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                    <span className="text-[11px] text-[#64748b] block font-semibold">CLS (Visual Shift)</span>
-                    <span className="text-lg font-bold text-[#0f172a] block my-1">
+                  <div className="bg-[#F3F8FC] border border-[#DDE4EE] p-3.5 rounded-xl text-center">
+                    <span className="text-[11px] text-[#59627E] block font-semibold">CLS (Visual Shift)</span>
+                    <span className="text-lg font-bold text-[#020C21] block my-1">
                       {auditData.coreWebVitals?.cls || "0.02"}
                     </span>
                     <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full inline-block">
@@ -551,9 +551,9 @@ export default function SeoAuditWidget() {
                     </span>
                   </div>
 
-                  <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                    <span className="text-[11px] text-[#64748b] block font-semibold">FCP (First Contentful)</span>
-                    <span className="text-lg font-bold text-[#0f172a] block my-1">
+                  <div className="bg-[#F3F8FC] border border-[#DDE4EE] p-3.5 rounded-xl text-center">
+                    <span className="text-[11px] text-[#59627E] block font-semibold">FCP (First Contentful)</span>
+                    <span className="text-lg font-bold text-[#020C21] block my-1">
                       {auditData.coreWebVitals?.fcp || "0.8s"}
                     </span>
                     <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full inline-block">
@@ -602,46 +602,46 @@ export default function SeoAuditWidget() {
           {activeTab === "onpage" && (
             <div className="space-y-4 animate-mark-fade-up">
               {/* Title & Meta Description */}
-              <div className="bg-[#f8fafc] border border-[#bfdbfe] rounded-2xl p-4 sm:p-5 space-y-4">
+              <div className="bg-[#F3F8FC] border border-[#DDE4EE] rounded-2xl p-4 sm:p-5 space-y-4">
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-[#0f172a]">Title Tag</span>
-                    <span className="text-[11px] font-semibold text-[#1d4ed8]">
+                    <span className="text-xs font-bold text-[#020C21]">Title Tag</span>
+                    <span className="text-[11px] font-semibold text-[#4A78B0]">
                       {auditData.metrics.titleLength} characters
                     </span>
                   </div>
-                  <p className="text-xs text-[#0f172a] bg-white p-2.5 rounded-lg border border-[#bfdbfe] font-mono">
+                  <p className="text-xs text-[#020C21] bg-white p-2.5 rounded-lg border border-[#DDE4EE] font-mono">
                     {auditData.metrics.title}
                   </p>
                 </div>
 
                 <div>
                   <div className="flex items-center justify-between mb-1">
-                    <span className="text-xs font-bold text-[#0f172a]">Meta Description</span>
-                    <span className="text-[11px] font-semibold text-[#1d4ed8]">
+                    <span className="text-xs font-bold text-[#020C21]">Meta Description</span>
+                    <span className="text-[11px] font-semibold text-[#4A78B0]">
                       {auditData.metrics.metaDescLength} characters
                     </span>
                   </div>
-                  <p className="text-xs text-[#475569] bg-white p-2.5 rounded-lg border border-[#bfdbfe] font-mono">
+                  <p className="text-xs text-[#4D5B77] bg-white p-2.5 rounded-lg border border-[#DDE4EE] font-mono">
                     {auditData.metrics.metaDescription}
                   </p>
                 </div>
               </div>
 
               {/* Heading Structure (H1, H2, H3) */}
-              <div className="bg-[#f8fafc] border border-[#bfdbfe] rounded-2xl p-4 sm:p-5 space-y-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8] block">
+              <div className="bg-[#F3F8FC] border border-[#DDE4EE] rounded-2xl p-4 sm:p-5 space-y-3">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#4A78B0] block">
                   Heading Structure &amp; Hierarchy
                 </span>
 
                 <div>
-                  <span className="text-[11px] font-bold text-[#475569] block mb-1">
+                  <span className="text-[11px] font-bold text-[#4D5B77] block mb-1">
                     Primary &lt;h1&gt; Headings ({auditData.metrics.h1Count} found)
                   </span>
                   {auditData.metrics.h1Matches && auditData.metrics.h1Matches.length > 0 ? (
                     <ul className="space-y-1">
                       {auditData.metrics.h1Matches.map((h, i) => (
-                        <li key={i} className="text-xs text-[#0f172a] bg-white p-2 rounded border border-[#bfdbfe] font-mono">
+                        <li key={i} className="text-xs text-[#020C21] bg-white p-2 rounded border border-[#DDE4EE] font-mono">
                           {h}
                         </li>
                       ))}
@@ -652,45 +652,45 @@ export default function SeoAuditWidget() {
                 </div>
 
                 <div>
-                  <span className="text-[11px] font-bold text-[#475569] block mb-1">
+                  <span className="text-[11px] font-bold text-[#4D5B77] block mb-1">
                     Secondary &lt;h2&gt; Headings ({auditData.metrics.h2Count} found)
                   </span>
                   {auditData.metrics.h2Matches && auditData.metrics.h2Matches.length > 0 ? (
                     <ul className="space-y-1">
                       {auditData.metrics.h2Matches.map((h, i) => (
-                        <li key={i} className="text-xs text-[#475569] bg-white p-2 rounded border border-[#bfdbfe] font-mono">
+                        <li key={i} className="text-xs text-[#4D5B77] bg-white p-2 rounded border border-[#DDE4EE] font-mono">
                           {h}
                         </li>
                       ))}
                     </ul>
                   ) : (
-                    <p className="text-xs text-[#64748b]">No H2 subheadings detected.</p>
+                    <p className="text-xs text-[#59627E]">No H2 subheadings detected.</p>
                   )}
                 </div>
               </div>
 
               {/* Content Depth & Links Grid */}
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                  <span className="text-[11px] text-[#64748b] block font-semibold">Word Count</span>
-                  <span className="text-base font-bold text-[#0f172a] block mt-1">
+                <div className="bg-[#F3F8FC] border border-[#DDE4EE] p-3.5 rounded-xl text-center">
+                  <span className="text-[11px] text-[#59627E] block font-semibold">Word Count</span>
+                  <span className="text-base font-bold text-[#020C21] block mt-1">
                     {auditData.metrics.wordCount.toLocaleString()} words
                   </span>
                 </div>
-                <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                  <span className="text-[11px] text-[#64748b] block font-semibold">Internal Links</span>
-                  <span className="text-base font-bold text-[#0f172a] block mt-1">
+                <div className="bg-[#F3F8FC] border border-[#DDE4EE] p-3.5 rounded-xl text-center">
+                  <span className="text-[11px] text-[#59627E] block font-semibold">Internal Links</span>
+                  <span className="text-base font-bold text-[#020C21] block mt-1">
                     {auditData.metrics.internalLinksCount} links
                   </span>
                 </div>
-                <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                  <span className="text-[11px] text-[#64748b] block font-semibold">External Links</span>
-                  <span className="text-base font-bold text-[#0f172a] block mt-1">
+                <div className="bg-[#F3F8FC] border border-[#DDE4EE] p-3.5 rounded-xl text-center">
+                  <span className="text-[11px] text-[#59627E] block font-semibold">External Links</span>
+                  <span className="text-base font-bold text-[#020C21] block mt-1">
                     {auditData.metrics.externalLinksCount} links
                   </span>
                 </div>
-                <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                  <span className="text-[11px] text-[#64748b] block font-semibold">Missing Image Alts</span>
+                <div className="bg-[#F3F8FC] border border-[#DDE4EE] p-3.5 rounded-xl text-center">
+                  <span className="text-[11px] text-[#59627E] block font-semibold">Missing Image Alts</span>
                   <span className="text-base font-bold text-amber-700 block mt-1">
                     {auditData.metrics.imagesWithoutAlt} of {auditData.metrics.imagesTotal}
                   </span>
@@ -705,75 +705,75 @@ export default function SeoAuditWidget() {
           {activeTab === "technical" && (
             <div className="space-y-4 animate-mark-fade-up">
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
-                <div className="bg-[#f8fafc] border border-[#bfdbfe] p-4 rounded-xl">
-                  <span className="text-[11px] text-[#64748b] block font-semibold">TTFB Server Speed</span>
-                  <span className="text-xl font-bold text-[#1d4ed8] block my-1">
+                <div className="bg-[#F3F8FC] border border-[#DDE4EE] p-4 rounded-xl">
+                  <span className="text-[11px] text-[#59627E] block font-semibold">TTFB Server Speed</span>
+                  <span className="text-xl font-bold text-[#4A78B0] block my-1">
                     {auditData.metrics.responseTimeMs} ms
                   </span>
-                  <span className="text-[10px] text-[#64748b]">Time to first byte</span>
+                  <span className="text-[10px] text-[#59627E]">Time to first byte</span>
                 </div>
 
-                <div className="bg-[#f8fafc] border border-[#bfdbfe] p-4 rounded-xl">
-                  <span className="text-[11px] text-[#64748b] block font-semibold">HTML Payload</span>
-                  <span className="text-xl font-bold text-[#0f172a] block my-1">
+                <div className="bg-[#F3F8FC] border border-[#DDE4EE] p-4 rounded-xl">
+                  <span className="text-[11px] text-[#59627E] block font-semibold">HTML Payload</span>
+                  <span className="text-xl font-bold text-[#020C21] block my-1">
                     {auditData.metrics.htmlSizeKb} KB
                   </span>
-                  <span className="text-[10px] text-[#64748b]">Total document size</span>
+                  <span className="text-[10px] text-[#59627E]">Total document size</span>
                 </div>
 
-                <div className="bg-[#f8fafc] border border-[#bfdbfe] p-4 rounded-xl">
-                  <span className="text-[11px] text-[#64748b] block font-semibold">Server Infrastructure</span>
-                  <span className="text-base font-bold text-[#0f172a] block my-1 truncate">
+                <div className="bg-[#F3F8FC] border border-[#DDE4EE] p-4 rounded-xl">
+                  <span className="text-[11px] text-[#59627E] block font-semibold">Server Infrastructure</span>
+                  <span className="text-base font-bold text-[#020C21] block my-1 truncate">
                     {auditData.metrics.serverHeader}
                   </span>
-                  <span className="text-[10px] text-[#64748b]">CDN &amp; Web Server</span>
+                  <span className="text-[10px] text-[#59627E]">CDN &amp; Web Server</span>
                 </div>
               </div>
 
               {/* Indexing Checklist Grid */}
-              <div className="bg-[#f8fafc] border border-[#bfdbfe] rounded-2xl p-5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8] block mb-3">
+              <div className="bg-[#F3F8FC] border border-[#DDE4EE] rounded-2xl p-5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#4A78B0] block mb-3">
                   Search Engine Crawl &amp; Indexation Matrix
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
-                    <span className="text-[#0f172a] font-medium">Robots.txt File</span>
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#DDE4EE]">
+                    <span className="text-[#020C21] font-medium">Robots.txt File</span>
                     <span className={`font-bold ${auditData.metrics.hasRobotsTxt ? "text-emerald-700" : "text-rose-700"}`}>
                       {auditData.metrics.hasRobotsTxt ? "✓ Verified Online" : "✗ Missing (/robots.txt)"}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
-                    <span className="text-[#0f172a] font-medium">XML Sitemap</span>
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#DDE4EE]">
+                    <span className="text-[#020C21] font-medium">XML Sitemap</span>
                     <span className={`font-bold ${auditData.metrics.hasSitemap ? "text-emerald-700" : "text-amber-700"}`}>
                       {auditData.metrics.hasSitemap ? "✓ Verified Online" : "✗ Missing (/sitemap.xml)"}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
-                    <span className="text-[#0f172a] font-medium">Canonical Tag</span>
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#DDE4EE]">
+                    <span className="text-[#020C21] font-medium">Canonical Tag</span>
                     <span className={`font-bold ${auditData.metrics.hasCanonical ? "text-emerald-700" : "text-amber-700"}`}>
                       {auditData.metrics.hasCanonical ? "✓ Present & Active" : "✗ Missing Canonical"}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
-                    <span className="text-[#0f172a] font-medium">Schema JSON-LD</span>
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#DDE4EE]">
+                    <span className="text-[#020C21] font-medium">Schema JSON-LD</span>
                     <span className={`font-bold ${auditData.metrics.schemaFound ? "text-emerald-700" : "text-amber-700"}`}>
                       {auditData.metrics.schemaFound ? `✓ ${auditData.metrics.schemaTypes.length} Types Found` : "✗ No Structured Schema"}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
-                    <span className="text-[#0f172a] font-medium">Robots Meta Directive</span>
-                    <span className="text-[#475569] font-mono">
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#DDE4EE]">
+                    <span className="text-[#020C21] font-medium">Robots Meta Directive</span>
+                    <span className="text-[#4D5B77] font-mono">
                       {auditData.metrics.robotsMeta || "index, follow"}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
-                    <span className="text-[#0f172a] font-medium">HTML Language Tag</span>
-                    <span className="text-[#475569] font-mono">
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#DDE4EE]">
+                    <span className="text-[#020C21] font-medium">HTML Language Tag</span>
+                    <span className="text-[#4D5B77] font-mono">
                       {auditData.metrics.pageLang || "en"}
                     </span>
                   </div>
@@ -788,19 +788,19 @@ export default function SeoAuditWidget() {
           {activeTab === "security" && (
             <div className="space-y-4 animate-mark-fade-up">
               {/* Security Metrics */}
-              <div className="bg-[#f8fafc] border border-[#bfdbfe] rounded-2xl p-5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8] block mb-3">
+              <div className="bg-[#F3F8FC] border border-[#DDE4EE] rounded-2xl p-5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#4A78B0] block mb-3">
                   Encryption &amp; Security Compliance
                 </span>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
-                    <span className="text-[#0f172a] font-medium">SSL / HTTPS Encryption</span>
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#DDE4EE]">
+                    <span className="text-[#020C21] font-medium">SSL / HTTPS Encryption</span>
                     <span className={`font-bold ${auditData.metrics.isHttps ? "text-emerald-700" : "text-rose-700"}`}>
                       {auditData.metrics.isHttps ? "✓ Valid SSL Certificate" : "✗ Not Secure (HTTP)"}
                     </span>
                   </div>
-                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
-                    <span className="text-[#0f172a] font-medium">Server Status</span>
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#DDE4EE]">
+                    <span className="text-[#020C21] font-medium">Server Status</span>
                     <span className="text-emerald-700 font-bold">
                       HTTP {auditData.httpStatus} OK
                     </span>
@@ -809,26 +809,26 @@ export default function SeoAuditWidget() {
               </div>
 
               {/* Social Sharing Metadata */}
-              <div className="bg-[#f8fafc] border border-[#bfdbfe] rounded-2xl p-5">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8] block mb-3">
+              <div className="bg-[#F3F8FC] border border-[#DDE4EE] rounded-2xl p-5">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#4A78B0] block mb-3">
                   Social Graph Tags (OpenGraph &amp; Twitter Card)
                 </span>
                 <div className="space-y-2 text-xs">
-                  <div className="flex items-start justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
-                    <span className="text-[#64748b] shrink-0 mr-4">og:title</span>
-                    <span className="text-[#0f172a] text-right font-mono truncate max-w-sm">
+                  <div className="flex items-start justify-between p-2.5 bg-white rounded-xl border border-[#DDE4EE]">
+                    <span className="text-[#59627E] shrink-0 mr-4">og:title</span>
+                    <span className="text-[#020C21] text-right font-mono truncate max-w-sm">
                       {auditData.metrics.ogTitle || "Not configured"}
                     </span>
                   </div>
-                  <div className="flex items-start justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
-                    <span className="text-[#64748b] shrink-0 mr-4">og:description</span>
-                    <span className="text-[#475569] text-right font-mono truncate max-w-sm">
+                  <div className="flex items-start justify-between p-2.5 bg-white rounded-xl border border-[#DDE4EE]">
+                    <span className="text-[#59627E] shrink-0 mr-4">og:description</span>
+                    <span className="text-[#4D5B77] text-right font-mono truncate max-w-sm">
                       {auditData.metrics.ogDescription || "Not configured"}
                     </span>
                   </div>
-                  <div className="flex items-start justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
-                    <span className="text-[#64748b] shrink-0 mr-4">twitter:card</span>
-                    <span className="text-[#1d4ed8] font-mono font-bold">
+                  <div className="flex items-start justify-between p-2.5 bg-white rounded-xl border border-[#DDE4EE]">
+                    <span className="text-[#59627E] shrink-0 mr-4">twitter:card</span>
+                    <span className="text-[#4A78B0] font-mono font-bold">
                       {auditData.metrics.twitterCard || "summary"}
                     </span>
                   </div>
@@ -844,20 +844,20 @@ export default function SeoAuditWidget() {
             <div className="space-y-6 animate-mark-fade-up">
               {/* Prioritized 3-Step Action Plan */}
               {auditData.actionPlan && auditData.actionPlan.length > 0 && (
-                <div className="bg-[#edf5fd] border border-[#bfdbfe] rounded-2xl p-5">
-                  <span className="text-xs font-bold uppercase tracking-wider text-[#1d4ed8] block mb-3">
+                <div className="bg-[#E6EDF6] border border-[#DDE4EE] rounded-2xl p-5">
+                  <span className="text-xs font-bold uppercase tracking-wider text-[#4A78B0] block mb-3">
                     🚀 Step-by-Step Priority Fix Roadmap
                   </span>
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {auditData.actionPlan.map((step) => (
-                      <div key={step.step} className="bg-white border border-[#bfdbfe] p-3.5 rounded-xl shadow-2xs">
-                        <span className="text-[10px] font-black text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-2 py-0.5 rounded-md">
+                      <div key={step.step} className="bg-white border border-[#DDE4EE] p-3.5 rounded-xl shadow-2xs">
+                        <span className="text-[10px] font-black text-[#4A78B0] bg-[#E6EDF6] border border-[#DDE4EE] px-2 py-0.5 rounded-md">
                           STEP {step.step}
                         </span>
-                        <h5 className="text-xs font-bold text-[#0f172a] mt-2 mb-1">
+                        <h5 className="text-xs font-bold text-[#020C21] mt-2 mb-1">
                           {step.title}
                         </h5>
-                        <p className="text-[11px] text-[#475569] leading-relaxed">
+                        <p className="text-[11px] text-[#4D5B77] leading-relaxed">
                           {step.desc}
                         </p>
                       </div>
@@ -875,11 +875,11 @@ export default function SeoAuditWidget() {
                   {auditData.issues.map((issue, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start justify-between gap-3 p-3 bg-[#f8fafc] border border-[#bfdbfe] rounded-xl text-xs"
+                      className="flex items-start justify-between gap-3 p-3 bg-[#F3F8FC] border border-[#DDE4EE] rounded-xl text-xs"
                     >
                       <div className="flex items-start gap-2.5">
                         <span className="text-rose-600 mt-0.5 font-bold">⚠️</span>
-                        <span className="text-[#0f172a]">{issue.text}</span>
+                        <span className="text-[#020C21]">{issue.text}</span>
                       </div>
                       <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${getImpactBadge(issue.impact)}`}>
                         {issue.impact} Impact
@@ -912,15 +912,15 @@ export default function SeoAuditWidget() {
           {/* =========================================================================
               BOTTOM CONVERSION BAR: HIRE BALAJI PRIME MEDIA TO FIX ISSUES
              ========================================================================= */}
-          <div className="mt-8 pt-6 border-t border-[#bfdbfe] bg-[#edf5fd] p-5 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="mt-8 pt-6 border-t border-[#DDE4EE] bg-[#E6EDF6] p-5 rounded-2xl border flex flex-col sm:flex-row items-center justify-between gap-4">
             <div>
-              <h4 className="text-sm sm:text-base font-bold text-[#0f172a] flex items-center gap-2 flex-wrap">
+              <h4 className="text-sm sm:text-base font-bold text-[#020C21] flex items-center gap-2 flex-wrap">
                 <span>Want Balaji Prime Media to fix these issues?</span>
                 <span className="text-[10px] bg-emerald-50 text-emerald-700 border border-emerald-200 px-2 py-0.5 rounded-md font-bold">
                   Guaranteed Results
                 </span>
               </h4>
-              <p className="text-xs text-[#475569] mt-0.5">
+              <p className="text-xs text-[#4D5B77] mt-0.5">
                 Our senior SEO &amp; Next.js web engineers will eliminate flagged errors and scale your Google rank.
               </p>
             </div>
@@ -936,7 +936,7 @@ export default function SeoAuditWidget() {
               </a>
               <a
                 href="/schedule-meeting"
-                className="bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md transition-all hover:scale-105"
+                className="bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md transition-all hover:scale-105"
               >
                 Book 1-on-1 Call
               </a>

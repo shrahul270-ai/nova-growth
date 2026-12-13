@@ -577,7 +577,7 @@ export async function POST(req: Request) {
       {
         step: "03",
         title: "Scale Authority with DR 50+ Editorial Links",
-        desc: "Acquire high-authority contextual dofollow backlinks from indexed publications to drive keyword rank into the top 3.",
+        desc: "Build authoritative brand mentions through white-hat digital PR and helpful content aligned with Google Search Essentials.",
       },
     ];
 

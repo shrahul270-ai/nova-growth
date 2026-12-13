@@ -175,19 +175,19 @@ export default function AuthModal({
     <div
       role="dialog"
       aria-modal="true"
-      className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 bg-[#f8fafc]/85 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
+      className="fixed inset-0 z-[99999] flex items-center justify-center p-3 sm:p-6 bg-[#EAF3FA]/85 backdrop-blur-md overflow-y-auto animate-in fade-in duration-200"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
       }}
     >
-      {/* Modal Card - Perfectly Centered, Responsive, Never Cut-off */}
-      <div className="relative w-full max-w-[420px] my-auto rounded-[6px] bg-white border border-[#bfdbfe] p-5 sm:p-7 shadow-[0_25px_70px_rgba(0,0,0,0.15),0_0_40px_rgba(91, 155, 213,0.15)] text-[#0f172a] max-h-[92vh] overflow-y-auto no-scrollbar font-satoshi">
+      {/* Modal Card */}
+      <div className="relative w-full max-w-[420px] my-auto rounded-3xl bg-white/95 backdrop-blur-xl border border-white/85 p-5 sm:p-7 shadow-[0_25px_70px_rgba(28,52,92,0.16)] text-[#020C21] max-h-[92vh] overflow-y-auto no-scrollbar font-satoshi">
         
         {/* Corner Cross Button (✕) */}
         <button
           type="button"
           onClick={onClose}
-          className="absolute top-4 right-4 w-8 h-8 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#64748b] hover:text-[#0f172a] flex items-center justify-center text-sm font-mono transition-all cursor-pointer z-10"
+          className="absolute top-4 right-4 w-8 h-8 rounded-full bg-[#E6EDF6] hover:bg-[#DDE4EE] border border-[#DDE4EE] text-[#59627E] hover:text-[#020C21] flex items-center justify-center text-sm font-mono transition-all cursor-pointer z-10"
           aria-label="Close"
           title="Close modal"
         >
@@ -197,18 +197,17 @@ export default function AuthModal({
         {/* Brand Header */}
         <div className="text-center mb-5">
           <div className="flex items-center justify-center gap-2 mb-2">
-            <div className="relative w-5 h-5 flex items-center shrink-0">
-              <span className="w-4 h-4 rounded-full border border-[#0f172a] block" />
-              <span className="w-4 h-4 rounded-full bg-[#0f172a] block -ml-2" />
+            <div className="w-8 h-8 rounded-full bg-[#0d1b30] flex items-center justify-center text-white text-xs font-bold shadow-xs">
+              BP
             </div>
-            <span className="font-bebas text-xl sm:text-2xl tracking-[0.18em] text-[#0f172a]">
+            <span className="font-bold text-lg sm:text-xl tracking-tight text-[#020C21]">
               BALAJI PRIME MEDIA
             </span>
           </div>
-          <span className="font-bebas text-[11px] tracking-[0.24em] text-[#5b9bd5] uppercase block">
+          <span className="font-mono text-[11px] font-bold tracking-widest text-[#4A78B0] uppercase block">
             // CLIENT PORTAL &amp; ENTERPRISE ACCESS
           </span>
-          <p className="text-xs text-[#64748b] mt-1">
+          <p className="text-xs text-[#59627E] mt-1">
             {mode === "login"
               ? "Sign in to manage campaign audits & inventory"
               : "Create your verified client portal account"}
@@ -216,17 +215,17 @@ export default function AuthModal({
         </div>
 
         {/* Tab Toggle: Log in / Sign up */}
-        <div className="flex items-center rounded-[4px] bg-[#edf5fd] p-1 border border-[#bfdbfe] mb-4">
+        <div className="flex items-center rounded-full bg-[#F3F8FC] p-1 border border-[#DDE4EE] mb-4">
           <button
             type="button"
             onClick={() => {
               setMode("login");
               setError(null);
             }}
-            className={`flex-1 py-1.5 rounded-[3px] font-bebas text-sm tracking-[0.14em] uppercase transition-all cursor-pointer ${
+            className={`flex-1 py-2 rounded-full font-bold text-xs tracking-wider uppercase transition-all cursor-pointer ${
               mode === "login"
-                ? "bg-[#5b9bd5] text-white shadow-sm"
-                : "text-[#64748b] hover:text-[#0f172a]"
+                ? "bg-[#0F1B31] text-white shadow-sm"
+                : "text-[#59627E] hover:text-[#020C21]"
             }`}
           >
             Sign in
@@ -237,10 +236,10 @@ export default function AuthModal({
               setMode("signup");
               setError(null);
             }}
-            className={`flex-1 py-1.5 rounded-[3px] font-bebas text-sm tracking-[0.14em] uppercase transition-all cursor-pointer ${
+            className={`flex-1 py-2 rounded-full font-bold text-xs tracking-wider uppercase transition-all cursor-pointer ${
               mode === "signup"
-                ? "bg-[#5b9bd5] text-white shadow-sm"
-                : "text-[#64748b] hover:text-[#0f172a]"
+                ? "bg-[#0F1B31] text-white shadow-sm"
+                : "text-[#59627E] hover:text-[#020C21]"
             }`}
           >
             Create account
@@ -252,7 +251,7 @@ export default function AuthModal({
           type="button"
           onClick={handleGoogleAuth}
           disabled={loading}
-          className="w-full py-2.5 px-4 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#0f172a] font-bold text-xs font-mono flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xs disabled:opacity-50"
+          className="w-full py-2.5 px-4 rounded-full bg-[#F3F8FC] hover:bg-[#E6EDF6] border border-[#DDE4EE] text-[#020C21] font-bold text-xs font-mono flex items-center justify-center gap-2.5 transition-all cursor-pointer shadow-xs disabled:opacity-50"
         >
           <svg className="w-4 h-4" viewBox="0 0 24 24">
             <path
@@ -277,10 +276,10 @@ export default function AuthModal({
 
         <div className="relative my-3.5">
           <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-[#bfdbfe]" />
+            <div className="w-full border-t border-[#DDE4EE]" />
           </div>
           <div className="relative flex justify-center text-[10px] uppercase font-mono">
-            <span className="bg-white px-2 text-[#64748b]">or with email</span>
+            <span className="bg-white px-2 text-[#59627E]">or with email</span>
           </div>
         </div>
 
@@ -288,7 +287,7 @@ export default function AuthModal({
         <form onSubmit={handleSubmit} autoComplete="off" className="space-y-3">
           {mode === "signup" && (
             <div>
-              <label className="block text-[11px] font-mono uppercase text-[#475569] mb-1">
+              <label className="block text-[11px] font-mono uppercase text-[#4D5B77] mb-1">
                 Full Name / Brand
               </label>
               <input
@@ -298,13 +297,13 @@ export default function AuthModal({
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 placeholder="Enter your name or business name"
-                className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-[#0f172a] text-xs placeholder-neutral-500 transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F8FC] border border-[#DDE4EE] focus:border-[#4A78B0] focus:bg-white focus:outline-none text-[#020C21] text-xs placeholder-[#59627E] transition-colors"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#475569] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#4D5B77] mb-1">
               Work / Business Email
             </label>
             <input
@@ -314,13 +313,13 @@ export default function AuthModal({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="name@company.com"
-              className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-[#0f172a] text-xs placeholder-neutral-500 transition-colors"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F8FC] border border-[#DDE4EE] focus:border-[#4A78B0] focus:bg-white focus:outline-none text-[#020C21] text-xs placeholder-[#59627E] transition-colors"
             />
           </div>
 
           {mode === "signup" && (
             <div>
-              <label className="block text-[11px] font-mono uppercase text-[#475569] mb-1">
+              <label className="block text-[11px] font-mono uppercase text-[#4D5B77] mb-1">
                 Phone / WhatsApp (Optional)
               </label>
               <input
@@ -329,13 +328,13 @@ export default function AuthModal({
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
                 placeholder="+1 555-0199 or +91 ..."
-                className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-[#0f172a] text-xs placeholder-neutral-500 transition-colors"
+                className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F8FC] border border-[#DDE4EE] focus:border-[#4A78B0] focus:bg-white focus:outline-none text-[#020C21] text-xs placeholder-[#59627E] transition-colors"
               />
             </div>
           )}
 
           <div>
-            <label className="block text-[11px] font-mono uppercase text-[#475569] mb-1">
+            <label className="block text-[11px] font-mono uppercase text-[#4D5B77] mb-1">
               Password
             </label>
             <input
@@ -345,18 +344,18 @@ export default function AuthModal({
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="••••••••"
-              className="w-full px-3.5 py-2.5 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none text-[#0f172a] text-xs placeholder-neutral-500 transition-colors"
+              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F3F8FC] border border-[#DDE4EE] focus:border-[#4A78B0] focus:bg-white focus:outline-none text-[#020C21] text-xs placeholder-[#59627E] transition-colors"
             />
           </div>
 
           {error && (
-            <p className="text-xs text-rose-400 bg-rose-500/10 border border-rose-500/30 rounded-[4px] p-2 text-center">
+            <p className="text-xs text-rose-600 bg-rose-50 border border-rose-200 rounded-xl p-2 text-center">
               {error}
             </p>
           )}
 
           {success && (
-            <p className="text-xs text-emerald-300 bg-emerald-500/15 border border-emerald-500/30 rounded-[4px] p-2 text-center font-semibold">
+            <p className="text-xs text-emerald-700 bg-emerald-50 border border-emerald-200 rounded-xl p-2 text-center font-semibold">
               ✓ Authenticated. Opening client workspace...
             </p>
           )}
@@ -364,7 +363,7 @@ export default function AuthModal({
           <button
             type="submit"
             disabled={loading}
-            className="w-full py-3 px-4 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-base tracking-[0.16em] uppercase transition-all shadow-md shadow-[#5b9bd5]/30 cursor-pointer disabled:opacity-50 hover:scale-[1.01]"
+            className="w-full py-3 px-4 rounded-full bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold text-xs tracking-wider uppercase transition-all shadow-md cursor-pointer disabled:opacity-50 hover:-translate-y-0.5"
           >
             {loading
               ? "AUTHENTICATING..."
@@ -375,7 +374,7 @@ export default function AuthModal({
         </form>
 
         {/* Footer switch prompt */}
-        <div className="mt-4 pt-3 border-t border-[#bfdbfe] text-center text-xs text-[#64748b]">
+        <div className="mt-4 pt-3 border-t border-[#DDE4EE] text-center text-xs text-[#59627E]">
           {mode === "login" ? (
             <span>
               Don&apos;t have an account?{" "}
@@ -385,7 +384,7 @@ export default function AuthModal({
                   setMode("signup");
                   setError(null);
                 }}
-                className="text-[#1d4ed8] hover:text-[#0f172a] font-semibold transition-colors underline cursor-pointer"
+                className="text-[#4A78B0] hover:text-[#020C21] font-semibold transition-colors underline cursor-pointer"
               >
                 Create one
               </button>
@@ -399,7 +398,7 @@ export default function AuthModal({
                   setMode("login");
                   setError(null);
                 }}
-                className="text-[#1d4ed8] hover:text-[#0f172a] font-semibold transition-colors underline cursor-pointer"
+                className="text-[#4A78B0] hover:text-[#020C21] font-semibold transition-colors underline cursor-pointer"
               >
                 Sign in
               </button>

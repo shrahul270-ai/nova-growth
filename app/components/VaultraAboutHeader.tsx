@@ -353,7 +353,7 @@ export default function VaultraAboutHeader() {
         {/* Left top chip: SEO Growth */}
         <div className="glass-chip v-anim-5 hidden sm:inline-flex" style={{ top: "28%", left: "7%", animationDelay: "0s" }}>
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-          <span>+340% Traffic</span>
+          <span>Jaipur SEO &amp; Web</span>
         </div>
 
         {/* Right top chip: PageSpeed */}

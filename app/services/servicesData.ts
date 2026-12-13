@@ -109,10 +109,10 @@ export const servicesData: ServiceDetail[] = [
     billingPeriod: "milestone sprint",
     tat: "2–4 Weeks",
     stats: [
-      { value: "77%+", label: "Web Market Share", detail: "Powers WordPress, Wikipedia, Canva, and top global enterprise backends" },
-      { value: "PHP 8.3", label: "Modern Standard", detail: "JIT compilation, strict typing & OPcache for sub-second server responses" },
-      { value: "Zero Vulnerability", label: "Security Hardened", detail: "Built-in PDO parameterized queries, CSRF tokens & bcrypt password hashing" },
-      { value: "100%", label: "Source Ownership", detail: "Full Git repository handover with clean MVC architecture and zero vendor lock-in" },
+      { value: "77%+", label: "Web Market Share", detail: "Powers WordPress, Wikipedia, and millions of business backends" },
+      { value: "PHP 8.3", label: "Modern Standard", detail: "JIT compilation, strict typing & OPcache for fast server responses" },
+      { value: "OWASP", label: "Security Hardened", detail: "PDO parameterized queries, CSRF tokens & bcrypt password hashing" },
+      { value: "100%", label: "Source Ownership", detail: "Full Git repository handover with clean MVC architecture and zero lock-in" },
     ],
     overview:
       "Our Full-Stack PHP practice provides battle-tested, high-performance web applications built on Laravel and modern PHP 8.3. From scalable relational database architecture (MySQL, PostgreSQL) to intuitive custom admin control panels, student management portals, and multi-currency e-commerce backends, we engineer reliable digital systems. Every codebase is mathematically structured for speed, maximum security against SQL injection, and effortless integration with third-party payment gateways and REST APIs.",
@@ -184,10 +184,10 @@ export const servicesData: ServiceDetail[] = [
     billingPeriod: "per month",
     tat: "Ongoing Monthly Retainer",
     stats: [
-      { value: "+240%", label: "Organic Visitors", detail: "Average surge in high-intent organic traffic within 90 days" },
-      { value: "+180%", label: "Direct Inquiries", detail: "Qualified leads generated directly from commercial keywords" },
-      { value: "DR 50+", label: "Target Domain Authority", detail: "Steady upward compounding of organic trust and search visibility" },
-      { value: "100%", label: "White-Hat Protocol", detail: "Strict compliance with Google Helpful Content & Core Algorithm guidelines" },
+      { value: "Technical", label: "Crawl & Index Cleanup", detail: "Canonical tags, XML sitemaps, schema markup & Core Web Vitals fixes" },
+      { value: "Local + GBP", label: "Jaipur Maps & Search", detail: "Google Business Profile & directory alignment for real local leads" },
+      { value: "Search Console", label: "Transparent Tracking", detail: "Monthly Search Console impression, click, and lead visibility" },
+      { value: "White-Hat", label: "Google Compliant", detail: "Strict compliance with Google Search Essentials & Helpful Content" },
     ],
     overview:
       "Our SEO practice is built on technical excellence, rigorous search intent research, and topical authority clustering. We don't just chase vanity volume—we focus exclusively on transactional and commercial keywords that drive qualified demo requests, consultation calls, and closed revenue. From JavaScript rendering diagnostics to internal anchor graphs, our engineers ensure every crawl by Google results in higher indexation and sustainable ranking gains.",
@@ -237,7 +237,7 @@ export const servicesData: ServiceDetail[] = [
       },
       {
         q: "Do you guarantee #1 rankings?",
-        a: "No ethical agency can guarantee a specific spot because Google owns the algorithm. However, our proven data-driven framework has achieved top 3 positions for over 85% of targeted primary commercial queries across 200+ projects.",
+        a: "No ethical agency can guarantee a specific ranking spot because Google controls its search algorithm. We focus on technical site health, local search intent, and transparent monthly reporting so you can track every impression, click, and lead in Google Search Console.",
       },
       {
         q: "What access do you need to get started?",
@@ -259,10 +259,10 @@ export const servicesData: ServiceDetail[] = [
     billingPeriod: "one-time project",
     tat: "3–4 Weeks",
     stats: [
-      { value: "99/100", label: "PageSpeed Score", detail: "Near-perfect Google Lighthouse score on mobile & desktop" },
-      { value: "<1.1s", label: "Core Web Vitals", detail: "Blazing sub-second interactive page load speed worldwide" },
-      { value: "3.2x", label: "Avg Conversion Rate", detail: "Substantial increase in client lead form submissions & sales" },
-      { value: "100%", label: "Responsive & Accessible", detail: "Flawless rendering on iPhone, iPad, Android, and 4K displays" },
+      { value: "CWV Ready", label: "Core Web Vitals", detail: "Built for mobile speed, responsiveness, and visual stability" },
+      { value: "SSR + Edge", label: "Clean Architecture", detail: "Pre-rendered HTML and optimized assets for fast loading" },
+      { value: "SEO Built-In", label: "Search Ready", detail: "Clean H1/H2 structure, canonicals, sitemaps, and schema markup" },
+      { value: "Mobile-First", label: "Responsive Design", detail: "Tested across Android, iOS, tablet, and desktop viewports" },
     ],
     overview:
       "We build modern, high-performance web applications using the latest Next.js 16 App Router, React, Tailwind CSS, and headless CMS integrations. Gone are the days of slow, bloated WordPress templates that load in 6 seconds and leak customers. Our custom-engineered web experiences are feather-light, mathematically structured for conversion, and deploy instantly on global edge networks with automatic HTTPS, image optimization, and CDN caching.",
@@ -303,7 +303,7 @@ export const servicesData: ServiceDetail[] = [
       { step: "01", title: "Architecture & Wireframing", desc: "Defining user journeys, conversion funnels, and component hierarchy before writing code." },
       { step: "02", title: "Modern Design & UI Polish", desc: "Crafting modern glassmorphic, typography-rich layouts matching your brand aesthetics." },
       { step: "03", title: "Next.js Code Engineering", desc: "Building modular React components, API integrations, and sub-second asset loaders." },
-      { step: "04", title: "QA Testing & Global Launch", desc: "Cross-device responsiveness QA, 95+ PageSpeed audit, and continuous Vercel production deployment." },
+      { step: "04", title: "QA Testing & Global Launch", desc: "Cross-device responsiveness QA, Core Web Vitals check, and production deployment." },
     ],
     faq: [
       {
@@ -334,10 +334,10 @@ export const servicesData: ServiceDetail[] = [
     billingPeriod: "per package",
     tat: "3–5 Business Days",
     stats: [
-      { value: "+362%", label: "Qualified Inbound Leads", detail: "Surge in organic consultation bookings driven by topic authority articles" },
-      { value: "+75%", label: "Online Conversions", detail: "Measurable lift in conversion rates from persuasive landing page copy" },
-      { value: "100%", label: "Human-Written & Verified", detail: "Copyscape verified, editorial-reviewed, zero robotic AI hallucinations" },
-      { value: "4.8m", label: "Avg Time on Page", detail: "High reader dwell time boosting algorithmic search engagement scores" },
+      { value: "1,500+", label: "Words Per Guide", detail: "Detailed service pages and topic-cluster articles built for real buyers" },
+      { value: "Search Intent", label: "Buyer-Aligned Copy", detail: "Structured around questions customers type before contacting you" },
+      { value: "Human Edited", label: "Original Research", detail: "Editorial review and fact-checked copy with clear structure" },
+      { value: "Schema Ready", label: "On-Page Formatting", detail: "Clean H1/H2 hierarchy, FAQ blocks, and meta descriptions" },
     ],
     overview:
       "Search engines and discerning clients can spot cheap AI-generated fluff in seconds. Our editorial team crafts meticulously researched, authoritative content that answers real customer questions, establishes industry authority, and gently guides readers into your conversion funnel. Every piece is built with semantic entities, high-value statistics, and native English idioms tailored for North American and European executive audiences.",
@@ -408,10 +408,10 @@ export const servicesData: ServiceDetail[] = [
     billingPeriod: "one-time setup",
     tat: "7–12 Business Days",
     stats: [
-      { value: "42.8%", label: "Average Open Rate", detail: "Industry-leading primary inbox placement avoiding spam & promo tabs" },
-      { value: "3.8x", label: "Retention ROI", detail: "Compounded revenue generated per subscriber through automated funnels" },
-      { value: "0.02%", label: "Bounce Rate", detail: "Rigorous list hygiene and DNS authentication ensuring pristine sender reputation" },
-      { value: "100%", label: "Automated Workflows", detail: "Hands-off welcome, cart recovery, and VIP nurture series operating 24/7" },
+      { value: "SPF + DKIM", label: "DNS Authentication", detail: "Proper DMARC, SPF, and DKIM setup to protect sender reputation" },
+      { value: "Lifecycle", label: "Automated Flows", detail: "Welcome, cart recovery, and post-purchase customer follow-ups" },
+      { value: "List Hygiene", label: "Clean Segmentation", detail: "Subscriber verification and segment tagging for higher relevance" },
+      { value: "24/7", label: "Triggered Sequences", detail: "Automated onboarding and follow-up flows running continuously" },
     ],
     overview:
       "Email marketing continues to generate the highest ROI of any digital channel ($36 for every $1 spent). We build end-to-end email revenue engines: from setting up ironclad technical domain authentication (SPF, DKIM, DMARC, BIMI) so your emails bypass spam filters, to writing irresistible subject lines and designing responsive, high-converting newsletter templates.",
@@ -483,13 +483,13 @@ export const servicesData: ServiceDetail[] = [
     billingPeriod: "per campaign",
     tat: "2–3 Weeks per campaign",
     stats: [
-      { value: "850+", label: "Vetted Media Partners", detail: "Direct editorial relationships across US, UK, and global press" },
+      { value: "Curated", label: "Vetted Media Partners", detail: "Direct editorial relationships across regional and industry press" },
       { value: "100%", label: "Manual Media Outreach", detail: "Handcrafted pitches tailored to journalists and editors" },
       { value: "100%", label: "Google Compliant", detail: "Adheres strictly to Google Search Essentials link policies" },
       { value: "10k+", label: "Min. Monthly Readers", detail: "Real organic human audience on every partner publication" },
     ],
     overview:
-      "Authority in modern search is built through genuine digital PR, thought leadership, and credible media features. Our digital PR practice maintains direct relationships with over 850+ vetted editors and digital journalists across North America, Europe, and Asia. We secure authoritative brand features and contextual citations inside original editorial content on websites that receive verified organic readership every month, in strict alignment with Google Search Essentials.",
+      "Authority in modern search is built through genuine digital PR, thought leadership, and credible media features. Our digital PR practice builds direct relationships with vetted editors and digital journalists. We pitch original editorial stories and industry commentary aligned with Google Search Essentials—using rel=\"sponsored\" where required and never selling guaranteed do-follow link placements.",
     problemSolved:
       "Black-hat link schemes and automated PBNs expose businesses to devastating algorithmic penalties and loss of search visibility. We protect and elevate your brand by securing only legitimate, high-trust editorial citations and press features with natural attribution.",
     deliverables: [
@@ -557,10 +557,10 @@ export const servicesData: ServiceDetail[] = [
     billingPeriod: "per month",
     tat: "Ongoing Monthly Retainer",
     stats: [
-      { value: "99.98%", label: "Uptime SLA", detail: "Guaranteed high-availability infrastructure with instant failover monitoring" },
-      { value: "24/7", label: "Real-Time Defense", detail: "Continuous WAF firewall inspection blocking bot scrapers & brute force exploits" },
-      { value: "<15m", label: "Incident Response", detail: "Rapid developer remediation for urgent bugs, form glitches, or outages" },
-      { value: "Daily", label: "Automated Cloud Backups", detail: "Encrypted off-site snapshots with one-click restore capabilities" },
+      { value: "24/7", label: "Uptime Monitoring", detail: "Continuous site checks with rapid outage alerting" },
+      { value: "WAF + SSL", label: "Security Hardening", detail: "Firewall protection, SSL checks, and regular security patching" },
+      { value: "Priority", label: "Incident Response", detail: "Fast developer remediation for urgent bugs or form glitches" },
+      { value: "Daily", label: "Automated Backups", detail: "Encrypted off-site snapshots with straightforward restore support" },
     ],
     overview:
       "Your website is your company's most valuable commercial asset. Without proactive maintenance, software becomes obsolete, security vulnerabilities emerge, forms silently stop submitting, and loading speeds deteriorate. Our engineering team acts as your dedicated technical department—handling daily backups, security patching, uptime alerts, and monthly speed tuning so you can focus entirely on running your business.",

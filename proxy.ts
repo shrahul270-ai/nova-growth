@@ -96,11 +96,25 @@ export function proxy(req: NextRequest) {
 
   // 6. CSRF & Origin Protection on Mutating Requests
   if (["POST", "PUT", "DELETE", "PATCH"].includes(req.method.toUpperCase())) {
+    const reqHostname = host.split(":")[0]?.toLowerCase() || "";
+    const isLocalHost = reqHostname === "localhost" || reqHostname === "127.0.0.1" || reqHostname === "[::1]";
     const origin = req.headers.get("origin");
     const referer = req.headers.get("referer");
-    const host = req.headers.get("host");
 
-    if (host && (origin || referer)) {
+    let isLocalOriginAllowed = false;
+    if (pathname.startsWith("/api/local") && isLocalHost) {
+      if (!origin) {
+        isLocalOriginAllowed = true;
+      } else {
+        try {
+          const originHostname = new URL(origin).hostname.toLowerCase();
+          isLocalOriginAllowed =
+            originHostname === "localhost" || originHostname === "127.0.0.1" || originHostname === "[::1]";
+        } catch {}
+      }
+    }
+
+    if (host && (origin || referer) && !isLocalOriginAllowed) {
       let isAllowed = false;
       if (origin) {
         try {

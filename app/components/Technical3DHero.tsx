@@ -1,319 +1,369 @@
 "use client";
 
-import React, { useEffect, useRef, useState } from "react";
-import * as THREE from "three";
+import React, { useEffect, useRef } from "react";
 import Link from "next/link";
-import { ArrowRight, ShieldCheck, Zap, BarChart3, Terminal, Cpu } from "lucide-react";
+
+const VIDEO_POSTER =
+  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260912_105822_bf7c2d53-9957-4521-bbbf-7c1ab7a70130.png";
+const VIDEO_SRC =
+  "https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260912_105953_21ad8049-9088-4a00-bad3-aee6b5575a2b.mp4";
 
 export default function Technical3DHero() {
-  const mountRef = useRef<HTMLDivElement | null>(null);
-  const [mounted, setMounted] = useState(false);
+  const heroRef = useRef<HTMLElement | null>(null);
+  const videoRef = useRef<HTMLVideoElement | null>(null);
 
+  // Reduced-motion & tab-visibility video plate controller
   useEffect(() => {
-    setMounted(true);
-  }, []);
+    const v = videoRef.current;
+    if (!v) return;
 
-  useEffect(() => {
-    if (!mounted || !mountRef.current) return;
-
-    const container = mountRef.current;
-    const width = container.clientWidth || window.innerWidth;
-    const height = container.clientHeight || 560;
-
-    // 1. Scene setup
-    const scene = new THREE.Scene();
-
-    // 2. Camera setup
-    const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.z = 18;
-
-    // 3. Renderer with high performance & transparency
-    const renderer = new THREE.WebGLRenderer({
-      alpha: true,
-      antialias: true,
-      powerPreference: "high-performance",
-    });
-    renderer.setSize(width, height);
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    container.appendChild(renderer.domElement);
-
-    // 4. Create 3D Technical Group
-    const techGroup = new THREE.Group();
-    scene.add(techGroup);
-
-    // A. Outer Wireframe Geosphere (Sky Blue)
-    const geoRadius = 4.8;
-    const icosaGeo = new THREE.IcosahedronGeometry(geoRadius, 2);
-    const wireMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.35,
-    });
-    const wireSphere = new THREE.Mesh(icosaGeo, wireMat);
-    techGroup.add(wireSphere);
-
-    // B. Inner Translucent Faceted Core
-    const innerGeo = new THREE.IcosahedronGeometry(geoRadius * 0.72, 1);
-    const innerMat = new THREE.MeshBasicMaterial({
-      color: 0x5b9bd5,
-      wireframe: true,
-      transparent: true,
-      opacity: 0.6,
-    });
-    const innerSphere = new THREE.Mesh(innerGeo, innerMat);
-    techGroup.add(innerSphere);
-
-    // C. Glowing Center Nucleus
-    const coreGeo = new THREE.SphereGeometry(geoRadius * 0.35, 16, 16);
-    const coreMat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0.85,
-    });
-    const coreSphere = new THREE.Mesh(coreGeo, coreMat);
-    techGroup.add(coreSphere);
-
-    // D. 3D Orbiting Technical Gyro Rings
-    const ring1Geo = new THREE.TorusGeometry(geoRadius * 1.35, 0.04, 16, 100);
-    const ring1Mat = new THREE.MeshBasicMaterial({
-      color: 0xffffff,
-      transparent: true,
-      opacity: 0.45,
-    });
-    const ring1 = new THREE.Mesh(ring1Geo, ring1Mat);
-    ring1.rotation.x = Math.PI / 3;
-    techGroup.add(ring1);
-
-    const ring2Geo = new THREE.TorusGeometry(geoRadius * 1.55, 0.035, 16, 100);
-    const ring2Mat = new THREE.MeshBasicMaterial({
-      color: 0x93c5fd,
-      transparent: true,
-      opacity: 0.4,
-    });
-    const ring2 = new THREE.Mesh(ring2Geo, ring2Mat);
-    ring2.rotation.y = Math.PI / 4;
-    ring2.rotation.x = -Math.PI / 6;
-    techGroup.add(ring2);
-
-    // E. Floating Data Nodes on Rings
-    const satelliteGeo = new THREE.SphereGeometry(0.18, 12, 12);
-    const satelliteMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
-    const satellite1 = new THREE.Mesh(satelliteGeo, satelliteMat);
-    ring1.add(satellite1);
-    satellite1.position.set(geoRadius * 1.35, 0, 0);
-
-    const satellite2 = new THREE.Mesh(satelliteGeo, satelliteMat);
-    ring2.add(satellite2);
-    satellite2.position.set(0, geoRadius * 1.55, 0);
-
-    // F. Ambient Floating Data Particles
-    const particleCount = 120;
-    const particlePositions = new Float32Array(particleCount * 3);
-    for (let i = 0; i < particleCount * 3; i += 3) {
-      particlePositions[i] = (Math.random() - 0.5) * 26;
-      particlePositions[i + 1] = (Math.random() - 0.5) * 22;
-      particlePositions[i + 2] = (Math.random() - 0.5) * 16;
-    }
-    const particleGeo = new THREE.BufferGeometry();
-    particleGeo.setAttribute(
-      "position",
-      new THREE.BufferAttribute(particlePositions, 3)
-    );
-    const particleMat = new THREE.PointsMaterial({
-      color: 0xffffff,
-      size: 0.12,
-      transparent: true,
-      opacity: 0.65,
-    });
-    const particleSystem = new THREE.Points(particleGeo, particleMat);
-    techGroup.add(particleSystem);
-
-    // Mouse interactive tilt
-    const mouse = { x: 0, y: 0, targetX: 0, targetY: 0 };
-    const handleMouseMove = (e: MouseEvent) => {
-      const rect = container.getBoundingClientRect();
-      mouse.targetX = ((e.clientX - rect.left) / rect.width - 0.5) * 0.8;
-      mouse.targetY = ((e.clientY - rect.top) / rect.height - 0.5) * 0.8;
+    const q = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const sync = () => {
+      if (q.matches) {
+        v.pause();
+        try {
+          v.currentTime = 0;
+        } catch {
+          // Ignore seek errors before metadata loads
+        }
+      } else {
+        v.play().catch(() => {});
+      }
     };
-    window.addEventListener("mousemove", handleMouseMove, { passive: true });
 
-    // Handle Resize
-    const handleResize = () => {
-      if (!container) return;
-      const w = container.clientWidth || window.innerWidth;
-      const h = container.clientHeight || 560;
-      camera.aspect = w / h;
-      camera.updateProjectionMatrix();
-      renderer.setSize(w, h);
+    const onVisibility = () => {
+      if (!document.hidden) sync();
     };
-    window.addEventListener("resize", handleResize, { passive: true });
 
-    // 5. Animation loop
-    let animId: number;
-    let clock = new THREE.Clock();
-
-    const animate = () => {
-      animId = requestAnimationFrame(animate);
-      const elapsedTime = clock.getElapsedTime();
-
-      // Smooth mouse follow
-      mouse.x += (mouse.targetX - mouse.x) * 0.05;
-      mouse.y += (mouse.targetY - mouse.y) * 0.05;
-
-      // Rotation
-      techGroup.rotation.y = elapsedTime * 0.15 + mouse.x;
-      techGroup.rotation.x = Math.sin(elapsedTime * 0.1) * 0.15 - mouse.y;
-
-      ring1.rotation.z = elapsedTime * 0.25;
-      ring2.rotation.z = -elapsedTime * 0.2;
-
-      wireSphere.rotation.y = -elapsedTime * 0.08;
-      innerSphere.rotation.y = elapsedTime * 0.12;
-
-      renderer.render(scene, camera);
-    };
-    animate();
+    q.addEventListener("change", sync);
+    document.addEventListener("visibilitychange", onVisibility);
+    v.addEventListener("canplay", sync);
+    sync();
 
     return () => {
-      cancelAnimationFrame(animId);
-      window.removeEventListener("mousemove", handleMouseMove);
-      window.removeEventListener("resize", handleResize);
-      if (container.contains(renderer.domElement)) {
-        container.removeChild(renderer.domElement);
-      }
-      renderer.dispose();
-      icosaGeo.dispose();
-      wireMat.dispose();
-      innerGeo.dispose();
-      innerMat.dispose();
-      coreGeo.dispose();
-      coreMat.dispose();
-      ring1Geo.dispose();
-      ring1Mat.dispose();
-      ring2Geo.dispose();
-      ring2Mat.dispose();
-      particleGeo.dispose();
-      particleMat.dispose();
+      q.removeEventListener("change", sync);
+      document.removeEventListener("visibilitychange", onVisibility);
+      v.removeEventListener("canplay", sync);
     };
-  }, [mounted]);
+  }, []);
+
+  // WAAPI entrance choreography (matches prompt easings & timing, respects reduced-motion)
+  useEffect(() => {
+    const root = heroRef.current;
+    if (!root || typeof Element === "undefined" || !("animate" in Element.prototype)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const EXPO = "cubic-bezier(.16,1,.3,1)";
+    const SOFT = "cubic-bezier(.22,.7,.25,1)";
+    const GLASS = "cubic-bezier(.2,.75,.28,1)";
+    const s = window.matchMedia("(max-width: 640px)").matches ? 0.86 : 1;
+    const running: Animation[] = [];
+
+    const anim = (
+      selector: string | Element | null,
+      keyframes: Keyframe[],
+      duration: number,
+      delay: number,
+      easing: string
+    ) => {
+      const el = typeof selector === "string" ? root.querySelector(selector) : selector;
+      if (!el) return;
+      const a = el.animate(keyframes, {
+        duration: duration * s,
+        delay: delay * s,
+        easing,
+        fill: "both",
+      });
+      running.push(a);
+    };
+
+    const rise = (el: Element | null, delay: number, dur: number) =>
+      anim(
+        el,
+        [
+          { clipPath: "inset(100% 0 -14% 0)", translate: "0 .16em" },
+          { clipPath: "inset(-18% 0 -14% 0)", translate: "0 0" },
+        ],
+        dur,
+        delay,
+        EXPO
+      );
+
+    const lift = (el: Element | string | null, delay: number, dist = ".7em", dur = 560) =>
+      anim(
+        el,
+        [
+          { opacity: 0, translate: `0 ${dist}` },
+          { opacity: 1, translate: "0 0" },
+        ],
+        dur,
+        delay,
+        SOFT
+      );
+
+    const settle = (
+      el: Element | string | null,
+      delay: number,
+      dur = 760,
+      from = 0.985,
+      dist = "1.1em"
+    ) =>
+      anim(
+        el,
+        [
+          { opacity: 0, scale: String(from), translate: `0 ${dist}` },
+          { opacity: 1, scale: "1", translate: "0 0" },
+        ],
+        dur,
+        delay,
+        GLASS
+      );
+
+    const h1Lines = root.querySelectorAll("h1 .hero-line");
+    const nums = root.querySelectorAll(".hero-num");
+    const lbls = root.querySelectorAll(".hero-lbl");
+
+    lift(".hero-eyebrow", 180, ".8em", 520);
+    rise(h1Lines[0] ?? null, 240, 920);
+    rise(h1Lines[1] ?? null, 330, 920);
+    settle(".hero-play", 560, 640, 0.88, ".3em");
+    lift(".hero-tag", 610, ".7em", 560);
+    settle(".hero-panel", 640, 880, 0.982, "1.4em");
+    anim(".hero-shield", [{ scale: 0.86 }, { scale: 1 }], 700, 860, EXPO);
+    anim(".hero-dot", [{ scale: 0 }, { scale: 1 }], 520, 920, EXPO);
+    anim(".hero-track-bar", [{ scale: "0 1" }, { scale: "1 1" }], 820, 960, EXPO);
+    rise(nums[0] ?? null, 760, 820);
+    rise(nums[1] ?? null, 830, 820);
+    lift(lbls[0] ?? null, 870, ".6em", 520);
+    lift(lbls[1] ?? null, 915, ".6em", 520);
+    anim(".hero-slash", [{ scale: "1 0" }, { scale: "1 1" }], 700, 850, EXPO);
+    settle(".hero-meet", 980, 820, 0.985, "1.2em");
+
+    Promise.all(running.map((a) => a.finished.catch(() => {}))).then(() => {
+      running.forEach((a) => {
+        try {
+          a.cancel();
+        } catch {
+          // Ignore cancel error
+        }
+      });
+    });
+
+    return () => {
+      running.forEach((a) => {
+        try {
+          a.cancel();
+        } catch {
+          // Ignore cleanup cancel
+        }
+      });
+    };
+  }, []);
 
   return (
-    <section className="relative min-h-[740px] sm:min-h-[820px] lg:min-h-[890px] bg-gradient-to-br from-[#72a9ee] via-[#5295dd] to-[#3a84cf] text-white flex flex-col justify-center overflow-hidden pt-24 sm:pt-28 pb-16 px-4 sm:px-8 lg:px-12 border-b border-blue-200/50 shadow-inner">
-      {/* 1. Subtle Organic Waves & Blueprint Grid Layer */}
-      <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
-        <div className="absolute -top-32 -left-32 w-[650px] h-[650px] bg-white/15 rounded-[40%_60%_70%_30%/40%_50%_60%_50%] blur-3xl transform rotate-12" />
-        <div className="absolute top-1/4 -right-24 w-[750px] h-[750px] bg-blue-300/30 rounded-[60%_40%_30%_70%/60%_30%_70%_40%] blur-3xl transform -rotate-12" />
-        <div className="absolute inset-0 bg-grid-white-240 opacity-20" />
-      </div>
+    <section
+      ref={heroRef}
+      className="relative w-full min-h-[100dvh] bg-[#EAF3FA] text-[#020C21] overflow-hidden isolate flex flex-col justify-between pt-24 sm:pt-28 pb-8 sm:pb-12 px-5 sm:px-10 lg:px-14"
+      style={{ fontFamily: 'var(--font-inter-var), Inter, "Helvetica Neue", Helvetica, Arial, sans-serif' }}
+    >
+      {/* Background Crystal Glass Sphere Video Plate */}
+      <video
+        ref={videoRef}
+        className="absolute -left-[2px] -top-[2px] w-[calc(100%+4px)] h-[calc(100%+4px)] object-cover object-center z-0 pointer-events-none brightness-[1.006] saturate-[0.965] scale-[1.002]"
+        autoPlay
+        muted
+        loop
+        playsInline
+        preload="auto"
+        disablePictureInPicture
+        aria-hidden="true"
+        poster={VIDEO_POSTER}
+        src={VIDEO_SRC}
+      />
 
-      {/* 2. Interactive Three.js 3D Canvas (Absolute in Hero) */}
+      {/* Warm Studio Tint Overlay */}
       <div
-        ref={mountRef}
-        className="absolute right-0 top-1/2 -translate-y-1/2 w-full lg:w-[58%] h-[480px] sm:h-[620px] lg:h-[720px] pointer-events-none lg:pointer-events-auto z-10 opacity-75 lg:opacity-100 flex items-center justify-center"
+        className="absolute inset-0 bg-[rgba(255,249,240,0.05)] z-[1] pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* 3. Hero Content Container */}
-      <div className="relative z-20 max-w-7xl mx-auto w-full">
-        {/* Technical HUD Top Badge */}
-        <div className="inline-flex items-center gap-2 sm:gap-3 px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm mb-6 sm:mb-8 text-xs sm:text-sm font-mono tracking-wider">
-          <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-          <span className="font-bold uppercase tracking-widest text-[11px] sm:text-xs">
-            TECHNICAL 3D ENGINE // V4.8
-          </span>
-          <span className="text-white/40">|</span>
-          <span className="text-white/90 text-[11px] sm:text-xs hidden xs:inline">
-            CORE WEB VITALS: 99/100
-          </span>
-        </div>
+      {/* Spacer for overlaid glass navbar */}
+      <div className="h-4 sm:h-6 shrink-0" aria-hidden="true" />
 
-        {/* Main Display Heading */}
-        <div className="max-w-3xl">
-          <h1 className="text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.08] drop-shadow-sm mb-6">
-            Architecting High-Performance <br className="hidden sm:inline" />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-white via-blue-50 to-blue-200 underline decoration-white/40 underline-offset-8">
-              3D Technical Growth
-            </span>{" "}
-            Engines.
-          </h1>
-
-          <p className="text-sm sm:text-lg md:text-xl text-blue-50 max-w-2xl leading-relaxed font-normal mb-8 sm:mb-10 drop-shadow-sm">
-            Empowering global enterprises with enterprise-grade Next.js web applications, mathematical SEO architecture, and sub-second Core Web Vitals that dominate search algorithms.
+      {/* Middle Hero Content: Copy Left + Frosted Glass Panel Right */}
+      <div className="relative z-[2] max-w-[1360px] mx-auto w-full my-auto py-8 sm:py-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_auto] gap-8 lg:gap-12 items-center">
+        {/* Left: Eyebrow, Main Display H1, Play + Tagline Row */}
+        <div className="min-w-0">
+          <p className="hero-eyebrow text-[14px] sm:text-[16px] font-[470] tracking-[-0.015em] leading-none text-[#59627E] mb-3 sm:mb-4">
+            Mansarovar, Jaipur // Rajasthan
           </p>
 
-          {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-4 sm:gap-5 mb-12 sm:mb-14">
+          <h1 className="text-[42px] sm:text-[64px] md:text-[78px] xl:text-[92px] font-[360] tracking-[-0.035em] leading-[0.94] text-[#020C21]">
+            <span className="hero-line inline-block">SEO &amp; Web Development</span>
+            <br />
+            <span className="hero-line inline-block">Company in Jaipur</span>
+          </h1>
+
+          {/* Play / Free Audit Trigger Row */}
+          <div className="mt-7 sm:mt-10 flex flex-wrap items-center gap-4 sm:gap-5">
             <Link
               href="#audit-tool"
-              className="inline-flex items-center justify-center gap-2 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-sm sm:text-base tracking-wide transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 cursor-pointer"
+              aria-label="Run Free Website SEO Audit"
+              className="hero-play w-12 h-12 sm:w-[50.5px] sm:h-[50.5px] rounded-full bg-white flex items-center justify-center shadow-[0_6px_18px_rgba(28,52,92,0.10)] hover:-translate-y-0.5 transition-transform shrink-0"
             >
-              <Zap className="w-4 h-4 text-sky-400" />
-              <span>RUN 3D AUDIT MATRIX</span>
-              <ArrowRight className="w-4 h-4 ml-1" />
+              <svg
+                className="w-[13px] h-[14px] ml-0.5"
+                viewBox="0 0 13 14"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path d="M1.4 1.3 11.6 7 1.4 12.7z" fill="#0b1526" />
+              </svg>
             </Link>
 
             <Link
-              href="#services"
-              className="inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/40 font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 cursor-pointer shadow-sm"
+              href="#audit-tool"
+              className="hero-tag text-[18px] sm:text-[22px] lg:text-[24px] font-[470] tracking-[-0.03em] leading-[1.2] text-[#0F182F] hover:text-[#4A78B0] transition-colors"
             >
-              <span>EXPLORE SERVICES</span>
+              Free Website SEO Audit &amp; Local Search Strategy
             </Link>
           </div>
+        </div>
 
-          {/* Technical Telemetry Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl pt-6 border-t border-white/20 text-white font-mono text-xs">
-            <div className="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/15">
-              <div className="text-[10px] text-blue-100 uppercase tracking-widest mb-1 flex items-center gap-1.5">
-                <Cpu className="w-3 h-3 text-white" />
-                <span>SPEED SCORE</span>
-              </div>
-              <div className="text-lg sm:text-xl font-extrabold text-white">99/100 CWV</div>
-              <div className="text-[10px] text-blue-200 mt-0.5">&lt;0.8s LCP Engine</div>
-            </div>
+        {/* Right: Frosted Glass Panel */}
+        <aside
+          className="hero-panel relative w-full sm:w-[275px] h-[238px] sm:h-[271px] rounded-[28px] border border-white/60 justify-self-end shrink-0"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(255,255,255,0.44), rgba(255,255,255,0.16))",
+            WebkitBackdropFilter: "blur(40px) saturate(112%)",
+            backdropFilter: "blur(40px) saturate(112%)",
+            boxShadow:
+              "inset 1px 1px 0 rgba(255,255,255,.55), inset -1px -1px 0 rgba(255,255,255,.18), 0 18px 40px rgba(28,52,92,.07)",
+          }}
+        >
+          <span className="absolute left-7 top-9 sm:top-[44px] text-[22px] sm:text-[24px] font-[500] tracking-[-0.02em] leading-none text-[#020C21] whitespace-nowrap">
+            Jaipur SEO
+          </span>
 
-            <div className="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/15">
-              <div className="text-[10px] text-blue-100 uppercase tracking-widest mb-1 flex items-center gap-1.5">
-                <BarChart3 className="w-3 h-3 text-white" />
-                <span>AVG GROWTH</span>
-              </div>
-              <div className="text-lg sm:text-xl font-extrabold text-white">+340%</div>
-              <div className="text-[10px] text-blue-200 mt-0.5">Organic Search Pipeline</div>
-            </div>
+          <span
+            className="hero-dot absolute left-[146px] sm:left-[150px] top-[45px] sm:top-[53px] w-[10px] h-[10px] rounded-full bg-[#4A78B0]"
+            aria-hidden="true"
+          />
 
-            <div className="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/15">
-              <div className="text-[10px] text-blue-100 uppercase tracking-widest mb-1 flex items-center gap-1.5">
-                <ShieldCheck className="w-3 h-3 text-white" />
-                <span>RETENTION</span>
-              </div>
-              <div className="text-lg sm:text-xl font-extrabold text-white">99.4%</div>
-              <div className="text-[10px] text-blue-200 mt-0.5">Verified Contract SLA</div>
-            </div>
+          <div
+            className="hero-shield absolute right-6 sm:left-[177px] top-6 sm:top-[46px] w-[64px] h-[64px] sm:w-[73px] sm:h-[73px] rounded-full bg-white/92 flex items-center justify-center shadow-[0_0_26px_10px_rgba(255,255,255,.5),0_6px_16px_rgba(28,52,92,.06)]"
+            aria-hidden="true"
+          >
+            <svg className="w-[26px] h-[34px] sm:w-[30px] sm:h-[39px]" viewBox="0 0 30 39" fill="none">
+              <path
+                d="M15 1.2 1.6 6.6v13.1c0 6.6 5.1 12.6 13.4 17.9 8.3-5.3 13.4-11.3 13.4-17.9V6.6z"
+                stroke="#101c33"
+                strokeWidth="2"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M2.1 18.9c4.6-1.1 8.9-1.6 12.9-1.6s8.3.5 12.9 1.6"
+                stroke="#101c33"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+            </svg>
+          </div>
 
-            <div className="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/15">
-              <div className="text-[10px] text-blue-100 uppercase tracking-widest mb-1 flex items-center gap-1.5">
-                <Terminal className="w-3 h-3 text-white" />
-                <span>ARCHITECTURE</span>
-              </div>
-              <div className="text-lg sm:text-xl font-extrabold text-white">HEADLESS</div>
-              <div className="text-[10px] text-blue-200 mt-0.5">Next.js 16 + React 19</div>
-            </div>
+          <p className="absolute left-7 top-[82px] sm:top-[95px] text-[16px] sm:text-[18px] font-[400] tracking-[-0.02em] leading-[1.2] text-[#4D5B77]">
+            Google Maps &amp;
+            <br />
+            Next.js Web
+            <br />
+            Engineering
+          </p>
+
+          <div className="absolute left-7 sm:left-[44px] right-7 sm:right-[41px] bottom-[48px] sm:bottom-[58px] flex justify-between text-[13px] sm:text-[14px] font-[400] tracking-[-0.03em] leading-none text-[#586580]">
+            <span>Audit</span>
+            <span>GBP</span>
+            <span>SEO</span>
+            <span>Web</span>
+          </div>
+
+          <div className="absolute left-7 sm:left-[44px] right-7 sm:right-[41px] bottom-[28px] sm:bottom-[34px] h-[8px] rounded-full bg-[#DDE4EE] overflow-hidden">
+            <i className="hero-track-bar block w-[35%] h-full rounded-full bg-[#5F88B4] origin-left" />
+          </div>
+        </aside>
+      </div>
+
+      {/* Bottom Row: Signature Slash Highlights Left + Frosted Pill Right */}
+      <div className="relative z-[2] max-w-[1360px] mx-auto w-full flex flex-col sm:flex-row sm:items-end justify-between gap-6 pt-4">
+        {/* Left Highlights with Diagonal Slash */}
+        <div className="flex flex-wrap items-end gap-5 sm:gap-8">
+          <div className="flex items-end gap-3.5 sm:gap-5">
+            <span className="hero-num text-[50px] sm:text-[76px] lg:text-[88px] font-[200] leading-none tracking-[-0.02em] text-[#020C21] whitespace-nowrap">
+              Jaipur
+            </span>
+            <span className="hero-lbl text-[14px] sm:text-[17px] lg:text-[18px] font-[400] tracking-[-0.02em] leading-[1.25] text-[#39455F] pb-1">
+              Google Search &amp; Maps
+              <br />
+              Mansarovar, 302020
+            </span>
+          </div>
+
+          <span
+            className="hero-slash hidden xs:block w-[22px] h-[64px] sm:h-[75px]"
+            aria-hidden="true"
+            style={{
+              background:
+                "linear-gradient(to top left, transparent calc(50% - 0.85px), #A7B4C6 calc(50% - 0.85px), #A7B4C6 calc(50% + 0.85px), transparent calc(50% + 0.85px))",
+            }}
+          />
+
+          <div className="flex items-end gap-3.5 sm:gap-5">
+            <span className="hero-num text-[50px] sm:text-[76px] lg:text-[88px] font-[200] leading-none tracking-[-0.02em] text-[#020C21] whitespace-nowrap">
+              Next.js
+            </span>
+            <span className="hero-lbl text-[14px] sm:text-[17px] lg:text-[18px] font-[400] tracking-[-0.02em] leading-[1.25] text-[#39455F] pb-1">
+              Mobile-First
+              <br />
+              Websites &amp; SEO
+            </span>
           </div>
         </div>
-      </div>
 
-      {/* Decorative Technical Crosshair Elements */}
-      <div className="absolute top-6 left-6 font-mono text-[10px] text-white/40 pointer-events-none hidden md:block">
-        + [LOC: 26.9124° N, 75.7873° E]
-      </div>
-      <div className="absolute top-6 right-6 font-mono text-[10px] text-white/40 pointer-events-none hidden md:block">
-        [SYS_LATENCY: 14MS] +
-      </div>
-      <div className="absolute bottom-6 left-6 font-mono text-[10px] text-white/40 pointer-events-none hidden md:block">
-        + [SECURITY: ISO-27001 SECURED]
-      </div>
-      <div className="absolute bottom-6 right-6 font-mono text-[10px] text-white/40 pointer-events-none hidden md:block">
-        [ALGORITHM: GOOGLE CORE NOV 2026] +
+        {/* Right Frosted Glass Pill ("Jaipur SEO Services") */}
+        <Link
+          href="/seo-services-jaipur"
+          className="hero-meet group relative w-full sm:w-[276px] h-[74px] sm:h-[86px] rounded-full flex items-center justify-between pl-3 pr-4 border border-white/62 bg-white/35 hover:-translate-y-0.5 transition-transform shrink-0"
+          style={{
+            WebkitBackdropFilter: "blur(40px)",
+            backdropFilter: "blur(40px)",
+            boxShadow:
+              "0 0 0 1.2px rgba(120,145,180,0.1), inset 1px 1px 0 rgba(255,255,255,.5), 0 8px 22px rgba(28,52,92,.035)",
+          }}
+        >
+          <span className="w-[56px] h-[56px] sm:w-[64px] sm:h-[64px] rounded-full overflow-hidden shrink-0 shadow-[inset_0_0_0_1px_rgba(255,255,255,.45)]">
+            <img
+              src={VIDEO_POSTER}
+              alt=""
+              className="w-full h-full object-cover block"
+              style={{ objectPosition: "60% 50%" }}
+            />
+          </span>
+
+          <b className="text-[16px] sm:text-[17.5px] font-[425] tracking-[-0.04em] leading-none text-[#1B2A44] whitespace-nowrap px-2">
+            Jaipur SEO Services
+          </b>
+
+          <span className="w-[46px] h-[46px] sm:w-[50px] sm:h-[50px] rounded-full bg-[#1A2B45] flex items-center justify-center shrink-0 transition-transform group-hover:translate-x-0.5">
+            <svg className="w-[17px] h-[17px]" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+              <path
+                d="m6.6 3.6 6 5.4-6 5.4"
+                stroke="#fff"
+                strokeWidth="1.9"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          </span>
+        </Link>
       </div>
     </section>
   );

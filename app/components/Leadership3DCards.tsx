@@ -10,29 +10,35 @@ interface TeamMember {
   bio: string;
   avatarSrc: string;
   avatarAlt: string;
+  badgeLabel: string;
+  profileUrl?: string;
 }
 
 const TEAM_MEMBERS: TeamMember[] = [
   {
-    name: "Rahul Swami",
+    name: "Aarav Mehta",
     role: "Founder & Lead Digital Strategist",
-    bio: "Search specialist and founder of Balaji Prime Media with over 7 years executing technical SEO, high-DA editorial outreach, and international organic acquisition.",
+    bio: "Founder of Balaji Prime Media in Mansarovar, Jaipur with hands-on experience in technical SEO, Google Business Profile growth, and editorial digital PR for local and national brands.",
     avatarSrc: "/images/leadership/real-avatar-rahul.png",
-    avatarAlt: "Rahul Swami - Founder & Lead Digital Strategist",
+    avatarAlt: "Aarav Mehta - Founder & Lead Digital Strategist",
+    badgeLabel: "LinkedIn Profile →",
+    profileUrl: "https://www.linkedin.com/company/balajiprimemedia",
   },
   {
     name: "Engineering Team",
-    role: "Full-Stack Web Architects",
-    bio: "Next.js & modern frontend developers focused on ultra-fast headless architectures, Core Web Vitals optimization, and high-converting performance pipelines.",
+    role: "Full-Stack Web Developers",
+    bio: "Next.js, React, and WordPress developers focused on fast mobile-first websites, Core Web Vitals optimization, and clean technical SEO foundations.",
     avatarSrc: "/images/leadership/real-avatar-engineering.png",
-    avatarAlt: "Engineering Team - Full-Stack Web Architects",
+    avatarAlt: "Engineering Team - Full-Stack Web Developers",
+    badgeLabel: "Jaipur Web Team",
   },
   {
-    name: "Media Relations Lead",
-    role: "Head of Editorial Outreach & Digital PR",
-    bio: "Publisher specialist managing direct relationships with 850+ vetted digital publications across Tier-1 US, UK, and global editorial networks.",
+    name: "Editorial PR Desk",
+    role: "Editorial Outreach & Content",
+    bio: "Outreach coordinators managing direct editorial pitching with vetted industry publications and digital news portals in compliance with Google Search Essentials.",
     avatarSrc: "/images/leadership/real-avatar-media.png",
-    avatarAlt: "Media Relations Lead - Editorial Outreach & Digital PR",
+    avatarAlt: "Editorial PR Desk - Outreach & Content",
+    badgeLabel: "Google Policy Aligned",
   },
 ];
 
@@ -42,10 +48,10 @@ export default function Leadership3DCards() {
       {TEAM_MEMBERS.map((member, idx) => (
         <div
           key={idx}
-          className="relative rounded-2xl p-7 sm:p-8 bg-white border border-[#bfdbfe] shadow-md hover:shadow-xl hover:border-blue-500 transition-all duration-300 flex flex-col items-center text-center justify-between group"
+          className="relative rounded-3xl p-7 sm:p-8 bg-white/88 backdrop-blur-md border border-white/85 shadow-[0_14px_34px_rgba(28,52,92,0.06)] hover:shadow-[0_20px_44px_rgba(28,52,92,0.10)] hover:border-[#4A78B0]/50 transition-all duration-300 flex flex-col items-center text-center justify-between group"
         >
           {/* Avatar with crisp border */}
-          <div className="w-24 h-24 rounded-full p-1 bg-[#edf5fd] border-2 border-blue-400 mb-5 overflow-hidden shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+          <div className="w-24 h-24 rounded-full p-1 bg-[#E6EDF6] border-2 border-[#4A78B0] mb-5 overflow-hidden shrink-0 shadow-sm group-hover:scale-105 transition-transform">
             <Image
               src={member.avatarSrc}
               alt={member.avatarAlt}
@@ -58,26 +64,38 @@ export default function Leadership3DCards() {
 
           {/* Name & Role */}
           <div className="mb-3">
-            <h3 className="text-xl font-bold text-[#0f172a] group-hover:text-blue-600 transition-colors">
+            <h3 className="text-xl font-bold text-[#020C21] group-hover:text-[#4A78B0] transition-colors">
               {member.name}
             </h3>
-            <span className="font-mono text-xs font-bold text-[#1d4ed8] uppercase tracking-wider block mt-1">
+            <span className="font-mono text-xs font-bold text-[#4A78B0] uppercase tracking-wider block mt-1">
               {member.role}
             </span>
           </div>
 
           {/* Bio */}
-          <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-normal mb-5 my-auto">
+          <p className="text-xs sm:text-sm text-[#4D5B77] leading-relaxed font-normal mb-5 my-auto">
             {member.bio}
           </p>
 
           {/* Verification Badge */}
-          <div className="w-full pt-4 border-t border-slate-100 flex items-center justify-between text-[11px] font-mono text-[#64748b]">
-            <span className="flex items-center gap-1.5 text-emerald-600 font-semibold">
-              <CheckCircle2 className="w-3.5 h-3.5" />
-              <span>Verified Executive</span>
-            </span>
-            <span className="text-slate-400">Jaipur HQ</span>
+          <div className="w-full pt-4 border-t border-[#DDE4EE] flex items-center justify-between text-[11px] font-mono text-[#59627E]">
+            {member.profileUrl ? (
+              <a
+                href={member.profileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center gap-1.5 text-[#4A78B0] hover:text-[#020C21] hover:underline font-semibold"
+              >
+                <CheckCircle2 className="w-3.5 h-3.5 text-[#4A78B0]" />
+                <span>{member.badgeLabel}</span>
+              </a>
+            ) : (
+              <span className="flex items-center gap-1.5 text-[#4A78B0] font-semibold">
+                <CheckCircle2 className="w-3.5 h-3.5" />
+                <span>{member.badgeLabel}</span>
+              </span>
+            )}
+            <span className="text-[#59627E]">Mansarovar, Jaipur</span>
           </div>
         </div>
       ))}

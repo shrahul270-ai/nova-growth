@@ -1123,16 +1123,16 @@ export default function GuestPostMarketplace() {
       {/* SECTION HEADER WITH STATS */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
         <div>
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-xs font-bold text-amber-800 mb-2.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-white/85 backdrop-blur-md text-xs font-bold text-[#4A78B0] mb-2.5 shadow-xs">
+            <span className="w-2 h-2 rounded-full bg-[#4A78B0] animate-pulse" />
             Live Marketplace Inventory
           </div>
-          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight flex items-center gap-3">
-            <span>1,500+ Verified Publisher Websites</span>
+          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#020C21] tracking-tight flex items-center gap-3">
+            <span>Curated Editorial Media Catalog</span>
           </h3>
-          <p className="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-2xl leading-relaxed">
-            Filter high-authority media outlets by Moz DA, Ahrefs DR, real organic traffic, niche, and country.
-            100% white-hat editorial placements adhering to Google Search Essentials.
+          <p className="text-xs sm:text-sm text-[#4D5B77] mt-1.5 max-w-2xl leading-relaxed">
+            Browse vetted publications by topic, traffic, and country.
+            All outreach follows Google Search Essentials using genuine editorial articles and proper sponsored disclosures.
           </p>
         </div>
 
@@ -1142,44 +1142,44 @@ export default function GuestPostMarketplace() {
           <button
             type="button"
             onClick={handleDownloadDatabaseClick}
-            className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-md shadow-emerald-700/20 cursor-pointer transition-all hover:scale-102 active:scale-98"
-            title="Download full 1,500+ guest post database in Excel (.xlsx / .csv)"
+            className="bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold px-5 py-2.5 rounded-full text-xs flex items-center gap-2 shadow-[0_10px_24px_rgba(11,26,50,0.18)] cursor-pointer transition-all hover:-translate-y-0.5 active:scale-98"
+            title="Download curated editorial media catalog in Excel (.xlsx / .csv)"
           >
             <span className="text-sm">📥</span>
             <span>Download Database (.xlsx)</span>
           </button>
 
-          <div className="flex items-center gap-2 text-xs bg-white border border-slate-200 py-2 px-3.5 rounded-xl shadow-xs">
-            <span className="text-slate-500">Showing:</span>
-            <span className="font-extrabold text-amber-600">
+          <div className="flex items-center gap-2 text-xs bg-white/85 backdrop-blur-md border border-white/85 py-2 px-3.5 rounded-full shadow-xs">
+            <span className="text-[#59627E]">Showing:</span>
+            <span className="font-extrabold text-[#4A78B0]">
               {isBuyerLoggedIn ? filteredSites.length : Math.min(filteredSites.length, 6)}
             </span>
-            <span className="text-slate-500">of 1,500+ Active Sites</span>
+            <span className="text-[#59627E]">of {allPublishers.length} Curated Sites</span>
           </div>
         </div>
       </div>
 
-      {/* BUYER AUTHENTICATED WELCOME BANNER (Fixes Issue 14: Aligned cleanly with filter card) */}
+      {/* BUYER AUTHENTICATED WELCOME BANNER */}
       {isBuyerLoggedIn && (
-        <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50/80 border border-emerald-300 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-xs text-emerald-950">
+        <div className="p-4 sm:p-5 rounded-2xl bg-white/85 backdrop-blur-md border border-[#4A78B0]/30 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-xs text-[#020C21]">
           <div className="flex items-center gap-2.5">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse" />
-            <span className="font-bold text-slate-900">
-              Buyer Account Active: <strong className="text-emerald-700 font-extrabold">{buyerUser?.email || "Buyer"}</strong>
+            <span className="w-2.5 h-2.5 rounded-full bg-[#4A78B0] animate-pulse" />
+            <span className="font-bold text-[#020C21]">
+              Buyer Account Active: <strong className="text-[#4A78B0] font-extrabold">{buyerUser?.email || "Buyer"}</strong>
             </span>
-            <span className="hidden md:inline text-slate-600">• Full 1,500+ Directory &amp; Direct Export Unlocked</span>
+            <span className="hidden md:inline text-[#4D5B77]">• Full Editorial Catalog &amp; Direct Export Unlocked</span>
           </div>
           <div className="flex items-center gap-3">
             <Link
               href="/buyer-dashboard"
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-yellow-500 text-white font-bold transition-all shadow-xs flex items-center gap-1.5"
+              className="px-4 py-2 rounded-full bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold transition-all shadow-xs flex items-center gap-1.5"
             >
               <span>🚀</span>
               <span>Open Buyer Dashboard</span>
             </Link>
             <button
               onClick={handleBuyerLogout}
-              className="text-slate-500 hover:text-slate-800 underline text-xs cursor-pointer font-medium"
+              className="text-[#59627E] hover:text-[#020C21] underline text-xs cursor-pointer font-medium"
             >
               Log Out
             </button>
@@ -1187,29 +1187,29 @@ export default function GuestPostMarketplace() {
         </div>
       )}
 
-      {/* DISTINCTIVE BESPOKE CATEGORY & FILTER CONTAINER (White & Yellow-Gold Theme) */}
-      <div className="relative rounded-3xl bg-white border border-amber-200/80 p-5 sm:p-6 shadow-md shadow-amber-900/5 mb-6">
+      {/* FILTER CONTAINER (Crystal Glass Theme) */}
+      <div className="relative rounded-3xl bg-white/85 backdrop-blur-md border border-white/85 p-5 sm:p-6 shadow-[0_14px_34px_rgba(28,52,92,0.06)] mb-6">
         
-        {/* Subtle Warm Amber Line Top */}
-        <div className="absolute inset-x-8 -top-px h-px bg-gradient-to-r from-transparent via-amber-400 to-transparent pointer-events-none" />
+        {/* Top Hairline Accent */}
+        <div className="absolute inset-x-8 -top-px h-px bg-gradient-to-r from-transparent via-[#4A78B0]/40 to-transparent pointer-events-none" />
 
         {/* Top Search & Primary Action Row */}
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 pb-4 border-b border-slate-100">
+        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 pb-4 border-b border-[#DDE4EE]">
           {/* Main Keyword / Domain Search Input */}
           <div className="relative flex-1">
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">🔍</span>
+            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#59627E] text-sm">🔍</span>
             <input
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search from 1,500+ verified websites by domain, niche or keyword..."
-              className="w-full bg-slate-50 border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:border-amber-500 focus:bg-white focus:ring-2 focus:ring-amber-500/20 transition-all font-medium"
+              placeholder="Search curated media outlets by domain, niche or keyword..."
+              className="w-full bg-[#F3F8FC] border border-[#DDE4EE] rounded-full pl-10 pr-4 py-2.5 text-xs text-[#020C21] placeholder-[#59627E] focus:outline-none focus:border-[#4A78B0] focus:bg-white focus:ring-2 focus:ring-[#4A78B0]/15 transition-all font-medium"
             />
             {searchQuery && (
               <button
                 type="button"
                 onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs cursor-pointer"
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#59627E] hover:text-[#020C21] text-xs cursor-pointer"
               >
                 ✕
               </button>
@@ -1221,13 +1221,13 @@ export default function GuestPostMarketplace() {
             <button
               type="button"
               onClick={() => setIsBulkSearchOpen(true)}
-              className="px-4 py-2.5 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-800 font-bold text-xs border border-slate-200 transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
+              className="px-4 py-2.5 rounded-full bg-[#F3F8FC] hover:bg-[#E6EDF6] text-[#020C21] font-bold text-xs border border-[#DDE4EE] transition-all flex items-center gap-1.5 cursor-pointer shadow-2xs"
               title="Bulk check multiple domains (up to 60)"
             >
               <span>📋</span>
               <span>Bulk Search</span>
               {bulkSearchTerms.length > 0 && (
-                <span className="px-1.5 py-0.2 rounded-full bg-amber-500 text-white text-xs font-black">
+                <span className="px-1.5 py-0.2 rounded-full bg-[#4A78B0] text-white text-xs font-black">
                   {bulkSearchTerms.length}
                 </span>
               )}
@@ -1236,23 +1236,23 @@ export default function GuestPostMarketplace() {
             <button
               type="button"
               onClick={() => setShowAdvancedFilters(!showAdvancedFilters)}
-              className={`px-4 py-2.5 rounded-xl font-bold text-xs border transition-all flex items-center gap-1.5 cursor-pointer ${
+              className={`px-4 py-2.5 rounded-full font-bold text-xs border transition-all flex items-center gap-1.5 cursor-pointer ${
                 showAdvancedFilters
-                  ? "bg-amber-500/10 border-amber-500 text-amber-800"
-                  : "bg-slate-50 hover:bg-slate-100 border-slate-200 text-slate-700"
+                  ? "bg-[#4A78B0]/12 border-[#4A78B0] text-[#020C21]"
+                  : "bg-[#F3F8FC] hover:bg-[#E6EDF6] border-[#DDE4EE] text-[#202940]"
               }`}
             >
               <span>⚙</span>
               <span>{showAdvancedFilters ? "Hide Filters" : "Filter Options"}</span>
               {activeFiltersCount > 0 && (
-                <span className="w-2 h-2 rounded-full bg-amber-500" />
+                <span className="w-2 h-2 rounded-full bg-[#4A78B0]" />
               )}
             </button>
 
             <button
               type="button"
               onClick={handleResetFilters}
-              className="px-3.5 py-2.5 rounded-xl bg-slate-50 hover:bg-rose-50 text-slate-500 hover:text-rose-600 font-semibold text-xs border border-slate-200 transition-colors cursor-pointer"
+              className="px-3.5 py-2.5 rounded-full bg-[#F3F8FC] hover:bg-[#E6EDF6] text-[#59627E] hover:text-[#020C21] font-semibold text-xs border border-[#DDE4EE] transition-colors cursor-pointer"
             >
               Reset Filters
             </button>
@@ -1261,18 +1261,18 @@ export default function GuestPostMarketplace() {
 
         {/* BULK SEARCH ACTIVE CHIP INDICATOR */}
         {bulkSearchTerms.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 py-2 px-3.5 my-3 bg-amber-50 border border-amber-200 rounded-xl text-xs">
+          <div className="flex flex-wrap items-center justify-between gap-2 py-2 px-3.5 my-3 bg-[#E6EDF6] border border-[#DDE4EE] rounded-xl text-xs">
             <div className="flex flex-wrap items-center gap-1.5">
-              <span className="font-bold text-amber-800 flex items-center gap-1">
+              <span className="font-bold text-[#020C21] flex items-center gap-1">
                 <span>📋</span> Bulk Search Active ({bulkSearchTerms.length} / {BULK_SEARCH_LIMIT} domains):
               </span>
               {bulkSearchTerms.slice(0, 4).map((t, i) => (
-                <span key={i} className="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-xs text-slate-700 font-mono">
+                <span key={i} className="px-2 py-0.5 rounded-md bg-white border border-[#DDE4EE] text-xs text-[#202940] font-mono">
                   {t}
                 </span>
               ))}
               {bulkSearchTerms.length > 4 && (
-                <span className="text-xs text-slate-500 font-semibold">
+                <span className="text-xs text-[#59627E] font-semibold">
                   +{bulkSearchTerms.length - 4} more
                 </span>
               )}
@@ -1283,7 +1283,7 @@ export default function GuestPostMarketplace() {
                 setBulkSearchTerms([]);
                 setBulkInput("");
               }}
-              className="text-rose-600 hover:text-rose-700 font-bold text-xs underline cursor-pointer"
+              className="text-[#4A78B0] hover:text-[#020C21] font-bold text-xs underline cursor-pointer"
             >
               Clear Bulk Search ✕
             </button>
@@ -1338,7 +1338,7 @@ export default function GuestPostMarketplace() {
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs pt-1">
               {/* DR Min / Max */}
               <div>
-                <label className="block text-slate-700 text-xs font-bold mb-1.5">
+                <label className="block text-[#020C21] text-xs font-bold mb-1.5">
                   Ahrefs DR Range
                 </label>
                 <div className="flex items-center gap-2">
@@ -1347,22 +1347,22 @@ export default function GuestPostMarketplace() {
                     placeholder="Min"
                     value={minDr}
                     onChange={(e) => setMinDr(e.target.value)}
-                    className="w-1/2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-1/2 bg-[#F3F8FC] border border-[#DDE4EE] rounded-xl px-3 py-2 text-xs text-[#020C21] focus:bg-white focus:outline-none focus:border-[#4A78B0] transition-colors"
                   />
-                  <span className="text-slate-400 font-bold">-</span>
+                  <span className="text-[#59627E] font-bold">-</span>
                   <input
                     type="number"
                     placeholder="Max"
                     value={maxDr}
                     onChange={(e) => setMaxDr(e.target.value)}
-                    className="w-1/2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-1/2 bg-[#F3F8FC] border border-[#DDE4EE] rounded-xl px-3 py-2 text-xs text-[#020C21] focus:bg-white focus:outline-none focus:border-[#4A78B0] transition-colors"
                   />
                 </div>
               </div>
 
               {/* DA Min / Max */}
               <div>
-                <label className="block text-slate-700 text-xs font-bold mb-1.5">
+                <label className="block text-[#020C21] text-xs font-bold mb-1.5">
                   Moz DA Range
                 </label>
                 <div className="flex items-center gap-2">
@@ -1371,22 +1371,22 @@ export default function GuestPostMarketplace() {
                     placeholder="Min"
                     value={minDa}
                     onChange={(e) => setMinDa(e.target.value)}
-                    className="w-1/2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-1/2 bg-[#F3F8FC] border border-[#DDE4EE] rounded-xl px-3 py-2 text-xs text-[#020C21] focus:bg-white focus:outline-none focus:border-[#4A78B0] transition-colors"
                   />
-                  <span className="text-slate-400 font-bold">-</span>
+                  <span className="text-[#59627E] font-bold">-</span>
                   <input
                     type="number"
                     placeholder="Max"
                     value={maxDa}
                     onChange={(e) => setMaxDa(e.target.value)}
-                    className="w-1/2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-1/2 bg-[#F3F8FC] border border-[#DDE4EE] rounded-xl px-3 py-2 text-xs text-[#020C21] focus:bg-white focus:outline-none focus:border-[#4A78B0] transition-colors"
                   />
                 </div>
               </div>
 
               {/* Price Min / Max */}
               <div>
-                <label className="block text-slate-700 text-xs font-bold mb-1.5">
+                <label className="block text-[#020C21] text-xs font-bold mb-1.5">
                   Price ($ USD)
                 </label>
                 <div className="flex items-center gap-2">
@@ -1395,31 +1395,31 @@ export default function GuestPostMarketplace() {
                     placeholder="Min $"
                     value={minPrice}
                     onChange={(e) => setMinPrice(e.target.value)}
-                    className="w-1/2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-1/2 bg-[#F3F8FC] border border-[#DDE4EE] rounded-xl px-3 py-2 text-xs text-[#020C21] focus:bg-white focus:outline-none focus:border-[#4A78B0] transition-colors"
                   />
-                  <span className="text-slate-400 font-bold">-</span>
+                  <span className="text-[#59627E] font-bold">-</span>
                   <input
                     type="number"
                     placeholder="Max $"
                     value={maxPrice}
                     onChange={(e) => setMaxPrice(e.target.value)}
-                    className="w-1/2 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-amber-500 transition-colors"
+                    className="w-1/2 bg-[#F3F8FC] border border-[#DDE4EE] rounded-xl px-3 py-2 text-xs text-[#020C21] focus:bg-white focus:outline-none focus:border-[#4A78B0] transition-colors"
                   />
                 </div>
               </div>
             </div>
 
             {/* Quick Segment Filter Badges */}
-            <div className="pt-3 flex flex-wrap items-center gap-2 border-t border-slate-100">
-              <span className="text-xs text-slate-500 font-bold mr-1">Quick Filters:</span>
+            <div className="pt-3 flex flex-wrap items-center gap-2 border-t border-[#DDE4EE]">
+              <span className="text-xs text-[#59627E] font-bold mr-1">Quick Filters:</span>
               
               <button
                 type="button"
                 onClick={() => setQuickFilter("all")}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
                   quickFilter === "all"
-                    ? "bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-xs font-bold"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                    ? "bg-[#0F1B31] text-white shadow-xs font-bold"
+                    : "bg-[#E6EDF6] hover:bg-[#DDE4EE] text-[#202940]"
                 }`}
               >
                 All Publishers
@@ -1430,8 +1430,8 @@ export default function GuestPostMarketplace() {
                 onClick={() => setQuickFilter("top_selling")}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                   quickFilter === "top_selling"
-                    ? "bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-xs font-bold"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                    ? "bg-[#0F1B31] text-white shadow-xs font-bold"
+                    : "bg-[#E6EDF6] hover:bg-[#DDE4EE] text-[#202940]"
                 }`}
               >
                 <span>🔥</span> Top Selling
@@ -1442,8 +1442,8 @@ export default function GuestPostMarketplace() {
                 onClick={() => setQuickFilter("newly_added")}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                   quickFilter === "newly_added"
-                    ? "bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-xs font-bold"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                    ? "bg-[#0F1B31] text-white shadow-xs font-bold"
+                    : "bg-[#E6EDF6] hover:bg-[#DDE4EE] text-[#202940]"
                 }`}
               >
                 <span>✨</span> Newly Added
@@ -1454,8 +1454,8 @@ export default function GuestPostMarketplace() {
                 onClick={() => setQuickFilter("high_dr")}
                 className={`px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all flex items-center gap-1 cursor-pointer ${
                   quickFilter === "high_dr"
-                    ? "bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-xs font-bold"
-                    : "bg-slate-100 hover:bg-slate-200 text-slate-700"
+                    ? "bg-[#0F1B31] text-white shadow-xs font-bold"
+                    : "bg-[#E6EDF6] hover:bg-[#DDE4EE] text-[#202940]"
                 }`}
               >
                 <span>⭐</span> DR 80+ Authority
@@ -1467,11 +1467,11 @@ export default function GuestPostMarketplace() {
 
       </div>
 
-      {/* PUBLISHER INVENTORY TABLE (Fixes Issue 4: Generous row height & zebra striping; Fixes Issue 8: Text sizes >= 12px) */}
-      <div className="bg-white border border-slate-200 rounded-3xl overflow-hidden shadow-lg shadow-amber-900/5">
-        <div className="overflow-x-auto [scrollbar-width:thin] [scrollbar-color:#d97706_transparent]">
+      {/* PUBLISHER INVENTORY TABLE */}
+      <div className="bg-white/90 backdrop-blur-md border border-white/85 rounded-3xl overflow-hidden shadow-[0_14px_34px_rgba(28,52,92,0.07)]">
+        <div className="overflow-x-auto [scrollbar-width:thin] [scrollbar-color:#4A78B0_transparent]">
           <table className="w-full text-left text-xs whitespace-nowrap">
-            <thead className="bg-[#fdfbf7] border-b border-amber-200/70 text-slate-700 uppercase text-xs tracking-wider font-bold">
+            <thead className="bg-[#F3F8FC] border-b border-[#DDE4EE] text-[#4D5B77] uppercase text-xs tracking-wider font-bold">
               <tr>
                 <th scope="col" className="py-4 px-5">Publication Domain</th>
                 <th scope="col" className="py-4 px-4">Niche Category</th>
@@ -1479,83 +1479,83 @@ export default function GuestPostMarketplace() {
                 <th scope="col" className="py-4 px-4">Moz DA</th>
                 <th scope="col" className="py-4 px-4">Traffic</th>
                 <th scope="col" className="py-4 px-4">Target Geo</th>
-                <th scope="col" className="py-4 px-4">Link Type</th>
-                <th scope="col" className="py-4 px-4">Placement Price</th>
+                <th scope="col" className="py-4 px-4">Disclosure</th>
+                <th scope="col" className="py-4 px-4">Campaign Fee</th>
                 <th scope="col" className="py-4 px-5 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100">
+            <tbody className="divide-y divide-[#DDE4EE]">
               {filteredSites.length > 0 ? (
                 (isBuyerLoggedIn ? filteredSites : filteredSites.slice(0, 6)).map((site) => (
                   <tr
                     key={site.id}
-                    className="hover:bg-amber-50/50 even:bg-slate-50/40 transition-colors group"
+                    className="hover:bg-[#EAF3FA]/65 even:bg-[#F3F8FC]/60 transition-colors group"
                   >
                     {/* Domain & Badge */}
-                    <td className="py-4.5 px-5 font-bold text-slate-900 text-sm">
+                    <td className="py-4.5 px-5 font-bold text-[#020C21] text-sm">
                       <div className="flex items-center gap-2.5">
-                        <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-                        <span className="group-hover:text-amber-600 transition-colors">{site.domain}</span>
+                        <span className="w-2 h-2 rounded-full bg-[#4A78B0] shrink-0" />
+                        <span className="group-hover:text-[#4A78B0] transition-colors">{site.domain}</span>
                         {site.isTopSelling && (
-                          <span className="text-xs bg-amber-500/15 text-amber-700 border border-amber-500/30 font-bold px-2 py-0.5 rounded-full">
+                          <span className="text-xs bg-[#E6EDF6] text-[#020C21] border border-[#DDE4EE] font-bold px-2.5 py-0.5 rounded-full">
                             Popular
                           </span>
                         )}
                         {site.isNewlyAdded && (
-                          <span className="text-xs bg-blue-500/15 text-blue-700 border border-blue-500/30 font-bold px-2 py-0.5 rounded-full">
+                          <span className="text-xs bg-[#4A78B0]/12 text-[#4A78B0] border border-[#4A78B0]/30 font-bold px-2.5 py-0.5 rounded-full">
                             New
                           </span>
                         )}
                       </div>
                     </td>
 
-                    {/* Category (Fixes Issue 8: upgraded from 11px to text-xs) */}
+                    {/* Category */}
                     <td className="py-4.5 px-4">
-                      <span className="px-2.5 py-1 rounded-md bg-amber-50/80 border border-amber-200/70 text-xs font-semibold text-amber-900">
+                      <span className="px-2.5 py-1 rounded-full bg-[#E6EDF6] border border-[#DDE4EE] text-xs font-semibold text-[#202940]">
                         {site.niche}
                       </span>
                     </td>
 
                     {/* Ahrefs DR */}
                     <td className="py-4.5 px-4">
-                      <span className="font-black text-emerald-700 text-sm">
+                      <span className="font-extrabold text-[#4A78B0] text-sm">
                         {site.dr}
                       </span>
                     </td>
 
                     {/* Moz DA */}
                     <td className="py-4.5 px-4">
-                      <span className="font-bold text-slate-700 text-sm">
+                      <span className="font-bold text-[#202940] text-sm">
                         {site.da}
                       </span>
                     </td>
 
-                    {/* Organic Traffic (Fixes Issue 8: subtitle upgraded from 9px to text-xs) */}
+                    {/* Organic Traffic */}
                     <td className="py-4.5 px-4">
-                      <div className="font-bold text-slate-900 text-xs">
+                      <div className="font-bold text-[#020C21] text-xs">
                         {site.ahrefsTraffic}
                       </div>
-                      <span className="text-xs text-slate-500 font-medium">Ahrefs verified</span>
+                      <span className="text-xs text-[#59627E] font-medium">Ahrefs verified</span>
                     </td>
 
                     {/* Country Geo */}
                     <td className="py-4.5 px-4">
-                      <span className="inline-flex items-center gap-1.5 font-semibold text-xs text-slate-800">
+                      <span className="inline-flex items-center gap-1.5 font-semibold text-xs text-[#202940]">
                         <span>{site.countryFlag}</span>
                         <span>{site.country}</span>
                       </span>
                     </td>
 
-                    {/* Link Type */}
+                    {/* Editorial Disclosure */}
                     <td className="py-4.5 px-4">
-                      <span className="text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded font-bold text-xs">
-                        ✓ {site.linkType}
+                      <span className="text-[#202940] bg-[#E6EDF6] border border-[#DDE4EE] px-2.5 py-0.5 rounded-full font-bold text-xs">
+                        {site.sponsoredTag ? "rel=sponsored" : "Editorial"}
                       </span>
                     </td>
 
                     {/* Price */}
                     <td className="py-4.5 px-4">
-                      <span className="font-black text-amber-600 text-base">
+                      <span className="font-extrabold text-[#020C21] text-base">
                         ${site.price}
                       </span>
                     </td>
@@ -1565,23 +1565,23 @@ export default function GuestPostMarketplace() {
                       <button
                         type="button"
                         onClick={() => setSelectedSiteForOrder(site)}
-                        className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-yellow-500 text-white font-bold text-xs shadow-xs cursor-pointer transition-all hover:scale-105 active:scale-95"
+                        className="px-4 py-2 rounded-full bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold text-xs shadow-xs cursor-pointer transition-all hover:-translate-y-0.5 active:scale-95"
                       >
-                        Order Link →
+                        Pitch / Inquire →
                       </button>
                     </td>
                   </tr>
                 ))
               ) : (
                 <tr>
-                  <td colSpan={9} className="py-12 text-center text-slate-500">
+                  <td colSpan={9} className="py-12 text-center text-[#59627E]">
                     <div className="text-3xl mb-2">🔍</div>
-                    <p className="font-bold text-slate-900 text-base">No websites matched your exact filter criteria</p>
-                    <p className="text-xs text-slate-500 mt-1">Try resetting filters or searching with different terms</p>
+                    <p className="font-bold text-[#020C21] text-base">No websites matched your exact filter criteria</p>
+                    <p className="text-xs text-[#59627E] mt-1">Try resetting filters or searching with different terms</p>
                     <button
                       type="button"
                       onClick={handleResetFilters}
-                      className="mt-4 px-5 py-2 bg-slate-100 hover:bg-slate-200 text-amber-700 text-xs font-bold rounded-xl cursor-pointer border border-slate-200"
+                      className="mt-4 px-5 py-2 bg-[#E6EDF6] hover:bg-[#DDE4EE] text-[#020C21] text-xs font-bold rounded-full cursor-pointer border border-[#DDE4EE]"
                     >
                       Reset All Filters
                     </button>
@@ -1592,16 +1592,16 @@ export default function GuestPostMarketplace() {
           </table>
         </div>
 
-        {/* LOCKED CALLOUT BANNER (Shown when visitor is not logged in) */}
+        {/* LOCKED CALLOUT BANNER */}
         {!isBuyerLoggedIn && (
-          <div className="relative py-12 px-6 text-center bg-gradient-to-b from-[#fdfbf7] via-[#fffdfa] to-white border-t border-amber-200/80">
-            <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-4 shadow-sm">
+          <div className="relative py-12 px-6 text-center bg-gradient-to-b from-[#F3F8FC] via-white/95 to-white border-t border-[#DDE4EE]">
+            <div className="w-14 h-14 rounded-2xl bg-[#E6EDF6] border border-[#DDE4EE] text-[#4A78B0] flex items-center justify-center text-2xl mx-auto mb-4 shadow-xs">
               🔒
             </div>
-            <h3 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight mb-2">
-              Unlock All 1,500+ Authority Publications &amp; Excel Download
+            <h3 className="text-xl sm:text-2xl font-extrabold text-[#020C21] tracking-tight mb-2">
+              Unlock Full Editorial Catalog &amp; Excel Download
             </h3>
-            <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto mb-7 leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#4D5B77] max-w-lg mx-auto mb-7 leading-relaxed">
               Create a free Buyer account with your Email and WhatsApp number to unlock complete publication names, direct editorial rates, and instant Excel database export.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
@@ -1611,7 +1611,7 @@ export default function GuestPostMarketplace() {
                   setAuthMode("signup");
                   setIsAuthModalOpen(true);
                 }}
-                className="w-full sm:w-auto bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white font-extrabold px-8 py-3.5 rounded-full text-xs uppercase tracking-wider shadow-lg shadow-amber-900/15 cursor-pointer inline-flex items-center justify-center gap-2 transition-all hover:scale-102"
+                className="w-full sm:w-auto bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold px-8 py-3.5 rounded-full text-xs uppercase tracking-wider shadow-[0_10px_24px_rgba(11,26,50,0.18)] cursor-pointer inline-flex items-center justify-center gap-2 transition-all hover:-translate-y-0.5"
               >
                 <span>✨</span>
                 <span>Register Free to Unlock All &amp; Download</span>
@@ -1623,7 +1623,7 @@ export default function GuestPostMarketplace() {
                   setAuthMode("login");
                   setIsAuthModalOpen(true);
                 }}
-                className="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-800 font-bold px-6 py-3.5 rounded-full text-xs border border-slate-200 hover:border-amber-400 cursor-pointer transition-all shadow-xs"
+                className="w-full sm:w-auto bg-white hover:bg-[#F3F8FC] text-[#020C21] font-bold px-6 py-3.5 rounded-full text-xs border border-[#DDE4EE] hover:border-[#4A78B0] cursor-pointer transition-all shadow-xs"
               >
                 Already registered? Log In
               </button>
@@ -1631,20 +1631,20 @@ export default function GuestPostMarketplace() {
           </div>
         )}
 
-        {/* Footer Bar of Table: Bulk Inquiries & Pagination note */}
-        <div className="p-4 sm:p-5 bg-[#fdfbf7] border-t border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-600">
+        {/* Footer Bar of Table */}
+        <div className="p-4 sm:p-5 bg-[#F3F8FC] border-t border-[#DDE4EE] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#4D5B77]">
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#4A78B0] animate-pulse" />
             <span>
-              Showing <strong className="text-slate-950 font-mono">{isBuyerLoggedIn ? filteredSites.length : Math.min(filteredSites.length, 6)}</strong> of{" "}
-              <strong className="text-amber-700 font-mono">{filteredSites.length}</strong> verified publications
+              Showing <strong className="text-[#020C21] font-mono">{isBuyerLoggedIn ? filteredSites.length : Math.min(filteredSites.length, 6)}</strong> of{" "}
+              <strong className="text-[#4A78B0] font-mono">{filteredSites.length}</strong> verified publications
             </span>
           </div>
           <div className="flex items-center gap-2 text-xs">
             <span>Need a custom publisher not in this list?</span>
             <Link
               href="/contact-us"
-              className="text-amber-600 hover:text-amber-700 font-bold underline underline-offset-4 transition-colors"
+              className="text-[#4A78B0] hover:text-[#020C21] font-bold underline underline-offset-4 transition-colors"
             >
               Request Custom Manual Outreach ↗
             </Link>
@@ -1654,34 +1654,34 @@ export default function GuestPostMarketplace() {
 
       {/* BULK SEARCH MODAL (Limit 60 domains) */}
       {isBulkSearchOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white border border-amber-200/80 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-[#020C21]/50 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-white/95 backdrop-blur-xl border border-white/85 rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
-              <h3 className="text-base font-bold text-slate-900 flex items-center gap-2">
+              <h3 className="text-base font-bold text-[#020C21] flex items-center gap-2">
                 <span>📋</span> Bulk Domain Inventory Search
               </h3>
               <button
                 type="button"
                 onClick={() => setIsBulkSearchOpen(false)}
-                className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center text-xs cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#E6EDF6] hover:bg-[#DDE4EE] text-[#59627E] hover:text-[#020C21] flex items-center justify-center text-xs cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
             <div className="space-y-1">
-              <p className="text-xs text-slate-600 leading-relaxed">
-                Paste up to <strong className="text-amber-700 font-bold">{BULK_SEARCH_LIMIT} domains or keywords</strong> (one per line or comma-separated) to check availability in Balaji Prime Media&apos;s database.
+              <p className="text-xs text-[#4D5B77] leading-relaxed">
+                Paste up to <strong className="text-[#4A78B0] font-bold">{BULK_SEARCH_LIMIT} domains or keywords</strong> (one per line or comma-separated) to check availability in Balaji Prime Media&apos;s database.
               </p>
               <div className="flex items-center justify-between text-xs pt-1">
-                <span className="text-slate-500">Limit: Max {BULK_SEARCH_LIMIT} domains</span>
+                <span className="text-[#59627E]">Limit: Max {BULK_SEARCH_LIMIT} domains</span>
                 <span
                   className={`font-mono font-bold ${
                     isOverBulkLimit
                       ? "text-rose-600"
                       : parsedBulkLines.length > 0
-                      ? "text-amber-600"
-                      : "text-slate-400"
+                      ? "text-[#4A78B0]"
+                      : "text-[#59627E]"
                   }`}
                 >
                   {parsedBulkLines.length} / {BULK_SEARCH_LIMIT} items {isOverBulkLimit ? "(Limit exceeded)" : ""}
@@ -1694,11 +1694,11 @@ export default function GuestPostMarketplace() {
               value={bulkInput}
               onChange={(e) => setBulkInput(e.target.value)}
               placeholder={`techbeacon-daily.com\nventurepulse-media.io\nhighroller-casino-insider.com\nAI & Machine Learning\nDoFollow`}
-              className={`w-full bg-slate-50 border ${
+              className={`w-full bg-[#F3F8FC] border ${
                 isOverBulkLimit
                   ? "border-rose-400 focus:border-rose-500"
-                  : "border-slate-200 focus:border-amber-500"
-              } rounded-2xl p-3.5 text-xs text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white font-mono transition-colors leading-relaxed`}
+                  : "border-[#DDE4EE] focus:border-[#4A78B0]"
+              } rounded-2xl p-3.5 text-xs text-[#020C21] placeholder-[#59627E] focus:outline-none focus:bg-white font-mono transition-colors leading-relaxed`}
             />
 
             {isOverBulkLimit && (
@@ -1715,7 +1715,7 @@ export default function GuestPostMarketplace() {
                 <button
                   type="button"
                   onClick={() => setBulkInput("")}
-                  className="text-xs text-slate-500 hover:text-slate-800 underline cursor-pointer"
+                  className="text-xs text-[#59627E] hover:text-[#020C21] underline cursor-pointer"
                 >
                   Clear Text
                 </button>
@@ -1724,7 +1724,7 @@ export default function GuestPostMarketplace() {
                 <button
                   type="button"
                   onClick={() => setIsBulkSearchOpen(false)}
-                  className="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs font-semibold cursor-pointer"
+                  className="px-4 py-2 rounded-full bg-[#E6EDF6] text-[#202940] hover:bg-[#DDE4EE] text-xs font-semibold cursor-pointer"
                 >
                   Cancel
                 </button>
@@ -1732,10 +1732,10 @@ export default function GuestPostMarketplace() {
                   type="button"
                   onClick={handleApplyBulkSearch}
                   disabled={parsedBulkLines.length === 0}
-                  className={`px-5 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                  className={`px-5 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
                     parsedBulkLines.length === 0
-                      ? "bg-slate-100 text-slate-400 cursor-not-allowed"
-                      : "bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-yellow-500 text-white shadow-md shadow-amber-900/15"
+                      ? "bg-[#E6EDF6] text-[#59627E] cursor-not-allowed"
+                      : "bg-[#0F1B31] hover:bg-[#1A2B45] text-white shadow-md"
                   }`}
                 >
                   Check Availability ({Math.min(parsedBulkLines.length, BULK_SEARCH_LIMIT)})
@@ -1748,60 +1748,62 @@ export default function GuestPostMarketplace() {
 
       {/* ORDER / PLACEMENT INQUIRY MODAL */}
       {selectedSiteForOrder && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white border border-amber-200/80 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
+        <div className="fixed inset-0 z-50 bg-[#020C21]/50 backdrop-blur-sm flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-white/95 backdrop-blur-xl border border-white/85 rounded-3xl max-w-md w-full p-6 space-y-4 shadow-2xl">
             <div className="flex items-center justify-between">
               <div>
-                <span className="text-xs text-amber-700 font-bold uppercase tracking-wider">Placement Booking</span>
-                <h3 className="text-lg font-black text-slate-950">{selectedSiteForOrder.domain}</h3>
+                <span className="text-xs text-[#4A78B0] font-bold uppercase tracking-wider">Placement Booking</span>
+                <h3 className="text-lg font-extrabold text-[#020C21]">{selectedSiteForOrder.domain}</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setSelectedSiteForOrder(null)}
-                className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center text-xs cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#E6EDF6] hover:bg-[#DDE4EE] text-[#59627E] hover:text-[#020C21] flex items-center justify-center text-xs cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
-            <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200 space-y-2.5 text-xs">
+            <div className="p-4 bg-[#F3F8FC] rounded-2xl border border-[#DDE4EE] space-y-2.5 text-xs">
               <div className="flex justify-between">
-                <span className="text-slate-600">Ahrefs DR:</span>
-                <span className="font-bold text-emerald-700">{selectedSiteForOrder.dr}+</span>
+                <span className="text-[#59627E]">Ahrefs DR:</span>
+                <span className="font-bold text-[#4A78B0]">{selectedSiteForOrder.dr}+</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-600">Monthly Traffic:</span>
-                <span className="font-bold text-slate-950">{selectedSiteForOrder.ahrefsTraffic}</span>
+                <span className="text-[#59627E]">Monthly Traffic:</span>
+                <span className="font-bold text-[#020C21]">{selectedSiteForOrder.ahrefsTraffic}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-slate-600">Link Attribute:</span>
-                <span className="font-bold text-emerald-700">✓ {selectedSiteForOrder.linkType}</span>
+                <span className="text-[#59627E]">Disclosure Policy:</span>
+                <span className="font-bold text-[#202940]">
+                  {selectedSiteForOrder.sponsoredTag ? "rel=sponsored / Editorial" : "Editorial Discretion"}
+                </span>
               </div>
-              <div className="flex justify-between border-t border-slate-200 pt-2.5">
-                <span className="text-slate-900 font-bold">Editorial Placement Fee:</span>
-                <span className="font-black text-amber-600 text-lg">${selectedSiteForOrder.price}</span>
+              <div className="flex justify-between border-t border-[#DDE4EE] pt-2.5">
+                <span className="text-[#020C21] font-bold">Editorial Outreach Fee:</span>
+                <span className="font-extrabold text-[#020C21] text-lg">${selectedSiteForOrder.price}</span>
               </div>
             </div>
 
-            <p className="text-xs text-slate-600 leading-relaxed">
-              Includes native 1,000+ word editorial content drafting, journalist outreach review, and full Google Search Essentials policy compliance.
+            <p className="text-xs text-[#4D5B77] leading-relaxed">
+              Includes native 1,000+ word editorial article drafting, publication outreach, and full Google Search Essentials compliance with appropriate link disclosures.
             </p>
 
             <div className="space-y-2.5 pt-1">
               <a
                 href={`https://wa.me/917690868932?text=${encodeURIComponent(
-                  `Hi Balaji Prime Media! I want to order a guest post on ${selectedSiteForOrder.domain} (DR ${selectedSiteForOrder.dr}, Price: $${selectedSiteForOrder.price}). Please send payment details.`
+                  `Hi Balaji Prime Media! I want to inquire about an editorial PR feature on ${selectedSiteForOrder.domain} (Fee: $${selectedSiteForOrder.price}).`
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-full block text-center py-3 rounded-full bg-[#25d366] hover:bg-[#22bf5b] text-white font-bold text-xs shadow-md transition-all cursor-pointer"
               >
-                Instant Order via WhatsApp 💬
+                Inquire via WhatsApp 💬
               </a>
 
               <Link
                 href={`/pay?plan=starter&domain=${encodeURIComponent(selectedSiteForOrder.domain)}&amount=${selectedSiteForOrder.price}`}
-                className="w-full block text-center py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-yellow-500 text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+                className="w-full block text-center py-3 rounded-full bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold text-xs shadow-md transition-all cursor-pointer"
               >
                 Pay &amp; Authorize Placement (${selectedSiteForOrder.price}) →
               </Link>
@@ -1810,49 +1812,49 @@ export default function GuestPostMarketplace() {
         </div>
       )}
 
-      {/* BUYER AUTHENTICATION MODAL (Email + Mobile + Password Creation) */}
+      {/* BUYER AUTHENTICATION MODAL */}
       {isAuthModalOpen && (
-        <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white border border-amber-200/80 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative overflow-hidden">
+        <div className="fixed inset-0 z-50 bg-[#020C21]/50 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
+          <div className="bg-white/95 backdrop-blur-xl border border-white/85 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative overflow-hidden">
             {/* Ambient Background Glow */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
+            <div className="absolute top-0 right-0 w-32 h-32 bg-[#4A78B0]/12 rounded-full blur-2xl pointer-events-none" />
 
             {/* Modal Header */}
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-600 text-white flex items-center justify-center text-lg font-black shadow-xs">
+                <div className="w-10 h-10 rounded-full bg-[#0F1B31] text-white flex items-center justify-center text-lg font-bold shadow-xs">
                   📥
                 </div>
                 <div>
-                  <h3 className="text-base font-black text-slate-950 tracking-tight">
+                  <h3 className="text-base font-extrabold text-[#020C21] tracking-tight">
                     {authMode === "signup" ? "Create Free Buyer Account" : "Buyer Login"}
                   </h3>
-                  <span className="text-xs text-amber-600 font-bold uppercase tracking-wider block">
-                    Unlock 1,500+ Database
+                  <span className="text-xs text-[#4A78B0] font-bold uppercase tracking-wider block">
+                    Unlock Editorial Database
                   </span>
                 </div>
               </div>
               <button
                 type="button"
                 onClick={() => setIsAuthModalOpen(false)}
-                className="w-7 h-7 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-500 hover:text-slate-900 flex items-center justify-center text-xs cursor-pointer"
+                className="w-7 h-7 rounded-full bg-[#E6EDF6] hover:bg-[#DDE4EE] text-[#59627E] hover:text-[#020C21] flex items-center justify-center text-xs cursor-pointer"
               >
                 ✕
               </button>
             </div>
 
             {/* Toggle Tabs: Register vs Login */}
-            <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl border border-slate-200 mb-4 text-xs font-bold">
+            <div className="grid grid-cols-2 p-1 bg-[#F3F8FC] rounded-full border border-[#DDE4EE] mb-4 text-xs font-bold">
               <button
                 type="button"
                 onClick={() => {
                   setAuthMode("signup");
                   setAuthError(null);
                 }}
-                className={`py-2 rounded-lg transition-all cursor-pointer ${
+                className={`py-2 rounded-full transition-all cursor-pointer ${
                   authMode === "signup"
-                    ? "bg-white text-slate-950 shadow-xs font-bold"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white text-[#020C21] shadow-xs font-bold"
+                    : "text-[#59627E] hover:text-[#020C21]"
                 }`}
               >
                 Create Account (New)
@@ -1863,19 +1865,19 @@ export default function GuestPostMarketplace() {
                   setAuthMode("login");
                   setAuthError(null);
                 }}
-                className={`py-2 rounded-lg transition-all cursor-pointer ${
+                className={`py-2 rounded-full transition-all cursor-pointer ${
                   authMode === "login"
-                    ? "bg-white text-slate-950 shadow-xs font-bold"
-                    : "text-slate-600 hover:text-slate-900"
+                    ? "bg-white text-[#020C21] shadow-xs font-bold"
+                    : "text-[#59627E] hover:text-[#020C21]"
                 }`}
               >
                 Sign In (Existing)
               </button>
             </div>
 
-            <p className="text-xs text-slate-600 mb-4 leading-relaxed">
+            <p className="text-xs text-[#4D5B77] mb-4 leading-relaxed">
               {authMode === "signup"
-                ? "Register your email and mobile number to immediately unlock all 1,500+ publisher sites and download the complete Excel database."
+                ? "Register your email and mobile number to unlock the full curated editorial media catalog and download the Excel sheet."
                 : "Sign in with your email and password to access the full publisher directory and your buyer workspace."}
             </p>
 
@@ -1888,7 +1890,7 @@ export default function GuestPostMarketplace() {
             {/* Auth Form */}
             <form onSubmit={handleAuthSubmit} className="space-y-3.5 text-xs text-left">
               <div>
-                <label className="block text-slate-700 font-bold mb-1">
+                <label className="block text-[#020C21] font-bold mb-1">
                   Email Address *
                 </label>
                 <input
@@ -1897,13 +1899,13 @@ export default function GuestPostMarketplace() {
                   placeholder="name@company.com"
                   value={authEmail}
                   onChange={(e) => setAuthEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-amber-500"
+                  className="w-full px-3.5 py-2.5 bg-[#F3F8FC] border border-[#DDE4EE] rounded-xl text-[#020C21] placeholder-[#59627E] focus:outline-none focus:bg-white focus:border-[#4A78B0]"
                 />
               </div>
 
               {authMode === "signup" && (
                 <div>
-                  <label className="block text-slate-700 font-bold mb-1">
+                  <label className="block text-[#020C21] font-bold mb-1">
                     Mobile / WhatsApp Number *
                   </label>
                   <input
@@ -1912,16 +1914,16 @@ export default function GuestPostMarketplace() {
                     placeholder="+1 555-0192 or +91 9876543210"
                     value={authPhone}
                     onChange={(e) => setAuthPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-amber-500"
+                    className="w-full px-3.5 py-2.5 bg-[#F3F8FC] border border-[#DDE4EE] rounded-xl text-[#020C21] placeholder-[#59627E] focus:outline-none focus:bg-white focus:border-[#4A78B0]"
                   />
-                  <span className="text-xs text-slate-500 mt-1 block">
+                  <span className="text-xs text-[#59627E] mt-1 block">
                     Used to send you order updates and wholesale pricing alerts.
                   </span>
                 </div>
               )}
 
               <div>
-                <label className="block text-slate-700 font-bold mb-1">
+                <label className="block text-[#020C21] font-bold mb-1">
                   {authMode === "signup" ? "Create Password *" : "Password *"}
                 </label>
                 <input
@@ -1930,20 +1932,20 @@ export default function GuestPostMarketplace() {
                   placeholder="••••••••••••"
                   value={authPassword}
                   onChange={(e) => setAuthPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-amber-500"
+                  className="w-full px-3.5 py-2.5 bg-[#F3F8FC] border border-[#DDE4EE] rounded-xl text-[#020C21] placeholder-[#59627E] focus:outline-none focus:bg-white focus:border-[#4A78B0]"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmittingAuth}
-                className="w-full py-3 bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-full transition-all shadow-md shadow-amber-900/15 cursor-pointer pt-2 mt-2 flex items-center justify-center gap-1.5"
+                className="w-full py-3 bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold text-xs uppercase tracking-wider rounded-full transition-all shadow-md cursor-pointer mt-2 flex items-center justify-center gap-1.5"
               >
                 <span>{isSubmittingAuth ? "Unlocking Database..." : "Unlock & Download Excel Database →"}</span>
               </button>
             </form>
 
-            <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 text-center">
+            <div className="mt-4 pt-3 border-t border-[#DDE4EE] text-xs text-[#59627E] text-center">
               <span>🔒 100% Privacy Guaranteed. Zero spam. Direct editorial media rates.</span>
             </div>
           </div>

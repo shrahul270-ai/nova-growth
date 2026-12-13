@@ -24,7 +24,21 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
       {
         userAgent: "*",
         allow: "/",
-        disallow: ["/admin/", "/api/", "/buyer-dashboard/", "/upload-database/", "/pay", "/pay/"],
+        disallow: [
+          "/admin",
+          "/admin/",
+          "/api/",
+          "/buyer-dashboard/",
+          "/upload-database/",
+          "/pay",
+          "/pay/",
+          "/login",
+          "/signup",
+        ],
+      },
+      {
+        userAgent: ["GPTBot", "ChatGPT-User", "CCBot", "anthropic-ai", "Claude-Web", "Bytespider"],
+        disallow: "/",
       },
     ],
     sitemap: `${baseUrl}/sitemap.xml`,
