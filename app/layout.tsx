@@ -1,7 +1,8 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Inter } from "next/font/google";
+import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import FloatingConnect from "./components/FloatingConnect";
+import AIVoiceWidget from "./components/AIVoiceWidget";
 import GoogleAnalytics from "./components/GoogleAnalytics";
 import CookieConsent from "./components/CookieConsent";
 import AnimatedBackground from "./components/AnimatedBackground";
@@ -13,26 +14,23 @@ const plusJakarta = Plus_Jakarta_Sans({
   variable: "--font-sans",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--font-inter-var",
-});
-
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
-  themeColor: "#EAF3FA",
+  themeColor: "#5b9bd5",
 };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://balajiprimemedia.in"),
-  title: "SEO & Web Development Company in Jaipur | Balaji Prime Media",
+  title: "SEO Agency & Web Development Jaipur | Balaji Prime Media",
   description:
-    "Balaji Prime Media is an SEO and website development company in Mansarovar, Jaipur helping local businesses rank on Google Search & Maps and launch fast websites.",
+    "Balaji Prime Media is an SEO and Next.js web agency in Jaipur driving organic traffic, white-hat digital PR, and high-performance websites.",
   verification: {
     google: "eeg9kD9YKpMbiK9peLhAiYLzjjS7nDfw3sonfKdFrrU",
+  },
+  alternates: {
+    canonical: "https://balajiprimemedia.in",
   },
   icons: {
     icon: [
@@ -48,27 +46,27 @@ export const metadata: Metadata = {
     ],
   },
   openGraph: {
-    title: "SEO & Web Development Company in Jaipur | Balaji Prime Media",
+    title: "SEO Agency & Web Development Jaipur | Balaji Prime Media",
     description:
-      "Balaji Prime Media helps Jaipur and Indian businesses rank higher on Google Search & Maps and launch fast, mobile-first Next.js websites.",
+      "Scale organic search rankings, white-hat digital PR, and sub-second Next.js web applications with Balaji Prime Media.",
     url: "https://balajiprimemedia.in",
     siteName: "Balaji Prime Media",
-    locale: "en_IN",
+    locale: "en_US",
     type: "website",
     images: [
       {
         url: "/images/bpm-og-banner.png",
         width: 1200,
         height: 630,
-        alt: "Balaji Prime Media - SEO & Web Development Company in Jaipur",
+        alt: "Balaji Prime Media - SEO Agency & Web Development Jaipur",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "SEO & Web Development Company in Jaipur | Balaji Prime Media",
+    title: "SEO Agency & Web Development Jaipur | Balaji Prime Media",
     description:
-      "Balaji Prime Media helps Jaipur and Indian businesses rank higher on Google Search & Maps and launch fast, mobile-first Next.js websites.",
+      "Scale organic search rankings, white-hat digital PR, and sub-second Next.js web applications with Balaji Prime Media.",
     images: ["/images/bpm-og-banner.png"],
   },
 };
@@ -92,27 +90,28 @@ const structuredData = {
       },
       image: "https://balajiprimemedia.in/images/bpm-og-banner.png",
       description:
-        "SEO and website development company in Mansarovar, Jaipur helping local businesses and Indian brands rank on Google Search & Maps and launch fast websites.",
+        "Premier technical SEO, Next.js web development, and white-hat digital PR agency in Jaipur driving organic revenue growth for international and domestic enterprises.",
       telephone: "+917690868932",
       email: "support@balajiprimemedia.in",
-      priceRange: "₹₹",
+      priceRange: "$$$",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Mansarovar",
+        streetAddress: "14/82, Malviya Nagar",
         addressLocality: "Jaipur",
         addressRegion: "Rajasthan",
-        postalCode: "302020",
+        postalCode: "302017",
         addressCountry: "IN",
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 26.8549,
-        longitude: 75.7623,
+        latitude: 26.8533,
+        longitude: 75.8052,
       },
-      hasMap: "https://maps.google.com/?q=Mansarovar,+Jaipur,+Rajasthan+302020",
+      hasMap: "https://maps.google.com/?q=14/82,+Malviya+Nagar,+Jaipur,+Rajasthan+302017",
       sameAs: [
         "https://www.linkedin.com/company/balajiprimemedia",
         "https://x.com/balajiprimemedia",
+        "https://github.com/shrahul270-ai/nova-growth",
         "https://wa.me/917690868932",
         "https://t.me/balajiprimemedia",
       ],
@@ -123,7 +122,7 @@ const structuredData = {
           contactType: "customer support",
           email: "support@balajiprimemedia.in",
           availableLanguage: ["English", "Hindi"],
-          areaServed: ["IN", "US", "GB", "CA", "AU", "AE"],
+          areaServed: ["US", "GB", "CA", "AU", "AE", "IN", "DE"],
         },
       ],
     },
@@ -147,26 +146,26 @@ const structuredData = {
     {
       "@type": "ProfessionalService",
       "@id": "https://balajiprimemedia.in/#professionalservice",
-      name: "Balaji Prime Media - SEO & Web Development Company in Jaipur",
+      name: "Balaji Prime Media - SEO, Digital PR & Web Development Agency",
       url: "https://balajiprimemedia.in",
       telephone: "+917690868932",
       email: "support@balajiprimemedia.in",
-      priceRange: "₹₹",
+      priceRange: "$$$",
       image: "https://balajiprimemedia.in/images/bpm-complete-logo.png",
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Mansarovar",
+        streetAddress: "14/82, Malviya Nagar",
         addressLocality: "Jaipur",
         addressRegion: "Rajasthan",
-        postalCode: "302020",
+        postalCode: "302017",
         addressCountry: "IN",
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 26.8549,
-        longitude: 75.7623,
+        latitude: 26.8533,
+        longitude: 75.8052,
       },
-      hasMap: "https://maps.google.com/?q=Mansarovar,+Jaipur,+Rajasthan+302020",
+      hasMap: "https://maps.google.com/?q=14/82,+Malviya+Nagar,+Jaipur,+Rajasthan+302017",
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
@@ -177,44 +176,47 @@ const structuredData = {
             "Thursday",
             "Friday",
             "Saturday",
+            "Sunday",
           ],
-          opens: "09:00",
-          closes: "20:00",
+          opens: "00:00",
+          closes: "23:59",
         },
       ],
       areaServed: [
-        { "@type": "City", name: "Jaipur" },
-        { "@type": "State", name: "Rajasthan" },
-        { "@type": "Country", name: "India" },
         { "@type": "Country", name: "United States" },
         { "@type": "Country", name: "United Kingdom" },
+        { "@type": "Country", name: "Canada" },
+        { "@type": "Country", name: "Australia" },
+        { "@type": "Country", name: "United Arab Emirates" },
+        { "@type": "Country", name: "Germany" },
+        { "@type": "Country", name: "India" },
       ],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "SEO & Web Development Services",
+        name: "Core Digital Growth Services",
         itemListElement: [
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Local & Technical SEO Services in Jaipur",
-              description: "Google Business Profile optimization, technical site audits, and transparent Google Search Console reporting.",
+              name: "Technical SEO & Organic Revenue Scaling",
+              description: "Full-funnel keyword clustering, Core Web Vitals optimization, and international SERP domination.",
             },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Website Development in Jaipur (Next.js & WordPress)",
-              description: "Fast, mobile-first business websites and custom web applications built with clean SEO foundations.",
+              name: "Digital PR & Editorial Authority Outreach",
+              description: "Manual white-hat editorial outreach and brand features on vetted authoritative media.",
             },
           },
           {
             "@type": "Offer",
             itemOffered: {
               "@type": "Service",
-              name: "Digital PR & Editorial Outreach",
-              description: "White-hat editorial outreach and brand features aligned with Google Search Essentials.",
+              name: "Next.js & Full-Stack Web Development",
+              description: "Headless, sub-second web applications and conversion-optimized digital platforms.",
             },
           },
         ],
@@ -229,7 +231,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${plusJakarta.variable} ${inter.variable} overflow-x-hidden max-w-full light`}>
+    <html lang="en" className={`${plusJakarta.variable} overflow-x-hidden max-w-full light`}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -256,7 +258,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="bg-[#EAF3FA] text-[#020C21] antialiased overflow-x-hidden max-w-full w-full font-sans">
+      <body className="bg-white text-slate-900 antialiased overflow-x-hidden max-w-full w-full font-sans">
         <GoogleAnalytics />
         {children}
         {/* Consolidated Single Floating Action (Fixes Issue 4: visual noise & overlap) */}

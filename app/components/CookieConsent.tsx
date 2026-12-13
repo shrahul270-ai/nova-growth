@@ -90,7 +90,7 @@ export default function CookieConsent() {
 
   return (
     <div className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-50 transition-all duration-300">
-      <div className="bg-white/90 text-[#020C21] p-5 rounded-3xl border border-white/85 shadow-[0_18px_40px_rgba(28,52,92,0.14)] backdrop-blur-2xl">
+      <div className="bg-[#0f172a] text-white p-5 rounded-2xl border border-gray-700/80 shadow-2xl backdrop-blur-xl">
         {!showPreferences ? (
           /* Main Consent View */
           <div className="space-y-3.5">
@@ -98,24 +98,24 @@ export default function CookieConsent() {
               <div className="flex items-center gap-2.5">
                 <span className="text-2xl">🍪</span>
                 <div>
-                  <h4 className="text-sm font-bold text-[#020C21] tracking-tight">
+                  <h4 className="text-sm font-bold text-white tracking-tight">
                     We Value Your Privacy
                   </h4>
-                  <span className="text-[10px] text-[#4A78B0] font-semibold uppercase tracking-wider">
+                  <span className="text-[10px] text-amber-400 font-semibold uppercase tracking-wider">
                     Cookie &amp; Tracking Consent
                   </span>
                 </div>
               </div>
               <button
                 onClick={handleDecline}
-                className="text-[#59627E] hover:text-[#020C21] text-base leading-none p-1 cursor-pointer"
+                className="text-gray-400 hover:text-white text-base leading-none p-1 cursor-pointer"
                 title="Dismiss"
               >
                 ✕
               </button>
             </div>
 
-            <p className="text-xs text-[#4D5B77] leading-relaxed">
+            <p className="text-xs text-gray-300 leading-relaxed">
               Balaji Prime Media uses essential cookies and analytics to ensure optimal site performance,
               measure campaign reach, and provide a personalized experience across our services.
             </p>
@@ -123,21 +123,21 @@ export default function CookieConsent() {
             <div className="flex flex-col sm:flex-row items-center gap-2 pt-1 text-xs">
               <button
                 onClick={handleAcceptAll}
-                className="w-full sm:flex-1 bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold py-2.5 px-4 rounded-full transition-all shadow-md cursor-pointer text-center"
+                className="w-full sm:flex-1 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-bold py-2 px-3 rounded-xl transition-all shadow-md cursor-pointer text-center"
               >
                 Accept All
               </button>
 
               <button
                 onClick={handleDecline}
-                className="w-full sm:w-auto bg-[#E6EDF6] hover:bg-[#DDE4EE] text-[#020C21] font-semibold py-2.5 px-3.5 rounded-full border border-[#DDE4EE] transition-colors cursor-pointer text-center"
+                className="w-full sm:w-auto bg-gray-800 hover:bg-gray-700 text-gray-300 hover:text-white font-semibold py-2 px-3 rounded-xl border border-gray-700 transition-colors cursor-pointer text-center"
               >
                 Necessary Only
               </button>
 
               <button
                 onClick={() => setShowPreferences(true)}
-                className="text-[11px] text-[#59627E] hover:text-[#4A78B0] underline underline-offset-2 py-1 px-1 cursor-pointer"
+                className="text-[11px] text-gray-400 hover:text-blue-400 underline underline-offset-2 py-1 cursor-pointer"
               >
                 Preferences
               </button>
@@ -147,12 +147,12 @@ export default function CookieConsent() {
           /* Custom Preferences View */
           <div className="space-y-3.5">
             <div className="flex items-center justify-between">
-              <h4 className="text-xs font-bold text-[#020C21] uppercase tracking-wider flex items-center gap-1.5">
+              <h4 className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
                 <span>⚙</span> Cookie Preferences
               </h4>
               <button
                 onClick={() => setShowPreferences(false)}
-                className="text-xs text-[#59627E] hover:text-[#020C21] cursor-pointer"
+                className="text-xs text-gray-400 hover:text-white cursor-pointer"
               >
                 Back
               </button>
@@ -160,21 +160,21 @@ export default function CookieConsent() {
 
             <div className="space-y-2.5 text-xs">
               {/* Necessary */}
-              <div className="flex items-center justify-between p-2.5 rounded-2xl bg-[#F3F8FC] border border-[#DDE4EE]">
+              <div className="flex items-center justify-between p-2 rounded-lg bg-gray-800/60 border border-gray-700/50">
                 <div>
-                  <span className="font-semibold text-[#020C21] block text-xs">Essential Cookies</span>
-                  <span className="text-[10px] text-[#59627E]">Required for website navigation &amp; security</span>
+                  <span className="font-semibold text-white block text-xs">Essential Cookies</span>
+                  <span className="text-[10px] text-gray-400">Required for website navigation &amp; security</span>
                 </div>
-                <span className="text-[10px] text-[#4A78B0] font-bold uppercase bg-[#E6EDF6] px-2.5 py-0.5 rounded-full border border-[#DDE4EE]">
+                <span className="text-[10px] text-emerald-400 font-bold uppercase bg-emerald-950 px-2 py-0.5 rounded border border-emerald-800">
                   Always Active
                 </span>
               </div>
 
               {/* Analytics */}
-              <div className="flex items-center justify-between p-2.5 rounded-2xl bg-[#F3F8FC] border border-[#DDE4EE]">
+              <div className="flex items-center justify-between p-2 rounded-lg bg-gray-800/60 border border-gray-700/50">
                 <div>
-                  <span className="font-semibold text-[#020C21] block text-xs">Analytics &amp; Performance</span>
-                  <span className="text-[10px] text-[#59627E]">Google Analytics 4 visitor telemetry</span>
+                  <span className="font-semibold text-white block text-xs">Analytics &amp; Performance</span>
+                  <span className="text-[10px] text-gray-400">Google Analytics 4 visitor telemetry</span>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -183,15 +183,15 @@ export default function CookieConsent() {
                     onChange={(e) => setAnalyticsEnabled(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-8 h-4 bg-[#CED5E0] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#DDE4EE] after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#4A78B0]" />
+                  <div className="w-8 h-4 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-blue-600" />
                 </label>
               </div>
 
               {/* Marketing */}
-              <div className="flex items-center justify-between p-2.5 rounded-2xl bg-[#F3F8FC] border border-[#DDE4EE]">
+              <div className="flex items-center justify-between p-2 rounded-lg bg-gray-800/60 border border-gray-700/50">
                 <div>
-                  <span className="font-semibold text-[#020C21] block text-xs">Personalization &amp; Ads</span>
-                  <span className="text-[10px] text-[#59627E]">Tailored case studies &amp; insights</span>
+                  <span className="font-semibold text-white block text-xs">Personalization &amp; Ads</span>
+                  <span className="text-[10px] text-gray-400">Tailored case studies &amp; insights</span>
                 </div>
                 <label className="relative inline-flex items-center cursor-pointer">
                   <input
@@ -200,7 +200,7 @@ export default function CookieConsent() {
                     onChange={(e) => setMarketingEnabled(e.target.checked)}
                     className="sr-only peer"
                   />
-                  <div className="w-8 h-4 bg-[#CED5E0] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-[#DDE4EE] after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-[#4A78B0]" />
+                  <div className="w-8 h-4 bg-gray-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-blue-600" />
                 </label>
               </div>
             </div>
@@ -208,7 +208,7 @@ export default function CookieConsent() {
             <div className="flex items-center justify-end gap-2 pt-1 text-xs">
               <button
                 onClick={handleSavePreferences}
-                className="w-full bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold py-2.5 px-4 rounded-full transition-all cursor-pointer text-center"
+                className="w-full bg-blue-600 hover:bg-blue-500 text-white font-bold py-2 px-3 rounded-xl transition-all cursor-pointer text-center"
               >
                 Save Preferences
               </button>

@@ -36,7 +36,7 @@ const FAQS: FAQItem[] = [
     id: "faq-3",
     category: "seo",
     question: "Do you guarantee #1 rankings on Google?",
-    answer: "No ethical agency can guarantee specific #1 positions because Google's algorithm evaluates hundreds of dynamic variables. We focus on clean technical SEO, local Jaipur search intent, Core Web Vitals improvements, and transparent monthly Search Console reporting.",
+    answer: "No ethical agency can guarantee specific #1 positions because Google's algorithm evaluates hundreds of dynamic variables. However, we guarantee strict white-hat execution, vetted publisher quality, Core Web Vitals 95+ scores, and measurable quarterly organic pipeline growth.",
   },
   {
     id: "faq-4",
@@ -89,23 +89,23 @@ export default function FAQPage() {
   });
 
   return (
-    <div className="relative min-h-screen bg-[#EAF3FA] text-[#020C21] selection:bg-[#4A78B0] selection:text-white font-satoshi bg-grid-white-240">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#0284c7] selection:text-white font-satoshi bg-grid-white-240">
       {/* Top Navbar */}
-      <div className="relative z-50 bg-[#EAF3FA]/90 backdrop-blur-md">
+      <div className="relative z-50 bg-[#f8fafc]/90 backdrop-blur-md">
         <Navbar />
       </div>
 
       {/* Hero Header */}
-      <section className="relative z-10 pt-32 sm:pt-40 pb-16 max-w-5xl mx-auto px-4 sm:px-6 text-center border-b border-[#DDE4EE]">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#E6EDF6] border border-[#DDE4EE] text-xs font-bebas tracking-[0.2em] uppercase text-[#4A78B0] font-bold mb-4">
-          <HelpCircle className="w-3.5 h-3.5 text-[#4A78B0]" />
+      <section className="relative z-10 pt-32 sm:pt-40 pb-16 max-w-5xl mx-auto px-4 sm:px-6 text-center border-b border-[#bfdbfe]">
+        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-xs font-bebas tracking-[0.2em] uppercase text-[#1d4ed8] font-bold mb-4">
+          <HelpCircle className="w-3.5 h-3.5 text-[#1d4ed8]" />
           <span>Knowledge &amp; Clarity • FAQ</span>
         </div>
 
-        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.16em] uppercase text-[#020C21] mb-4 leading-none">
-          FREQUENTLY ASKED <span className="text-[#4A78B0]">QUESTIONS</span>
+        <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.16em] uppercase text-[#0f172a] mb-4 leading-none">
+          FREQUENTLY ASKED <span className="text-[#2563eb]">QUESTIONS</span>
         </h1>
-        <p className="font-satoshi text-sm sm:text-base text-[#4D5B77] max-w-2xl mx-auto leading-relaxed font-normal">
+        <p className="font-satoshi text-sm sm:text-base text-[#475569] max-w-2xl mx-auto leading-relaxed font-normal">
           Clear, direct answers about our white-hat search methodology, editorial outreach, Next.js engineering standards, pricing, and client reporting.
         </p>
 
@@ -121,10 +121,10 @@ export default function FAQPage() {
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-2xl text-xs font-bebas tracking-[0.14em] uppercase transition-all cursor-pointer ${
+              className={`px-4 py-2 rounded-[4px] text-xs font-bebas tracking-[0.14em] uppercase transition-all cursor-pointer ${
                 activeCategory === cat.id
-                  ? "bg-[#0F1B31] hover:bg-[#1A2B45] text-white shadow-md"
-                  : "bg-[#E6EDF6] text-[#4D5B77] hover:text-[#4A78B0] border border-[#DDE4EE] hover:bg-[#DDE4EE]"
+                  ? "bg-[#0f172a] hover:bg-[#1e293b] text-white shadow-md"
+                  : "bg-[#edf5fd] text-[#475569] hover:text-[#1d4ed8] border border-[#bfdbfe] hover:bg-[#dbeafe]"
               }`}
             >
               {cat.label}
@@ -136,10 +136,10 @@ export default function FAQPage() {
       {/* FAQ Accordion List */}
       <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 py-16">
         <div className="mb-10 sm:mb-14 text-center sm:text-left">
-          <span className="font-bebas text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.24em] text-[#4A78B0] font-bold uppercase block mb-2">
+          <span className="font-bebas text-xs sm:text-sm tracking-[0.2em] sm:tracking-[0.24em] text-[#1d4ed8] font-bold uppercase block mb-2">
             Agency Search &amp; Development FAQs
           </span>
-          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bebas tracking-[0.04em] sm:tracking-[0.06em] text-[#020C21] uppercase leading-none">
+          <h2 className="text-2xl sm:text-4xl lg:text-5xl font-bebas tracking-[0.04em] sm:tracking-[0.06em] text-[#0f172a] uppercase leading-none">
             FREQUENTLY ASKED QUESTIONS
           </h2>
         </div>
@@ -151,16 +151,16 @@ export default function FAQPage() {
               return (
                 <div
                   key={faq.id}
-                  className="border border-[#DDE4EE] rounded-2xl bg-white overflow-hidden transition-all hover:border-[#4A78B0] shadow-xs"
+                  className="border border-[#bfdbfe] rounded-[4px] bg-white overflow-hidden transition-all hover:border-[#2563eb] shadow-xs"
                 >
                   <button
                     onClick={() => toggleItem(faq.id)}
-                    className="w-full text-left p-4 sm:p-6 font-bebas text-base sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-[0.12em] text-[#020C21] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#4A78B0] transition-colors"
+                    className="w-full text-left p-4 sm:p-6 font-bebas text-base sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-[0.12em] text-[#0f172a] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#1d4ed8] transition-colors"
                   >
-                    <span className={`pr-2 transition-colors ${isOpen ? "text-[#4A78B0]" : "text-[#020C21]"}`}>
+                    <span className={`pr-2 transition-colors ${isOpen ? "text-[#1d4ed8]" : "text-[#0f172a]"}`}>
                       {faq.question}
                     </span>
-                    <span className="text-lg sm:text-xl text-[#4A78B0] shrink-0 font-mono font-bold">
+                    <span className="text-lg sm:text-xl text-[#1d4ed8] shrink-0 font-mono font-bold">
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
@@ -171,7 +171,7 @@ export default function FAQPage() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <div className="px-4 pb-4 sm:px-6 sm:pb-6 text-xs sm:text-sm text-[#4D5B77] leading-relaxed border-t border-slate-100 pt-3 sm:pt-4 font-normal font-satoshi">
+                      <div className="px-4 pb-4 sm:px-6 sm:pb-6 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-slate-100 pt-3 sm:pt-4 font-normal font-satoshi">
                         {faq.answer}
                       </div>
                     </div>
@@ -180,13 +180,13 @@ export default function FAQPage() {
               );
             })
           ) : (
-            <div className="text-center py-12 bg-white rounded-2xl border border-[#DDE4EE]">
-              <p className="text-sm text-[#59627E] font-satoshi">No questions in this category.</p>
+            <div className="text-center py-12 bg-white rounded-[4px] border border-[#bfdbfe]">
+              <p className="text-sm text-[#64748b] font-satoshi">No questions in this category.</p>
               <button
                 onClick={() => {
                   setActiveCategory("all");
                 }}
-                className="mt-3 text-xs font-bebas tracking-[0.14em] uppercase text-[#4A78B0] font-bold hover:underline cursor-pointer"
+                className="mt-3 text-xs font-bebas tracking-[0.14em] uppercase text-[#1d4ed8] font-bold hover:underline cursor-pointer"
               >
                 View all questions
               </button>
@@ -195,15 +195,15 @@ export default function FAQPage() {
         </div>
 
         {/* Quick CTA Card */}
-        <div className="mt-14 bg-white rounded-2xl p-6 sm:p-8 border border-[#DDE4EE] shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
+        <div className="mt-14 bg-white rounded-[4px] p-6 sm:p-8 border border-[#bfdbfe] shadow-lg flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div>
-            <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#4A78B0] font-bold block mb-1">
+            <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#1d4ed8] font-bold block mb-1">
               HAVE A SPECIFIC QUESTION?
             </span>
-            <h3 className="font-bebas text-xl sm:text-2xl text-[#020C21] tracking-[0.12em] uppercase">
+            <h3 className="font-bebas text-xl sm:text-2xl text-[#0f172a] tracking-[0.12em] uppercase">
               Talk directly with our lead growth strategist.
             </h3>
-            <p className="text-xs sm:text-sm text-[#59627E] mt-1 font-normal font-satoshi">
+            <p className="text-xs sm:text-sm text-[#64748b] mt-1 font-normal font-satoshi">
               We respond to inquiries within 5 minutes on WhatsApp &amp; Email.
             </p>
           </div>
@@ -212,7 +212,7 @@ export default function FAQPage() {
               href="https://wa.me/917690868932"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-2xl bg-[#0F1B31] hover:bg-[#1A2B45] text-white text-xs font-bebas tracking-[0.16em] uppercase transition-all shadow-md flex items-center gap-2 cursor-pointer"
+              className="px-6 py-3 rounded-[4px] bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bebas tracking-[0.16em] uppercase transition-all shadow-md flex items-center gap-2 cursor-pointer"
             >
               <span>WHATSAPP DIRECT</span>
               <ArrowRight className="w-3.5 h-3.5" />

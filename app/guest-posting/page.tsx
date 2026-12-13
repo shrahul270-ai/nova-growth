@@ -14,7 +14,7 @@ export const metadata: Metadata = {
       "Elevate brand authority with white-hat digital PR, editorial outreach, and verified media coverage complying strictly with Google Search Essentials.",
     url: "https://balajiprimemedia.in/guest-posting",
     siteName: "Balaji Prime Media",
-    locale: "en_IN",
+    locale: "en_US",
     type: "website",
   },
   twitter: {

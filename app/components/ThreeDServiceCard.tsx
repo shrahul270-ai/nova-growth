@@ -111,12 +111,12 @@ export default function ThreeDServiceCard({
       onMouseLeave={() => setIsHovered(false)}
       data-service-id={service.id}
       data-country={country}
-      className="group relative w-full h-full rounded-2xl p-6 sm:p-7 select-none flex flex-col justify-between bg-white border border-[#DDE4EE] hover:border-blue-500 shadow-sm hover:shadow-xl transition-all duration-300 font-satoshi text-[#020C21]"
+      className="group relative w-full h-full rounded-2xl p-6 sm:p-7 select-none flex flex-col justify-between bg-white border border-[#bfdbfe] hover:border-blue-500 shadow-sm hover:shadow-xl transition-all duration-300 font-satoshi text-[#0f172a]"
     >
       {/* Featured Ribbon */}
       {service.popular && (
         <div className="absolute top-0 right-6 -translate-y-0.5 z-20">
-          <span className="bg-[#4A78B0] text-white font-mono text-xs uppercase tracking-wider px-3.5 py-1 rounded-b-lg shadow-sm flex items-center gap-1.5 font-bold">
+          <span className="bg-[#2563eb] text-white font-mono text-xs uppercase tracking-wider px-3.5 py-1 rounded-b-lg shadow-sm flex items-center gap-1.5 font-bold">
             <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
             <span>POPULAR</span>
           </span>
@@ -127,15 +127,15 @@ export default function ThreeDServiceCard({
       <div className="relative z-10">
         <div className="flex items-center justify-between gap-3 mb-4">
           <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-xs bg-[#E6EDF6] border border-[#DDE4EE] group-hover:border-blue-400 transition-all shrink-0">
+            <div className="w-12 h-12 rounded-xl flex items-center justify-center text-2xl shadow-xs bg-[#edf5fd] border border-[#bfdbfe] group-hover:border-blue-400 transition-all shrink-0">
               <span>{service.icon3D}</span>
             </div>
 
             <div>
-              <span className="inline-block text-[11px] font-mono font-bold tracking-wider uppercase text-[#4A78B0] bg-[#F3F8FC] px-2.5 py-0.5 rounded-md border border-[#DDE4EE]">
+              <span className="inline-block text-[11px] font-mono font-bold tracking-wider uppercase text-[#1d4ed8] bg-[#f0f7ff] px-2.5 py-0.5 rounded-md border border-blue-200">
                 {service.badge}
               </span>
-              <span className="block text-[11px] text-[#59627E] mt-0.5 font-mono">
+              <span className="block text-[11px] text-[#64748b] mt-0.5 font-mono">
                 {service.category}
               </span>
             </div>
@@ -143,33 +143,33 @@ export default function ThreeDServiceCard({
 
           {/* Turnaround Time (TAT) Badge */}
           <div className="text-right">
-            <span className="text-[10px] font-mono text-[#59627E] block uppercase font-bold">
+            <span className="text-[10px] font-mono text-[#64748b] block uppercase font-bold">
               TAT
             </span>
-            <span className="text-[11px] font-mono font-bold text-[#020C21] bg-[#F3F8FC] border border-slate-200 px-2 py-0.5 rounded-md inline-block mt-0.5">
+            <span className="text-[11px] font-mono font-bold text-[#0f172a] bg-[#f8fafc] border border-slate-200 px-2 py-0.5 rounded-md inline-block mt-0.5">
               ⏱ {service.tat}
             </span>
           </div>
         </div>
 
         {/* Title & Tagline */}
-        <h3 className="text-xl sm:text-2xl font-bold text-[#020C21] tracking-tight leading-tight mb-2 group-hover:text-[#4A78B0] transition-colors">
+        <h3 className="text-xl sm:text-2xl font-bold text-[#0f172a] tracking-tight leading-tight mb-2 group-hover:text-blue-600 transition-colors">
           {service.name}
         </h3>
-        <p className="text-xs sm:text-sm text-[#4D5B77] leading-relaxed mb-5 font-normal">
+        <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-5 font-normal">
           {service.tagline}
         </p>
 
         {/* Deliverables Checklist */}
         <div className="border-t border-slate-100 pt-4 mb-6">
           <div className="flex items-center justify-between mb-3">
-            <h4 className="text-xs font-mono font-bold text-[#59627E] uppercase tracking-wider">
+            <h4 className="text-xs font-mono font-bold text-[#64748b] uppercase tracking-wider">
               CORE DELIVERABLES:
             </h4>
             <button
               type="button"
               onClick={() => onViewScope(service)}
-              className="px-2.5 py-0.5 rounded-md bg-[#E6EDF6] hover:bg-[#E6EDF6] text-[#4A78B0] font-mono text-xs tracking-wider border border-[#DDE4EE] transition-all cursor-pointer inline-flex items-center gap-1 font-bold"
+              className="px-2.5 py-0.5 rounded-md bg-[#edf5fd] hover:bg-blue-100 text-[#1d4ed8] font-mono text-xs tracking-wider border border-blue-200 transition-all cursor-pointer inline-flex items-center gap-1 font-bold"
             >
               <span>FULL SCOPE</span>
               <span>→</span>
@@ -182,7 +182,7 @@ export default function ThreeDServiceCard({
                 key={idx}
                 className="flex items-start gap-2 text-xs text-[#334155] font-normal leading-tight"
               >
-                <CheckCircle2 className="w-3.5 h-3.5 text-[#4A78B0] shrink-0 mt-0.5" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-blue-600 shrink-0 mt-0.5" />
                 <span>{item}</span>
               </li>
             ))}
@@ -195,31 +195,31 @@ export default function ThreeDServiceCard({
         {/* Price Output */}
         <div className="flex items-start justify-between gap-2 mb-5">
           <div>
-            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#4A78B0] uppercase">
+            <div className="flex items-center gap-1.5 text-xs font-mono font-bold text-[#2563eb] uppercase">
               <span>{countryConfig.flag}</span>
               <span>
                 {countryConfig.name} ({countryConfig.currency})
               </span>
             </div>
             <div className="flex items-baseline gap-1.5 mt-0.5">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#020C21]">
+              <span className="text-2xl sm:text-3xl font-extrabold text-[#0f172a]">
                 {displayPrice}
               </span>
               {displaySuffix && (
-                <span className="text-xs text-[#59627E] font-mono">
+                <span className="text-xs text-[#64748b] font-mono">
                   {displaySuffix}
                 </span>
               )}
             </div>
             {inrReference && (
-              <div className="inline-block mt-1 text-[11px] font-mono text-[#4A78B0] bg-[#E6EDF6] border border-[#DDE4EE] px-2 py-0.5 rounded-md">
+              <div className="inline-block mt-1 text-[11px] font-mono text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-2 py-0.5 rounded-md">
                 {inrReference}
               </div>
             )}
           </div>
 
           <div className="text-right shrink-0">
-            <span className="text-[10px] text-[#4D5B77] bg-[#F3F8FC] border border-slate-200 px-2.5 py-0.5 rounded-md font-mono uppercase font-semibold">
+            <span className="text-[10px] text-[#475569] bg-[#f8fafc] border border-slate-200 px-2.5 py-0.5 rounded-md font-mono uppercase font-semibold">
               Verified SLA
             </span>
           </div>
@@ -250,7 +250,7 @@ export default function ThreeDServiceCard({
           return (
             <Link
               href={`/services/${targetSlug}`}
-              className="w-full mb-3 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#F3F8FC] hover:bg-[#E6EDF6] border border-[#DDE4EE] text-[#4A78B0] font-mono text-xs font-bold tracking-wider transition-all uppercase cursor-pointer"
+              className="w-full mb-3 inline-flex items-center justify-center gap-2 px-3 py-2 rounded-xl bg-[#f0f7ff] hover:bg-blue-100 border border-blue-200 text-[#1d4ed8] font-mono text-xs font-bold tracking-wider transition-all uppercase cursor-pointer"
             >
               <span>VIEW FULL SERVICE SPECIFICATIONS</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -264,7 +264,7 @@ export default function ThreeDServiceCard({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center justify-center gap-1.5 bg-[#0F1B31] hover:bg-[#1A2B45] text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-md transition-all cursor-pointer text-center w-full"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-md transition-all cursor-pointer text-center w-full"
           >
             <span>INSTANT QUOTE</span>
             <span>💬</span>
@@ -273,7 +273,7 @@ export default function ThreeDServiceCard({
           <button
             type="button"
             onClick={() => onBookCall(service)}
-            className="inline-flex items-center justify-center gap-1.5 bg-[#E6EDF6] hover:bg-[#E6EDF6] text-[#4A78B0] font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-[#DDE4EE] transition-all cursor-pointer text-center w-full"
+            className="inline-flex items-center justify-center gap-1.5 bg-[#edf5fd] hover:bg-blue-100 text-[#1d4ed8] font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl border border-blue-200 transition-all cursor-pointer text-center w-full"
           >
             <span>STRATEGY CALL</span>
             <span>📅</span>

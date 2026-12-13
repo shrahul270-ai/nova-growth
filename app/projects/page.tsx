@@ -2,26 +2,26 @@ import type { Metadata } from "next";
 import ProjectsClient from "./ProjectsClient";
 
 export const metadata: Metadata = {
-  title: "Web Architecture & SEO Blueprints | Balaji Prime Media Jaipur",
+  title: "Case Studies & Client Results | Balaji Prime Media",
   description:
-    "Explore Balaji Prime Media's solution blueprints for local Jaipur businesses, e-commerce storefronts, mobile apps, and technical SEO.",
+    "Real client outcomes: discover how we helped B2B SaaS, e-commerce, and high-ticket service brands achieve dramatic increases in organic traffic, rankings, and ARR.",
   alternates: {
     canonical: "https://balajiprimemedia.in/projects",
   },
   openGraph: {
-    title: "Web Architecture & SEO Blueprints | Balaji Prime Media Jaipur",
+    title: "Case Studies & Client Results | Balaji Prime Media",
     description:
-      "Explore solution blueprints for local Jaipur SEO, Next.js e-commerce storefronts, and SaaS search architecture.",
+      "Real client outcomes: discover how we helped brands achieve dramatic increases in organic traffic, rankings, and ARR.",
     url: "https://balajiprimemedia.in/projects",
     siteName: "Balaji Prime Media",
-    locale: "en_IN",
+    locale: "en_US",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Web Architecture & SEO Blueprints | Balaji Prime Media Jaipur",
+    title: "Case Studies & Client Results | Balaji Prime Media",
     description:
-      "Explore solution blueprints for local Jaipur SEO, Next.js e-commerce storefronts, and SaaS search architecture.",
+      "Real client outcomes: discover how we helped brands achieve dramatic increases in organic traffic, rankings, and ARR.",
   },
 };
 

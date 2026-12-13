@@ -6,12 +6,10 @@ import AuthModal from "./AuthModal";
 
 interface NavbarProps {
   activePage?: "home" | "about" | "services" | "guest-posting" | "projects" | "blog" | "contact" | "pay";
-  variant?: "default" | "hero-glass";
   onJoinClick?: () => void;
 }
 
-export default function Navbar({ activePage, variant = "default" }: NavbarProps) {
-  const isHeroOverlay = variant === "hero-glass";
+export default function Navbar({ activePage = "home" }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<"login" | "signup">("login");
@@ -94,18 +92,16 @@ export default function Navbar({ activePage, variant = "default" }: NavbarProps)
       href: "/services",
       key: "services",
       dropdown: [
-        { name: "SEO Services Jaipur", href: "/seo-services-jaipur", desc: "Local SEO & Google Maps growth for Jaipur businesses" },
-        { name: "Website Development Jaipur", href: "/website-development-jaipur", desc: "Fast, mobile-ready Next.js & WordPress websites" },
         { name: "Search Engine Optimization (SEO)", href: "/services/seo-optimization", desc: "Technical on-page, semantic & organic search" },
         { name: "Next.js Web Architecture", href: "/services/website-development", desc: "Sub-second TTFB & edge-rendered applications" },
         { name: "Digital PR & Editorial Outreach", href: "/services/backlink-building", desc: "Google Search Essentials compliant media PR" },
-        { name: "Content Strategy & Copywriting", href: "/services/content-writing", desc: "Conversion-focused search copy & thought leadership" },
-        { name: "Website Maintenance & SLA", href: "/services/website-maintenance", desc: "Security monitoring, backups & speed updates" },
+        { name: "SEO Services USA", href: "/seo-services-usa", desc: "Specialized enterprise SEO for American brands" },
+        { name: "Web Development UK", href: "/web-development-uk", desc: "High-performance bespoke engineering for UK" },
         { name: "Email Marketing & Retention", href: "/services/email-marketing", desc: "Automated retention & lifecycle funnels" },
-        { name: "Full Stack PHP Web Applications", href: "/services/full-stack-php-dev", desc: "Secure Laravel & custom API development" },
+        { name: "Website Maintenance & SLA", href: "/services/website-maintenance", desc: "24/7 proactive security, backups & optimization" },
+        { name: "Full Stack PHP Web Applications", href: "/services/full-stack-php-dev", desc: "Secure enterprise Laravel & API development" },
         { name: "Flutter Mobile & Web Apps", href: "/services/flutter-app-dev", desc: "Cross-platform iOS, Android & web engineering" },
-        { name: "SEO Services USA", href: "/seo-services-usa", desc: "Enterprise SEO support for overseas US clients" },
-        { name: "Web Development UK", href: "/web-development-uk", desc: "Web engineering support for UK businesses" },
+        { name: "Content Strategy & Copywriting", href: "/services/content-writing", desc: "Conversion-focused search copy & thought leadership" },
       ],
     },
     {
@@ -113,7 +109,7 @@ export default function Navbar({ activePage, variant = "default" }: NavbarProps)
       href: "/projects",
       key: "projects",
       dropdown: [
-        { name: "Architecture Blueprints", href: "/projects", desc: "Representative project models & structures" },
+        { name: "All Client Work & Sprints", href: "/projects", desc: "Case studies & engineering architectures" },
         { name: "E-Commerce Headless Store", href: "/projects/fashion-brand", desc: "Next.js headless catalog & sub-second speed" },
         { name: "Fintech Platform Architecture", href: "/projects/fintech-app", desc: "Bank-grade security & edge-rendered UI" },
         { name: "SaaS Mobile App Architecture", href: "/projects/fitness-app", desc: "Cross-platform onboarding & app conversion" },
@@ -151,29 +147,61 @@ export default function Navbar({ activePage, variant = "default" }: NavbarProps)
 
   return (
     <>
-      <header
-        className={
-          isHeroOverlay
-            ? "absolute top-0 left-0 right-0 z-50 w-full bg-transparent transition-all"
-            : "relative z-50 w-full bg-transparent transition-all"
-        }
-        style={{ fontFamily: 'var(--font-inter-var), Inter, "Helvetica Neue", Helvetica, Arial, sans-serif' }}
-      >
-        {/* Tier 2: Main Navigation Bar */}
-        <div className="w-full px-4 sm:px-8 xl:px-12 pt-5 sm:pt-7 pb-2">
-          <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-3 xl:gap-5 w-full">
+      {/* Clean European Technical Navbar */}
+      <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#bfdbfe]/80 transition-all font-satoshi shadow-sm">
+        
+        {/* Tier 1: Micro-utility Bar */}
+        <div className="hidden sm:block w-full bg-[#f0f7ff] border-b border-[#bfdbfe]/50 py-1.5 px-3 sm:px-6 xl:px-8">
+          <div className="max-w-[1360px] mx-auto flex items-center justify-between text-xs font-mono text-[#475569]">
             
-            {/* Brand Logo (Exact BP Mark + BALAJI PRIME MEDIA Text Preserved) */}
+            {/* Left: Global Support Signal */}
+            <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar py-0.5 shrink-0">
+              <div className="inline-flex items-center gap-2 text-[#0f172a]">
+                <span className="relative flex h-2 w-2 shrink-0">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75" />
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600" />
+                </span>
+                <span className="font-bold text-xs tracking-wider text-[#1e3a8a] uppercase">TECHNICAL 3D ENGINE •</span>
+                <span className="text-[#64748b] text-[11px]">EST • GMT • IST TIMINGS</span>
+              </div>
+            </div>
+
+            {/* Right: Phone direct call + Payment link */}
+            <div className="flex items-center gap-2 sm:gap-4 shrink-0 ml-auto">
+              <a
+                href="tel:+917690868932"
+                className="hidden md:inline-flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#0f172a] transition-colors font-mono font-medium"
+              >
+                <span className="text-blue-600">📞</span>
+                <span>CALL: +91 76908 68932</span>
+              </a>
+              <span className="hidden md:inline-block text-slate-300">|</span>
+              <Link
+                href="/pay"
+                className="group relative inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-mono tracking-wider text-[#1e40af] hover:text-white border border-blue-200 hover:border-blue-600 bg-white hover:bg-blue-600 transition-all shadow-xs"
+              >
+                <span>CLIENT PORTAL</span>
+                <span className="text-xs">💳</span>
+              </Link>
+            </div>
+          </div>
+        </div>
+
+        {/* Tier 2: Main Navigation Bar */}
+        <div className="w-full px-3 sm:px-6 xl:px-8 py-2.5 sm:py-3">
+          <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-3 xl:gap-6 w-full">
+            
+            {/* Brand Logo (European Sky Blue Agency Style) */}
             <Link href="/" className="flex items-center gap-2 sm:gap-2.5 group shrink-0 min-w-0">
-              <div className="w-9 h-9 rounded-full bg-[#0d1b30] flex items-center justify-center text-white shadow-[0_6px_16px_rgba(13,27,48,0.18)] group-hover:scale-105 transition-transform">
+              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#5b9bd5] to-[#2563eb] flex items-center justify-center text-white shadow-md group-hover:scale-105 transition-transform">
                 <span className="font-bold text-sm tracking-tighter">BP</span>
               </div>
               <div className="flex flex-col text-left min-w-0">
-                <span className="font-medium text-base sm:text-[19px] tracking-[-0.03em] text-[#020C21] leading-none group-hover:text-[#1A2B45] transition-colors">
+                <span className="font-bold text-base sm:text-lg tracking-tight text-[#0f172a] leading-none group-hover:text-[#2563eb] transition-colors">
                   BALAJI PRIME MEDIA
                 </span>
-                <span className="text-[9px] font-medium tracking-[0.1em] text-[#59627E] uppercase leading-none mt-1">
-                  SEO &amp; WEB DEVELOPMENT • JAIPUR
+                <span className="text-[9px] font-mono tracking-widest text-[#64748b] uppercase leading-none mt-1">
+                  SEO &amp; 3D WEB ENGINEERING
                 </span>
               </div>
             </Link>
@@ -181,108 +209,100 @@ export default function Navbar({ activePage, variant = "default" }: NavbarProps)
             {/* Centered Desktop Navigation Links */}
             <nav
               ref={navContainerRef}
-              className="hidden xl:flex items-center gap-0.5 2xl:gap-1 shrink-0 rounded-full bg-white/78 border border-white/85 px-3 py-1.5 backdrop-blur-[40px] shadow-[0_0_0_1.3px_rgba(120,145,180,0.2),0_2px_10px_rgba(28,52,92,0.05)]"
-              style={{ WebkitBackdropFilter: "blur(40px)" }}
+              className="hidden xl:flex items-center gap-1 2xl:gap-2 shrink-0"
               aria-label="Primary"
             >
               <Link
                 href="/"
                 prefetch={false}
                 onClick={() => setActiveDropdown(null)}
-                className={`relative px-3.5 py-2 rounded-full text-[13.5px] font-medium tracking-[-0.02em] transition-all whitespace-nowrap ${
+                className={`relative px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-semibold tracking-wide transition-all whitespace-nowrap ${
                   activePage === "home"
-                    ? "text-[#020C21] bg-white/85 shadow-2xs"
-                    : "text-[#202940] hover:text-[#020C21] hover:bg-white/60"
+                    ? "text-[#1d4ed8] bg-[#edf5fd]"
+                    : "text-[#334155] hover:text-[#0f172a] hover:bg-slate-50"
                 }`}
               >
                 <span>HOME</span>
               </Link>
 
-              {navLinks.map((link, idx) => {
+              {navLinks.map((link) => {
                 const isActive = activePage === link.key;
                 const isOpen = activeDropdown === link.key;
                 const hasDropdown = Boolean(link.dropdown && link.dropdown.length > 0);
 
                 return (
-                  <React.Fragment key={link.key}>
-                    {idx === 0 && (
-                      <span className="w-[1.5px] h-5 bg-[#CED5E0] mx-0.5 rounded-full" aria-hidden="true" />
-                    )}
-                    <div
-                      className="relative"
-                      onMouseEnter={() => hasDropdown && handleMouseEnter(link.key)}
-                      onMouseLeave={handleMouseLeave}
+                  <div
+                    key={link.key}
+                    className="relative"
+                    onMouseEnter={() => hasDropdown && handleMouseEnter(link.key)}
+                    onMouseLeave={handleMouseLeave}
+                  >
+                    <Link
+                      href={link.href}
+                      prefetch={false}
+                      onClick={() => setActiveDropdown(null)}
+                      className={`relative px-3 py-1.5 rounded-lg text-xs 2xl:text-sm font-semibold tracking-wide transition-all flex items-center gap-1.5 whitespace-nowrap ${
+                        isActive
+                          ? "text-[#1d4ed8] bg-[#edf5fd]"
+                          : isOpen
+                          ? "text-[#1d4ed8] bg-slate-50"
+                          : "text-[#334155] hover:text-[#0f172a] hover:bg-slate-50"
+                      }`}
                     >
-                      <Link
-                        href={link.href}
-                        prefetch={false}
-                        onClick={() => setActiveDropdown(null)}
-                        className={`relative px-3 py-2 rounded-full text-[13.5px] font-medium tracking-[-0.02em] transition-all flex items-center gap-1.5 whitespace-nowrap ${
-                          isActive
-                            ? "text-[#020C21] bg-white/85 shadow-2xs"
-                            : isOpen
-                            ? "text-[#020C21] bg-white/65"
-                            : "text-[#202940] hover:text-[#020C21] hover:bg-white/55"
+                      <span>{link.name}</span>
+                      {hasDropdown && (
+                        <svg
+                          className={`w-2.5 h-2.5 transition-transform duration-200 ${
+                            isOpen ? "rotate-180 text-[#2563eb]" : "text-slate-400 group-hover:text-slate-600"
+                          }`}
+                          viewBox="0 0 10 6"
+                          fill="currentColor"
+                        >
+                          <path
+                            d="M1 1l4 4 4-4"
+                            stroke="currentColor"
+                            strokeWidth="1.6"
+                            fill="none"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                          />
+                        </svg>
+                      )}
+                    </Link>
+
+                    {/* Dropdown Menu */}
+                    {hasDropdown && (
+                      <div
+                        onMouseEnter={() => handleMouseEnter(link.key)}
+                        onMouseLeave={handleMouseLeave}
+                        className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 min-w-[300px] transition-all duration-200 ease-out ${
+                          isOpen
+                            ? "opacity-100 visible translate-y-0 pointer-events-auto"
+                            : "opacity-0 invisible translate-y-2 pointer-events-none"
                         }`}
                       >
-                        <span>{link.name}</span>
-                        {hasDropdown && (
-                          <svg
-                            className={`w-2.5 h-2.5 transition-transform duration-200 ${
-                              isOpen ? "rotate-180 text-[#020C21]" : "text-[#59627E]"
-                            }`}
-                            viewBox="0 0 10 6"
-                            fill="currentColor"
-                          >
-                            <path
-                              d="M1 1l4 4 4-4"
-                              stroke="currentColor"
-                              strokeWidth="1.6"
-                              fill="none"
-                              strokeLinecap="round"
-                              strokeLinejoin="round"
-                            />
-                          </svg>
-                        )}
-                      </Link>
-
-                      {/* Dropdown Menu */}
-                      {hasDropdown && (
-                        <div
-                          onMouseEnter={() => handleMouseEnter(link.key)}
-                          onMouseLeave={handleMouseLeave}
-                          className={`absolute top-full left-1/2 -translate-x-1/2 pt-2 z-50 min-w-[300px] transition-all duration-200 ease-out ${
-                            isOpen
-                              ? "opacity-100 visible translate-y-0 pointer-events-auto"
-                              : "opacity-0 invisible translate-y-2 pointer-events-none"
-                          }`}
-                        >
-                          <div className="h-1.5 w-full" />
-                          <div
-                            className="bg-white/90 backdrop-blur-[40px] border border-white/85 rounded-2xl p-3 shadow-[0_18px_40px_rgba(28,52,92,0.12)] flex flex-col gap-1"
-                            style={{ WebkitBackdropFilter: "blur(40px)" }}
-                          >
-                            {link.dropdown!.map((subItem) => (
-                              <Link
-                                key={subItem.name}
-                                href={subItem.href}
-                                prefetch={false}
-                                onClick={() => setActiveDropdown(null)}
-                                className="px-3 py-2 rounded-xl text-left hover:bg-[#E6EDF6]/70 transition-all group/item block"
-                              >
-                                <div className="text-xs font-bold text-[#020C21] group-hover/item:text-[#4A78B0] transition-colors">
-                                  {subItem.name}
-                                </div>
-                                <div className="text-[11px] text-[#59627E] leading-tight mt-0.5 font-normal">
-                                  {subItem.desc}
-                                </div>
-                              </Link>
-                            ))}
-                          </div>
+                        <div className="h-1.5 w-full" />
+                        <div className="bg-white border border-[#bfdbfe] rounded-xl p-3 shadow-2xl flex flex-col gap-1">
+                          {link.dropdown!.map((subItem) => (
+                            <Link
+                              key={subItem.name}
+                              href={subItem.href}
+                              prefetch={false}
+                              onClick={() => setActiveDropdown(null)}
+                              className="px-3 py-2 rounded-lg text-left hover:bg-[#edf5fd] transition-all group/item block"
+                            >
+                              <div className="text-xs font-bold text-[#0f172a] group-hover/item:text-[#2563eb] transition-colors">
+                                {subItem.name}
+                              </div>
+                              <div className="text-[11px] text-[#64748b] leading-tight mt-0.5 font-normal">
+                                {subItem.desc}
+                              </div>
+                            </Link>
+                          ))}
                         </div>
-                      )}
-                    </div>
-                  </React.Fragment>
+                      </div>
+                    )}
+                  </div>
                 );
               })}
             </nav>
@@ -295,42 +315,25 @@ export default function Navbar({ activePage, variant = "default" }: NavbarProps)
                   setAuthModalMode("login");
                   setAuthModalOpen(true);
                 }}
-                className="group relative inline-flex items-center gap-3 pl-5 pr-2 py-2 rounded-full bg-[#0F1B31] hover:bg-[#162744] text-white font-normal text-sm tracking-[-0.03em] transition-all shadow-[0_10px_24px_rgba(11,26,50,0.18)] hover:-translate-y-0.5 cursor-pointer"
+                className="px-4 sm:px-6 py-2 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm tracking-wide transition-all shadow-md hover:shadow-lg cursor-pointer"
               >
-                <span>SIGN IN</span>
-                <span className="w-8 h-8 rounded-full bg-[#384B64] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
-                  <svg className="w-3.5 h-3.5" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-                    <path
-                      d="m6.6 3.6 6 5.4-6 5.4"
-                      stroke="#fff"
-                      strokeWidth="1.9"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    />
-                  </svg>
-                </span>
+                SIGN IN
               </button>
 
               {/* Mobile Hamburger Toggle */}
               <button
                 type="button"
                 onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-                className="xl:hidden w-12 h-12 rounded-full bg-white/78 border border-white/85 backdrop-blur-[40px] flex flex-col items-center justify-center gap-1.5 shadow-[0_0_0_1.3px_rgba(120,145,180,0.2),0_2px_10px_rgba(28,52,92,0.05)] cursor-pointer"
-                style={{ WebkitBackdropFilter: "blur(40px)" }}
-                aria-label={mobileMenuOpen ? "Close navigation menu" : "Open navigation menu"}
-                aria-expanded={mobileMenuOpen}
-                aria-controls="site-mobile-menu"
+                className="xl:hidden p-2 rounded-lg text-[#0f172a] hover:bg-slate-100 transition-colors cursor-pointer"
+                aria-label="Toggle navigation menu"
               >
-                <i
-                  className={`block w-5 h-[1.8px] rounded-full bg-[#202940] transition-transform duration-300 ${
-                    mobileMenuOpen ? "translate-y-[3.9px] rotate-45" : ""
-                  }`}
-                />
-                <i
-                  className={`block w-5 h-[1.8px] rounded-full bg-[#202940] transition-transform duration-300 ${
-                    mobileMenuOpen ? "-translate-y-[3.9px] -rotate-45" : ""
-                  }`}
-                />
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  {mobileMenuOpen ? (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  ) : (
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                  )}
+                </svg>
               </button>
             </div>
           </div>
@@ -338,16 +341,12 @@ export default function Navbar({ activePage, variant = "default" }: NavbarProps)
 
         {/* Mobile Dropdown Menu Drawer */}
         {mobileMenuOpen && (
-          <div
-            id="site-mobile-menu"
-            className="xl:hidden mx-4 mt-2 rounded-[28px] bg-white/88 backdrop-blur-[40px] border border-white/85 px-5 py-5 shadow-[0_16px_34px_rgba(28,52,92,0.12)] max-h-[80vh] overflow-y-auto"
-            style={{ WebkitBackdropFilter: "blur(40px)" }}
-          >
-            <div className="flex flex-col gap-2">
+          <div className="xl:hidden bg-white border-t border-slate-200 px-4 py-6 shadow-2xl max-h-[85vh] overflow-y-auto">
+            <div className="flex flex-col gap-3">
               <Link
                 href="/"
                 onClick={() => setMobileMenuOpen(false)}
-                className="px-3 py-2 text-sm font-semibold text-[#202940] hover:bg-white/70 rounded-xl"
+                className="px-3 py-2 text-sm font-bold text-[#0f172a] hover:bg-slate-50 rounded-lg"
               >
                 HOME
               </Link>
@@ -357,30 +356,29 @@ export default function Navbar({ activePage, variant = "default" }: NavbarProps)
                     <Link
                       href={link.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="px-3 py-2 text-sm font-semibold text-[#202940] hover:bg-white/70 rounded-xl flex-1"
+                      className="px-3 py-2 text-sm font-bold text-[#0f172a] hover:bg-slate-50 rounded-lg flex-1"
                     >
                       {link.name}
                     </Link>
                     {link.dropdown && (
                       <button
-                        type="button"
                         onClick={() =>
                           setExpandedMobileKey(expandedMobileKey === link.key ? null : link.key)
                         }
-                        className="p-2 text-[#59627E]"
+                        className="p-2 text-slate-500"
                       >
                         {expandedMobileKey === link.key ? "−" : "+"}
                       </button>
                     )}
                   </div>
                   {expandedMobileKey === link.key && link.dropdown && (
-                    <div className="pl-4 py-1.5 flex flex-col gap-1 border-l-2 border-[#CED5E0] ml-3">
+                    <div className="pl-4 py-2 flex flex-col gap-1 border-l-2 border-blue-200 ml-3">
                       {link.dropdown.map((sub) => (
                         <Link
                           key={sub.name}
                           href={sub.href}
                           onClick={() => setMobileMenuOpen(false)}
-                          className="px-3 py-1.5 text-xs text-[#4D5B77] hover:text-[#020C21]"
+                          className="px-3 py-1.5 text-xs text-[#475569] hover:text-[#0f172a]"
                         >
                           {sub.name}
                         </Link>
@@ -389,18 +387,6 @@ export default function Navbar({ activePage, variant = "default" }: NavbarProps)
                   )}
                 </div>
               ))}
-              <div className="pt-3 mt-2 border-t border-[#CED5E0] flex flex-wrap items-center justify-between gap-2 text-xs text-[#4D5B77]">
-                <a href="tel:+917690868932" className="font-medium hover:text-[#020C21]">
-                  📞 +91 76908 68932
-                </a>
-                <Link
-                  href="/pay"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="font-semibold text-[#202940] hover:underline"
-                >
-                  CLIENT PORTAL 💳
-                </Link>
-              </div>
             </div>
           </div>
         )}

@@ -260,7 +260,7 @@ export default function FloatingConnect() {
         <button
           type="button"
           onClick={() => setIsOpen(!isOpen)}
-          className={`group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#4A78B0] via-[#38bdf8] to-[#6366f1] text-white font-black shadow-[0_8px_30px_rgba(14, 165, 233,0.7)] border-2 border-white/60 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer z-50 ${
+          className={`group relative flex items-center justify-center w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#0284c7] via-[#38bdf8] to-[#6366f1] text-white font-black shadow-[0_8px_30px_rgba(14, 165, 233,0.7)] border-2 border-white/60 hover:scale-105 active:scale-95 transition-all duration-300 cursor-pointer z-50 ${
             !isOpen ? "animate-pulse" : ""
           }`}
           style={{
@@ -300,7 +300,7 @@ export default function FloatingConnect() {
          ========================================================================= */}
       {modalChannel && (
         <div className="fixed inset-0 z-[100000] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
-          <div className="relative w-full max-w-md rounded-3xl bg-[#0F1B31] border border-sky-500/40 p-6 sm:p-7 shadow-2xl text-white">
+          <div className="relative w-full max-w-md rounded-3xl bg-[#0f172a] border border-sky-500/40 p-6 sm:p-7 shadow-2xl text-white">
             {/* Close Button */}
             <button
               type="button"

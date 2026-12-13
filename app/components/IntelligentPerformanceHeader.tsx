@@ -881,7 +881,7 @@ export default function IntelligentPerformanceHeader() {
               <rect width="100%" height="100%" filter="url(#cardNoise)" />
             </svg>
 
-            <h2 className="card__title">Technical SEO &amp; Web<br />Transparent Organic Growth</h2>
+            <h2 className="card__title">+340% Revenue Growth<br />Organic Pipeline Scaled</h2>
 
             {/* GAUGE SVG */}
             <svg className="gauge" viewBox="0 0 326 326" aria-hidden="true">

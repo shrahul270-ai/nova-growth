@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import BlogClient from "./BlogClient";
 
 export const metadata: Metadata = {
-  title: "Jaipur SEO, Local Search & Web Development Blog | Balaji Prime Media",
+  title: "SEO Insights, Link Building & Web Strategy Blog | Balaji Prime Media",
   description:
-    "Practical guides on Jaipur local SEO, Google Business Profile optimization, technical Search Console audits, and fast Next.js web development.",
+    "Actionable search engine optimization guides, core update analysis, international link building strategies, and modern Next.js web engineering tips.",
   alternates: {
     canonical: "https://balajiprimemedia.in/blog",
   },
   openGraph: {
-    title: "Jaipur SEO, Local Search & Web Development Blog | Balaji Prime Media",
+    title: "SEO Insights, Link Building & Web Strategy Blog | Balaji Prime Media",
     description:
-      "Practical guides on Jaipur local SEO, Google Business Profile optimization, technical Search Console audits, and fast Next.js web development.",
+      "Actionable search engine optimization guides, core update analysis, international link building strategies, and modern Next.js web engineering tips.",
     url: "https://balajiprimemedia.in/blog",
     siteName: "Balaji Prime Media",
-    locale: "en_IN",
+    locale: "en_US",
     type: "website",
     images: [
       {
@@ -22,16 +22,16 @@ export const metadata: Metadata = {
         secureUrl: "https://balajiprimemedia.in/images/blog/ecommerce-seo-scaling.jpg",
         width: 1200,
         height: 630,
-        alt: "Balaji Prime Media SEO & Web Development Blog",
+        alt: "Balaji Prime Media SEO Insights & Blog",
         type: "image/jpeg",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Jaipur SEO, Local Search & Web Development Blog | Balaji Prime Media",
+    title: "SEO Insights, Link Building & Web Strategy Blog | Balaji Prime Media",
     description:
-      "Practical guides on Jaipur local SEO, Google Business Profile optimization, technical Search Console audits, and fast Next.js web development.",
+      "Actionable search engine optimization guides, core update analysis, international link building strategies, and modern Next.js web engineering tips.",
     site: "@balajiprimemedia",
     creator: "@balajiprimemedia",
     images: ["https://balajiprimemedia.in/images/blog/ecommerce-seo-scaling.jpg"],

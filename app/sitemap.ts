@@ -71,28 +71,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/seo-services-jaipur`,
-      lastModified: new Date("2026-12-01"),
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
-      url: `${baseUrl}/website-development-jaipur`,
-      lastModified: new Date("2026-12-01"),
-      changeFrequency: "weekly",
-      priority: 0.95,
-    },
-    {
       url: `${baseUrl}/seo-services-usa`,
       lastModified: new Date("2026-11-25"),
-      changeFrequency: "monthly",
-      priority: 0.75,
+      changeFrequency: "weekly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/web-development-uk`,
       lastModified: new Date("2026-11-25"),
-      changeFrequency: "monthly",
-      priority: 0.75,
+      changeFrequency: "weekly",
+      priority: 0.85,
     },
     {
       url: `${baseUrl}/about-us`,

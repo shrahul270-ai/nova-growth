@@ -42,9 +42,9 @@ const ELO_SERVICES: EloServiceItem[] = [
     name: "Website Development",
     outcome: "Ultra-fast Next.js engineering with sub-second loads",
     monogram: "code",
-    statLeftValue: "CWV Ready",
-    statLeftLabel: "Core Web Vitals",
-    statRightValue: "Fast",
+    statLeftValue: "99/100",
+    statLeftLabel: "PageSpeed Score",
+    statRightValue: "<1.1s",
     statRightLabel: "LCP Load Time (CWV)",
     photoUrl: "/images/services/website-development.jpg",
     photoAlt: "Website Development - Modern Web Developer Coding High-Speed Interface",
@@ -90,7 +90,7 @@ const ELO_SERVICES: EloServiceItem[] = [
     name: "Digital PR & Editorial Authority",
     outcome: "High-authority ethical digital PR and media features",
     monogram: "link",
-    statLeftValue: "Curated",
+    statLeftValue: "850+",
     statLeftLabel: "Vetted Media",
     statRightValue: "100%",
     statRightLabel: "Manual Outreach",
@@ -325,7 +325,7 @@ export default function EloServiceSection({ onSelectService }: EloServiceSection
         <div className="mt-14 sm:mt-16 text-center">
           <Link
             href="/services"
-            className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#38bdf8] to-[#4A78B0] hover:from-[#b07eff] hover:to-[#0ea5e9] text-white text-sm font-semibold transition-all duration-300 shadow-xl shadow-sky-950/60 border border-sky-400/30 cursor-pointer group hover:scale-[1.03] active:scale-95"
+            className="inline-flex items-center gap-2.5 px-8 py-3.5 rounded-full bg-gradient-to-r from-[#38bdf8] to-[#0284c7] hover:from-[#b07eff] hover:to-[#0ea5e9] text-white text-sm font-semibold transition-all duration-300 shadow-xl shadow-sky-950/60 border border-sky-400/30 cursor-pointer group hover:scale-[1.03] active:scale-95"
           >
             <span>View All Services &amp; Full Pricing</span>
             <svg

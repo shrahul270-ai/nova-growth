@@ -26,10 +26,10 @@ export default function WebDevelopmentUkPage() {
       "url": "https://balajiprimemedia.in",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Mansarovar",
+        "streetAddress": "14/82, Malviya Nagar",
         "addressLocality": "Jaipur",
         "addressRegion": "Rajasthan",
-        "postalCode": "302020",
+        "postalCode": "302017",
         "addressCountry": "IN",
       },
     },
@@ -94,14 +94,14 @@ export default function WebDevelopmentUkPage() {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[#EAF3FA] text-[#020C21] selection:bg-[#4A78B0] selection:text-white font-satoshi overflow-hidden">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-hidden">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
 
       {/* Background Grid Pattern & Ambient Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(rgba(74, 120, 176,0.18),transparent_60%)] pointer-events-none" />
+      <div className="absolute inset-0 bg-[radial-gradient(rgba(91, 155, 213,0.18),transparent_60%)] pointer-events-none" />
       <div className="absolute inset-0 bg-grid-white-240 opacity-40 pointer-events-none" />
 
       {/* Top Navbar */}
@@ -116,41 +116,41 @@ export default function WebDevelopmentUkPage() {
           <div className="flex flex-wrap items-center justify-between gap-4 mb-8 text-xs font-mono uppercase tracking-[0.14em]">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[#59627E] hover:text-[#020C21] transition-colors bg-[#E6EDF6] border border-[#DDE4EE] px-3.5 py-1.5 rounded-full"
+              className="inline-flex items-center gap-1.5 text-[#64748b] hover:text-[#0f172a] transition-colors bg-[#edf5fd] border border-[#bfdbfe] px-3.5 py-1.5 rounded-[2px]"
             >
               <span>←</span>
               <span>BACK TO HOME</span>
             </Link>
-            <div className="text-[#59627E]">
-              <Link href="/" className="hover:text-[#020C21] transition-colors">HOME</Link> /{" "}
-              <Link href="/services" className="hover:text-[#020C21] transition-colors">SERVICES</Link> /{" "}
-              <span className="text-[#4A78B0]">WEB DEVELOPMENT UK</span>
+            <div className="text-[#64748b]">
+              <Link href="/" className="hover:text-[#0f172a] transition-colors">HOME</Link> /{" "}
+              <Link href="/services" className="hover:text-[#0f172a] transition-colors">SERVICES</Link> /{" "}
+              <span className="text-[#5b9bd5]">WEB DEVELOPMENT UK</span>
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E6EDF6] border border-[#DDE4EE] font-mono text-xs uppercase tracking-[0.2em] text-[#4A78B0] mb-4">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] font-mono text-xs uppercase tracking-[0.2em] text-[#5b9bd5] mb-4">
             <span>🇬🇧 BESPOKE NEXT.JS ENGINEERING FOR UK ENTERPRISES</span>
           </div>
 
-          <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-[#020C21] uppercase leading-[0.95] mb-6">
+          <h1 className="font-bebas text-4xl sm:text-6xl md:text-7xl tracking-[0.14em] text-[#0f172a] uppercase leading-[0.95] mb-6">
             BESPOKE NEXT.JS &amp; E-COMMERCE <br />
-            <span className="text-[#4A78B0]">WEB DEVELOPMENT UK</span>
+            <span className="text-[#5b9bd5]">WEB DEVELOPMENT UK</span>
           </h1>
 
-          <p className="font-satoshi text-[#4D5B77] text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8 font-normal">
+          <p className="font-satoshi text-[#475569] text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8 font-normal">
             We craft sub-second web applications and headless e-commerce stores designed to convert British consumers. Built with Next.js App Router, TypeScript, and UK GDPR-compliant edge architectures.
           </p>
 
           <div className="flex flex-wrap items-center justify-center gap-4">
             <Link
               href="/contact-us"
-              className="inline-flex items-center justify-center gap-2 bg-[#4A78B0] hover:bg-[#3B659A] text-white font-bebas text-sm tracking-[0.16em] uppercase px-8 py-4 rounded-2xl shadow-[0_10px_25px_rgba(74, 120, 176,0.35)] transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm tracking-[0.16em] uppercase px-8 py-4 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
             >
               <span>DISCUSS YOUR UK PROJECT (GMT HOURS) →</span>
             </Link>
             <Link
               href="/projects"
-              className="inline-flex items-center justify-center gap-2 bg-[#E6EDF6] hover:bg-[#DDE4EE] border border-[#DDE4EE] text-[#4A78B0] font-bold font-bebas text-sm tracking-[0.16em] uppercase px-7 py-4 rounded-2xl transition-all cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] font-bold font-bebas text-sm tracking-[0.16em] uppercase px-7 py-4 rounded-[4px] transition-all cursor-pointer"
             >
               <span>EXPLORE CASE STUDIES</span>
             </Link>
@@ -161,26 +161,26 @@ export default function WebDevelopmentUkPage() {
       {/* Section 2: British Engineering Standards */}
       <section className="py-16 px-6 sm:px-12 max-w-[1320px] mx-auto relative z-10">
         <div className="text-center max-w-2xl mx-auto mb-12">
-          <span className="font-bebas text-xs tracking-[0.24em] text-[#4A78B0] uppercase block mb-1">
+          <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-1">
             ENGINEERING SPECIFICATIONS
           </span>
-          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#020C21] uppercase leading-none">
+          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
             ENGINEERED FOR THE UK DIGITAL ECONOMY
           </h2>
-          <p className="text-xs sm:text-sm text-[#59627E] mt-2 font-mono">
+          <p className="text-xs sm:text-sm text-[#64748b] mt-2 font-mono">
             Every UK digital build adheres to strict speed, accessibility, and legal benchmarks:
           </p>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {ukDeliverables.map((item, idx) => (
-            <div key={idx} className="bg-white p-7 rounded-2xl border border-[#DDE4EE] shadow-lg flex flex-col justify-between hover:border-[#4A78B0]/40 transition-colors">
+            <div key={idx} className="bg-white p-7 rounded-[4px] border border-[#bfdbfe] shadow-lg flex flex-col justify-between hover:border-[#5b9bd5]/40 transition-colors">
               <div>
                 <span className="text-3xl mb-4 block">{item.icon}</span>
-                <h3 className="font-bebas text-xl sm:text-2xl tracking-[0.12em] text-[#020C21] uppercase mb-2">
+                <h3 className="font-bebas text-xl sm:text-2xl tracking-[0.12em] text-[#0f172a] uppercase mb-2">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#59627E] leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-[#64748b] leading-relaxed font-normal">
                   {item.desc}
                 </p>
               </div>
@@ -190,43 +190,43 @@ export default function WebDevelopmentUkPage() {
       </section>
 
       {/* Section 3: 4-Phase UK Web Sprint Process */}
-      <section className="py-16 px-6 sm:px-12 bg-[#EAF3FA] border-y border-[#DDE4EE] relative z-10">
+      <section className="py-16 px-6 sm:px-12 bg-white border-y border-[#bfdbfe] relative z-10">
         <div className="max-w-[1320px] mx-auto text-left">
           <div className="mb-10 text-center sm:text-left">
-            <span className="font-bebas text-xs tracking-[0.24em] text-[#4A78B0] uppercase block mb-1">
+            <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-1">
               DEVELOPMENT SPRINTS
             </span>
-            <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#020C21] uppercase leading-none">
+            <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
               OUR UK BESPOKE ENGINEERING SPRINT
             </h2>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="p-6 rounded-2xl bg-[#F3F8FC] border border-[#DDE4EE]">
-              <span className="text-[#4A78B0] font-mono font-bold text-xs">SPRINT 01 // DISCOVERY</span>
-              <h3 className="font-bebas text-xl text-[#020C21] tracking-[0.1em] mt-2 mb-2">Technical Architecture &amp; Wireframes</h3>
-              <p className="text-xs text-[#59627E] leading-relaxed font-normal">
+            <div className="p-6 rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe]">
+              <span className="text-[#5b9bd5] font-mono font-bold text-xs">SPRINT 01 // DISCOVERY</span>
+              <h3 className="font-bebas text-xl text-[#0f172a] tracking-[0.1em] mt-2 mb-2">Technical Architecture &amp; Wireframes</h3>
+              <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 User journey mapping, technical database schema, and high-fidelity Figma prototypes built for British customer flows.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#F3F8FC] border border-[#DDE4EE]">
-              <span className="text-[#4A78B0] font-mono font-bold text-xs">SPRINT 02 // FRONTEND</span>
-              <h3 className="font-bebas text-xl text-[#020C21] tracking-[0.1em] mt-2 mb-2">Next.js App Router Engineering</h3>
-              <p className="text-xs text-[#59627E] leading-relaxed font-normal">
+            <div className="p-6 rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe]">
+              <span className="text-[#5b9bd5] font-mono font-bold text-xs">SPRINT 02 // FRONTEND</span>
+              <h3 className="font-bebas text-xl text-[#0f172a] tracking-[0.1em] mt-2 mb-2">Next.js App Router Engineering</h3>
+              <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 Modern modular TypeScript, Tailwind styling, smooth CSS micro-interactions, and server components.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#F3F8FC] border border-[#DDE4EE]">
-              <span className="text-[#4A78B0] font-mono font-bold text-xs">SPRINT 03 // INTEGRATION</span>
-              <h3 className="font-bebas text-xl text-[#020C21] tracking-[0.1em] mt-2 mb-2">APIs, Gateways &amp; CMS Connectors</h3>
-              <p className="text-xs text-[#59627E] leading-relaxed font-normal">
+            <div className="p-6 rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe]">
+              <span className="text-[#5b9bd5] font-mono font-bold text-xs">SPRINT 03 // INTEGRATION</span>
+              <h3 className="font-bebas text-xl text-[#0f172a] tracking-[0.1em] mt-2 mb-2">APIs, Gateways &amp; CMS Connectors</h3>
+              <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 Connecting Stripe UK, headless CMS (Sanity / Strapi / Shopify), CRM workflows, and automated email notifications.
               </p>
             </div>
-            <div className="p-6 rounded-2xl bg-[#F3F8FC] border border-[#DDE4EE]">
-              <span className="text-[#4A78B0] font-mono font-bold text-xs">SPRINT 04 // QA &amp; LAUNCH</span>
-              <h3 className="font-bebas text-xl text-[#020C21] tracking-[0.1em] mt-2 mb-2">Core Web Vitals &amp; Handover</h3>
-              <p className="text-xs text-[#59627E] leading-relaxed font-normal">
+            <div className="p-6 rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe]">
+              <span className="text-[#5b9bd5] font-mono font-bold text-xs">SPRINT 04 // QA &amp; LAUNCH</span>
+              <h3 className="font-bebas text-xl text-[#0f172a] tracking-[0.1em] mt-2 mb-2">Core Web Vitals &amp; Handover</h3>
+              <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 Full Lighthouse verification (95+ score), cross-browser browser testing, DNS setup, and Git repository handover.
               </p>
             </div>
@@ -243,21 +243,21 @@ export default function WebDevelopmentUkPage() {
       <section className="py-16 px-6 sm:px-12 max-w-[1320px] mx-auto relative z-10">
         <div className="max-w-3xl mx-auto">
           <div className="text-center mb-10">
-            <span className="font-bebas text-xs tracking-[0.24em] text-[#4A78B0] uppercase block mb-1">
+            <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-1">
               TRANSPARENCY &amp; DELIVERY
             </span>
-            <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#020C21] uppercase leading-none">
+            <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase leading-none">
               FREQUENTLY ASKED QUESTIONS (UK CLIENTS)
             </h2>
           </div>
 
           <div className="space-y-4">
             {ukFaqs.map((faq, idx) => (
-              <div key={idx} className="p-6 rounded-2xl bg-white border border-[#DDE4EE]">
-                <h3 className="font-bebas text-lg sm:text-xl text-[#020C21] tracking-[0.08em] mb-2">
+              <div key={idx} className="p-6 rounded-[4px] bg-white border border-[#bfdbfe]">
+                <h3 className="font-bebas text-lg sm:text-xl text-[#0f172a] tracking-[0.08em] mb-2">
                   {faq.q}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#4D5B77] leading-relaxed font-normal">
+                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
                   {faq.a}
                 </p>
               </div>
@@ -268,19 +268,19 @@ export default function WebDevelopmentUkPage() {
 
       {/* CTA Box */}
       <section className="py-20 px-6 sm:px-12 text-center max-w-[1320px] mx-auto relative z-10">
-        <div className="bg-white p-10 sm:p-14 rounded-2xl border border-[#DDE4EE] shadow-2xl text-[#020C21]">
-          <span className="font-bebas text-xs tracking-[0.24em] text-[#4A78B0] uppercase block mb-2">
+        <div className="bg-white p-10 sm:p-14 rounded-[4px] border border-[#bfdbfe] shadow-2xl text-[#0f172a]">
+          <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-2">
             LAUNCH UK PROJECT
           </span>
-          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#020C21] uppercase mb-3 leading-none">
+          <h2 className="font-bebas text-3xl sm:text-5xl tracking-[0.14em] text-[#0f172a] uppercase mb-3 leading-none">
             START YOUR WEB PROJECT WITH BALAJI PRIME MEDIA
           </h2>
-          <p className="text-xs sm:text-sm text-[#59627E] max-w-xl mx-auto mb-8 font-normal leading-relaxed">
+          <p className="text-xs sm:text-sm text-[#64748b] max-w-xl mx-auto mb-8 font-normal leading-relaxed">
             Get a detailed timeline, architecture proposal, and transparent quote in GBP (£) within 12 hours.
           </p>
           <Link
             href="/contact-us"
-            className="inline-flex items-center gap-2 bg-[#4A78B0] hover:bg-[#3B659A] text-white font-bebas text-sm tracking-[0.16em] uppercase px-8 py-4 rounded-2xl shadow-[0_10px_25px_rgba(74, 120, 176,0.35)] transition-all cursor-pointer"
+            className="inline-flex items-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm tracking-[0.16em] uppercase px-8 py-4 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
           >
             <span>REQUEST FREE UK QUOTE →</span>
           </Link>
