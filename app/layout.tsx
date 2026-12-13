@@ -132,9 +132,10 @@ const structuredData = {
       },
       hasMap: "https://www.google.com/search?sca_esv=8526718378b2d644&sxsrf=AKL5yDjf7ti54iYzfM7v-_60SrSNIp36XQ:1797170325869&q=mmoc+teach+address&ludocid=4876225974114397552&sa=X&ved=2ahUKEwiI5_6WxdCYAxVZluEIHbK6MSkQ6BN6BAg2EAI",
       sameAs: [
+        "https://www.facebook.com/balajiprimemedia",
+        "https://www.instagram.com/balajiprimemedia",
         "https://www.linkedin.com/company/balajiprimemedia",
         "https://x.com/balajiprimemedia",
-        "https://github.com/shrahul270-ai/nova-growth",
         "https://wa.me/917690868932",
         "https://t.me/balajiprimemedia",
       ],
