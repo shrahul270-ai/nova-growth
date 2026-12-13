@@ -666,20 +666,30 @@ export default function GuestPostMarketplace() {
   // Order / Inquiry Modal State
   const [selectedSiteForOrder, setSelectedSiteForOrder] = useState<PublisherSite | null>(null);
 
-  // Buyer Account Authentication State (Email + Phone + Password)
+  // Client Inquiry & Site Preference State (Email + Name + Phone + Website)
   interface BuyerUser {
+    name?: string;
     email: string;
     phone: string;
+    website?: string;
   }
   const [buyerUser, setBuyerUser] = useState<BuyerUser | null>(null);
   const [isBuyerLoggedIn, setIsBuyerLoggedIn] = useState(false);
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
-  const [authMode, setAuthMode] = useState<"signup" | "login">("signup");
+  const [authName, setAuthName] = useState("");
   const [authEmail, setAuthEmail] = useState("");
   const [authPhone, setAuthPhone] = useState("");
-  const [authPassword, setAuthPassword] = useState("");
+  const [authWebsite, setAuthWebsite] = useState("");
+  const [authNiche, setAuthNiche] = useState("");
+  const [authBudget, setAuthBudget] = useState("");
+  const [authMessage, setAuthMessage] = useState("");
   const [authError, setAuthError] = useState<string | null>(null);
   const [isSubmittingAuth, setIsSubmittingAuth] = useState(false);
+  const [inquiryFeedback, setInquiryFeedback] = useState<string | null>(null);
+
+  // Client Preferred Sites Selection State
+  const [preferredSites, setPreferredSites] = useState<PublisherSite[]>([]);
+  const [isSavingPreferred, setIsSavingPreferred] = useState(false);
 
   // Check buyer session on mount
   useEffect(() => {
@@ -737,59 +747,124 @@ export default function GuestPostMarketplace() {
     return initialPublishers.slice(0, 30);
   }, [customPublishers]);
 
-  // Download 40,000+ guest post database in Excel format (Secure stream)
-  const handleDownloadDatabase = () => {
-    try {
-      if (!isBuyerLoggedIn || !buyerUser?.email) {
-        setAuthMode("signup");
-        setIsAuthModalOpen(true);
-        return;
-      }
-      const a = document.createElement("a");
-      a.href = `/api/download/database?email=${encodeURIComponent(buyerUser.email)}`;
-      a.download = `nova_growth_40000_guest_posts_${Date.now()}.xlsx`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      return;
-    } catch {}
+  // Open Guest Post Sites Inquiry Modal
+  const handleOpenInquiryModal = () => {
+    setAuthError(null);
+    if (buyerUser) {
+      if (buyerUser.name && !authName) setAuthName(buyerUser.name);
+      if (buyerUser.email && !authEmail) setAuthEmail(buyerUser.email);
+      if (buyerUser.phone && buyerUser.phone !== "Not specified" && !authPhone) setAuthPhone(buyerUser.phone);
+      if (buyerUser.website && !authWebsite) setAuthWebsite(buyerUser.website);
+    }
+    setIsAuthModalOpen(true);
   };
 
-  const handleDownloadDatabaseClick = () => {
-    if (!isBuyerLoggedIn) {
-      setAuthMode("signup");
-      setIsAuthModalOpen(true);
+  // Toggle a site in Client Preferred List
+  const togglePreferSite = (site: PublisherSite) => {
+    setPreferredSites((prev) => {
+      const exists = prev.some((s) => s.domain === site.domain);
+      if (exists) {
+        return prev.filter((s) => s.domain !== site.domain);
+      }
+      return [...prev, site];
+    });
+  };
+
+  // Save Preferred Sites + Client Details to Database & Admin Panel
+  const handleSavePreferredSites = async () => {
+    if (preferredSites.length === 0) return;
+
+    if (!isBuyerLoggedIn || !buyerUser?.email) {
+      handleOpenInquiryModal();
       return;
     }
-    // When logged in, navigate immediately to the Buyer Dashboard where the full database and download live!
-    window.location.href = "/buyer-dashboard";
+
+    setIsSavingPreferred(true);
+    try {
+      const clientGeo = await getClientLiveLocation();
+      const totalEstimate = preferredSites.reduce((sum, s) => sum + (Number(s.price) || 0), 0);
+      const preferredSummary = preferredSites
+        .map((s) => `${s.domain} (DR ${s.dr}, DA ${s.da}, Niche: ${s.niche}, Price: $${s.price})`)
+        .join(" | ");
+
+      await fetch("/api/db/leads", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "guest_post_preferred_sites",
+          name: buyerUser.name || buyerUser.email.split("@")[0],
+          email: buyerUser.email,
+          phone: buyerUser.phone || "Not specified",
+          website: buyerUser.website || "",
+          service: `Preferred Guest Post Sites (${preferredSites.length} Selected)`,
+          budget: `$${totalEstimate}`,
+          sourceUrl: "/guest-posting",
+          message: `Client selected ${preferredSites.length} preferred guest posting sites: ${preferredSummary}`,
+          notes: `Preferred Domains (${preferredSites.length}): ${preferredSites.map((s) => s.domain).join(", ")} | Estimated Total: $${totalEstimate}`,
+          clientGeo,
+        }),
+      });
+
+      await fetch("/api/db/interactions", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "guest_post_preferred_sites",
+          action: "prefer_sites",
+          name: buyerUser.name || buyerUser.email.split("@")[0],
+          email: buyerUser.email,
+          phone: buyerUser.phone || "",
+          title: `Preferred Sites Submitted (${preferredSites.length}): ${buyerUser.email}`,
+          details: `Domains: ${preferredSites.map((s) => s.domain).join(", ")} | Est: $${totalEstimate}`,
+          sourcePage: "/guest-posting",
+          clientGeo,
+        }),
+      }).catch(() => {});
+
+      setInquiryFeedback(
+        `Saved! Your ${preferredSites.length} preferred guest post site(s) and contact details have been sent to our editorial team.`
+      );
+      setTimeout(() => setInquiryFeedback(null), 7000);
+    } catch (err) {
+      console.error("Save preferred sites error:", err);
+    } finally {
+      setIsSavingPreferred(false);
+    }
   };
 
+  // Submit Guest Posting Inquiry -> Save all client info to Database & Admin Panel -> Unlock Directory to Prefer Sites
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError(null);
 
+    const cleanName = authName.trim();
     const cleanEmail = authEmail.trim().toLowerCase();
     const cleanPhone = authPhone.trim();
+    const cleanWebsite = authWebsite.trim();
+    const cleanNiche = authNiche.trim();
+    const cleanBudget = authBudget.trim();
+    const cleanMessage = authMessage.trim();
 
+    if (!cleanName) {
+      setAuthError("Full Name is required.");
+      return;
+    }
     if (!cleanEmail) {
       setAuthError("Email address is required.");
       return;
     }
-    if (authMode === "signup" && !cleanPhone) {
+    if (!cleanPhone) {
       setAuthError("Mobile / WhatsApp number is required.");
-      return;
-    }
-    if (!authPassword) {
-      setAuthError("Password is required.");
       return;
     }
 
     setIsSubmittingAuth(true);
 
     const userRecord: BuyerUser = {
+      name: cleanName,
       email: cleanEmail,
-      phone: cleanPhone || "Not specified",
+      phone: cleanPhone,
+      website: cleanWebsite,
     };
 
     try {
@@ -798,51 +873,57 @@ export default function GuestPostMarketplace() {
       setIsBuyerLoggedIn(true);
 
       const clientGeo = await getClientLiveLocation();
+      const preferredText =
+        preferredSites.length > 0
+          ? ` | Preferred Sites (${preferredSites.length}): ${preferredSites.map((s) => `${s.domain} ($${s.price})`).join(", ")}`
+          : "";
 
-      // Save lead to database as high-intent 40,000 database download user
+      // Save complete client inquiry & site preferences to database & Admin Panel
       await fetch("/api/db/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: "database_download",
-          name: cleanEmail.split("@")[0],
+          type: "guest_post_inquiry",
+          name: cleanName,
           email: cleanEmail,
-          phone: cleanPhone || "Not specified",
-          service: "40,000+ Full Database Download Request",
-          message:
-            authMode === "login"
-              ? `User entered Login ID (${cleanEmail}) to download the complete 40,000+ guest post database.`
-              : `New buyer registered with Login ID (${cleanEmail}) to unlock and download 40,000+ guest post database.`,
-          notes: `Action: 40k Database Download Request | Auth: ${authMode.toUpperCase()} | Phone: ${cleanPhone || "N/A"}`,
+          phone: cleanPhone,
+          website: cleanWebsite,
+          service: "Guest Posting Sites Inquiry",
+          budget: cleanBudget || "Custom",
+          sourceUrl: "/guest-posting",
+          message: `${cleanMessage || `Client ${cleanName} requested guest posting sites.`}${cleanNiche ? ` | Niche: ${cleanNiche}` : ""}${preferredText}`,
+          notes: `Inquiry Type: Guest Posting Sites | Niche: ${cleanNiche || "Any"} | Budget: ${cleanBudget || "Flexible"} | Website: ${cleanWebsite || "N/A"}${preferredText}`,
           clientGeo,
         }),
       });
 
-      // Also track in interactions table for live location tracker & activity stream
+      // Also track in interactions table for live admin activity stream
       await fetch("/api/db/interactions", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          type: "database_download",
-          action: "download",
-          name: cleanEmail.split("@")[0],
+          type: "guest_post_inquiry",
+          action: "inquiry",
+          name: cleanName,
           email: cleanEmail,
-          phone: cleanPhone || "",
-          title: `40,000+ Database Download Requested: ${cleanEmail}`,
-          details: `User authenticated to download 40,000+ sites dataset. Mode: ${authMode}.`,
+          phone: cleanPhone,
+          title: `Guest Post Inquiry: ${cleanName} (${cleanEmail})`,
+          details: `Website: ${cleanWebsite || "N/A"} | Niche: ${cleanNiche || "Any"}${preferredText}`,
+          sourcePage: "/guest-posting",
           clientGeo,
         }),
       }).catch(() => {});
 
       setIsAuthModalOpen(false);
-      setAuthEmail("");
-      setAuthPhone("");
-      setAuthPassword("");
-
-      // Redirect immediately to the full Buyer Dashboard!
-      window.location.href = "/buyer-dashboard";
+      setInquiryFeedback(
+        preferredSites.length > 0
+          ? `Inquiry & ${preferredSites.length} preferred site(s) saved! You can browse all publisher sites below and shortlist more anytime.`
+          : "Inquiry submitted! Your details are saved. Now browse the full publisher list below and click Prefer on the sites you want."
+      );
+      setTimeout(() => setInquiryFeedback(null), 8000);
     } catch (err) {
-      console.error("Auth submit error:", err);
+      console.error("Inquiry submit error:", err);
+      setAuthError("Could not submit inquiry. Please try again.");
     } finally {
       setIsSubmittingAuth(false);
     }
@@ -1136,17 +1217,16 @@ export default function GuestPostMarketplace() {
           </p>
         </div>
 
-        {/* Live inventory badge & 1,500+ Database Download Action */}
+        {/* Live inventory badge & Guest Posting Inquiry CTA (No download) */}
         <div className="flex items-center gap-3 flex-wrap self-start md:self-auto">
-          {/* Download Complete Database Button */}
           <button
             type="button"
-            onClick={handleDownloadDatabaseClick}
-            className="bg-gradient-to-r from-emerald-600 via-teal-600 to-emerald-700 hover:from-emerald-500 hover:to-teal-500 text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-md shadow-emerald-700/20 cursor-pointer transition-all hover:scale-102 active:scale-98"
-            title="Download full 1,500+ guest post database in Excel (.xlsx / .csv)"
+            onClick={handleOpenInquiryModal}
+            className="bg-gradient-to-r from-[#2563eb] via-[#1d4ed8] to-[#1e40af] hover:from-[#1d4ed8] hover:to-[#1e3a8a] text-white font-bold px-4 py-2.5 rounded-xl text-xs flex items-center gap-2 shadow-md cursor-pointer transition-all hover:scale-102 active:scale-98"
+            title="Submit a guest posting inquiry to unlock all websites and select preferred sites"
           >
-            <span className="text-sm">📥</span>
-            <span>Download Database (.xlsx)</span>
+            <span className="text-sm">📩</span>
+            <span>{isBuyerLoggedIn ? "Update Sites Inquiry" : "Request Guest Post Sites"}</span>
           </button>
 
           <div className="flex items-center gap-2 text-xs bg-white border border-slate-200 py-2 px-3.5 rounded-xl shadow-xs">
@@ -1159,30 +1239,104 @@ export default function GuestPostMarketplace() {
         </div>
       </div>
 
-      {/* BUYER AUTHENTICATED WELCOME BANNER (Fixes Issue 14: Aligned cleanly with filter card) */}
+      {/* INQUIRY / PREFERRED SITES CONFIRMATION FEEDBACK */}
+      {inquiryFeedback && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50 border border-emerald-300 mb-5 flex items-center justify-between gap-3 text-xs sm:text-sm text-emerald-900 shadow-sm">
+          <div className="flex items-center gap-2.5 font-semibold">
+            <span className="text-base">✅</span>
+            <span>{inquiryFeedback}</span>
+          </div>
+          <button
+            type="button"
+            onClick={() => setInquiryFeedback(null)}
+            className="text-emerald-700 hover:text-emerald-950 font-bold text-xs cursor-pointer"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
+      {/* CLIENT INQUIRY ACTIVE BANNER */}
       {isBuyerLoggedIn && (
         <div className="p-4 sm:p-5 rounded-2xl bg-emerald-50/80 border border-emerald-300 mb-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-xs text-emerald-950">
           <div className="flex items-center gap-2.5">
             <span className="w-2.5 h-2.5 rounded-full bg-emerald-600 animate-pulse" />
             <span className="font-bold text-slate-900">
-              Buyer Account Active: <strong className="text-emerald-700 font-extrabold">{buyerUser?.email || "Buyer"}</strong>
+              Inquiry Profile Active: <strong className="text-emerald-700 font-extrabold">{buyerUser?.name || buyerUser?.email || "Client"}</strong>
             </span>
-            <span className="hidden md:inline text-slate-600">• Full 1,500+ Directory &amp; Direct Export Unlocked</span>
+            <span className="hidden md:inline text-slate-600">• Click ☆ Prefer on any sites below to shortlist and save your preferred publications</span>
           </div>
           <div className="flex items-center gap-3">
-            <Link
-              href="/buyer-dashboard"
-              className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-yellow-500 text-white font-bold transition-all shadow-xs flex items-center gap-1.5"
-            >
-              <span>🚀</span>
-              <span>Open Buyer Dashboard</span>
-            </Link>
+            {preferredSites.length > 0 && (
+              <button
+                type="button"
+                onClick={handleSavePreferredSites}
+                disabled={isSavingPreferred}
+                className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] hover:from-[#1d4ed8] hover:to-[#1e40af] text-white font-bold transition-all shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-60"
+              >
+                <span>★</span>
+                <span>{isSavingPreferred ? "Saving..." : `Save Preferred Sites (${preferredSites.length})`}</span>
+              </button>
+            )}
             <button
               onClick={handleBuyerLogout}
               className="text-slate-500 hover:text-slate-800 underline text-xs cursor-pointer font-medium"
             >
-              Log Out
+              Reset Inquiry Session
             </button>
+          </div>
+        </div>
+      )}
+
+      {/* STICKY PREFERRED SITES SELECTION BAR */}
+      {preferredSites.length > 0 && (
+        <div className="p-4 sm:p-5 rounded-2xl bg-[#edf5fd] border border-[#bfdbfe] mb-6 shadow-sm space-y-3">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span className="text-xs font-bold text-[#1d4ed8] uppercase tracking-wide block">
+                Your Preferred Guest Posting Sites ({preferredSites.length} Selected)
+              </span>
+              <p className="text-xs text-[#475569]">
+                Review your preferred websites below and send them to our team — your selection is saved to our database and admin panel.
+              </p>
+            </div>
+            <div className="flex items-center gap-2.5 shrink-0">
+              <button
+                type="button"
+                onClick={() => setPreferredSites([])}
+                className="px-3 py-2 rounded-xl bg-white border border-slate-200 text-xs font-semibold text-slate-600 hover:text-slate-900 cursor-pointer"
+              >
+                Clear All
+              </button>
+              <button
+                type="button"
+                onClick={handleSavePreferredSites}
+                disabled={isSavingPreferred}
+                className="px-5 py-2.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs shadow-md cursor-pointer transition-all disabled:opacity-60"
+              >
+                {isSavingPreferred ? "Saving Selection..." : isBuyerLoggedIn ? "Send Preferred Sites to Team →" : "Continue Inquiry with Selected Sites →"}
+              </button>
+            </div>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {preferredSites.map((s) => (
+              <span
+                key={s.domain}
+                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white border border-[#bfdbfe] text-xs font-semibold text-[#0f172a]"
+              >
+                <span className="text-amber-500">★</span>
+                <span>{s.domain}</span>
+                <span className="text-[11px] font-mono text-[#2563eb]">DR {s.dr} · ${s.price}</span>
+                <button
+                  type="button"
+                  onClick={() => togglePreferSite(s)}
+                  className="text-slate-400 hover:text-rose-600 font-bold cursor-pointer"
+                  aria-label={`Remove ${s.domain}`}
+                >
+                  ✕
+                </button>
+              </span>
+            ))}
           </div>
         </div>
       )}
@@ -1560,15 +1714,28 @@ export default function GuestPostMarketplace() {
                       </span>
                     </td>
 
-                    {/* Action Button */}
+                    {/* Action Buttons: Prefer Site + Order Link */}
                     <td className="py-4.5 px-5 text-right">
-                      <button
-                        type="button"
-                        onClick={() => setSelectedSiteForOrder(site)}
-                        className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-yellow-500 text-white font-bold text-xs shadow-xs cursor-pointer transition-all hover:scale-105 active:scale-95"
-                      >
-                        Order Link →
-                      </button>
+                      <div className="inline-flex items-center justify-end gap-2">
+                        <button
+                          type="button"
+                          onClick={() => togglePreferSite(site)}
+                          className={`px-3 py-2 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+                            preferredSites.some((s) => s.domain === site.domain)
+                              ? "bg-[#2563eb] border-[#2563eb] text-white shadow-xs"
+                              : "bg-[#edf5fd] hover:bg-[#dbeafe] border-[#bfdbfe] text-[#1d4ed8]"
+                          }`}
+                        >
+                          {preferredSites.some((s) => s.domain === site.domain) ? "★ Preferred" : "☆ Prefer Site"}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => setSelectedSiteForOrder(site)}
+                          className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-yellow-500 text-white font-bold text-xs shadow-xs cursor-pointer transition-all hover:scale-105 active:scale-95"
+                        >
+                          Order Link →
+                        </button>
+                      </div>
                     </td>
                   </tr>
                 ))
@@ -1592,40 +1759,26 @@ export default function GuestPostMarketplace() {
           </table>
         </div>
 
-        {/* LOCKED CALLOUT BANNER (Shown when visitor is not logged in) */}
+        {/* INQUIRY CALLOUT BANNER (Shown when visitor has not submitted inquiry yet) */}
         {!isBuyerLoggedIn && (
           <div className="relative py-12 px-6 text-center bg-gradient-to-b from-[#fdfbf7] via-[#fffdfa] to-white border-t border-amber-200/80">
-            <div className="w-14 h-14 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-600 flex items-center justify-center text-2xl mx-auto mb-4 shadow-sm">
-              🔒
+            <div className="w-14 h-14 rounded-2xl bg-[#edf5fd] border border-[#bfdbfe] text-[#2563eb] flex items-center justify-center text-2xl mx-auto mb-4 shadow-sm">
+              📩
             </div>
             <h3 className="text-xl sm:text-2xl font-black text-slate-950 tracking-tight mb-2">
-              Unlock All 1,500+ Authority Publications &amp; Excel Download
+              Submit an Inquiry to Unlock All 1,500+ Sites &amp; Prefer Publications
             </h3>
             <p className="text-xs sm:text-sm text-slate-600 max-w-lg mx-auto mb-7 leading-relaxed">
-              Create a free Buyer account with your Email and WhatsApp number to unlock complete publication names, direct editorial rates, and instant Excel database export.
+              Send your website and niche inquiry to unlock full editorial metrics, shortlist your preferred websites, and receive tailored placement recommendations from our team.
             </p>
             <div className="flex flex-col sm:flex-row items-center justify-center gap-3.5">
               <button
                 type="button"
-                onClick={() => {
-                  setAuthMode("signup");
-                  setIsAuthModalOpen(true);
-                }}
-                className="w-full sm:w-auto bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white font-extrabold px-8 py-3.5 rounded-full text-xs uppercase tracking-wider shadow-lg shadow-amber-900/15 cursor-pointer inline-flex items-center justify-center gap-2 transition-all hover:scale-102"
+                onClick={handleOpenInquiryModal}
+                className="w-full sm:w-auto bg-gradient-to-r from-[#2563eb] via-[#1d4ed8] to-[#1e40af] hover:from-[#1d4ed8] hover:to-[#1e3a8a] text-white font-extrabold px-8 py-3.5 rounded-full text-xs uppercase tracking-wider shadow-lg cursor-pointer inline-flex items-center justify-center gap-2 transition-all hover:scale-102"
               >
-                <span>✨</span>
-                <span>Register Free to Unlock All &amp; Download</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode("login");
-                  setIsAuthModalOpen(true);
-                }}
-                className="w-full sm:w-auto bg-white hover:bg-slate-50 text-slate-800 font-bold px-6 py-3.5 rounded-full text-xs border border-slate-200 hover:border-amber-400 cursor-pointer transition-all shadow-xs"
-              >
-                Already registered? Log In
+                <span>📩</span>
+                <span>Submit Inquiry to View &amp; Prefer Sites</span>
               </button>
             </div>
           </div>
@@ -1788,6 +1941,25 @@ export default function GuestPostMarketplace() {
             </p>
 
             <div className="space-y-2.5 pt-1">
+              <button
+                type="button"
+                onClick={() => {
+                  const already = preferredSites.some((s) => s.domain === selectedSiteForOrder.domain);
+                  if (!already) {
+                    togglePreferSite(selectedSiteForOrder);
+                  }
+                  setSelectedSiteForOrder(null);
+                  if (!isBuyerLoggedIn) {
+                    handleOpenInquiryModal();
+                  }
+                }}
+                className="w-full block text-center py-3 rounded-full bg-[#2563eb] hover:bg-[#1d4ed8] text-white font-bold text-xs shadow-md transition-all cursor-pointer"
+              >
+                {preferredSites.some((s) => s.domain === selectedSiteForOrder.domain)
+                  ? "★ Already in Preferred Sites — Send Inquiry"
+                  : "☆ Prefer This Site & Submit Inquiry"}
+              </button>
+
               <a
                 href={`https://wa.me/917690868932?text=${encodeURIComponent(
                   `Hi Balaji Prime Media! I want to order a guest post on ${selectedSiteForOrder.domain} (DR ${selectedSiteForOrder.dr}, Price: $${selectedSiteForOrder.price}). Please send payment details.`
@@ -1810,25 +1982,22 @@ export default function GuestPostMarketplace() {
         </div>
       )}
 
-      {/* BUYER AUTHENTICATION MODAL (Email + Mobile + Password Creation) */}
+      {/* GUEST POSTING SITES INQUIRY MODAL (Saves all client details & preferred sites to Database & Admin Panel) */}
       {isAuthModalOpen && (
         <div className="fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200">
-          <div className="bg-white border border-amber-200/80 rounded-3xl max-w-md w-full p-6 sm:p-7 shadow-2xl relative overflow-hidden">
-            {/* Ambient Background Glow */}
-            <div className="absolute top-0 right-0 w-32 h-32 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
-
+          <div className="bg-white border border-[#bfdbfe] rounded-3xl max-w-lg w-full p-6 sm:p-7 shadow-2xl relative overflow-y-auto max-h-[92vh]">
             {/* Modal Header */}
             <div className="flex items-start justify-between mb-4">
               <div className="flex items-center gap-2.5">
-                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-amber-600 text-white flex items-center justify-center text-lg font-black shadow-xs">
-                  📥
+                <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#2563eb] to-[#1d4ed8] text-white flex items-center justify-center text-lg font-black shadow-xs">
+                  📩
                 </div>
                 <div>
                   <h3 className="text-base font-black text-slate-950 tracking-tight">
-                    {authMode === "signup" ? "Create Free Buyer Account" : "Buyer Login"}
+                    Guest Posting Sites Inquiry
                   </h3>
-                  <span className="text-xs text-amber-600 font-bold uppercase tracking-wider block">
-                    Unlock 1,500+ Database
+                  <span className="text-xs text-[#2563eb] font-bold uppercase tracking-wide block">
+                    Unlock Full Directory &amp; Prefer Sites
                   </span>
                 </div>
               </div>
@@ -1841,43 +2010,20 @@ export default function GuestPostMarketplace() {
               </button>
             </div>
 
-            {/* Toggle Tabs: Register vs Login */}
-            <div className="grid grid-cols-2 p-1 bg-slate-100 rounded-xl border border-slate-200 mb-4 text-xs font-bold">
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode("signup");
-                  setAuthError(null);
-                }}
-                className={`py-2 rounded-lg transition-all cursor-pointer ${
-                  authMode === "signup"
-                    ? "bg-white text-slate-950 shadow-xs font-bold"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Create Account (New)
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  setAuthMode("login");
-                  setAuthError(null);
-                }}
-                className={`py-2 rounded-lg transition-all cursor-pointer ${
-                  authMode === "login"
-                    ? "bg-white text-slate-950 shadow-xs font-bold"
-                    : "text-slate-600 hover:text-slate-900"
-                }`}
-              >
-                Sign In (Existing)
-              </button>
-            </div>
-
             <p className="text-xs text-slate-600 mb-4 leading-relaxed">
-              {authMode === "signup"
-                ? "Register your email and mobile number to immediately unlock all 1,500+ publisher sites and download the complete Excel database."
-                : "Sign in with your email and password to access the full publisher directory and your buyer workspace."}
+              Submit your inquiry below to unlock all 1,500+ authority guest posting websites, shortlist your preferred sites, and send your requirements straight to our team.
             </p>
+
+            {preferredSites.length > 0 && (
+              <div className="p-3 mb-4 rounded-xl bg-[#edf5fd] border border-[#bfdbfe] text-xs">
+                <div className="font-bold text-[#1d4ed8] mb-1">
+                  ★ {preferredSites.length} Preferred Site(s) Attached:
+                </div>
+                <div className="text-[#0f172a] truncate">
+                  {preferredSites.map((s) => s.domain).join(", ")}
+                </div>
+              </div>
+            )}
 
             {authError && (
               <div className="p-3 mb-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-semibold">
@@ -1885,23 +2031,38 @@ export default function GuestPostMarketplace() {
               </div>
             )}
 
-            {/* Auth Form */}
-            <form onSubmit={handleAuthSubmit} className="space-y-3.5 text-xs text-left">
-              <div>
-                <label className="block text-slate-700 font-bold mb-1">
-                  Email Address *
-                </label>
-                <input
-                  type="email"
-                  required
-                  placeholder="name@company.com"
-                  value={authEmail}
-                  onChange={(e) => setAuthEmail(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-amber-500"
-                />
+            {/* Client Inquiry Form */}
+            <form onSubmit={handleAuthSubmit} className="space-y-3 text-xs text-left">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-slate-700 font-bold mb-1">
+                    Full Name *
+                  </label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Your Full Name"
+                    value={authName}
+                    onChange={(e) => setAuthName(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#2563eb]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-slate-700 font-bold mb-1">
+                    Work Email Address *
+                  </label>
+                  <input
+                    type="email"
+                    required
+                    placeholder="name@company.com"
+                    value={authEmail}
+                    onChange={(e) => setAuthEmail(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#2563eb]"
+                  />
+                </div>
               </div>
 
-              {authMode === "signup" && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div>
                   <label className="block text-slate-700 font-bold mb-1">
                     Mobile / WhatsApp Number *
@@ -1912,39 +2073,74 @@ export default function GuestPostMarketplace() {
                     placeholder="+1 555-0192 or +91 9876543210"
                     value={authPhone}
                     onChange={(e) => setAuthPhone(e.target.value)}
-                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-amber-500"
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#2563eb]"
                   />
-                  <span className="text-xs text-slate-500 mt-1 block">
-                    Used to send you order updates and wholesale pricing alerts.
-                  </span>
                 </div>
-              )}
+                <div>
+                  <label className="block text-slate-700 font-bold mb-1">
+                    Target Website URL
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="https://yourwebsite.com"
+                    value={authWebsite}
+                    onChange={(e) => setAuthWebsite(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#2563eb]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-slate-700 font-bold mb-1">
+                    Preferred Niche / DR
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. SaaS, Tech, Business (DR 60+)"
+                    value={authNiche}
+                    onChange={(e) => setAuthNiche(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#2563eb]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-slate-700 font-bold mb-1">
+                    Estimated Monthly Budget
+                  </label>
+                  <input
+                    type="text"
+                    placeholder="e.g. $500 - $2,000"
+                    value={authBudget}
+                    onChange={(e) => setAuthBudget(e.target.value)}
+                    className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#2563eb]"
+                  />
+                </div>
+              </div>
 
               <div>
                 <label className="block text-slate-700 font-bold mb-1">
-                  {authMode === "signup" ? "Create Password *" : "Password *"}
+                  Requirements / Target Countries / Preferred Sites Note
                 </label>
-                <input
-                  type="password"
-                  required
-                  placeholder="••••••••••••"
-                  value={authPassword}
-                  onChange={(e) => setAuthPassword(e.target.value)}
-                  className="w-full px-3.5 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-amber-500"
+                <textarea
+                  rows={2}
+                  placeholder="Tell us what kind of guest post websites you need (country, traffic, DR, anchor rules)..."
+                  value={authMessage}
+                  onChange={(e) => setAuthMessage(e.target.value)}
+                  className="w-full px-3.5 py-2 bg-slate-50 border border-slate-200 rounded-xl text-slate-900 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#2563eb] resize-none"
                 />
               </div>
 
               <button
                 type="submit"
                 disabled={isSubmittingAuth}
-                className="w-full py-3 bg-gradient-to-r from-amber-500 via-amber-600 to-yellow-500 hover:from-amber-600 hover:to-yellow-600 text-white font-extrabold text-xs uppercase tracking-wider rounded-full transition-all shadow-md shadow-amber-900/15 cursor-pointer pt-2 mt-2 flex items-center justify-center gap-1.5"
+                className="w-full py-3.5 bg-gradient-to-r from-[#2563eb] via-[#1d4ed8] to-[#1e40af] hover:from-[#1d4ed8] hover:to-[#1e3a8a] text-white font-extrabold text-xs uppercase tracking-wider rounded-full transition-all shadow-md cursor-pointer mt-2 flex items-center justify-center gap-1.5 disabled:opacity-60"
               >
-                <span>{isSubmittingAuth ? "Unlocking Database..." : "Unlock & Download Excel Database →"}</span>
+                <span>{isSubmittingAuth ? "Saving Inquiry..." : "Submit Inquiry & Unlock Preferred Sites →"}</span>
               </button>
             </form>
 
             <div className="mt-4 pt-3 border-t border-slate-100 text-xs text-slate-500 text-center">
-              <span>🔒 100% Privacy Guaranteed. Zero spam. Direct editorial media rates.</span>
+              <span>🔒 Your inquiry &amp; site preferences are securely saved for our editorial team.</span>
             </div>
           </div>
         </div>

@@ -429,7 +429,7 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
                       <input
                         required
                         type="text"
-                        placeholder="e.g. Rahul Sharma / John Henderson"
+                        placeholder="e.g. Alex Morgan / John Henderson"
                         value={clientName}
                         onChange={(e) => setClientName(e.target.value)}
                         className="w-full px-4 py-2.5 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] text-[#0f172a] placeholder-[#64748b] text-sm outline-none focus:border-[#2563eb] focus:bg-white transition-all"

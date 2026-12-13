@@ -476,7 +476,7 @@ export default function AdminMasterDashboard() {
       <AdminLoginView
         onLoginSuccess={() => {
           setIsAuthenticated(true);
-          showToast("Welcome back, Rahul Swami!");
+          showToast("Welcome back, Balaji Prime Admin!");
         }}
       />
     );

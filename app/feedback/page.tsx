@@ -33,7 +33,7 @@ const VERIFIED_REVIEWS = [
     rating: 5,
     service: "Full-Funnel Growth & Looker Studio Telemetry",
     review:
-      "Having 24/7 telemetry on Looker Studio with weekly Slack digests gave our venture partners total transparency. Highly recommend Rahul and his specialized team.",
+      "Having 24/7 telemetry on Looker Studio with weekly Slack digests gave our venture partners total transparency. Highly recommend Balaji Prime Media and their specialized team.",
     date: "March 2026",
   },
 ];

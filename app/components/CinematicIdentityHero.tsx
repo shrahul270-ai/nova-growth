@@ -43,7 +43,7 @@ export default function CinematicIdentityHero() {
             <span className="text-white font-bold text-sm">7+ YEARS</span> SEARCH ARCHITECTURE
           </div>
           <div className="px-4 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-xs font-mono text-white flex items-center gap-2">
-            <span className="text-white font-bold text-sm">100%</span> DIRECT FOUNDER ACCESS
+            <span className="text-white font-bold text-sm">100%</span> DIRECT STRATEGIST ACCESS
           </div>
         </div>
       </div>

@@ -32,7 +32,7 @@ export default function NextLayerContactHero() {
 
         {/* Subtext */}
         <p className="text-blue-50 font-normal text-sm sm:text-base md:text-lg max-w-2xl mx-auto mb-8 leading-relaxed drop-shadow-sm">
-          Schedule a direct 30-minute architecture session with our founder. Unpack high-intent SEO opportunities, Next.js headless migration blueprints, and verified ROI forecasts.
+          Schedule a direct 30-minute architecture session with our lead strategist. Unpack high-intent SEO opportunities, Next.js headless migration blueprints, and verified ROI forecasts.
         </p>
 
         {/* Trust Indicators */}

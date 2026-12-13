@@ -267,7 +267,7 @@ export default function ContactClient() {
                           required
                           value={formData.name}
                           onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          placeholder="Rahul Swami"
+                          placeholder="Your Full Name"
                           className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] text-[#0f172a] text-sm focus:outline-none focus:border-blue-600 focus:bg-white transition-all cursor-pointer"
                         />
                       </div>
@@ -280,7 +280,7 @@ export default function ContactClient() {
                           required
                           value={formData.email}
                           onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          placeholder="rahul@company.com"
+                          placeholder="name@company.com"
                           className="w-full px-4 py-3 rounded-xl bg-[#f8fafc] border border-[#bfdbfe] text-[#0f172a] text-sm focus:outline-none focus:border-blue-600 focus:bg-white transition-all cursor-pointer"
                         />
                       </div>

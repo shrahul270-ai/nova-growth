@@ -133,7 +133,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
       key: "about",
       dropdown: [
         { name: "Our Agency & Story", href: "/about-us", desc: "Engineering-first growth firm in Jaipur" },
-        { name: "Founder & Leadership", href: "/about-us#founders", desc: "Led by Aarav Mehta (Growth Architect)" },
+        { name: "Agency Leadership", href: "/about-us#founders", desc: "SEO & Web Engineering Specialists" },
         { name: "Core Principles & Standards", href: "/about-us#principles", desc: "Radical transparency & engineering rigor" },
         { name: "Schedule Technical Consultation", href: "/schedule-meeting", desc: "Direct 30-min architecture session" },
       ],

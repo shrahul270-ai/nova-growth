@@ -432,7 +432,7 @@ export default function Home() {
                 Executive Leadership
               </span>
               <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-2.5 leading-tight">
-                Direct Founder Accountability
+                Direct Senior Strategist Accountability
               </h2>
               <p className="text-sm sm:text-base text-[#475569] max-w-xl mx-auto">
                 No middle managers or delegated juniors. Your search and technical architecture is led directly by enterprise engineering practitioners.

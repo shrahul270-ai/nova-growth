@@ -26,10 +26,10 @@ export default function SeoServicesUsaPage() {
       "url": "https://balajiprimemedia.in",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "14/82, Malviya Nagar",
+        "streetAddress": "RR64+7JH, Sheopur Rd, opp. Pinjarapol Goushala, Sanganer, Pratap Nagar",
         "addressLocality": "Jaipur",
         "addressRegion": "Rajasthan",
-        "postalCode": "302017",
+        "postalCode": "302029",
         "addressCountry": "IN",
       },
     },

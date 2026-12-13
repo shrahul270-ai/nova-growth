@@ -74,20 +74,20 @@ export default function AboutFoundersSection() {
           <div>
             <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sky-950/60 border border-sky-500/30 text-[12px] font-semibold text-sky-300 mb-4 uppercase tracking-wider shadow-xs backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-[#38bdf8] animate-pulse" />
-              <span>Agency Founders &amp; Leadership</span>
+              <span>Agency Leadership &amp; Strategists</span>
             </div>
             <h3 className="font-urbanist text-[36px] sm:text-[48px] lg:text-[54px] font-bold uppercase tracking-tight leading-[0.98] text-white">
-              About <br /> the founders
+              About <br /> our leadership
             </h3>
           </div>
 
           {/* Right side -- Description block */}
           <div className="flex flex-col max-w-xl text-[16.5px] sm:text-[17.5px] leading-relaxed text-slate-300">
             <p>
-              Balaji Prime Media was founded with a singular conviction: real organic search dominance is built through deep data intelligence, technical engineering, and high-tier editorial relationships.
+              Balaji Prime Media was built with a singular conviction: real organic search dominance is achieved through deep data intelligence, technical engineering, and high-tier editorial relationships.
             </p>
             <p className="mt-4">
-              Our founders&apos; mission is to empower global brands, fast-growing startups, and enterprise clients to achieve measurable ROI and undisputed visibility across search engines worldwide.
+              Our leadership&apos;s mission is to empower global brands, fast-growing startups, and enterprise clients to achieve measurable ROI and undisputed visibility across search engines worldwide.
             </p>
             <div>
               <Link

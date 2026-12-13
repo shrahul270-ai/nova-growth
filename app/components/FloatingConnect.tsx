@@ -358,7 +358,7 @@ export default function FloatingConnect() {
                 </label>
                 <input
                   type="text"
-                  placeholder="e.g. Rahul Sharma / TechFlow"
+                  placeholder="e.g. John Doe / TechFlow"
                   value={leadName}
                   onChange={(e) => setLeadName(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 focus:border-sky-400 text-white placeholder-slate-400 text-xs outline-none transition-colors"
@@ -372,7 +372,7 @@ export default function FloatingConnect() {
                 <input
                   type={modalChannel === "email" ? "text" : "tel"}
                   required
-                  placeholder={modalChannel === "email" ? "e.g. rahul@company.com" : "e.g. +91 98765 43210"}
+                  placeholder={modalChannel === "email" ? "e.g. name@company.com" : "e.g. +91 98290 00000"}
                   value={leadPhone}
                   onChange={(e) => setLeadPhone(e.target.value)}
                   className="w-full px-3.5 py-2.5 rounded-xl bg-white/[0.06] border border-white/15 focus:border-sky-400 text-white placeholder-slate-400 text-xs outline-none transition-colors"

@@ -413,7 +413,7 @@ export default function ScheduleConsultationModal({
                       <input
                         required
                         type="text"
-                        placeholder="e.g. Rahul Sharma"
+                        placeholder="e.g. Alex Morgan"
                         value={name}
                         onChange={(e) => setName(e.target.value)}
                         className="w-full px-4 py-2.5 rounded-xl bg-white/[0.05] border border-white/15 text-white placeholder-slate-400/60 text-sm focus:border-amber-400 focus:bg-white/[0.08] focus:ring-1 focus:ring-amber-400/40 outline-none transition-all cursor-pointer"

@@ -107,7 +107,7 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
             </p>
           </div>
           <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
-            Private restricted access for Rahul Swami. Enter your executive credentials to manage platform operations.
+            Private restricted executive portal. Enter your administrator credentials to manage platform operations.
           </p>
         </div>
 

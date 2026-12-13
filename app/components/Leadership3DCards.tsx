@@ -14,11 +14,11 @@ interface TeamMember {
 
 const TEAM_MEMBERS: TeamMember[] = [
   {
-    name: "Aarav Mehta",
-    role: "Founder & Lead Digital Strategist",
-    bio: "Search specialist and founder of Balaji Prime Media with over 7 years executing technical SEO, high-DA editorial outreach, and international organic acquisition.",
+    name: "SEO & Growth Leadership",
+    role: "Head of Technical SEO & Strategy",
+    bio: "Enterprise search specialists at Balaji Prime Media with over 7 years executing technical SEO, high-DA editorial outreach, and international organic acquisition.",
     avatarSrc: "/images/leadership/real-avatar-rahul.png",
-    avatarAlt: "Aarav Mehta - Founder & Lead Digital Strategist",
+    avatarAlt: "SEO & Growth Leadership - Balaji Prime Media",
   },
   {
     name: "Engineering Team",

@@ -488,16 +488,13 @@ export default function BuyerDashboardPage() {
 
         {/* Right Action Bar */}
         <div className="flex items-center gap-2.5 sm:gap-3 flex-wrap">
-          {/* Primary Download Excel Database Button */}
-          <button
-            type="button"
-            onClick={handleDownloadExcel}
-            className="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-500 via-teal-500 to-emerald-600 hover:from-emerald-400 hover:to-teal-400 text-black font-black text-xs shadow-lg shadow-emerald-500/20 transition-all hover:scale-102 active:scale-98 flex items-center gap-2 cursor-pointer"
+          <Link
+            href="/guest-posting#marketplace"
+            className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] hover:from-[#1d4ed8] hover:to-[#1e40af] text-white font-bold text-xs shadow-lg transition-all flex items-center gap-2 cursor-pointer"
           >
-            <span>📥</span>
-            <span className="hidden sm:inline">Download All 22-Col Database (.xlsx)</span>
-            <span className="sm:hidden">Download (.xlsx)</span>
-          </button>
+            <span>📩</span>
+            <span>Prefer Sites &amp; Send Inquiry</span>
+          </Link>
 
           {buyerUser ? (
             <div className="flex items-center gap-2 pl-2 border-l border-gray-800">
@@ -543,7 +540,7 @@ export default function BuyerDashboardPage() {
               Exclusive Publications Directory
             </h2>
             <p className="text-xs sm:text-sm text-gray-400 max-w-2xl">
-              Filter high-authority websites by Moz DA, Moz PA, Ahrefs DR, Semrush Score, Spam Score, and Country. Review real rates and order directly via WhatsApp or export the complete 22-column dataset.
+              Filter high-authority websites by Moz DA, Ahrefs DR, Semrush Score, Spam Score, and Country. Submit an inquiry and shortlist your preferred publications for custom placement rates.
             </p>
           </div>
 
@@ -579,19 +576,18 @@ export default function BuyerDashboardPage() {
 
             <div className="bg-[#0b1220] border border-gray-800 p-3.5 rounded-2xl flex items-center gap-3 shadow-md col-span-2 sm:col-span-1">
               <div className="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/20 text-amber-400 flex items-center justify-center text-xl font-bold">
-                📥
+                📩
               </div>
               <div>
                 <div className="text-[10px] text-gray-400 uppercase tracking-wider font-semibold">
-                  Export 22 Cols
+                  Site Selection
                 </div>
-                <button
-                  type="button"
-                  onClick={handleDownloadExcel}
+                <Link
+                  href="/guest-posting#marketplace"
                   className="text-xs font-bold text-amber-400 hover:text-amber-300 underline cursor-pointer text-left"
                 >
-                  Download .XLSX ↗
-                </button>
+                  Prefer Sites Inquiry ↗
+                </Link>
               </div>
             </div>
           </div>
