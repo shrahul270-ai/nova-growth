@@ -10,6 +10,7 @@ import LeadsView from "./components/LeadsView";
 import ServicesView from "./components/ServicesView";
 import PublishersView from "./components/PublishersView";
 import ProjectsView from "./components/ProjectsView";
+import BlogsView from "./components/BlogsView";
 import FinancesView from "./components/FinancesView";
 import AuditsView from "./components/AuditsView";
 import WhatsAppView from "./components/WhatsAppView";
@@ -585,6 +586,8 @@ export default function AdminMasterDashboard() {
           {activeView === "publishers" && (
             <PublishersView publishers={publishers} />
           )}
+
+          {activeView === "blogs" && <BlogsView />}
 
           {activeView === "projects" && (
             <ProjectsView

@@ -6,6 +6,7 @@ import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import FaqAccordion from "../../components/FaqAccordion";
 import { blogPosts, BlogPost } from "../blogData";
+import DynamicBlogClient from "./DynamicBlogClient";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -23,7 +24,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!post) {
     return {
-      title: "Article Not Found | Balaji Prime Media",
+      title: "Insights & Blog | Balaji Prime Media",
     };
   }
 
@@ -83,7 +84,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   const post = blogPosts.find((p) => p.id === slug);
 
   if (!post) {
-    notFound();
+    return <DynamicBlogClient slug={slug} />;
   }
 
   const currentIndex = blogPosts.findIndex((p) => p.id === post.id);

@@ -222,6 +222,39 @@ export async function initNeonTables(): Promise<boolean> {
         );
       `);
 
+      // 7. Blog Posts CMS Table (stores full BlogPost payload for /blog and /blog/[slug])
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS blog_posts (
+          id VARCHAR(255) PRIMARY KEY,
+          title VARCHAR(500) NOT NULL,
+          category VARCHAR(120),
+          "categoryGroup" VARCHAR(50) DEFAULT 'seo',
+          author VARCHAR(255),
+          status VARCHAR(50) DEFAULT 'published',
+          payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+          "isDeleted" BOOLEAN DEFAULT FALSE,
+          "createdAt" TIMESTAMPTZ DEFAULT NOW(),
+          "updatedAt" TIMESTAMPTZ DEFAULT NOW()
+        );
+      `);
+
+      // 8. Case Studies / Portfolio Projects CMS Table (stores full CaseStudyData payload for /projects and /projects/[slug])
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS case_studies (
+          id VARCHAR(255) PRIMARY KEY,
+          title VARCHAR(500) NOT NULL,
+          "shortTitle" VARCHAR(255),
+          category VARCHAR(120),
+          "categoryGroup" VARCHAR(50) DEFAULT 'ecommerce',
+          client VARCHAR(255),
+          status VARCHAR(50) DEFAULT 'published',
+          payload JSONB NOT NULL DEFAULT '{}'::jsonb,
+          "isDeleted" BOOLEAN DEFAULT FALSE,
+          "createdAt" TIMESTAMPTZ DEFAULT NOW(),
+          "updatedAt" TIMESTAMPTZ DEFAULT NOW()
+        );
+      `);
+
       tablesInitialized = true;
       console.log("[Neon Postgres] ✓ All database tables created and verified successfully!");
       return true;
@@ -534,5 +567,197 @@ export async function fetchPaymentsFromNeon(): Promise<any[]> {
   } catch (err) {
     console.warn("[Neon Fetch Payments Error]:", err);
     return [];
+  }
+}
+
+/**
+ * Upsert a blog post payload in Neon Postgres
+ */
+export async function upsertBlogPostInNeon(post: any): Promise<boolean> {
+  const pool = await getNeonPool();
+  if (!pool) return false;
+
+  try {
+    await initNeonTables();
+    const query = `
+      INSERT INTO blog_posts (
+        id, title, category, "categoryGroup", author, status, payload, "isDeleted", "createdAt", "updatedAt"
+      ) VALUES (
+        $1, $2, $3, $4, $5, $6, $7::jsonb, FALSE, NOW(), NOW()
+      )
+      ON CONFLICT (id) DO UPDATE SET
+        title = EXCLUDED.title,
+        category = EXCLUDED.category,
+        "categoryGroup" = EXCLUDED."categoryGroup",
+        author = EXCLUDED.author,
+        status = EXCLUDED.status,
+        payload = EXCLUDED.payload,
+        "isDeleted" = FALSE,
+        "updatedAt" = NOW();
+    `;
+    await pool.query(query, [
+      post.id,
+      post.title,
+      post.category || "Growth Strategy",
+      post.categoryGroup || "seo",
+      post.author || "Balaji Prime Media Editorial",
+      post.status || "published",
+      JSON.stringify(post),
+    ]);
+    return true;
+  } catch (err) {
+    console.error("[Neon Upsert BlogPost Error]:", err);
+    return false;
+  }
+}
+
+/**
+ * Fetch published blog posts from Neon Postgres
+ */
+export async function fetchBlogPostsFromNeon(slug?: string): Promise<any[]> {
+  const pool = await getNeonPool();
+  if (!pool) return [];
+
+  try {
+    await initNeonTables();
+    if (slug) {
+      const res = await pool.query(
+        `SELECT payload, "createdAt", "updatedAt" FROM blog_posts WHERE id = $1 AND "isDeleted" = FALSE LIMIT 1`,
+        [slug]
+      );
+      return res.rows.map((r: any) => ({
+        ...r.payload,
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }));
+    }
+    const res = await pool.query(
+      `SELECT payload, "createdAt", "updatedAt" FROM blog_posts WHERE "isDeleted" = FALSE ORDER BY "createdAt" DESC LIMIT 200`
+    );
+    return res.rows.map((r: any) => ({
+      ...r.payload,
+      createdAt: r.createdAt,
+      updatedAt: r.updatedAt,
+    }));
+  } catch (err) {
+    console.warn("[Neon Fetch BlogPosts Error]:", err);
+    return [];
+  }
+}
+
+/**
+ * Soft-delete a blog post in Neon Postgres
+ */
+export async function deleteBlogPostInNeon(id: string): Promise<boolean> {
+  const pool = await getNeonPool();
+  if (!pool) return false;
+
+  try {
+    await initNeonTables();
+    await pool.query(
+      `UPDATE blog_posts SET "isDeleted" = TRUE, "updatedAt" = NOW() WHERE id = $1`,
+      [id]
+    );
+    return true;
+  } catch (err) {
+    console.error("[Neon Delete BlogPost Error]:", err);
+    return false;
+  }
+}
+
+/**
+ * Upsert a case study / project payload in Neon Postgres
+ */
+export async function upsertCaseStudyInNeon(study: any): Promise<boolean> {
+  const pool = await getNeonPool();
+  if (!pool) return false;
+
+  try {
+    await initNeonTables();
+    const query = `
+      INSERT INTO case_studies (
+        id, title, "shortTitle", category, "categoryGroup", client, status, payload, "isDeleted", "createdAt", "updatedAt"
+      ) VALUES (
+        $1, $2, $3, $4, $5, $6, $7, $8::jsonb, FALSE, NOW(), NOW()
+      )
+      ON CONFLICT (id) DO UPDATE SET
+        title = EXCLUDED.title,
+        "shortTitle" = EXCLUDED."shortTitle",
+        category = EXCLUDED.category,
+        "categoryGroup" = EXCLUDED."categoryGroup",
+        client = EXCLUDED.client,
+        status = EXCLUDED.status,
+        payload = EXCLUDED.payload,
+        "isDeleted" = FALSE,
+        "updatedAt" = NOW();
+    `;
+    await pool.query(query, [
+      study.id,
+      study.title,
+      study.shortTitle || study.title,
+      study.category || "Growth Engineering",
+      study.categoryGroup || "ecommerce",
+      study.client || "Enterprise Client",
+      study.status || "published",
+      JSON.stringify(study),
+    ]);
+    return true;
+  } catch (err) {
+    console.error("[Neon Upsert CaseStudy Error]:", err);
+    return false;
+  }
+}
+
+/**
+ * Fetch published case studies / projects from Neon Postgres
+ */
+export async function fetchCaseStudiesFromNeon(slug?: string): Promise<any[]> {
+  const pool = await getNeonPool();
+  if (!pool) return [];
+
+  try {
+    await initNeonTables();
+    if (slug) {
+      const res = await pool.query(
+        `SELECT payload, "createdAt", "updatedAt" FROM case_studies WHERE id = $1 AND "isDeleted" = FALSE LIMIT 1`,
+        [slug]
+      );
+      return res.rows.map((r: any) => ({
+        ...r.payload,
+        createdAt: r.createdAt,
+        updatedAt: r.updatedAt,
+      }));
+    }
+    const res = await pool.query(
+      `SELECT payload, "createdAt", "updatedAt" FROM case_studies WHERE "isDeleted" = FALSE ORDER BY "createdAt" DESC LIMIT 200`
+    );
+    return res.rows.map((r: any) => ({
+      ...r.payload,
+      createdAt: r.createdAt,
+      updatedAt: r.updatedAt,
+    }));
+  } catch (err) {
+    console.warn("[Neon Fetch CaseStudies Error]:", err);
+    return [];
+  }
+}
+
+/**
+ * Soft-delete a case study / project in Neon Postgres
+ */
+export async function deleteCaseStudyInNeon(id: string): Promise<boolean> {
+  const pool = await getNeonPool();
+  if (!pool) return false;
+
+  try {
+    await initNeonTables();
+    await pool.query(
+      `UPDATE case_studies SET "isDeleted" = TRUE, "updatedAt" = NOW() WHERE id = $1`,
+      [id]
+    );
+    return true;
+  } catch (err) {
+    console.error("[Neon Delete CaseStudy Error]:", err);
+    return false;
   }
 }

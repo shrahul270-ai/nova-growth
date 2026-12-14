@@ -1,15 +1,37 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import { caseStudiesData } from "./projectsData";
+import { caseStudiesData, type CaseStudyData } from "./projectsData";
 
 export default function ProjectsClient() {
   const [filter, setFilter] = useState<string>("all");
   const [activeProjectIndex, setActiveProjectIndex] = useState<number>(0);
   const [toast, setToast] = useState<string | null>(null);
+  const [dynamicStudies, setDynamicStudies] = useState<CaseStudyData[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/content/projects", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data?.success && Array.isArray(data.projects)) {
+          setDynamicStudies(data.projects);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allStudies = useMemo(() => {
+    if (dynamicStudies.length === 0) return caseStudiesData;
+    const dynamicIds = new Set(dynamicStudies.map((s) => s.id));
+    return [...dynamicStudies, ...caseStudiesData.filter((s) => !dynamicIds.has(s.id))];
+  }, [dynamicStudies]);
 
   const showToast = (msg: string) => {
     setToast(msg);
@@ -18,10 +40,10 @@ export default function ProjectsClient() {
 
   const filteredStudies =
     filter === "all"
-      ? caseStudiesData
-      : caseStudiesData.filter((s) => s.categoryGroup === filter);
+      ? allStudies
+      : allStudies.filter((s) => s.categoryGroup === filter);
 
-  const activeProject = caseStudiesData[activeProjectIndex] || caseStudiesData[0];
+  const activeProject = allStudies[activeProjectIndex] || allStudies[0];
 
   // The 6 clean showcase preview cards mapped 1:1 to case studies in Modern Industrial Elegance
   const showcaseCards = [
@@ -194,7 +216,7 @@ export default function ProjectsClient() {
                 <div
                   key={card.id}
                   onClick={() => {
-                    const foundIdx = caseStudiesData.findIndex((s) => s.id === card.projectId);
+                    const foundIdx = allStudies.findIndex((s) => s.id === card.projectId);
                     if (foundIdx !== -1) {
                       setActiveProjectIndex(foundIdx);
                       showToast(`Previewing: ${card.title}`);
@@ -287,7 +309,8 @@ export default function ProjectsClient() {
               <div className="relative rounded-xl overflow-hidden min-h-[260px] sm:min-h-[340px] flex items-center p-6 sm:p-10 border border-[#bfdbfe] bg-slate-100">
                 <img
                   src={
-                    activeProject.id === "fashion-brand"
+                    activeProject.coverImage ||
+                    (activeProject.id === "fashion-brand"
                       ? "/images/projects/fashion-brand.jpg"
                       : activeProject.id === "fitness-app"
                       ? "/images/projects/fitness-app.jpg"
@@ -297,7 +320,7 @@ export default function ProjectsClient() {
                       ? "/images/projects/saas-analytics.jpg"
                       : activeProject.id === "dubai-real-estate"
                       ? "/images/projects/real-estate.jpg"
-                      : "/images/projects/fintech-app.jpg"
+                      : "/images/projects/fintech-app.jpg")
                   }
                   alt={activeProject.title}
                   className={`absolute inset-0 w-full h-full ${activeProject.id === "fashion-brand" ? "object-contain bg-gradient-to-b from-[#b4b7da] to-[#9fa4cf]" : "object-cover object-top"}`}
@@ -422,7 +445,7 @@ export default function ProjectsClient() {
             Client Archive
           </span>
           <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug mb-2.5">
-            All 6 Case Studies &amp; Commercial Results
+            All {allStudies.length} Case Studies &amp; Commercial Results
           </h2>
           <p className="text-xs sm:text-[13.5px] text-[#64748b] max-w-xl leading-relaxed">
             Click on any case study below to inspect full challenges, technical architecture, and verified return on investment.
@@ -431,11 +454,11 @@ export default function ProjectsClient() {
           {/* Category Filter Buttons */}
           <div className="mt-7 flex flex-wrap items-center gap-5 sm:gap-7 pb-3 border-b border-[#bfdbfe]">
             {[
-              { id: "all", label: "ALL PROJECTS (6)" },
-              { id: "ecommerce", label: "E-COMMERCE (2)" },
-              { id: "saas", label: "B2B SAAS (2)" },
-              { id: "seo", label: "LOCAL SEO (1)" },
-              { id: "mobile", label: "MOBILE APPS (1)" },
+              { id: "all", label: `ALL PROJECTS (${allStudies.length})` },
+              { id: "ecommerce", label: `E-COMMERCE (${allStudies.filter((s) => s.categoryGroup === "ecommerce").length})` },
+              { id: "saas", label: `B2B SAAS (${allStudies.filter((s) => s.categoryGroup === "saas").length})` },
+              { id: "seo", label: `LOCAL SEO (${allStudies.filter((s) => s.categoryGroup === "seo").length})` },
+              { id: "mobile", label: `MOBILE APPS (${allStudies.filter((s) => s.categoryGroup === "mobile").length})` },
             ].map((tab) => (
               <button
                 key={tab.id}

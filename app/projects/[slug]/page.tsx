@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import Navbar from "../../components/Navbar";
 import Footer from "../../components/Footer";
 import { caseStudiesData } from "../projectsData";
+import DynamicProjectClient from "./DynamicProjectClient";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   if (!study) {
     return {
-      title: "Case Study Not Found | Balaji Prime Media",
+      title: "Project Case Study | Balaji Prime Media",
     };
   }
 
@@ -53,7 +54,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const study = caseStudiesData.find((s) => s.id === slug);
 
   if (!study) {
-    notFound();
+    return <DynamicProjectClient slug={slug} />;
   }
 
   const otherStudies = caseStudiesData.filter((s) => s.id !== study.id).slice(0, 3);

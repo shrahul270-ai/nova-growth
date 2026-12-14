@@ -1,11 +1,11 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import VexorBlogHero from "../components/VexorBlogHero";
-import { blogPosts } from "./blogData";
+import { blogPosts, type BlogPost } from "./blogData";
 
 export default function BlogClient() {
   const [filter, setFilter] = useState<string>("all");
@@ -14,6 +14,28 @@ export default function BlogClient() {
   const [toast, setToast] = useState<string | null>(null);
   const [newsletterEmail, setNewsletterEmail] = useState<string>("");
   const [newsletterSuccess, setNewsletterSuccess] = useState<boolean>(false);
+  const [dynamicPosts, setDynamicPosts] = useState<BlogPost[]>([]);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/content/blogs", { cache: "no-store" })
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data?.success && Array.isArray(data.blogs)) {
+          setDynamicPosts(data.blogs);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const allPosts = useMemo(() => {
+    if (dynamicPosts.length === 0) return blogPosts;
+    const dynamicIds = new Set(dynamicPosts.map((p) => p.id));
+    return [...dynamicPosts, ...blogPosts.filter((p) => !dynamicIds.has(p.id))];
+  }, [dynamicPosts]);
 
   const postsPerPage = 6;
 
@@ -30,7 +52,7 @@ export default function BlogClient() {
   };
 
   const filteredPosts = useMemo(() => {
-    return blogPosts.filter((post) => {
+    return allPosts.filter((post) => {
       const matchesFilter = filter === "all" || post.categoryGroup === filter;
       const q = searchQuery.toLowerCase().trim();
       const matchesSearch =
@@ -41,7 +63,7 @@ export default function BlogClient() {
         post.author.toLowerCase().includes(q);
       return matchesFilter && matchesSearch;
     });
-  }, [filter, searchQuery]);
+  }, [allPosts, filter, searchQuery]);
 
   const totalPages = Math.max(1, Math.ceil(filteredPosts.length / postsPerPage));
   const activePageNum = Math.min(currentPage, totalPages);

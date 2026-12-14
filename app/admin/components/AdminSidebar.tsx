@@ -19,11 +19,13 @@ import {
   LogOut,
   ShieldCheck,
   X,
+  BookOpen,
 } from "lucide-react";
 
 export type AdminViewType =
   | "overview"
   | "leads"
+  | "blogs"
   | "services"
   | "publishers"
   | "projects"
@@ -101,10 +103,17 @@ export default function AdminSidebar({
           badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
         },
         {
+          id: "blogs" as AdminViewType,
+          label: "Blog Posts (/blog)",
+          icon: BookOpen,
+          badge: "Publish",
+          badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+        },
+        {
           id: "projects" as AdminViewType,
-          label: "Projects & Sprints",
+          label: "Projects (/projects)",
           icon: Briefcase,
-          badge: "6 Active",
+          badge: "Portfolio",
           badgeColor: "bg-blue-500/20 text-blue-400 border-blue-500/30",
         },
       ],
