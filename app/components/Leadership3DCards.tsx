@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 
 interface TeamMember {
   name: string;
@@ -8,6 +9,7 @@ interface TeamMember {
   bio: string;
   initials: string;
   accentBg: string;
+  avatarSrc?: string;
 }
 
 const TEAM_MEMBERS: TeamMember[] = [
@@ -24,6 +26,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     bio: "Leads Social Media Marketing (SMM) campaigns, short-form reels, and high-retention brand video editing across digital channels.",
     initials: "R",
     accentBg: "from-[#eff6ff] to-[#dbeafe] text-[#1d4ed8] border-[#93c5fd]",
+    avatarSrc: "/images/leadership/rupesh.jpg",
   },
   {
     name: "Dimple",
@@ -63,14 +66,26 @@ export default function Leadership3DCards() {
           key={idx}
           className="relative rounded-2xl p-6 bg-white border border-[#bfdbfe] shadow-sm hover:shadow-lg hover:border-[#5b9bd5] transition-all duration-300 flex flex-col items-center text-center group"
         >
-          {/* Monogram Avatar */}
-          <div
-            className={`w-16 h-16 rounded-full bg-gradient-to-br ${member.accentBg} border-2 mb-4 flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform`}
-          >
-            <span className="text-lg font-extrabold tracking-tight">
-              {member.initials}
-            </span>
-          </div>
+          {/* Avatar / Monogram */}
+          {member.avatarSrc ? (
+            <div className="w-20 h-20 rounded-full p-0.5 bg-[#edf5fd] border-2 border-[#5b9bd5] mb-4 overflow-hidden shrink-0 shadow-xs group-hover:scale-105 transition-transform">
+              <Image
+                src={member.avatarSrc}
+                alt={`${member.name} - ${member.role}`}
+                width={80}
+                height={80}
+                className="w-full h-full object-cover object-[50%_22%] rounded-full"
+              />
+            </div>
+          ) : (
+            <div
+              className={`w-20 h-20 rounded-full bg-gradient-to-br ${member.accentBg} border-2 mb-4 flex items-center justify-center shrink-0 shadow-xs group-hover:scale-105 transition-transform`}
+            >
+              <span className="text-lg font-extrabold tracking-tight">
+                {member.initials}
+              </span>
+            </div>
+          )}
 
           {/* Name & Role */}
           <div className="mb-2.5">
