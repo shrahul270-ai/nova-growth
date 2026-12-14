@@ -105,7 +105,7 @@ export default function AdminHeader({
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             placeholder="Search leads, services, invoices..."
-            className="w-full pl-9 sm:pl-10 pr-8 py-2 sm:py-2.5 bg-slate-100 dark:bg-slate-850/90 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-[12px] sm:text-[13px] rounded-2xl border border-slate-200/80 dark:border-slate-700/80 focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all shadow-inner"
+            className="w-full pl-9 sm:pl-10 pr-8 py-2 sm:py-2.5 bg-slate-100 dark:bg-slate-800/90 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-[12px] sm:text-[13px] rounded-2xl border border-slate-200/80 dark:border-slate-700/80 focus:border-indigo-500 focus:bg-white dark:focus:bg-slate-900 focus:outline-none transition-all shadow-inner"
           />
           {searchQuery && (
             <button

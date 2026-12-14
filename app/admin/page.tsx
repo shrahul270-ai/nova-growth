@@ -147,17 +147,21 @@ export default function AdminMasterDashboard() {
     }
   }, []);
 
-  // Sync dark class on document root for high-contrast rendering
+  // Sync dark class on document root (Tailwind v4 uses .dark; never add .light-theme which breaks admin contrast)
   useEffect(() => {
     if (typeof document !== "undefined") {
+      document.documentElement.classList.remove("light-theme");
       if (theme === "dark") {
         document.documentElement.classList.add("dark");
-        document.documentElement.classList.remove("light-theme");
       } else {
         document.documentElement.classList.remove("dark");
-        document.documentElement.classList.add("light-theme");
       }
     }
+    return () => {
+      if (typeof document !== "undefined") {
+        document.documentElement.classList.remove("dark", "light-theme");
+      }
+    };
   }, [theme]);
 
   const showToast = (msg: string) => {
