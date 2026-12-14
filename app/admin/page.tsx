@@ -470,7 +470,7 @@ export default function AdminMasterDashboard() {
               <span className="font-black text-xl text-white tracking-wider">BP</span>
             </div>
           </div>
-          <span className="text-xs font-bold text-slate-400">Verifying Balaji Prime Admin Session...</span>
+          <span className="text-xs font-bold text-slate-400">Verifying Rahul Swami Admin Session...</span>
         </div>
       </div>
     );
@@ -481,7 +481,7 @@ export default function AdminMasterDashboard() {
       <AdminLoginView
         onLoginSuccess={() => {
           setIsAuthenticated(true);
-          showToast("Welcome back, Balaji Prime Admin!");
+          showToast("Welcome back, Rahul Swami!");
         }}
       />
     );
