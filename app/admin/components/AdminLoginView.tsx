@@ -57,7 +57,7 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
       console.error("Login request error:", err);
       // Fallback check if client-side mock
       if (
-        (email.toLowerCase().includes("balaji") || email.toLowerCase().includes("shrahul270")) &&
+        (email.toLowerCase().includes("balaji") || email.toLowerCase().includes("admin")) &&
         (password === "balaji2026" || password === "BalajiAdmin@2026" || password === "NovaAdmin@2025")
       ) {
         try {
