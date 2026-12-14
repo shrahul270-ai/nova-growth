@@ -30,20 +30,20 @@ export default function CinematicIdentityHero() {
         </h1>
 
         {/* Descriptive Subtitle */}
-        <p className="text-blue-50 text-sm sm:text-base md:text-lg max-w-2xl mx-auto mt-2 leading-relaxed font-normal px-2 drop-shadow-sm">
+        <p className="text-blue-50 text-[13px] sm:text-[15px] max-w-2xl mx-auto mt-1 leading-relaxed font-normal px-2 drop-shadow-sm">
           Founded in Jaipur to replace bloated agency retainers with mathematical search architecture, high-authority digital PR, and headless Next.js web applications.
         </p>
 
         {/* Quick Stats Pill */}
-        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
-          <div className="px-4 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-xs font-mono text-white flex items-center gap-2">
-            <span className="text-white font-bold text-sm">850+</span> VERIFIED MEDIA PUBLICATIONS
+        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+          <div className="px-3.5 py-1.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-mono text-white flex items-center gap-2">
+            <span className="text-white font-bold text-xs">850+</span> VERIFIED MEDIA PUBLICATIONS
           </div>
-          <div className="px-4 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-xs font-mono text-white flex items-center gap-2">
-            <span className="text-white font-bold text-sm">7+ YEARS</span> SEARCH ARCHITECTURE
+          <div className="px-3.5 py-1.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-mono text-white flex items-center gap-2">
+            <span className="text-white font-bold text-xs">7+ YEARS</span> SEARCH ARCHITECTURE
           </div>
-          <div className="px-4 py-2 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-xs font-mono text-white flex items-center gap-2">
-            <span className="text-white font-bold text-sm">100%</span> DIRECT STRATEGIST ACCESS
+          <div className="px-3.5 py-1.5 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-[11px] font-mono text-white flex items-center gap-2">
+            <span className="text-white font-bold text-xs">100%</span> DIRECT STRATEGIST ACCESS
           </div>
         </div>
       </div>

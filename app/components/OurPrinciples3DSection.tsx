@@ -70,7 +70,7 @@ export default function OurPrinciples3DSection() {
           </div>
 
           {/* Heading */}
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight leading-snug">
             How We Deliver <span className="text-[#2563eb]">Consistent Excellence</span>
           </h2>
         </div>
@@ -101,7 +101,7 @@ export default function OurPrinciples3DSection() {
               />
 
               {/* Card Title */}
-              <h3 className="text-lg font-bold text-[#0f172a] mb-2 text-center leading-snug tracking-tight">
+              <h3 className="text-[15px] font-bold text-[#0f172a] mb-1.5 text-center leading-snug tracking-tight">
                 {card.title}
               </h3>
 

@@ -214,22 +214,22 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Main Article Body (8 Columns) */}
           <article className="lg:col-span-8 text-left">
             {/* Excerpt Lead Paragraph */}
-            <div className="p-6 sm:p-8 rounded-xl bg-white border border-[#bfdbfe] mb-8 text-base sm:text-lg text-[#475569] leading-relaxed italic">
+            <div className="p-5 sm:p-7 rounded-xl bg-white border border-[#bfdbfe] mb-7 text-sm sm:text-[15px] text-[#475569] leading-relaxed italic">
               {post.excerpt}
             </div>
 
             {/* Sections & Headings */}
-            <div className="space-y-10 text-[#475569]">
+            <div className="space-y-8 text-[#475569]">
               {post.sections.map((section, idx) => (
-                <section key={idx} className="space-y-4">
-                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] pt-3 pb-3 border-b border-[#bfdbfe] leading-tight">
+                <section key={idx} className="space-y-3.5">
+                  <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] pt-2 pb-2.5 border-b border-[#bfdbfe] leading-snug">
                     {section.heading}
                   </h2>
 
                   {section.paragraphs.map((p, pIdx) => (
                     <p
                       key={pIdx}
-                      className="text-sm sm:text-base text-[#475569] leading-[1.8] font-normal"
+                      className="text-[13.5px] sm:text-[15px] text-[#475569] leading-[1.75] font-normal"
                     >
                       {p}
                     </p>
@@ -237,7 +237,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
                   {/* Editorial Key Quote */}
                   {section.keyQuote && (
-                    <blockquote className="my-8 p-6 sm:p-8 rounded-[4px] bg-white border-l-4 border-[#5b9bd5] text-[#0f172a] italic text-base sm:text-lg leading-relaxed shadow-lg">
+                    <blockquote className="my-6 p-5 sm:p-6 rounded-[4px] bg-white border-l-4 border-[#5b9bd5] text-[#0f172a] italic text-sm sm:text-[15px] leading-relaxed shadow-md">
                       &ldquo;{section.keyQuote}&rdquo;
                     </blockquote>
                   )}
@@ -246,18 +246,18 @@ export default async function BlogPostPage({ params }: PageProps) {
             </div>
 
             {/* Key Strategic Takeaways */}
-            <div className="mt-14 p-8 sm:p-10 rounded-[4px] bg-white border border-[#bfdbfe] shadow-xl">
-              <div className="flex items-center gap-3 mb-6">
-                <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#5b9bd5]">
-                  // STRATEGIC RECAP
+            <div className="mt-12 p-6 sm:p-8 rounded-[4px] bg-white border border-[#bfdbfe] shadow-xl">
+              <div className="flex items-center gap-3 mb-4">
+                <span className="font-mono text-[11px] font-bold tracking-wider uppercase text-[#5b9bd5]">
+                  Strategic Recap
                 </span>
               </div>
-              <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.14em] text-[#0f172a] uppercase mb-6 leading-none">
-                KEY STRATEGIC TAKEAWAYS
+              <h3 className="font-extrabold text-lg sm:text-xl tracking-tight text-[#0f172a] mb-5 leading-snug">
+                Key Strategic Takeaways
               </h3>
-              <ul className="space-y-4">
+              <ul className="space-y-3.5">
                 {post.takeaways.map((item, tIdx) => (
-                  <li key={tIdx} className="flex items-start gap-3.5 text-sm text-[#475569] leading-relaxed">
+                  <li key={tIdx} className="flex items-start gap-3 text-xs sm:text-[13.5px] text-[#475569] leading-relaxed">
                     <span className="w-5 h-5 rounded-[2px] bg-[#5b9bd5]/20 text-[#5b9bd5] flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 border border-[#5b9bd5]/40 font-mono">
                       ✓
                     </span>
@@ -269,27 +269,27 @@ export default async function BlogPostPage({ params }: PageProps) {
 
             {/* FAQs if available */}
             {post.faqs && post.faqs.length > 0 && (
-              <div className="mt-14">
-                <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#1d4ed8] font-bold block mb-2">
-                  // INQUIRIES &amp; CLARIFICATIONS
+              <div className="mt-12">
+                <span className="font-mono text-[11px] tracking-wider uppercase text-[#1d4ed8] font-bold block mb-1.5">
+                  Inquiries &amp; Clarifications
                 </span>
-                <h3 className="font-bebas text-2xl sm:text-4xl tracking-[0.14em] text-[#0f172a] uppercase mb-6 leading-none">
-                  FREQUENTLY ASKED QUESTIONS
+                <h3 className="font-extrabold text-xl sm:text-2xl tracking-tight text-[#0f172a] mb-5 leading-snug">
+                  Frequently Asked Questions
                 </h3>
                 <FaqAccordion items={post.faqs} />
               </div>
             )}
 
             {/* Author Bio Box */}
-            <div className="mt-14 p-8 rounded-[4px] bg-white border border-[#bfdbfe] flex flex-col sm:flex-row items-center sm:items-start gap-6">
-              <div className="w-16 h-16 rounded-[4px] bg-[#5b9bd5] text-white font-bebas text-2xl flex items-center justify-center shrink-0 shadow-lg">
+            <div className="mt-12 p-6 sm:p-7 rounded-[4px] bg-white border border-[#bfdbfe] flex flex-col sm:flex-row items-center sm:items-start gap-5">
+              <div className="w-14 h-14 rounded-[4px] bg-[#5b9bd5] text-white font-bold text-xl flex items-center justify-center shrink-0 shadow-lg">
                 {post.author.slice(0, 1)}
               </div>
               <div className="text-center sm:text-left">
-                <span className="font-bebas text-xs uppercase tracking-[0.2em] text-[#5b9bd5] block mb-1">
-                  // ABOUT THE STRATEGIST
+                <span className="font-mono text-[11px] font-bold uppercase tracking-wider text-[#5b9bd5] block mb-1">
+                  About the Strategist
                 </span>
-                <h4 className="font-bebas text-2xl tracking-[0.14em] uppercase text-[#0f172a] mb-1">{post.author}</h4>
+                <h4 className="font-bold text-base sm:text-lg tracking-tight text-[#0f172a] mb-1">{post.author}</h4>
                 <p className="text-xs font-mono text-[#64748b] mb-3">{post.authorRole}</p>
                 <p className="text-xs text-[#475569] leading-relaxed">
                   Specializing in full-funnel search architecture, DR 50-90+ backlink syndication, and high-velocity programmatic Next.js infrastructure for global enterprise brands.
@@ -304,10 +304,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                   href={`/blog/${prevPost.id}`}
                   className="flex-1 p-5 rounded-[4px] bg-white hover:bg-[#edf5fd] border border-[#bfdbfe] hover:border-[#5b9bd5] transition-colors text-left group"
                 >
-                  <span className="font-bebas text-xs tracking-[0.16em] uppercase text-[#5b9bd5] block mb-1">
-                    « PREVIOUS ARTICLE
+                  <span className="font-mono text-[11px] font-bold tracking-wider uppercase text-[#5b9bd5] block mb-1">
+                    « Previous Article
                   </span>
-                  <span className="font-bebas text-lg tracking-[0.1em] uppercase text-[#0f172a] group-hover:text-[#1d4ed8] line-clamp-1">
+                  <span className="font-bold text-sm tracking-tight text-[#0f172a] group-hover:text-[#1d4ed8] line-clamp-1">
                     {prevPost.title}
                   </span>
                 </Link>
@@ -320,10 +320,10 @@ export default async function BlogPostPage({ params }: PageProps) {
                   href={`/blog/${nextPost.id}`}
                   className="flex-1 p-5 rounded-[4px] bg-white hover:bg-[#edf5fd] border border-[#bfdbfe] hover:border-[#5b9bd5] transition-colors text-right group"
                 >
-                  <span className="font-bebas text-xs tracking-[0.16em] uppercase text-[#5b9bd5] block mb-1">
-                    NEXT ARTICLE »
+                  <span className="font-mono text-[11px] font-bold tracking-wider uppercase text-[#5b9bd5] block mb-1">
+                    Next Article »
                   </span>
-                  <span className="font-bebas text-lg tracking-[0.1em] uppercase text-[#0f172a] group-hover:text-[#1d4ed8] line-clamp-1">
+                  <span className="font-bold text-sm tracking-tight text-[#0f172a] group-hover:text-[#1d4ed8] line-clamp-1">
                     {nextPost.title}
                   </span>
                 </Link>
@@ -334,12 +334,12 @@ export default async function BlogPostPage({ params }: PageProps) {
           {/* Editorial Sticky Sidebar (4 Columns) */}
           <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28 self-start">
             {/* Widget 1: Free Audit / Call CTA */}
-            <div className="p-8 rounded-[4px] bg-white border border-[#bfdbfe] shadow-xl text-center">
-              <span className="font-bebas text-xs tracking-[0.2em] uppercase text-[#5b9bd5] block mb-2">
-                // ACCELERATE GROWTH
+            <div className="p-7 rounded-[4px] bg-white border border-[#bfdbfe] shadow-xl text-center">
+              <span className="font-mono text-[11px] font-bold tracking-wider uppercase text-[#5b9bd5] block mb-2">
+                Accelerate Growth
               </span>
-              <h3 className="font-bebas text-2xl tracking-[0.14em] text-[#0f172a] uppercase mb-2 leading-tight">
-                WANT THIS STRATEGY FOR YOUR SITE?
+              <h3 className="font-bold text-lg tracking-tight text-[#0f172a] mb-2 leading-snug">
+                Want This Strategy for Your Site?
               </h3>
               <p className="text-xs text-[#64748b] mb-6 leading-relaxed font-normal">
                 Run an instant free domain audit or speak with our enterprise SEO and Next.js engineers.

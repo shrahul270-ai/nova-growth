@@ -39,20 +39,20 @@ export default function TermsOfServicePage() {
           </p>
         </div>
 
-        <div className="space-y-8 text-sm leading-relaxed text-[#475569] font-normal">
+        <div className="space-y-8 text-[13.5px] leading-relaxed text-[#475569] font-normal">
           <section className="space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] border-b border-[#bfdbfe] pb-3">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] border-b border-[#bfdbfe] pb-3">
               Core Terms &amp; Service Deliverables
             </h2>
             <div className="space-y-2.5">
-              <h3 className="text-lg font-bold tracking-tight text-[#0f172a]">1. Agreement to Terms</h3>
+              <h3 className="text-base font-bold tracking-tight text-[#0f172a]">1. Agreement to Terms</h3>
               <p>
                 By accessing our website (<a href="https://balajiprimemedia.in" className="text-[#5b9bd5] hover:underline">balajiprimemedia.in</a>) or contracting <strong>Balaji Prime Media</strong> for Search Engine Optimization, High-DA Guest Posting, Web Development, or Digital Strategy, you agree to be bound by these Terms of Service.
               </p>
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-bold text-lg tracking-normal uppercase text-[#0f172a]">2. Scope of Services &amp; Deliverables</h3>
+              <h3 className="font-bold text-base tracking-tight text-[#0f172a]">2. Scope of Services &amp; Deliverables</h3>
               <p>
                 Balaji Prime Media provides tailored digital marketing services as defined in individual client scopes, invoices, or proposals:
               </p>
@@ -64,7 +64,7 @@ export default function TermsOfServicePage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-bold text-lg tracking-normal uppercase text-[#0f172a]">3. Payments, Retainers &amp; Invoicing</h3>
+              <h3 className="font-bold text-base tracking-tight text-[#0f172a]">3. Payments, Retainers &amp; Invoicing</h3>
               <p>
                 All projects require invoice settlement prior to deliverable launch unless an ongoing monthly retainer agreement is in place. Payments are accepted via Stripe, PayPal, Wise, and International Bank Wire. All quoted fees are transparent with no hidden subscription charges.
               </p>
@@ -72,25 +72,25 @@ export default function TermsOfServicePage() {
           </section>
 
           <section className="space-y-6 pt-6">
-            <h2 className="font-bold text-2xl sm:text-3xl tracking-normal text-[#0f172a] uppercase border-b border-[#bfdbfe] pb-3">
-              LEGAL DISCLAIMERS &amp; CONFIDENTIALITY
+            <h2 className="font-extrabold text-xl sm:text-2xl tracking-tight text-[#0f172a] border-b border-[#bfdbfe] pb-3">
+              Legal Disclaimers &amp; Confidentiality
             </h2>
             <div className="space-y-3">
-              <h3 className="font-bold text-lg tracking-normal uppercase text-[#0f172a]">4. Organic Search Disclaimers</h3>
+              <h3 className="font-bold text-base tracking-tight text-[#0f172a]">4. Organic Search Disclaimers</h3>
               <p>
                 Search engines (including Google, Bing, and AI search engines) frequently update algorithms and rankings based on proprietary criteria. While Balaji Prime Media implements proven, data-backed optimization protocols, we maintain absolute ethical honesty and do not claim guaranteed #1 rankings, as no third party controls third-party search algorithms.
               </p>
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-bold text-lg tracking-normal uppercase text-[#0f172a]">5. Client Confidentiality</h3>
+              <h3 className="font-bold text-base tracking-tight text-[#0f172a]">5. Client Confidentiality</h3>
               <p>
                 We treat all client data, proprietary strategies, analytics access, and campaign details with strict commercial confidentiality. Non-Disclosure Agreements (NDAs) are available upon request for enterprise partnerships.
               </p>
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-bold text-lg tracking-normal uppercase text-[#0f172a]">6. Inquiries &amp; Legal Notices</h3>
+              <h3 className="font-bold text-base tracking-tight text-[#0f172a]">6. Inquiries &amp; Legal Notices</h3>
               <div className="bg-white p-6 rounded-[4px] border border-[#bfdbfe] space-y-1.5 text-xs font-mono">
                 <p><strong className="text-[#0f172a] font-bold text-sm tracking-normal uppercase">Balaji Prime Media Legal Department</strong></p>
                 <p className="text-[#64748b]">Email: <a href="mailto:support@balajiprimemedia.in" className="text-[#5b9bd5] hover:underline">support@balajiprimemedia.in</a></p>

@@ -197,7 +197,7 @@ export default function BlogClient() {
                   </div>
 
                   {/* Title */}
-                  <h2 className="text-xl font-bold text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors leading-snug line-clamp-2 mb-3 tracking-tight">
+                  <h2 className="text-base sm:text-[17px] font-bold text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors leading-snug line-clamp-2 mb-2 tracking-tight">
                     <Link href={`/blog/${post.id}`} prefetch={false} className="hover:underline">
                       {post.title}
                     </Link>
@@ -233,7 +233,7 @@ export default function BlogClient() {
         ) : (
           <div className="py-20 text-center bg-white rounded-[4px] border border-[#bfdbfe] p-8">
             <span className="text-4xl block mb-3">🔍</span>
-            <h3 className="font-bold text-2xl tracking-normal uppercase text-[#0f172a] mb-2">No matching articles found</h3>
+            <h3 className="font-bold text-lg tracking-tight text-[#0f172a] mb-2">No matching articles found</h3>
             <p className="text-xs text-[#64748b] mb-6 font-mono">
               Try searching for different keywords or reset your category filter.
             </p>
@@ -309,10 +309,10 @@ export default function BlogClient() {
           <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-2">
             Weekly Briefing
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3 text-[#0f172a] leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-2.5 text-[#0f172a] leading-snug">
             Get Bi-Weekly Digital Growth Breakdowns
           </h2>
-          <p className="text-xs sm:text-sm text-[#64748b] max-w-xl mx-auto mb-7 font-normal leading-relaxed">
+          <p className="text-xs sm:text-[13.5px] text-[#64748b] max-w-xl mx-auto mb-7 font-normal leading-relaxed">
             Zero fluff. Real search optimization tactics, DR 50-90+ backlink strategies, and high-converting Next.js engineering delivered to your inbox.
           </p>
 

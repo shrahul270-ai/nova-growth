@@ -123,11 +123,11 @@ export default function Footer() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <span className="font-extrabold text-2xl tracking-tight text-white group-hover:text-blue-100 transition-colors drop-shadow-sm">
+              <span className="font-extrabold text-lg sm:text-xl tracking-tight text-white group-hover:text-blue-100 transition-colors drop-shadow-sm">
                 BALAJI PRIME MEDIA
               </span>
             </Link>
-            <p className="text-xs sm:text-sm text-blue-50 max-w-lg leading-relaxed font-normal drop-shadow-xs">
+            <p className="text-xs sm:text-[13px] text-blue-50 max-w-lg leading-relaxed font-normal drop-shadow-xs">
               Balaji Prime Media — SEO agency &amp; Next.js web development firm in Jaipur delivering Technical &amp; Semantic SEO, White-Hat Digital PR, Guest Posting DR 50–90+, Local SEO Jaipur, SEO Services USA, and Web Development UK.
             </p>
           </div>
@@ -135,7 +135,7 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/schedule-meeting"
-              className="px-6 py-3 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm tracking-wide uppercase transition-all shadow-xl hover:shadow-2xl inline-flex items-center gap-2 cursor-pointer"
+              className="px-5 py-2.5 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs tracking-wide uppercase transition-all shadow-xl hover:shadow-2xl inline-flex items-center gap-2 cursor-pointer"
             >
               <span>SCHEDULE STRATEGY CALL</span>
               <ArrowUpRight className="w-4 h-4" />
@@ -144,7 +144,7 @@ export default function Footer() {
               href="https://wa.me/917690868932"
               target="_blank"
               rel="noopener noreferrer"
-              className="px-6 py-3 rounded-full bg-white/20 hover:bg-white/30 border border-white/40 text-white font-bold text-xs sm:text-sm tracking-wide uppercase transition-all inline-flex items-center gap-2 cursor-pointer backdrop-blur-md shadow-sm"
+              className="px-5 py-2.5 rounded-full bg-white/20 hover:bg-white/30 border border-white/40 text-white font-bold text-xs tracking-wide uppercase transition-all inline-flex items-center gap-2 cursor-pointer backdrop-blur-md shadow-sm"
             >
               <span>WHATSAPP DIRECT</span>
               <span>💬</span>
@@ -156,11 +156,11 @@ export default function Footer() {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 sm:gap-10 py-10 sm:py-12 border-b border-white/20 text-left">
           
           {/* Column 1: Core Navigation */}
-          <div className="space-y-3.5">
-            <span className="text-sm font-bold text-white uppercase tracking-wide block">
+          <div className="space-y-3">
+            <span className="text-xs sm:text-[13px] font-bold text-white uppercase tracking-wider block">
               Agency Navigation
             </span>
-            <ul className="space-y-2 text-xs sm:text-sm text-blue-50">
+            <ul className="space-y-2 text-xs sm:text-[13px] text-blue-50">
               <li>
                 <Link href="/" className="hover:text-white transition-colors block">
                   Home
@@ -195,11 +195,11 @@ export default function Footer() {
           </div>
 
           {/* Column 2: Core Website Services */}
-          <div className="space-y-3.5">
-            <span className="text-sm font-bold text-white uppercase tracking-wide block">
+          <div className="space-y-3">
+            <span className="text-xs sm:text-[13px] font-bold text-white uppercase tracking-wider block">
               Our SEO &amp; Web Services
             </span>
-            <ul className="space-y-2 text-xs sm:text-sm text-blue-50">
+            <ul className="space-y-2 text-xs sm:text-[13px] text-blue-50">
               <li>
                 <Link href="/services/seo-optimization" className="hover:text-white transition-colors">
                   Technical &amp; Semantic SEO
@@ -234,11 +234,11 @@ export default function Footer() {
           </div>
 
           {/* Column 3: How We Work & Resources */}
-          <div className="space-y-3.5">
-            <span className="text-sm font-bold text-white uppercase tracking-wide block">
+          <div className="space-y-3">
+            <span className="text-xs sm:text-[13px] font-bold text-white uppercase tracking-wider block">
               How We Work &amp; Legal
             </span>
-            <ul className="space-y-2 text-xs sm:text-sm text-blue-50">
+            <ul className="space-y-2 text-xs sm:text-[13px] text-blue-50">
               <li>
                 <Link href="/audit" className="hover:text-white transition-colors">
                   Free Instant Website SEO Audit
@@ -283,8 +283,8 @@ export default function Footer() {
           </div>
 
           {/* Column 4: Location, How We Work & Connect */}
-          <div className="space-y-3.5">
-            <span className="text-sm font-bold text-white uppercase tracking-wide block">
+          <div className="space-y-3">
+            <span className="text-xs sm:text-[13px] font-bold text-white uppercase tracking-wider block">
               Visit &amp; Connect
             </span>
             <p className="text-xs text-blue-50 leading-relaxed font-normal">

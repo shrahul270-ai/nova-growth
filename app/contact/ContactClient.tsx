@@ -118,10 +118,10 @@ export default function ContactClient() {
                 <span className="text-xs text-[#64748b] font-mono">256-Bit Escrow</span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-bold text-[#0f172a] mb-2">
+              <h3 className="text-base sm:text-lg font-bold text-[#0f172a] mb-1.5 tracking-tight">
                 Scan to Authorize or Pay
               </h3>
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-6 font-normal">
+              <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mb-5 font-normal">
                 Scan via any UPI, Google Pay, PhonePe, Paytm or banking app to instantly initiate service deliverables.
               </p>
 
@@ -228,10 +228,10 @@ export default function ContactClient() {
                   <span className="font-mono text-xs font-bold tracking-widest uppercase text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-3.5 py-1 rounded-full">
                     DISCOVERY &amp; STRATEGY
                   </span>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mt-3 leading-tight">
+                  <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] mt-3 leading-snug">
                     Start Your Project
                   </h2>
-                  <p className="text-xs sm:text-sm text-[#475569] mt-2 font-normal leading-relaxed">
+                  <p className="text-xs sm:text-[13.5px] text-[#475569] mt-2 font-normal leading-relaxed">
                     Tell us about your requirements. We evaluate scope and reply with a custom growth plan within 12 hours.
                   </p>
                 </div>
@@ -241,7 +241,7 @@ export default function ContactClient() {
                     <div className="w-16 h-16 rounded-full bg-emerald-50 text-emerald-600 border border-emerald-200 flex items-center justify-center text-2xl mx-auto mb-4 font-bold shadow-md">
                       ✓
                     </div>
-                    <h3 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a]">Inquiry Received!</h3>
+                    <h3 className="text-xl sm:text-2xl font-extrabold text-[#0f172a]">Inquiry Received!</h3>
                     <p className="text-xs sm:text-sm text-[#475569] max-w-md mx-auto mt-2 mb-6">
                       Thank you, <strong className="text-[#0f172a]">{formData.name || "Client"}</strong>. Your project details have been successfully recorded.
                     </p>

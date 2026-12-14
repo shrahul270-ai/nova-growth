@@ -128,11 +128,11 @@ export default function GlobalWebPricingMatrix({
             <span>Global Market Comparison &amp; Scope</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
             Build Your Web Application{" "}
             <span className="text-[#2563eb]">Globally With PHP</span>
           </h2>
-          <p className="font-satoshi text-xs sm:text-sm text-[#64748b] mt-3 leading-relaxed font-normal">
+          <p className="font-satoshi text-xs sm:text-[13.5px] text-[#64748b] mt-2.5 leading-relaxed font-normal">
             Country-wise approximate development costs, hourly rates, and outsourcing scope across major global markets.
           </p>
         </div>
@@ -221,9 +221,9 @@ export default function GlobalWebPricingMatrix({
           {/* Card 1: Popular Development Types */}
           <div className="rounded-[4px] p-8 bg-white border border-[#bfdbfe] shadow-xl flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-[#0f172a] font-bold text-lg tracking-normal uppercase mb-4 pb-3 border-b border-[#bfdbfe]">
+              <div className="flex items-center gap-2 text-[#0f172a] font-bold text-sm sm:text-[15px] tracking-tight mb-4 pb-3 border-b border-[#bfdbfe]">
                 <Sparkles className="w-4 h-4 text-[#2563eb]" />
-                <span>POPULAR DEVELOPMENT TYPES</span>
+                <span>Popular Development Types</span>
               </div>
               <ul className="space-y-3">
                 {developmentTypes.map((type, i) => (
@@ -239,9 +239,9 @@ export default function GlobalWebPricingMatrix({
           {/* Card 2: Key Points to Remember */}
           <div className="rounded-[4px] p-8 bg-white border border-[#bfdbfe] shadow-xl flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-[#0f172a] font-bold text-lg tracking-normal uppercase mb-4 pb-3 border-b border-[#bfdbfe]">
+              <div className="flex items-center gap-2 text-[#0f172a] font-bold text-sm sm:text-[15px] tracking-tight mb-4 pb-3 border-b border-[#bfdbfe]">
                 <Lightbulb className="w-4 h-4 text-[#2563eb]" />
-                <span>KEY POINTS TO REMEMBER</span>
+                <span>Key Points to Remember</span>
               </div>
               <ul className="space-y-3">
                 {keyPoints.map((point, i) => (
@@ -257,9 +257,9 @@ export default function GlobalWebPricingMatrix({
           {/* Card 3: India vs Other Countries – Quick Comparison */}
           <div className="rounded-[4px] p-8 bg-white border border-[#bfdbfe] shadow-xl flex flex-col justify-between">
             <div>
-              <div className="flex items-center gap-2 text-[#0f172a] font-bold text-lg tracking-normal uppercase mb-4 pb-3 border-b border-[#bfdbfe]">
+              <div className="flex items-center gap-2 text-[#0f172a] font-bold text-sm sm:text-[15px] tracking-tight mb-4 pb-3 border-b border-[#bfdbfe]">
                 <Scale className="w-4 h-4 text-[#2563eb]" />
-                <span>INDIA VS OTHER COUNTRIES</span>
+                <span>India vs Other Countries</span>
               </div>
               <div className="overflow-x-auto">
                 <table className="w-full text-xs text-left font-mono">

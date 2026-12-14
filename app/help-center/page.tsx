@@ -132,7 +132,7 @@ export default function HelpCenterPage() {
             Help Center
           </span>
         </h1>
-        <p className="text-[#475569] text-sm sm:text-base max-w-2xl mx-auto leading-relaxed">
+        <p className="text-[#475569] text-[13px] sm:text-[15px] max-w-2xl mx-auto leading-relaxed">
           Find onboarding documentation, dashboard instructions, billing FAQs, and direct engineering escalation paths.
         </p>
 
@@ -155,7 +155,7 @@ export default function HelpCenterPage() {
           <span className="text-xs font-mono font-bold tracking-wide uppercase text-[#2563eb] block mb-1">
             Documentation Directory
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
             Knowledge Base Categories
           </h2>
         </div>
@@ -173,7 +173,7 @@ export default function HelpCenterPage() {
                     <div className="w-10 h-10 rounded-[4px] bg-[#5b9bd5] text-white flex items-center justify-center shrink-0 shadow-[0_4px_14px_rgba(91, 155, 213,0.35)]">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <h3 className="font-bold text-xl tracking-normal text-[#0f172a] uppercase">
+                    <h3 className="font-bold text-base sm:text-[17px] tracking-tight text-[#0f172a]">
                       {cat.title}
                     </h3>
                   </div>
@@ -212,7 +212,7 @@ export default function HelpCenterPage() {
           <span className="text-xs font-mono font-bold tracking-wide uppercase text-[#1d4ed8] block mb-1">
             Priority Escalation
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
             Direct Escalation &amp; Priority Ticket
           </h2>
         </div>
@@ -225,7 +225,7 @@ export default function HelpCenterPage() {
               <span className="text-xs font-mono font-bold tracking-wide uppercase text-[#1d4ed8] block mb-1">
                 Direct Escalation
               </span>
-              <h3 className="text-lg font-bold tracking-tight text-[#0f172a]">
+              <h3 className="text-base font-bold tracking-tight text-[#0f172a]">
                 Live Client Support Channels
               </h3>
               <p className="text-xs text-[#64748b] mt-1 leading-relaxed font-mono">
@@ -291,8 +291,8 @@ export default function HelpCenterPage() {
             <span className="font-bold text-xs tracking-[0.2em] uppercase text-[#5b9bd5] block mb-1">
               // TICKET SUBMISSION
             </span>
-            <h3 className="font-bold text-2xl tracking-normal text-[#0f172a] uppercase mb-1">
-              SUBMIT A SUPPORT REQUEST
+            <h3 className="font-bold text-lg sm:text-xl tracking-tight text-[#0f172a] mb-1">
+              Submit a Support Request
             </h3>
             <p className="text-xs text-[#64748b] mb-6 font-mono">
               Fill out this ticket and our engineering or campaign strategist will reply within 2 hours.
@@ -303,7 +303,7 @@ export default function HelpCenterPage() {
                 <div className="w-12 h-12 rounded-[4px] bg-[#5b9bd5]/20 text-[#5b9bd5] border border-[#5b9bd5]/40 flex items-center justify-center mx-auto">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h4 className="font-bold text-2xl tracking-normal text-[#0f172a] uppercase">Support Ticket Created!</h4>
+                <h4 className="font-bold text-lg tracking-tight text-[#0f172a]">Support Ticket Created!</h4>
                 <p className="text-xs text-[#475569] max-w-sm mx-auto font-mono">
                   We have logged your ticket in our priority queue. A strategist will contact you via email shortly.
                 </p>

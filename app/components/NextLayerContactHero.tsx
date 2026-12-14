@@ -31,7 +31,7 @@ export default function NextLayerContactHero() {
         </h1>
 
         {/* Subtext */}
-        <p className="text-blue-50 font-normal text-sm sm:text-base md:text-lg max-w-2xl mx-auto mb-8 leading-relaxed drop-shadow-sm">
+        <p className="text-blue-50 font-normal text-[13px] sm:text-[15px] max-w-2xl mx-auto mb-7 leading-relaxed drop-shadow-sm">
           Schedule a direct 30-minute architecture session with our lead strategist. Unpack high-intent SEO opportunities, Next.js headless migration blueprints, and verified ROI forecasts.
         </p>
 

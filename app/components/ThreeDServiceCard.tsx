@@ -153,10 +153,10 @@ export default function ThreeDServiceCard({
         </div>
 
         {/* Title & Tagline */}
-        <h3 className="text-xl sm:text-2xl font-bold text-[#0f172a] tracking-tight leading-tight mb-2 group-hover:text-blue-600 transition-colors">
+        <h3 className="text-base sm:text-lg font-bold text-[#0f172a] tracking-tight leading-snug mb-1.5 group-hover:text-blue-600 transition-colors">
           {service.name}
         </h3>
-        <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-5 font-normal">
+        <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mb-4 font-normal">
           {service.tagline}
         </p>
 
@@ -202,7 +202,7 @@ export default function ThreeDServiceCard({
               </span>
             </div>
             <div className="flex items-baseline gap-1.5 mt-0.5">
-              <span className="text-2xl sm:text-3xl font-extrabold text-[#0f172a]">
+              <span className="text-xl sm:text-2xl font-extrabold text-[#0f172a]">
                 {displayPrice}
               </span>
               {displaySuffix && (

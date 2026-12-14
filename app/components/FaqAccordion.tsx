@@ -38,7 +38,7 @@ export default function FaqAccordion({ items, accentColor = "#38bdf8", className
             <button
               type="button"
               onClick={() => toggle(idx)}
-              className="w-full text-left p-4 sm:p-6 font-bebas text-base sm:text-lg lg:text-xl tracking-[0.08em] sm:tracking-[0.12em] text-[#0f172a] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#1d4ed8] transition-colors"
+              className="w-full text-left p-4 sm:p-5 font-satoshi text-sm sm:text-[15px] font-bold tracking-tight text-[#0f172a] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#1d4ed8] transition-colors"
               aria-expanded={isOpen}
             >
               <span
@@ -50,7 +50,7 @@ export default function FaqAccordion({ items, accentColor = "#38bdf8", className
               </span>
 
               {/* + / − Indicator matching Homepage FAQ */}
-              <span className="text-lg sm:text-xl text-[#1d4ed8] shrink-0 font-mono font-bold">
+              <span className="text-lg text-[#1d4ed8] shrink-0 font-mono font-bold">
                 {isOpen ? "−" : "+"}
               </span>
             </button>
@@ -62,7 +62,7 @@ export default function FaqAccordion({ items, accentColor = "#38bdf8", className
               }`}
             >
               <div className="overflow-hidden">
-                <div className="px-4 pb-4 sm:px-6 sm:pb-6 text-xs sm:text-sm text-[#475569] font-normal leading-relaxed border-t border-slate-100 pt-3 sm:pt-4 font-satoshi">
+                <div className="px-4 pb-4 sm:px-5 sm:pb-5 text-xs sm:text-[13.5px] text-[#475569] font-normal leading-relaxed border-t border-slate-100 pt-3 sm:pt-3.5 font-satoshi">
                   {answer}
                 </div>
               </div>

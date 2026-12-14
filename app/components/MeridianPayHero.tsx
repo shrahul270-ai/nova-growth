@@ -29,7 +29,7 @@ export default function MeridianPayHero() {
         </h1>
 
         {/* Descriptive Subtitle */}
-        <p className="text-blue-50 text-sm sm:text-base md:text-lg max-w-2xl mx-auto mt-2 leading-relaxed font-normal px-2 drop-shadow-sm">
+        <p className="text-blue-50 text-[13px] sm:text-[15px] max-w-2xl mx-auto mt-1 leading-relaxed font-normal px-2 drop-shadow-sm">
           Authorize milestone deliverables, sprint retainers, and media invoices via instant UPI QR, bank wires, or international cards.
         </p>
 

@@ -152,14 +152,14 @@ export default function PhpShowcaseView({
                 <span>Build Your Website / Web Application Globally with PHP</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight leading-tight mb-4 drop-shadow-xs">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight leading-snug mb-3 drop-shadow-xs">
                 Full Stack PHP Development{" "}
                 <span className="bg-gradient-to-r from-[#fef08a] via-[#bae6fd] to-[#ffffff] bg-clip-text text-transparent">
                   Cost in India &amp; Other Countries
                 </span>
               </h2>
 
-              <p className="text-sm sm:text-base text-blue-50 leading-relaxed max-w-xl mb-6">
+              <p className="text-[13px] sm:text-[15px] text-blue-50 leading-relaxed max-w-xl mb-6">
                 Enterprise PHP 8.3 &amp; Laravel backend architecture engineered with normalized MySQL/PostgreSQL databases, secure JWT/OAuth authentication, and sub-second execution speeds worldwide.
               </p>
 
@@ -259,10 +259,10 @@ export default function PhpShowcaseView({
             <Cpu className="w-4 h-4 text-[#1d4ed8]" />
             <span>Complete Architecture Deep-Dive</span>
           </div>
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#0f172a] tracking-tight mb-4">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight mb-3">
             What is Full-Stack PHP &amp; Why It Powers the Web
           </h2>
-          <p className="text-sm sm:text-base text-[#475569] leading-relaxed mb-8 max-w-4xl">
+          <p className="text-[13px] sm:text-[14.5px] text-[#475569] leading-relaxed mb-7 max-w-4xl">
             PHP (Hypertext Preprocessor) is one of the world&apos;s <strong>most reliable server-side programming languages</strong> powering 77% of dynamic web infrastructure globally. <br className="hidden sm:inline" />
             Our Full-Stack PHP engineering connects frontend interfaces, secure backend APIs, and relational databases into one cohesive system:
           </p>
@@ -538,7 +538,7 @@ export default function PhpShowcaseView({
         {/* 5. BOTTOM DIRECT ACTION BANNER */}
         <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-[#5b9bd5] via-[#3f88c8] to-[#2563eb] border border-blue-200 text-center relative overflow-hidden shadow-xl">
           <div className="relative z-10 max-w-2xl mx-auto">
-            <h3 className="text-2xl sm:text-3xl font-black text-white mb-3 tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-3 tracking-tight">
               Ready to Build Your Full-Stack PHP Web Application?
             </h3>
             <p className="text-xs sm:text-sm text-blue-50 mb-8 leading-relaxed">

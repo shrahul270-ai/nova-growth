@@ -102,7 +102,7 @@ export default function FeedbackPage() {
             Verified Reviews
           </span>
         </h1>
-        <p className="text-[#475569] text-sm sm:text-base max-w-xl mx-auto leading-relaxed">
+        <p className="text-[#475569] text-[13px] sm:text-[15px] max-w-xl mx-auto leading-relaxed">
           Your feedback directly drives our engineering and campaign quality. Share your experience working with Balaji Prime Media.
         </p>
       </section>
@@ -113,7 +113,7 @@ export default function FeedbackPage() {
           <span className="text-xs font-mono font-bold tracking-wide text-[#2563eb] uppercase block text-center mb-1">
             Submit Verified Evaluation
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-2 text-center">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] mb-2 text-center">
             Share Your Client Experience
           </h2>
           <p className="text-xs text-[#64748b] text-center mb-6 font-mono">Every submission is reviewed by our leadership team.</p>
@@ -122,7 +122,7 @@ export default function FeedbackPage() {
               <div className="w-16 h-16 rounded-xl bg-[#5b9bd5]/20 text-[#5b9bd5] border border-[#5b9bd5]/40 flex items-center justify-center mx-auto">
                 <CheckCircle2 className="w-8 h-8" />
               </div>
-              <h3 className="text-xl font-bold tracking-tight text-[#0f172a]">Thank You for Your Feedback!</h3>
+              <h3 className="text-lg font-bold tracking-tight text-[#0f172a]">Thank You for Your Feedback!</h3>
               <p className="text-sm text-[#475569] max-w-md mx-auto leading-relaxed">
                 We appreciate you taking the time to share your perspective. Your feedback has been safely logged in our client portal and team review digest.
               </p>
@@ -314,7 +314,7 @@ export default function FeedbackPage() {
           <span className="text-xs font-mono font-bold tracking-wide uppercase text-[#1d4ed8] block mb-1.5">
             Client Proof
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
             What Founders &amp; Enterprise Clients Say
           </h2>
         </div>

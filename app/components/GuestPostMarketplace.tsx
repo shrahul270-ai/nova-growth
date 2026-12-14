@@ -1208,7 +1208,7 @@ export default function GuestPostMarketplace() {
             <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
             Live Marketplace Inventory
           </div>
-          <h3 className="text-2xl sm:text-3xl lg:text-4xl font-black text-slate-950 tracking-tight flex items-center gap-3">
+          <h3 className="text-xl sm:text-2xl font-extrabold text-slate-950 tracking-tight flex items-center gap-3">
             <span>1,500+ Verified Publisher Websites</span>
           </h3>
           <p className="text-xs sm:text-sm text-slate-600 mt-1.5 max-w-2xl leading-relaxed">

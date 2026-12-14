@@ -237,15 +237,15 @@ export default function Technical3DHero() {
             </span>
           </h1>
 
-          <p className="text-sm sm:text-base md:text-lg text-blue-50 max-w-2xl leading-relaxed font-normal mb-7 drop-shadow-sm">
+          <p className="text-[13px] sm:text-[15px] text-blue-50 max-w-2xl leading-relaxed font-normal mb-6 drop-shadow-sm">
             Balaji Prime Media scales organic traffic for Jaipur, USA, UK &amp; global brands through Technical &amp; Semantic SEO, White-Hat Digital PR, Guest Posting DR 50–90+, E-Commerce &amp; Programmatic SEO, and sub-second Next.js web architecture.
           </p>
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-4 mb-9">
+          <div className="flex flex-wrap items-center gap-3.5 mb-8">
             <Link
               href="#audit-tool"
-              className="inline-flex items-center justify-center gap-2 px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-sm sm:text-base tracking-wide transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm tracking-wide transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 cursor-pointer"
             >
               <Zap className="w-4 h-4 text-sky-400" />
               <span>RUN 3D AUDIT MATRIX</span>
@@ -254,20 +254,20 @@ export default function Technical3DHero() {
 
             <Link
               href="#services"
-              className="inline-flex items-center justify-center gap-2 px-7 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/40 font-semibold text-sm sm:text-base transition-all hover:-translate-y-0.5 cursor-pointer shadow-sm"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/40 font-semibold text-xs sm:text-sm transition-all hover:-translate-y-0.5 cursor-pointer shadow-sm"
             >
               <span>EXPLORE SERVICES</span>
             </Link>
           </div>
 
           {/* Technical Telemetry Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl pt-6 border-t border-white/20 text-white font-mono text-xs">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-3xl pt-5 border-t border-white/20 text-white font-mono text-xs">
             <div className="bg-white/10 backdrop-blur-md p-3 rounded-xl border border-white/15">
               <div className="text-[10px] text-blue-100 uppercase tracking-widest mb-1 flex items-center gap-1.5">
                 <Cpu className="w-3 h-3 text-white" />
                 <span>SPEED SCORE</span>
               </div>
-              <div className="text-lg sm:text-xl font-extrabold text-white">99/100 CWV</div>
+              <div className="text-base sm:text-lg font-extrabold text-white">99/100 CWV</div>
               <div className="text-[10px] text-blue-200 mt-0.5">&lt;0.8s LCP Engine</div>
             </div>
 
@@ -276,7 +276,7 @@ export default function Technical3DHero() {
                 <BarChart3 className="w-3 h-3 text-white" />
                 <span>AVG GROWTH</span>
               </div>
-              <div className="text-lg sm:text-xl font-extrabold text-white">+340%</div>
+              <div className="text-base sm:text-lg font-extrabold text-white">+340%</div>
               <div className="text-[10px] text-blue-200 mt-0.5">Organic Search Pipeline</div>
             </div>
 
@@ -285,7 +285,7 @@ export default function Technical3DHero() {
                 <ShieldCheck className="w-3 h-3 text-white" />
                 <span>RETENTION</span>
               </div>
-              <div className="text-lg sm:text-xl font-extrabold text-white">99.4%</div>
+              <div className="text-base sm:text-lg font-extrabold text-white">99.4%</div>
               <div className="text-[10px] text-blue-200 mt-0.5">Verified Contract SLA</div>
             </div>
 
@@ -294,7 +294,7 @@ export default function Technical3DHero() {
                 <Terminal className="w-3 h-3 text-white" />
                 <span>ARCHITECTURE</span>
               </div>
-              <div className="text-lg sm:text-xl font-extrabold text-white">HEADLESS</div>
+              <div className="text-base sm:text-lg font-extrabold text-white">HEADLESS</div>
               <div className="text-[10px] text-blue-200 mt-0.5">Next.js 16 + React 19</div>
             </div>
           </div>

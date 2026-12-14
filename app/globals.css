@@ -11,7 +11,7 @@
 }
 
 .font-bebas {
-  font-family: 'Bebas Neue', sans-serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 }
 
 .font-satoshi {
@@ -1759,11 +1759,11 @@ body {
 }
 
 .font-urbanist {
-  font-family: 'Urbanist', sans-serif !important;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
 }
 
 .font-inter {
-  font-family: 'Inter', sans-serif !important;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
 }
 
 .btn-border-wrap {

@@ -157,63 +157,63 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             aria-hidden="true"
           />
           <div className="relative z-10">
-            <div className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] mb-2 flex items-center gap-2 uppercase">
+            <div className="font-mono text-[11px] font-bold tracking-wider text-[#5b9bd5] mb-2 flex items-center gap-2 uppercase">
               <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-ping" />
               PRIMARY COMMERCIAL MILESTONE
             </div>
-            <div className="text-4xl sm:text-6xl font-bebas tracking-[0.06em] text-[#0f172a] mt-1 uppercase">
+            <div className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mt-1">
               {study.stat}{" "}
-              <span className="text-[#5b9bd5] text-3xl sm:text-5xl">
+              <span className="text-[#5b9bd5] text-xl sm:text-2xl">
                 {study.statLabel}
               </span>
             </div>
-            <p className="text-sm sm:text-base text-[#475569] mt-3 max-w-2xl leading-relaxed font-normal">
+            <p className="text-xs sm:text-[14px] text-[#475569] mt-2.5 max-w-2xl leading-relaxed font-normal">
               {study.heroMetric}
             </p>
           </div>
         </div>
 
         {/* 4 Key Metrics Cards */}
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-12 text-left">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mb-10 text-left">
           {study.metrics.map((m, idx) => (
             <div
               key={idx}
-              className="bg-white rounded-[4px] p-6 border border-[#bfdbfe] shadow-xs flex flex-col justify-between hover:border-[#5b9bd5]/60 transition-all"
+              className="bg-white rounded-[4px] p-5 border border-[#bfdbfe] shadow-xs flex flex-col justify-between hover:border-[#5b9bd5]/60 transition-all"
             >
-              <div className="font-bebas text-3xl sm:text-4xl tracking-[0.06em] text-[#5b9bd5] mb-1">
+              <div className="font-extrabold text-xl sm:text-2xl tracking-tight text-[#5b9bd5] mb-1">
                 {m.value}
               </div>
               <div>
-                <div className="font-bebas text-sm tracking-[0.14em] text-[#0f172a] uppercase">{m.label}</div>
-                <div className="text-xs font-mono text-[#64748b] mt-1">{m.detail}</div>
+                <div className="font-bold text-xs sm:text-[13px] tracking-tight text-[#0f172a]">{m.label}</div>
+                <div className="text-[11px] font-mono text-[#64748b] mt-1">{m.detail}</div>
               </div>
             </div>
           ))}
         </div>
 
         {/* Overview Box */}
-        <div className="bg-white rounded-[4px] p-8 sm:p-10 border border-[#bfdbfe] shadow-xs mb-12 text-left">
-          <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-3">
-            // EXECUTIVE SUMMARY
+        <div className="bg-white rounded-[4px] p-7 sm:p-9 border border-[#bfdbfe] shadow-xs mb-10 text-left">
+          <span className="font-mono text-[11px] font-bold tracking-wider text-[#5b9bd5] uppercase block mb-2.5">
+            Executive Summary
           </span>
-          <p className="text-base sm:text-lg text-[#475569] leading-[2rem] font-normal">
+          <p className="text-sm sm:text-[15px] text-[#475569] leading-relaxed font-normal">
             {study.overview}
           </p>
         </div>
 
         {/* The Challenge & The Solution */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-12 text-left">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10 text-left">
           {/* Challenge Box */}
-          <div className="bg-white rounded-[4px] p-8 border border-[#bfdbfe] shadow-xs">
-            <span className="font-bebas text-xs tracking-[0.24em] text-rose-400 uppercase block mb-3">
-              // THE BOTTLENECK
+          <div className="bg-white rounded-[4px] p-7 border border-[#bfdbfe] shadow-xs">
+            <span className="font-mono text-[11px] font-bold tracking-wider text-rose-500 uppercase block mb-2">
+              The Bottleneck
             </span>
-            <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.08em] text-[#0f172a] mb-4 uppercase">
+            <h3 className="font-extrabold text-lg sm:text-xl tracking-tight text-[#0f172a] mb-3.5">
               {study.challenge.heading}
             </h3>
-            <ul className="space-y-3.5">
+            <ul className="space-y-3">
               {study.challenge.points.map((pt, i) => (
-                <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-[#475569]">
+                <li key={i} className="flex items-start gap-3 text-xs sm:text-[13px] text-[#475569]">
                   <span className="text-rose-400 font-bold shrink-0 mt-0.5 font-mono">✕</span>
                   <span className="leading-relaxed">{pt}</span>
                 </li>
@@ -222,19 +222,19 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
 
           {/* Solution Box */}
-          <div className="bg-white rounded-[4px] p-8 border border-[#bfdbfe] shadow-xs">
-            <span className="font-bebas text-xs tracking-[0.24em] text-[#5b9bd5] uppercase block mb-3">
-              // THE STRATEGY
+          <div className="bg-white rounded-[4px] p-7 border border-[#bfdbfe] shadow-xs">
+            <span className="font-mono text-[11px] font-bold tracking-wider text-[#5b9bd5] uppercase block mb-2">
+              The Strategy
             </span>
-            <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.08em] text-[#0f172a] mb-3 uppercase">
+            <h3 className="font-extrabold text-lg sm:text-xl tracking-tight text-[#0f172a] mb-2.5">
               {study.solution.heading}
             </h3>
-            <p className="text-xs sm:text-sm text-[#475569] mb-4 leading-relaxed font-normal">
+            <p className="text-xs sm:text-[13px] text-[#475569] mb-3.5 leading-relaxed font-normal">
               {study.solution.description}
             </p>
-            <ul className="space-y-3.5">
+            <ul className="space-y-3">
               {study.solution.keyPoints.map((pt, i) => (
-                <li key={i} className="flex items-start gap-3 text-xs sm:text-sm text-[#475569]">
+                <li key={i} className="flex items-start gap-3 text-xs sm:text-[13px] text-[#475569]">
                   <span className="text-[#5b9bd5] font-bold shrink-0 mt-0.5 font-mono">✓</span>
                   <span className="leading-relaxed">{pt}</span>
                 </li>
@@ -244,14 +244,14 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         </div>
 
         {/* Full Deliverables & Tech Architecture */}
-        <div className="bg-white rounded-[4px] p-8 sm:p-10 border border-[#bfdbfe] shadow-xs mb-12 text-left">
+        <div className="bg-white rounded-[4px] p-7 sm:p-9 border border-[#bfdbfe] shadow-xs mb-10 text-left">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <div className="md:col-span-2">
-              <span className="font-bebas text-xs sm:text-sm tracking-[0.24em] text-[#5b9bd5] uppercase block mb-3">
-                // DELIVERABLES MATRIX
+              <span className="font-mono text-[11px] font-bold tracking-wider text-[#5b9bd5] uppercase block mb-2">
+                Deliverables Matrix
               </span>
-              <h3 className="font-bebas text-2xl sm:text-3xl tracking-[0.08em] text-[#0f172a] mb-5 uppercase">
-                EXECUTED PROJECT DELIVERABLES
+              <h3 className="font-extrabold text-lg sm:text-xl tracking-tight text-[#0f172a] mb-4">
+                Executed Project Deliverables
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {study.deliverables.map((item, idx) => (
@@ -298,15 +298,15 @@ export default async function ProjectDetailPage({ params }: PageProps) {
               VERIFIED CLIENT REVIEW
             </span>
           </div>
-          <p className="text-base sm:text-xl text-[#475569] font-normal italic leading-[2rem] mb-6">
+          <p className="text-sm sm:text-[16px] text-[#475569] font-normal italic leading-relaxed mb-5">
             &ldquo;{study.testimonial.quote}&rdquo;
           </p>
           <div className="flex items-center gap-3.5">
-            <div className="w-11 h-11 rounded-[4px] bg-[#5b9bd5] text-white flex items-center justify-center font-bebas text-base">
+            <div className="w-10 h-10 rounded-[4px] bg-[#5b9bd5] text-white flex items-center justify-center font-bold text-sm">
               {study.testimonial.author.slice(0, 2).toUpperCase()}
             </div>
             <div>
-              <div className="font-bebas text-lg tracking-[0.1em] text-[#0f172a] uppercase">{study.testimonial.author}</div>
+              <div className="font-bold text-sm sm:text-[15px] tracking-tight text-[#0f172a]">{study.testimonial.author}</div>
               <div className="text-xs font-mono text-[#64748b]">
                 {study.testimonial.role} • {study.testimonial.company}
               </div>
@@ -324,7 +324,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
             <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-2">
               Sprint Capacity Available
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight mb-4 text-[#0f172a] leading-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight mb-3 text-[#0f172a] leading-snug">
               Ready to Achieve Similar Results for Your Business?
             </h2>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-7">
@@ -351,7 +351,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         <div className="text-left">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
                 Explore More Case Studies
               </h2>
               <p className="text-xs font-mono text-[#64748b] mt-1">
@@ -388,7 +388,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                     <span className="text-[11px] font-mono font-bold tracking-normal text-[#1d4ed8] bg-[#edf5fd] px-2.5 py-0.5 rounded border border-[#bfdbfe] inline-block mb-2">
                       {item.category}
                     </span>
-                    <h3 className="text-lg font-bold tracking-tight text-[#0f172a] group-hover:text-[#2563eb] transition-colors mb-2">
+                    <h3 className="text-base font-bold tracking-tight text-[#0f172a] group-hover:text-[#2563eb] transition-colors mb-1.5">
                       {item.shortTitle}
                     </h3>
                     <p className="text-xs text-[#64748b] line-clamp-2 leading-relaxed mb-4">

@@ -22,11 +22,11 @@ export default function TechnicalSchematicBanner() {
             <span>Enterprise Blueprint Architecture</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white mb-3 leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-white mb-2.5 leading-snug">
             Web Design &amp; Technical Engineering
           </h2>
 
-          <p className="text-sm sm:text-base text-blue-50 leading-relaxed font-normal max-w-2xl mx-auto">
+          <p className="text-[13px] sm:text-[15px] text-blue-50 leading-relaxed font-normal max-w-2xl mx-auto">
             High-performance, responsive, and SEO-engineered web platforms built on Next.js 16, React 19, and cloud-native edge infrastructure.
           </p>
         </div>
@@ -38,7 +38,7 @@ export default function TechnicalSchematicBanner() {
               <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-white mb-3">
                 <Globe2 className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-white mb-1">Global SEO Hierarchy</h3>
+              <h3 className="text-[15px] font-bold text-white mb-1">Global SEO Hierarchy</h3>
               <p className="text-xs text-blue-100 leading-relaxed">
                 Clean semantic HTML5 architecture, structured schema JSON-LD, and topical authority maps.
               </p>
@@ -53,7 +53,7 @@ export default function TechnicalSchematicBanner() {
               <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-white mb-3">
                 <Zap className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-white mb-1">Sub-Second CWV</h3>
+              <h3 className="text-[15px] font-bold text-white mb-1">Sub-Second CWV</h3>
               <p className="text-xs text-blue-100 leading-relaxed">
                 Zero render-blocking scripts, fluid image optimization, and partial pre-rendering edge caching.
               </p>
@@ -68,7 +68,7 @@ export default function TechnicalSchematicBanner() {
               <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-white mb-3">
                 <Cpu className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-white mb-1">Headless React 19</h3>
+              <h3 className="text-[15px] font-bold text-white mb-1">Headless React 19</h3>
               <p className="text-xs text-blue-100 leading-relaxed">
                 Decoupled headless frontends with TypeScript, Turbopack, and automated CI/CD deployment pipelines.
               </p>
@@ -83,7 +83,7 @@ export default function TechnicalSchematicBanner() {
               <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center text-white mb-3">
                 <ShieldCheck className="w-5 h-5" />
               </div>
-              <h3 className="text-base font-bold text-white mb-1">Enterprise Security</h3>
+              <h3 className="text-[15px] font-bold text-white mb-1">Enterprise Security</h3>
               <p className="text-xs text-blue-100 leading-relaxed">
                 Automated DDoS firewall, strict Content Security Policy, and sanitized database ORM queries.
               </p>

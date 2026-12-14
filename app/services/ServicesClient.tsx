@@ -594,10 +594,10 @@ export default function ServicesClient() {
             <span>Full-Funnel Organic Growth Directory</span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight mb-3">
+          <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight leading-snug mb-2.5">
             Master Service Directory
           </h2>
-          <p className="font-satoshi text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
+          <p className="font-satoshi text-[13px] sm:text-[15px] text-[#475569] leading-relaxed font-normal">
             16 production-grade agency services &amp; website engineering solutions calibrated dynamically by country and local settlement currency.
           </p>
         </div>
@@ -605,7 +605,7 @@ export default function ServicesClient() {
         {/* Global Currency & Country Selector Toolbar */}
         <div className="mb-8 p-5 rounded-[4px] bg-white border border-[#bfdbfe] shadow-lg">
           <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-[#bfdbfe]">
-            <div className="flex items-center gap-2 text-xs font-bebas tracking-[0.14em] text-[#0f172a] uppercase">
+            <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-[#0f172a] uppercase">
               <span className="text-[#5b9bd5]">🌍</span>
               <span>SELECT SETTLEMENT CURRENCY &amp; COUNTRY:</span>
             </div>
@@ -623,7 +623,7 @@ export default function ServicesClient() {
                   key={c.code}
                   type="button"
                   onClick={() => switchCountry(c.code)}
-                  className={`flex items-center justify-between gap-2 p-2.5 rounded-[4px] text-xs font-bebas tracking-[0.12em] uppercase transition-all cursor-pointer border ${
+                  className={`flex items-center justify-between gap-2 p-2.5 rounded-[4px] text-xs font-semibold tracking-normal transition-all cursor-pointer border ${
                     isActive
                       ? "bg-[#5b9bd5] border-[#5b9bd5] text-white shadow-[0_4px_14px_rgba(91, 155, 213,0.3)]"
                       : "bg-[#edf5fd] hover:bg-[#dbeafe] text-[#1e293b] border-[#bfdbfe]"
@@ -657,7 +657,7 @@ export default function ServicesClient() {
               <button
                 key={cat}
                 onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-[4px] font-bebas text-xs sm:text-sm tracking-[0.14em] uppercase transition-all cursor-pointer ${
+                className={`px-4 py-2 rounded-[4px] font-bold text-xs tracking-wide uppercase transition-all cursor-pointer ${
                   activeCategory === cat
                     ? "bg-[#5b9bd5] text-white shadow-[0_4px_14px_rgba(91, 155, 213,0.35)]"
                     : "bg-[#edf5fd] text-[#1e293b] hover:bg-[#dbeafe] border border-[#bfdbfe]"
@@ -693,7 +693,7 @@ export default function ServicesClient() {
         {filteredServices.length === 0 ? (
           <div className="text-center py-16 bg-white border border-[#bfdbfe] rounded-[4px] p-8">
             <span className="text-4xl block mb-3">🔍</span>
-            <h3 className="font-bebas text-2xl text-[#0f172a] tracking-[0.14em] uppercase mb-1">No services found</h3>
+            <h3 className="font-bold text-lg text-[#0f172a] tracking-tight mb-1">No services found</h3>
             <p className="text-xs text-[#64748b] mb-4 font-satoshi">
               We couldn&apos;t find any service matching &quot;{searchQuery}&quot;.
             </p>
@@ -702,7 +702,7 @@ export default function ServicesClient() {
                 setSearchQuery("");
                 setActiveCategory("All");
               }}
-              className="px-5 py-2 rounded-[4px] bg-[#edf5fd] hover:bg-[#edf5fd] text-xs font-bebas tracking-[0.14em] text-[#1d4ed8] border border-[#bfdbfe] cursor-pointer uppercase font-bold"
+              className="px-5 py-2 rounded-[4px] bg-[#edf5fd] hover:bg-[#edf5fd] text-xs font-bold tracking-wide text-[#1d4ed8] border border-[#bfdbfe] cursor-pointer uppercase"
             >
               Reset Filters
             </button>
@@ -760,7 +760,7 @@ export default function ServicesClient() {
               </button>
             </div>
 
-            <h3 className="font-bebas text-2xl sm:text-3xl text-[#0f172a] tracking-[0.14em] uppercase mb-2">
+            <h3 className="font-bold text-lg sm:text-xl text-[#0f172a] tracking-tight mb-2">
               {activeModalService.name}
             </h3>
             <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-5 font-normal">
@@ -992,14 +992,14 @@ export default function ServicesClient() {
       <section className="relative py-16 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto">
         <div className="bg-white rounded-[4px] p-8 md:p-12 border border-[#bfdbfe] shadow-xl text-[#0f172a] flex flex-col lg:flex-row items-center justify-between gap-8 font-satoshi">
           <div className="max-w-2xl text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-[#5b9bd5] text-xs font-bebas tracking-[0.16em] uppercase mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-[#5b9bd5] text-[11px] font-mono font-bold tracking-wider uppercase mb-3">
               <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
               <span>Multi-Currency Escrow &amp; Bank Settlement</span>
             </div>
-            <h3 className="font-bebas text-3xl sm:text-4xl text-[#0f172a] tracking-[0.14em] uppercase mb-2">
+            <h3 className="font-extrabold text-xl sm:text-2xl text-[#0f172a] tracking-tight mb-2">
               Ready to Authorize a Service or Retainer?
             </h3>
-            <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
+            <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed font-normal">
               Our dedicated global client payment portal supports domestic settlements in INR (₹), USD ($), GBP (£), EUR (€), AUD (A$), and AED (د.إ) via Stripe, Bank Wire/SWIFT, Wise, UPI, and PayPal with zero foreign transaction fees.
             </p>
           </div>
@@ -1013,7 +1013,7 @@ export default function ServicesClient() {
                 const el = document.getElementById("payment-portal");
                 if (el) el.scrollIntoView({ behavior: "smooth" });
               }}
-              className="inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm tracking-[0.16em] uppercase px-8 py-4 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all text-center whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs sm:text-sm tracking-wide uppercase px-7 py-3.5 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all text-center whitespace-nowrap cursor-pointer"
             >
               <span>Open Payment Portal</span>
               <span>💳 ↓</span>
@@ -1034,14 +1034,14 @@ export default function ServicesClient() {
           {/* Section Header */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-6 border-b border-[#bfdbfe]">
             <div>
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#edf5fd] text-[#1d4ed8] text-xs font-mono tracking-normal font-bold uppercase border border-[#bfdbfe] mb-3">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#edf5fd] text-[#1d4ed8] text-[11px] font-mono tracking-normal font-bold uppercase border border-[#bfdbfe] mb-3">
                 <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
                 <span>Balaji Prime Media • Direct In-Page Escrow Settlement</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight leading-snug">
                 Client Payment &amp; Service Authorization
               </h2>
-              <p className="text-xs sm:text-sm text-[#475569] mt-2 max-w-2xl leading-relaxed">
+              <p className="text-xs sm:text-[13.5px] text-[#475569] mt-2 max-w-2xl leading-relaxed">
                 Authorize your deliverables right here on this page with instant domestic settlement in INR (₹) or cross-border payment in USD ($), GBP (£), and EUR (€).
               </p>
             </div>

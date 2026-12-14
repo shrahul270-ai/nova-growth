@@ -33,16 +33,16 @@ export default function OurPurpose3DSection() {
             </div>
 
             {/* Main Headline */}
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight leading-tight text-[#0f172a] mb-4">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight leading-snug text-[#0f172a] mb-3">
               We Help Businesses Win in the World&apos;s Most{" "}
               <span className="text-[#2563eb]">Competitive</span> Search Markets.
             </h2>
 
             {/* Description Body Paragraphs */}
-            <p className="text-[#475569] text-sm leading-relaxed mb-3 font-normal font-satoshi">
+            <p className="text-[#475569] text-xs sm:text-[13.5px] leading-relaxed mb-3 font-normal font-satoshi">
               Founded on the principle that digital marketing should be measurable, ethical, and high-ROI, Balaji Prime Media combines deep engineering discipline with data-driven outreach.
             </p>
-            <p className="text-[#475569] text-sm leading-relaxed font-normal font-satoshi">
+            <p className="text-[#475569] text-xs sm:text-[13.5px] leading-relaxed font-normal font-satoshi">
               We partner with forward-thinking founders and marketing teams who demand real business outcomes — qualified pipeline, organic revenue, and long-term brand growth.
             </p>
 
@@ -65,7 +65,7 @@ export default function OurPurpose3DSection() {
                   />
                 </div>
                 <div className="text-left">
-                  <span className="text-2xl font-extrabold text-[#0f172a] block leading-none tracking-tight">
+                  <span className="text-xl font-extrabold text-[#0f172a] block leading-none tracking-tight">
                     850+
                   </span>
                   <span className="text-xs font-bold text-[#0f172a] block mt-1">
@@ -89,7 +89,7 @@ export default function OurPurpose3DSection() {
                   />
                 </div>
                 <div className="text-left">
-                  <span className="text-2xl font-extrabold text-[#0f172a] block leading-none tracking-tight">
+                  <span className="text-xl font-extrabold text-[#0f172a] block leading-none tracking-tight">
                     100%
                   </span>
                   <span className="text-xs font-bold text-[#0f172a] block mt-1">
@@ -113,7 +113,7 @@ export default function OurPurpose3DSection() {
                   />
                 </div>
                 <div className="text-left">
-                  <span className="text-2xl font-extrabold text-[#0f172a] block leading-none tracking-tight">
+                  <span className="text-xl font-extrabold text-[#0f172a] block leading-none tracking-tight">
                     7–14d
                   </span>
                   <span className="text-xs font-bold text-[#0f172a] block mt-1">

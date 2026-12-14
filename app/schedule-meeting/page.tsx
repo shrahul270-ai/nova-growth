@@ -91,7 +91,7 @@ export default function ScheduleMeetingPage() {
             Strategy Meeting
           </span>
         </h1>
-        <p className="font-satoshi text-sm sm:text-base text-[#475569] max-w-xl mx-auto leading-relaxed font-normal">
+        <p className="font-satoshi text-[13px] sm:text-[15px] text-[#475569] max-w-xl mx-auto leading-relaxed font-normal">
           Book a 30-minute private call directly with our lead search strategist. We audit your current organic baseline and map out actionable high-DA growth targets.
         </p>
       </section>
@@ -103,7 +103,7 @@ export default function ScheduleMeetingPage() {
             <div className="w-16 h-16 rounded-xl bg-[#5b9bd5]/20 text-[#5b9bd5] border border-[#5b9bd5] flex items-center justify-center mx-auto">
               <CheckCircle2 className="w-8 h-8" />
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight">
               Strategy Call Confirmed!
             </h2>
             <div className="bg-[#f8fafc] rounded-[4px] p-4 sm:p-5 border border-[#bfdbfe] text-left space-y-2 text-xs sm:text-sm text-[#475569] font-mono">
@@ -155,7 +155,7 @@ export default function ScheduleMeetingPage() {
                 <span className="font-bold text-xs tracking-[0.2em] uppercase text-[#5b9bd5] block mb-1">
                   SESSION OVERVIEW
                 </span>
-                <h3 className="font-bold text-xl sm:text-2xl text-[#0f172a] tracking-normal uppercase">
+                <h3 className="font-bold text-base sm:text-lg text-[#0f172a] tracking-tight">
                   30-Min High-Impact Strategy Call
                 </h3>
               </div>

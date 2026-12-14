@@ -164,13 +164,13 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
               <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
               <span>Bank-Grade Escrow &amp; Client Settlement</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight leading-snug">
               Secure Multi-Currency{" "}
               <span className="text-[#2563eb]">
                 Payment &amp; Invoicing Portal
               </span>
             </h2>
-            <p className="text-sm sm:text-[15px] text-[#475569] mt-3">
+            <p className="text-[13px] sm:text-[14px] text-[#475569] mt-2.5">
               Seamless domestic &amp; international settlement across India, North America, the UK, Europe, UAE, and Australia.
             </p>
           </div>
@@ -247,7 +247,7 @@ function PaymentSectionInner({ hideHeader = false }: { hideHeader?: boolean }) {
               Payment Confirmed &amp; Escrow Activated
             </span>
             
-            <h3 className="text-2xl sm:text-3xl font-black text-[#0f172a] mb-2">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] mb-2">
               Settlement Successfully Initiated
             </h3>
             

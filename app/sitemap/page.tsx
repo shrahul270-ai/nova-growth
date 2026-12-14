@@ -88,7 +88,7 @@ export default function SitemapPage() {
               Sitemap
             </span>
           </h1>
-          <p className="text-[#475569] text-base sm:text-lg max-w-3xl leading-relaxed mb-6">
+          <p className="text-[#475569] text-[13px] sm:text-[15px] max-w-3xl leading-relaxed mb-6">
             Complete directory of every page on Balaji Prime Media — Technical &amp; Semantic SEO,
             White-Hat Digital PR, Guest Posting DR 50–90+, Next.js Web Architecture, Case Studies,
             and Engineering Resources.
@@ -117,7 +117,7 @@ export default function SitemapPage() {
             <div className="text-xs font-mono uppercase tracking-widest text-[#2563eb] mb-2">
               // 01. PRIMARY NAVIGATION
             </div>
-            <h2 className="text-xl font-bold text-[#0f172a] mb-4">Core Pages</h2>
+            <h2 className="text-base sm:text-lg font-bold text-[#0f172a] mb-3.5">Core Pages</h2>
             <ul className="space-y-2.5">
               {corePages.map((item) => (
                 <li key={item.href}>
@@ -142,7 +142,7 @@ export default function SitemapPage() {
             <div className="text-xs font-mono uppercase tracking-widest text-[#2563eb] mb-2">
               // 02. REGIONAL &amp; CONVERSION
             </div>
-            <h2 className="text-xl font-bold text-[#0f172a] mb-4">Global Markets &amp; Tools</h2>
+            <h2 className="text-base sm:text-lg font-bold text-[#0f172a] mb-3.5">Global Markets &amp; Tools</h2>
             <ul className="space-y-2.5">
               {regionalAndGrowthPages.map((item) => (
                 <li key={item.href}>
@@ -167,7 +167,7 @@ export default function SitemapPage() {
             <div className="text-xs font-mono uppercase tracking-widest text-[#2563eb] mb-2">
               // 03. VERIFICATION &amp; SLA
             </div>
-            <h2 className="text-xl font-bold text-[#0f172a] mb-4">Support &amp; Legal</h2>
+            <h2 className="text-base sm:text-lg font-bold text-[#0f172a] mb-3.5">Support &amp; Legal</h2>
             <ul className="space-y-2.5">
               {supportAndLegalPages.map((item) => (
                 <li key={item.href}>
@@ -209,7 +209,7 @@ export default function SitemapPage() {
             <div className="text-xs font-mono uppercase tracking-widest text-[#2563eb] mb-2">
               // 04. SERVICE CATALOG ({servicesData.length})
             </div>
-            <h2 className="text-xl font-bold text-[#0f172a] mb-4">SEO &amp; Engineering Services</h2>
+            <h2 className="text-base sm:text-lg font-bold text-[#0f172a] mb-3.5">SEO &amp; Engineering Services</h2>
             <ul className="space-y-2.5">
               {servicesData.map((service) => (
                 <li key={service.id}>
@@ -232,7 +232,7 @@ export default function SitemapPage() {
             <div className="text-xs font-mono uppercase tracking-widest text-[#2563eb] mb-2">
               // 05. CLIENT RESULTS ({caseStudiesData.length})
             </div>
-            <h2 className="text-xl font-bold text-[#0f172a] mb-4">Case Studies</h2>
+            <h2 className="text-base sm:text-lg font-bold text-[#0f172a] mb-3.5">Case Studies</h2>
             <ul className="space-y-2.5">
               {caseStudiesData.map((cs) => (
                 <li key={cs.id}>
@@ -257,7 +257,7 @@ export default function SitemapPage() {
             <div className="text-xs font-mono uppercase tracking-widest text-[#2563eb] mb-2">
               // 06. EDITORIAL BLOG ({blogPosts.length})
             </div>
-            <h2 className="text-xl font-bold text-[#0f172a] mb-4">SEO &amp; Web Guides</h2>
+            <h2 className="text-base sm:text-lg font-bold text-[#0f172a] mb-3.5">SEO &amp; Web Guides</h2>
             <ul className="space-y-2.5">
               {blogPosts.map((post) => (
                 <li key={post.id}>

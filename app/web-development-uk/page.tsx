@@ -139,7 +139,7 @@ export default function WebDevelopmentUkPage() {
             </span>
           </h1>
 
-          <p className="font-satoshi text-[#475569] text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-7 font-normal">
+          <p className="font-satoshi text-[#475569] text-[13px] sm:text-[15px] leading-relaxed max-w-2xl mx-auto mb-7 font-normal">
             We craft sub-second web applications and headless e-commerce stores designed to convert British consumers. Built with Next.js App Router, TypeScript, and UK GDPR-compliant edge architectures.
           </p>
 
@@ -166,7 +166,7 @@ export default function WebDevelopmentUkPage() {
           <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-1">
             Engineering Specifications
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
             Engineered for the UK Digital Economy
           </h2>
           <p className="text-xs sm:text-sm text-[#64748b] mt-2 font-mono">
@@ -179,10 +179,10 @@ export default function WebDevelopmentUkPage() {
             <div key={idx} className="bg-white p-6 rounded-xl border border-[#bfdbfe] shadow-lg flex flex-col justify-between hover:border-[#5b9bd5]/40 transition-colors">
               <div>
                 <span className="text-3xl mb-3 block">{item.icon}</span>
-                <h3 className="text-lg font-bold tracking-tight text-[#0f172a] mb-2">
+                <h3 className="text-base font-bold tracking-tight text-[#0f172a] mb-1.5">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#64748b] leading-relaxed font-normal">
+                <p className="text-xs sm:text-[13px] text-[#64748b] leading-relaxed font-normal">
                   {item.desc}
                 </p>
               </div>
@@ -198,7 +198,7 @@ export default function WebDevelopmentUkPage() {
             <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-1">
               Development Sprints
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
               Our UK Bespoke Engineering Sprint
             </h2>
           </div>
@@ -206,28 +206,28 @@ export default function WebDevelopmentUkPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="p-6 rounded-xl bg-[#f8fafc] border border-[#bfdbfe]">
               <span className="text-[#1d4ed8] font-mono font-bold text-xs">SPRINT 01 • DISCOVERY</span>
-              <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mt-2 mb-2">Technical Architecture &amp; Wireframes</h3>
+              <h3 className="text-base font-bold text-[#0f172a] tracking-tight mt-2 mb-1.5">Technical Architecture &amp; Wireframes</h3>
               <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 User journey mapping, technical database schema, and high-fidelity Figma prototypes built for British customer flows.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-[#f8fafc] border border-[#bfdbfe]">
               <span className="text-[#1d4ed8] font-mono font-bold text-xs">SPRINT 02 • FRONTEND</span>
-              <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mt-2 mb-2">Next.js App Router Engineering</h3>
+              <h3 className="text-base font-bold text-[#0f172a] tracking-tight mt-2 mb-1.5">Next.js App Router Engineering</h3>
               <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 Modern modular TypeScript, Tailwind styling, smooth CSS micro-interactions, and server components.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-[#f8fafc] border border-[#bfdbfe]">
               <span className="text-[#1d4ed8] font-mono font-bold text-xs">SPRINT 03 • INTEGRATION</span>
-              <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mt-2 mb-2">APIs, Gateways &amp; CMS Connectors</h3>
+              <h3 className="text-base font-bold text-[#0f172a] tracking-tight mt-2 mb-1.5">APIs, Gateways &amp; CMS Connectors</h3>
               <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 Connecting Stripe UK, headless CMS (Sanity / Strapi / Shopify), CRM workflows, and automated email notifications.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-[#f8fafc] border border-[#bfdbfe]">
               <span className="text-[#1d4ed8] font-mono font-bold text-xs">SPRINT 04 • QA &amp; LAUNCH</span>
-              <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mt-2 mb-2">Core Web Vitals &amp; Handover</h3>
+              <h3 className="text-base font-bold text-[#0f172a] tracking-tight mt-2 mb-1.5">Core Web Vitals &amp; Handover</h3>
               <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 Full Lighthouse verification (95+ score), cross-browser browser testing, DNS setup, and Git repository handover.
               </p>
@@ -248,18 +248,18 @@ export default function WebDevelopmentUkPage() {
             <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-1">
               Transparency &amp; Delivery
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
               Frequently Asked Questions (UK Clients)
             </h2>
           </div>
 
           <div className="space-y-4">
             {ukFaqs.map((faq, idx) => (
-              <div key={idx} className="p-6 rounded-xl bg-white border border-[#bfdbfe]">
-                <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mb-2">
+              <div key={idx} className="p-5 sm:p-6 rounded-xl bg-white border border-[#bfdbfe]">
+                <h3 className="text-sm sm:text-[15px] font-bold text-[#0f172a] tracking-tight mb-1.5">
                   {faq.q}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
+                <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed font-normal">
                   {faq.a}
                 </p>
               </div>
@@ -274,7 +274,7 @@ export default function WebDevelopmentUkPage() {
           <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-2">
             Launch UK Project
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-3 leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] mb-2.5 leading-snug">
             Start Your Web Project With Balaji Prime Media
           </h2>
           <p className="text-xs sm:text-sm text-[#64748b] max-w-xl mx-auto mb-7 font-normal leading-relaxed">

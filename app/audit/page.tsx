@@ -55,7 +55,7 @@ export default function AuditPage() {
                 SEO Health Diagnostic
               </span>
             </h1>
-            <p className="text-sm sm:text-base text-[#475569] mt-2 max-w-xl mx-auto leading-relaxed font-normal">
+            <p className="text-[13px] sm:text-[15px] text-[#475569] mt-2 max-w-xl mx-auto leading-relaxed font-normal">
               Scan page speed, metadata, Core Web Vitals, and indexing health in seconds.
             </p>
           </div>
@@ -73,7 +73,7 @@ export default function AuditPage() {
         <div className="max-w-4xl mx-auto mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
           <div className="bg-white p-6 rounded-xl border border-[#bfdbfe] shadow-xl">
             <span className="text-2xl mb-2 block">🏆</span>
-            <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mb-1">Google Ranking Forecast</h3>
+            <h3 className="text-base font-bold text-[#0f172a] tracking-tight mb-1">Google Ranking Forecast</h3>
             <p className="text-xs text-[#475569] leading-relaxed font-normal">
               Calculates your live SERP placement tier based on on-page depth, schema structured data, and technical indexing signals.
             </p>
@@ -81,7 +81,7 @@ export default function AuditPage() {
 
           <div className="bg-white p-6 rounded-xl border border-[#bfdbfe] shadow-xl">
             <span className="text-2xl mb-2 block">⚡</span>
-            <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mb-1">Live Server Latency (TTFB)</h3>
+            <h3 className="text-base font-bold text-[#0f172a] tracking-tight mb-1">Live Server Latency (TTFB)</h3>
             <p className="text-xs text-[#475569] leading-relaxed font-normal">
               Measures real millisecond Time to First Byte across global infrastructure to identify server and hosting bottlenecks.
             </p>
@@ -89,7 +89,7 @@ export default function AuditPage() {
 
           <div className="bg-white p-6 rounded-xl border border-[#bfdbfe] shadow-xl">
             <span className="text-2xl mb-2 block">🔍</span>
-            <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mb-1">Technical Crawlability</h3>
+            <h3 className="text-base font-bold text-[#0f172a] tracking-tight mb-1">Technical Crawlability</h3>
             <p className="text-xs text-[#475569] leading-relaxed font-normal">
               Live checks for robots.txt files, XML sitemaps, canonical tags, and mobile-friendly responsive viewports.
             </p>

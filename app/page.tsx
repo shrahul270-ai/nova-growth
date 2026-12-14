@@ -215,11 +215,11 @@ export default function Home() {
                 <span>Core Engineering Capabilities</span>
               </div>
 
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-3 leading-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] mb-2.5 leading-snug">
                 Precision SEO &amp; Next.js Web Systems
               </h2>
 
-              <p className="text-sm sm:text-base md:text-lg text-[#475569] leading-relaxed max-w-2xl mx-auto">
+              <p className="text-[13px] sm:text-[15px] text-[#475569] leading-relaxed max-w-2xl mx-auto font-normal">
                 Every Technical &amp; Semantic SEO, Guest Posting DR 50–90+, and Next.js web architecture module is engineered for Core Web Vitals optimization and measurable organic revenue.
               </p>
 
@@ -332,10 +332,10 @@ export default function Home() {
             {/* Header + Filter Tabs */}
             <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-12">
               <div>
-                <span className="font-mono text-xs font-bold tracking-wide text-[#2563eb] uppercase block mb-1.5">
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#2563eb] uppercase block mb-1.5">
                   Proven Impact
                 </span>
-                <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
                   Selected Client Systems
                 </h2>
               </div>
@@ -392,13 +392,13 @@ export default function Home() {
                   {/* Content Container */}
                   <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
                     <div>
-                      <div className="text-xs font-mono font-bold text-[#2563eb] uppercase tracking-normal mb-1.5">
+                      <div className="text-[11px] font-mono font-bold text-[#2563eb] uppercase tracking-wide mb-1">
                         {item.category}
                       </div>
-                      <h3 className="text-lg sm:text-xl font-bold text-[#0f172a] mb-2 group-hover:text-[#2563eb] transition-colors">
+                      <h3 className="text-base sm:text-[17px] font-bold text-[#0f172a] mb-1.5 group-hover:text-[#2563eb] transition-colors tracking-tight leading-snug">
                         {item.title}
                       </h3>
-                      <p className="text-sm text-[#475569] leading-relaxed mb-6 font-normal">
+                      <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mb-5 font-normal">
                         {item.desc}
                       </p>
                     </div>
@@ -423,19 +423,19 @@ export default function Home() {
         </section>
 
         {/* =========================================================================
-            6. FOUNDER & LEADERSHIP SHOWCASE (E-E-A-T Signal for Google & Clients)
+            6. EXECUTIVE LEADERS TEAM SHOWCASE
            ========================================================================= */}
-        <section id="leadership" className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-[#f0f7ff] border-y border-blue-100 relative overflow-hidden">
+        <section id="leadership" className="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-[#f0f7ff] border-y border-blue-100 relative overflow-hidden">
           <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-3xl mx-auto mb-10">
-              <span className="font-mono text-xs font-bold tracking-wide text-[#2563eb] uppercase block mb-1.5">
-                Executive Leadership
+            <div className="text-center max-w-2xl mx-auto mb-9">
+              <span className="font-mono text-[11px] font-bold tracking-wider text-[#2563eb] uppercase block mb-1.5">
+                Our Specialists
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-2.5 leading-tight">
-                Direct Senior Strategist Accountability
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] mb-2 leading-snug">
+                Executive Leaders Team
               </h2>
-              <p className="text-sm sm:text-base text-[#475569] max-w-xl mx-auto">
-                No middle managers or delegated juniors. Your search and technical architecture is led directly by enterprise engineering practitioners.
+              <p className="text-[13px] sm:text-[15px] text-[#475569] max-w-xl mx-auto leading-relaxed font-normal">
+                Dedicated development, design, SEO, social media, and e-commerce specialists driving client growth at Balaji Prime Media.
               </p>
             </div>
 
@@ -446,17 +446,17 @@ export default function Home() {
         {/* =========================================================================
             7. INTERACTIVE 20-POINT SEO & GROWTH AUDIT TERMINAL
            ========================================================================= */}
-        <section id="audit-tool" className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-white relative">
-          <div className="max-w-4xl mx-auto bg-gradient-to-br from-[#f8fafc] to-[#edf5fd] rounded-3xl p-6 sm:p-10 border border-[#bfdbfe] shadow-xl">
-            <div className="text-center max-w-2xl mx-auto mb-8">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-100/70 border border-blue-200 text-[#1d4ed8] font-mono text-xs tracking-normal uppercase mb-3 font-bold">
+        <section id="audit-tool" className="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-white relative">
+          <div className="max-w-4xl mx-auto bg-gradient-to-br from-[#f8fafc] to-[#edf5fd] rounded-3xl p-6 sm:p-9 border border-[#bfdbfe] shadow-xl">
+            <div className="text-center max-w-2xl mx-auto mb-7">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-100/70 border border-blue-200 text-[#1d4ed8] font-mono text-[11px] tracking-wide uppercase mb-3 font-bold">
                 <Terminal className="w-3.5 h-3.5" />
                 <span>Instant 20-Point Technical Audit</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-2.5 leading-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] mb-2 leading-snug">
                 Diagnose Your Website&apos;s Bottlenecks
               </h2>
-              <p className="text-xs sm:text-sm text-[#475569] leading-relaxed">
+              <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed font-normal">
                 Enter your production URL below. Our automated diagnostic crawler evaluates Core Web Vitals, indexation health, schema markup, and backlink topology.
               </p>
             </div>
@@ -466,7 +466,7 @@ export default function Home() {
                 <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto mb-3 shadow-sm">
                   <CheckCircle2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-lg font-bold text-emerald-900 mb-1">
+                <h3 className="text-base font-bold text-emerald-900 mb-1">
                   Audit Telemetry Generated!
                 </h3>
                 <p className="text-xs text-emerald-700">
@@ -530,18 +530,18 @@ export default function Home() {
         {/* =========================================================================
             8. FREQUENTLY ASKED QUESTIONS
            ========================================================================= */}
-        <section className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-white overflow-hidden border-t border-slate-100">
+        <section className="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-white overflow-hidden border-t border-slate-100">
           <div className="max-w-4xl mx-auto">
-            <div className="mb-8 sm:mb-10">
-              <span className="font-mono text-xs font-bold tracking-wide text-[#2563eb] uppercase block mb-1.5">
+            <div className="mb-8">
+              <span className="font-mono text-[11px] font-bold tracking-wider text-[#2563eb] uppercase block mb-1.5">
                 Clear Answers
               </span>
-              <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
                 Frequently Asked Questions
               </h2>
             </div>
 
-            <div className="space-y-3.5">
+            <div className="space-y-3">
               {faqs.map((faq, idx) => {
                 const isOpen = openFaq === idx;
                 return (
@@ -552,11 +552,11 @@ export default function Home() {
                     <button
                       type="button"
                       onClick={() => setOpenFaq(isOpen ? null : idx)}
-                      className="w-full text-left p-5 text-base sm:text-lg font-bold text-[#0f172a] flex items-center justify-between gap-4 cursor-pointer hover:text-[#2563eb] transition-colors"
+                      className="w-full text-left p-4 sm:p-5 text-sm sm:text-[15px] font-bold text-[#0f172a] flex items-center justify-between gap-4 cursor-pointer hover:text-[#2563eb] transition-colors"
                       aria-expanded={isOpen}
                     >
                       <span>{faq.q}</span>
-                      <span className="text-xl text-[#3b82f6] shrink-0 font-mono font-bold">
+                      <span className="text-lg text-[#3b82f6] shrink-0 font-mono font-bold">
                         {isOpen ? "−" : "+"}
                       </span>
                     </button>
@@ -567,7 +567,7 @@ export default function Home() {
                       }`}
                     >
                       <div className="overflow-hidden">
-                        <div className="px-5 pb-5 sm:px-6 sm:pb-6 text-sm text-[#475569] leading-relaxed border-t border-blue-100 pt-4 font-normal">
+                        <div className="px-4 pb-4 sm:px-5 sm:pb-5 text-xs sm:text-[13.5px] text-[#475569] leading-relaxed border-t border-blue-100 pt-3.5 font-normal">
                           {faq.a}
                         </div>
                       </div>

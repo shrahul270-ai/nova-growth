@@ -39,13 +39,13 @@ export default function PrivacyPolicyPage() {
           </p>
         </div>
 
-        <div className="space-y-8 text-sm leading-relaxed text-[#475569] font-normal">
+        <div className="space-y-8 text-[13.5px] leading-relaxed text-[#475569] font-normal">
           <section className="space-y-5">
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] border-b border-[#bfdbfe] pb-3">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] border-b border-[#bfdbfe] pb-3">
               Data Collection &amp; Processing Principles
             </h2>
             <div className="space-y-2.5">
-              <h3 className="text-lg font-bold tracking-tight text-[#0f172a]">1. Introduction</h3>
+              <h3 className="text-base font-bold tracking-tight text-[#0f172a]">1. Introduction</h3>
               <p>
                 Welcome to <strong>Balaji Prime Media</strong> (&ldquo;we,&rdquo; &ldquo;our,&rdquo; or &ldquo;us&rdquo;). We provide search engine optimization, web development, content marketing, guest posting, and digital growth services to clients across the United States, United Kingdom, Europe, and globally.
               </p>
@@ -55,7 +55,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-bold text-lg tracking-normal uppercase text-[#0f172a]">2. Information We Collect</h3>
+              <h3 className="font-bold text-base tracking-tight text-[#0f172a]">2. Information We Collect</h3>
               <p>We may collect information about you in a variety of ways:</p>
               <ul className="list-disc pl-5 space-y-1.5 text-[#475569]">
                 <li><strong>Contact &amp; Inbound Details:</strong> Name, work email address, company URL, phone number, and campaign requirements submitted via our inquiry or free audit forms.</li>
@@ -65,7 +65,7 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-bold text-lg tracking-normal uppercase text-[#0f172a]">3. How We Use Your Information</h3>
+              <h3 className="font-bold text-base tracking-tight text-[#0f172a]">3. How We Use Your Information</h3>
               <p>We use the collected information strictly for legitimate business purposes:</p>
               <ul className="list-disc pl-5 space-y-1.5 text-[#475569]">
                 <li>To conduct comprehensive SEO audits and prepare customized organic growth proposals.</li>
@@ -77,11 +77,11 @@ export default function PrivacyPolicyPage() {
           </section>
 
           <section className="space-y-6 pt-6">
-            <h2 className="font-bold text-2xl sm:text-3xl tracking-normal text-[#0f172a] uppercase border-b border-[#bfdbfe] pb-3">
-              PRIVACY RIGHTS &amp; LEGAL COMPLIANCE
+            <h2 className="font-extrabold text-xl sm:text-2xl tracking-tight text-[#0f172a] border-b border-[#bfdbfe] pb-3">
+              Privacy Rights &amp; Legal Compliance
             </h2>
             <div className="space-y-3">
-              <h3 className="font-bold text-lg tracking-normal uppercase text-[#0f172a]">4. Data Sharing &amp; Third Parties</h3>
+              <h3 className="font-bold text-base tracking-tight text-[#0f172a]">4. Data Sharing &amp; Third Parties</h3>
               <p>
                 We do <strong>not</strong> sell, trade, or rent your personal information to third parties. We share data only with trusted service providers strictly necessary to execute our services:
               </p>
@@ -92,14 +92,14 @@ export default function PrivacyPolicyPage() {
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-bold text-lg tracking-normal uppercase text-[#0f172a]">5. International Data Transfers (GDPR &amp; CCPA Compliance)</h3>
+              <h3 className="font-bold text-base tracking-tight text-[#0f172a]">5. International Data Transfers (GDPR &amp; CCPA Compliance)</h3>
               <p>
                 If you are accessing our site from the European Economic Area (EEA), the United Kingdom, or the United States, your information is processed in compliance with applicable data protection laws, including GDPR and CCPA. You have the right to request access, correction, or deletion of your personal data at any time.
               </p>
             </div>
 
             <div className="space-y-3">
-              <h3 className="font-bold text-lg tracking-normal uppercase text-[#0f172a]">6. Contact Our Data Protection Lead</h3>
+              <h3 className="font-bold text-base tracking-tight text-[#0f172a]">6. Contact Our Data Protection Lead</h3>
               <p>
                 If you have any questions or requests regarding this Privacy Policy or your personal information, please contact us at:
               </p>

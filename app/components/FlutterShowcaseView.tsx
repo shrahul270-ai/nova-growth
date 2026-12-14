@@ -129,14 +129,14 @@ export default function FlutterShowcaseView({
                 <span>Build Once, Run Everywhere • Android | iOS | Web</span>
               </div>
 
-              <div className="text-3xl sm:text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.1] mb-4 drop-shadow-xs">
+              <div className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-white tracking-tight leading-snug mb-3 drop-shadow-xs">
                 Flutter Project Development <br />
                 <span className="text-blue-100 underline decoration-white/40 underline-offset-8">
                   Turn Your Idea into a Powerful App
                 </span>
               </div>
 
-              <p className="text-sm sm:text-base text-blue-50 leading-relaxed max-w-xl mb-6">
+              <p className="text-[13px] sm:text-[15px] text-blue-50 leading-relaxed max-w-xl mb-6">
                 Single-codebase cross-platform mobile engineering built with Google&apos;s Flutter SDK. Get 60fps/120fps native performance on both iPhone and Android at 50% lower development cost.
               </p>
 
@@ -230,10 +230,10 @@ export default function FlutterShowcaseView({
             <Cpu className="w-4 h-4 text-[#1d4ed8]" />
             <span>Complete Architecture Guide</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#0f172a] tracking-tight mb-4">
+          <h3 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight mb-3">
             How Flutter Works &amp; Why Single-Codebase Wins
           </h3>
-          <p className="text-sm sm:text-base text-[#475569] leading-relaxed mb-8 max-w-4xl">
+          <p className="text-[13px] sm:text-[14.5px] text-[#475569] leading-relaxed mb-7 max-w-4xl">
             Traditionally, launching on both Android and iOS required hiring <strong>two separate engineering teams</strong> (Kotlin/Java for Android and Swift for iOS), doubling development budgets and timelines. <br className="hidden sm:inline" />
             <strong>Google&apos;s Flutter SDK</strong> eliminates this overhead with a unified compiled architecture:
           </p>
@@ -273,7 +273,7 @@ export default function FlutterShowcaseView({
                 <Sparkles className="w-3.5 h-3.5" />
                 <span>Transparent Verified App Rates</span>
               </div>
-              <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#0f172a] tracking-tight">
+              <h3 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight">
                 Flutter App Development Pricing
               </h3>
             </div>
@@ -438,7 +438,7 @@ export default function FlutterShowcaseView({
             <span className="text-xs font-bold text-[#1d4ed8] uppercase tracking-wider">
               ✦ Popular Flutter Projects
             </span>
-            <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-[#0f172a] tracking-tight mt-1">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight mt-1">
               What Can We Build For You in Flutter?
             </h3>
             <p className="text-xs sm:text-sm text-[#475569] mt-2">
@@ -490,7 +490,7 @@ export default function FlutterShowcaseView({
           <div className="flex items-center gap-2 text-[#1d4ed8] text-xs font-bold uppercase tracking-wider mb-2">
             <span>⭐ Why Choose Balaji Prime Media for Flutter?</span>
           </div>
-          <h3 className="text-2xl sm:text-3xl font-black text-[#0f172a] tracking-tight mb-8">
+          <h3 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight mb-7">
             Engineered for Stability, Security &amp; Store Approvals
           </h3>
 
@@ -510,7 +510,7 @@ export default function FlutterShowcaseView({
         {/* 6. BOTTOM CTA BAR */}
         <div className="rounded-3xl p-8 sm:p-12 bg-gradient-to-r from-[#5b9bd5] via-[#3f88c8] to-[#2563eb] border border-blue-200 text-center relative overflow-hidden shadow-xl">
           <div className="relative z-10 max-w-2xl mx-auto">
-            <h3 className="text-2xl sm:text-3xl font-black text-white mb-3 tracking-tight">
+            <h3 className="text-xl sm:text-2xl font-extrabold text-white mb-3 tracking-tight">
               Ready to Turn Your Idea into a 60fps Flutter App?
             </h3>
             <p className="text-xs sm:text-sm text-blue-50 mb-8 leading-relaxed">

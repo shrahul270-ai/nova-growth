@@ -108,7 +108,7 @@ export default function FAQPage() {
             Questions
           </span>
         </h1>
-        <p className="font-satoshi text-sm sm:text-base text-[#475569] max-w-2xl mx-auto leading-relaxed font-normal">
+        <p className="font-satoshi text-[13px] sm:text-[15px] text-[#475569] max-w-2xl mx-auto leading-relaxed font-normal">
           Clear, direct answers about our white-hat search methodology, editorial outreach, Next.js engineering standards, pricing, and client reporting.
         </p>
 
@@ -142,7 +142,7 @@ export default function FAQPage() {
           <span className="text-xs font-mono text-[#1d4ed8] font-bold uppercase block mb-1.5">
             Agency Search &amp; Development FAQs
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
             Answers to Common Client Questions
           </h2>
         </div>
@@ -158,12 +158,12 @@ export default function FAQPage() {
                 >
                   <button
                     onClick={() => toggleItem(faq.id)}
-                    className="w-full text-left p-4 sm:p-5 text-base sm:text-lg font-bold tracking-tight text-[#0f172a] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#1d4ed8] transition-colors"
+                    className="w-full text-left p-4 sm:p-5 text-sm sm:text-[15px] font-bold tracking-tight text-[#0f172a] flex items-center justify-between gap-3 sm:gap-4 cursor-pointer hover:text-[#1d4ed8] transition-colors"
                   >
                     <span className={`pr-2 transition-colors ${isOpen ? "text-[#1d4ed8]" : "text-[#0f172a]"}`}>
                       {faq.question}
                     </span>
-                    <span className="text-lg sm:text-xl text-[#1d4ed8] shrink-0 font-mono font-bold">
+                    <span className="text-lg text-[#1d4ed8] shrink-0 font-mono font-bold">
                       {isOpen ? "−" : "+"}
                     </span>
                   </button>
@@ -174,7 +174,7 @@ export default function FAQPage() {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <div className="px-4 pb-4 sm:px-6 sm:pb-6 text-xs sm:text-sm text-[#475569] leading-relaxed border-t border-slate-100 pt-3 sm:pt-4 font-normal font-satoshi">
+                      <div className="px-4 pb-4 sm:px-5 sm:pb-5 text-xs sm:text-[13.5px] text-[#475569] leading-relaxed border-t border-slate-100 pt-3 sm:pt-3.5 font-normal font-satoshi">
                         {faq.answer}
                       </div>
                     </div>
@@ -203,7 +203,7 @@ export default function FAQPage() {
             <span className="font-bold text-xs tracking-[0.2em] uppercase text-[#1d4ed8] font-bold block mb-1">
               HAVE A SPECIFIC QUESTION?
             </span>
-            <h3 className="font-bold text-xl sm:text-2xl text-[#0f172a] tracking-normal uppercase">
+            <h3 className="font-bold text-lg sm:text-xl text-[#0f172a] tracking-tight">
               Talk directly with our lead growth strategist.
             </h3>
             <p className="text-xs sm:text-sm text-[#64748b] mt-1 font-normal font-satoshi">

@@ -98,25 +98,25 @@ export default function Real3DTechCard({
             </span>
           </div>
 
-          <h3 className="text-xl sm:text-2xl font-bold text-[#0f172a] mb-2.5 group-hover:text-[#2563eb] transition-colors leading-tight">
+          <h3 className="text-base sm:text-lg font-bold text-[#0f172a] mb-2 group-hover:text-[#2563eb] transition-colors leading-snug tracking-tight">
             {title}
           </h3>
 
-          <p className="text-sm text-[#475569] leading-relaxed mb-6 font-normal">
+          <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mb-5 font-normal">
             {description}
           </p>
         </div>
 
         {/* Bottom Technical Telemetry & Action */}
         <div
-          className="pt-5 border-t border-slate-100 flex items-center justify-between gap-3"
+          className="pt-4 border-t border-slate-100 flex items-center justify-between gap-3"
           style={{ transform: "translateZ(25px)" }}
         >
           <div>
             <div className="text-[10px] font-mono uppercase tracking-widest text-[#64748b]">
               {metricLabel}
             </div>
-            <div className="text-lg font-extrabold text-[#0f172a] font-mono">
+            <div className="text-base font-extrabold text-[#0f172a] font-mono">
               {metric}
             </div>
           </div>

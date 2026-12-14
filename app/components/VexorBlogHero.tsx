@@ -34,7 +34,7 @@ export default function VexorBlogHero({}: VexorBlogHeroProps) {
         </h1>
 
         {/* Descriptive Subtitle */}
-        <p className="text-blue-50 text-sm sm:text-base md:text-lg max-w-2xl mx-auto mt-2 leading-relaxed font-normal px-2 drop-shadow-sm">
+        <p className="text-blue-50 text-[13px] sm:text-[15px] max-w-2xl mx-auto mt-1 leading-relaxed font-normal px-2 drop-shadow-sm">
           Unfiltered technical guides, Next.js performance benchmarks, schema architecture deep-dives, and algorithm breakdown by practitioners.
         </p>
 

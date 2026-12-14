@@ -139,7 +139,7 @@ export default function SeoServicesUsaPage() {
             </span>
           </h1>
 
-          <p className="font-satoshi text-[#475569] text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-7 font-normal">
+          <p className="font-satoshi text-[#475569] text-[13px] sm:text-[15px] leading-relaxed max-w-2xl mx-auto mb-7 font-normal">
             Tired of paying $10,000/mo to bloated US agencies with zero organic pipeline? We deliver high-velocity technical SEO, commercial keyword clustering, and verified digital PR tailored for the American market.
           </p>
 
@@ -171,7 +171,7 @@ export default function SeoServicesUsaPage() {
           <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-1.5">
             Market Architecture
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
             Built for How US Buyers Search
           </h2>
           <p className="text-xs sm:text-sm text-[#64748b] mt-2 font-mono">
@@ -184,10 +184,10 @@ export default function SeoServicesUsaPage() {
             <div key={idx} className="bg-white p-6 rounded-xl border border-[#bfdbfe] shadow-lg flex flex-col justify-between hover:border-[#5b9bd5]/40 transition-colors">
               <div>
                 <span className="text-3xl mb-3 block">{item.icon}</span>
-                <h3 className="text-lg font-bold tracking-tight text-[#0f172a] mb-2">
+                <h3 className="text-base font-bold tracking-tight text-[#0f172a] mb-1.5">
                   {item.title}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#64748b] leading-relaxed font-normal">
+                <p className="text-xs sm:text-[13px] text-[#64748b] leading-relaxed font-normal">
                   {item.desc}
                 </p>
               </div>
@@ -203,7 +203,7 @@ export default function SeoServicesUsaPage() {
             <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-1">
               Execution Roadmap
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
               4-Phase US SEO Sprint Methodology
             </h2>
           </div>
@@ -211,28 +211,28 @@ export default function SeoServicesUsaPage() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
             <div className="p-6 rounded-xl bg-[#f8fafc] border border-[#bfdbfe]">
               <span className="text-[#1d4ed8] font-mono font-bold text-xs">PHASE 01 • WEEKS 1–2</span>
-              <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mt-2 mb-2">Technical &amp; Crawl Budget Audit</h3>
+              <h3 className="text-base font-bold text-[#0f172a] tracking-tight mt-2 mb-1.5">Technical &amp; Crawl Budget Audit</h3>
               <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 Eliminate 404s, redirect chains, orphan URLs, and optimize server-side rendering for American search crawlers.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-[#f8fafc] border border-[#bfdbfe]">
               <span className="text-[#1d4ed8] font-mono font-bold text-xs">PHASE 02 • WEEKS 3–4</span>
-              <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mt-2 mb-2">Commercial Intent Topical Maps</h3>
+              <h3 className="text-base font-bold text-[#0f172a] tracking-tight mt-2 mb-1.5">Commercial Intent Topical Maps</h3>
               <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 Cluster bottom-funnel comparison keywords, product taxonomies, and high-converting transactional queries.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-[#f8fafc] border border-[#bfdbfe]">
               <span className="text-[#1d4ed8] font-mono font-bold text-xs">PHASE 03 • WEEKS 5–8</span>
-              <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mt-2 mb-2">Digital PR &amp; Media Features</h3>
+              <h3 className="text-base font-bold text-[#0f172a] tracking-tight mt-2 mb-1.5">Digital PR &amp; Media Features</h3>
               <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 Manual outreach securing genuine brand mentions, thought leadership, and editorial features on vetted US media.
               </p>
             </div>
             <div className="p-6 rounded-xl bg-[#f8fafc] border border-[#bfdbfe]">
               <span className="text-[#1d4ed8] font-mono font-bold text-xs">PHASE 04 • MONTH 3+</span>
-              <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mt-2 mb-2">Revenue Scaling &amp; Attribution</h3>
+              <h3 className="text-base font-bold text-[#0f172a] tracking-tight mt-2 mb-1.5">Revenue Scaling &amp; Attribution</h3>
               <p className="text-xs text-[#64748b] leading-relaxed font-normal">
                 Monitor organic customer conversions, A/B test snippet CTR, and expand topical authority across new categories.
               </p>
@@ -248,18 +248,18 @@ export default function SeoServicesUsaPage() {
             <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-1">
               Transparency &amp; Operations
             </span>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] leading-tight">
+            <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
               Frequently Asked Questions (US Clients)
             </h2>
           </div>
 
           <div className="space-y-4">
             {usFaqs.map((faq, idx) => (
-              <div key={idx} className="p-6 rounded-xl bg-white border border-[#bfdbfe]">
-                <h3 className="text-lg font-bold text-[#0f172a] tracking-tight mb-2">
+              <div key={idx} className="p-5 sm:p-6 rounded-xl bg-white border border-[#bfdbfe]">
+                <h3 className="text-sm sm:text-[15px] font-bold text-[#0f172a] tracking-tight mb-1.5">
                   {faq.q}
                 </h3>
-                <p className="text-xs sm:text-sm text-[#475569] leading-relaxed font-normal">
+                <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed font-normal">
                   {faq.a}
                 </p>
               </div>
@@ -274,7 +274,7 @@ export default function SeoServicesUsaPage() {
           <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-2">
             Initiate US Engagement
           </span>
-          <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a] mb-3 leading-tight">
+          <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] mb-2.5 leading-snug">
             Ready to Accelerate Your US Search Footprint?
           </h2>
           <p className="text-xs sm:text-sm text-[#64748b] max-w-xl mx-auto mb-7 font-normal leading-relaxed">
