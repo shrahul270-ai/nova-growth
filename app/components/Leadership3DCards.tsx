@@ -51,8 +51,8 @@ const TEAM_MEMBERS: TeamMember[] = [
   },
   {
     name: "Praveen Sahu",
-    role: "WordPress Developer",
-    bio: "Develops custom WordPress websites, theme customizations, plugin integrations, and Core Web Vitals speed optimizations.",
+    role: "WordPress Developer & SEO, GEO, AEO, AXO Specialist",
+    bio: "Develops custom WordPress websites and Core Web Vitals optimizations while specializing in SEO, GEO, AEO, and AXO for modern search and AI visibility.",
     initials: "PS",
     accentBg: "from-[#eff6ff] to-[#dbeafe] text-[#1e40af] border-[#93c5fd]",
   },
