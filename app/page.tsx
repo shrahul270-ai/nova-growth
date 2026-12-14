@@ -365,11 +365,11 @@ export default function Home() {
                   key={item.id}
                   className={`group relative rounded-2xl overflow-hidden border border-[#bfdbfe]/80 bg-[#f8fafc] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${item.span}`}
                 >
-                  {/* Image Background Container - Full Portrait Visible Without Face Crop */}
+                  {/* Image Background Container - Cropped cleanly from bottom without face crop */}
                   <div
                     className={`relative w-full overflow-hidden flex items-center justify-center ${
                       item.id === "fashion-brand"
-                        ? "h-80 sm:h-96 lg:h-[420px] shrink-0 bg-gradient-to-b from-[#b4b7da] to-[#9fa4cf]"
+                        ? "h-56 sm:h-64 lg:h-[280px] shrink-0 bg-gradient-to-b from-[#b4b7da] to-[#9fa4cf]"
                         : "h-64 sm:h-72 shrink-0 bg-slate-100"
                     }`}
                   >
@@ -378,7 +378,7 @@ export default function Home() {
                       alt={item.alt}
                       className={
                         item.id === "fashion-brand"
-                          ? "max-h-full max-w-full w-auto h-full object-contain group-hover:scale-105 transition-transform duration-500"
+                          ? "w-[260px] sm:w-[320px] lg:w-[360px] h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-500"
                           : "w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       }
                     />
