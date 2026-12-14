@@ -253,7 +253,7 @@ export default function Technical3DHero() {
             </Link>
 
             <Link
-              href="#services"
+              href="/services"
               className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/40 font-semibold text-xs sm:text-sm transition-all hover:-translate-y-0.5 cursor-pointer shadow-sm"
             >
               <span>EXPLORE SERVICES</span>

@@ -743,7 +743,7 @@ export default function ServicesClient() {
                   {activeModalService.icon3D}
                 </span>
                 <div>
-                  <span className="text-[11px] font-bebas tracking-[0.16em] uppercase text-[#5b9bd5] bg-[#5b9bd5]/10 px-2.5 py-0.5 rounded-[2px] border border-[#5b9bd5]/30">
+                  <span className="text-[11px] font-mono font-bold tracking-wide text-[#5b9bd5] bg-[#5b9bd5]/10 px-2.5 py-0.5 rounded-[2px] border border-[#5b9bd5]/30">
                     {activeModalService.badge}
                   </span>
                   <span className="text-[11px] text-[#64748b] block mt-0.5 font-mono">
@@ -795,8 +795,8 @@ export default function ServicesClient() {
             </div>
 
             <div className="mb-6">
-              <h4 className="font-bebas text-xs tracking-[0.18em] text-[#64748b] uppercase mb-3">
-                COMPREHENSIVE DELIVERABLES:
+              <h4 className="font-mono text-[11px] font-bold tracking-wider text-[#64748b] uppercase mb-3">
+                Comprehensive Deliverables:
               </h4>
               <ul className="space-y-2">
                 {activeModalService.deliverables.map((item, i) => (
@@ -825,7 +825,7 @@ export default function ServicesClient() {
                   };
                   return map[activeModalService.id] || "website-development";
                 })()}`}
-                className="px-4 py-3 rounded-[4px] text-xs sm:text-sm font-bebas tracking-[0.14em] uppercase text-[#1d4ed8] font-bold bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] transition-all text-center flex items-center justify-center gap-1.5"
+                className="px-4 py-2.5 rounded-[4px] text-xs font-bold tracking-tight text-[#1d4ed8] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] transition-all text-center flex items-center justify-center gap-1.5"
               >
                 <span>Full Scope Page →</span>
               </Link>
@@ -835,7 +835,7 @@ export default function ServicesClient() {
                 )}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-xs sm:text-sm tracking-[0.14em] uppercase py-3 px-5 rounded-[4px] text-center cursor-pointer shadow-[0_4px_14px_rgba(91, 155, 213,0.3)] transition-all"
+                className="flex-1 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs py-2.5 px-5 rounded-[4px] text-center cursor-pointer shadow-[0_4px_14px_rgba(91, 155, 213,0.3)] transition-all"
               >
                 Instant WhatsApp Quote 💬
               </a>
@@ -845,7 +845,7 @@ export default function ServicesClient() {
                   setBookingService(activeModalService);
                   setActiveModalService(null);
                 }}
-                className="px-5 py-3 rounded-[4px] text-xs sm:text-sm font-bebas tracking-[0.14em] uppercase text-[#1d4ed8] font-bold bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] transition-all cursor-pointer text-center"
+                className="px-5 py-2.5 rounded-[4px] text-xs font-bold text-[#1d4ed8] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] transition-all cursor-pointer text-center"
               >
                 Book Strategy Call 📅
               </button>
@@ -865,10 +865,10 @@ export default function ServicesClient() {
           <div className="bg-white rounded-[4px] max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-[#bfdbfe] relative text-left max-h-[90vh] overflow-y-auto my-auto text-[#0f172a]">
             <div className="flex items-center justify-between pb-3 border-b border-[#bfdbfe] mb-4">
               <div>
-                <span className="font-bebas text-xs tracking-[0.18em] text-[#5b9bd5] uppercase">
-                  BOOK STRATEGY DISCOVERY
+                <span className="font-mono text-[11px] font-bold tracking-wider text-[#5b9bd5] uppercase">
+                  Book Strategy Discovery
                 </span>
-                <h3 className="font-bebas text-xl sm:text-2xl text-[#0f172a] tracking-[0.12em] uppercase">
+                <h3 className="font-bold text-base sm:text-lg text-[#0f172a] tracking-tight">
                   {bookingService.name}
                 </h3>
               </div>
@@ -885,7 +885,7 @@ export default function ServicesClient() {
                 <span className="w-14 h-14 mx-auto rounded-[4px] bg-[#5b9bd5]/20 border border-[#5b9bd5] text-[#5b9bd5] flex items-center justify-center text-2xl font-bold">
                   ✓
                 </span>
-                <h4 className="font-bebas text-2xl text-[#0f172a] tracking-[0.14em] uppercase">Inquiry Received!</h4>
+                <h4 className="font-bold text-lg text-[#0f172a] tracking-tight">Inquiry Received!</h4>
                 <p className="text-xs text-[#475569] max-w-sm mx-auto leading-relaxed">
                   Thank you! Our growth team will review your requirements for{" "}
                   <strong className="text-[#5b9bd5]">{bookingService.name}</strong> and reach out via email/WhatsApp within 4 hours.
@@ -893,7 +893,7 @@ export default function ServicesClient() {
                 <div className="pt-4">
                   <button
                     onClick={() => setBookingService(null)}
-                    className="px-6 py-2.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-xs tracking-[0.16em] uppercase cursor-pointer shadow-md"
+                    className="px-6 py-2.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs tracking-tight cursor-pointer shadow-md"
                   >
                     Close Window
                   </button>
@@ -902,7 +902,7 @@ export default function ServicesClient() {
             ) : (
               <form onSubmit={handleBookingSubmit} className="space-y-4 text-xs">
                 <div>
-                  <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1">
+                  <label className="block text-xs font-semibold text-[#475569] mb-1">
                     Your Name *
                   </label>
                   <input
@@ -917,7 +917,7 @@ export default function ServicesClient() {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   <div>
-                    <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1">
+                    <label className="block text-xs font-semibold text-[#475569] mb-1">
                       Business Email *
                     </label>
                     <input
@@ -930,7 +930,7 @@ export default function ServicesClient() {
                     />
                   </div>
                   <div>
-                    <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1">
+                    <label className="block text-xs font-semibold text-[#475569] mb-1">
                       Phone / WhatsApp *
                     </label>
                     <input
@@ -945,7 +945,7 @@ export default function ServicesClient() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1">
+                  <label className="block text-xs font-semibold text-[#475569] mb-1">
                     Website URL or Project Link
                   </label>
                   <input
@@ -958,7 +958,7 @@ export default function ServicesClient() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1">
+                  <label className="block text-xs font-semibold text-[#475569] mb-1">
                     Scope Notes / Goals
                   </label>
                   <textarea
@@ -974,7 +974,7 @@ export default function ServicesClient() {
                   <button
                     type="submit"
                     disabled={isSubmitting}
-                    className="w-full bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm tracking-[0.16em] uppercase py-3.5 rounded-[4px] shadow-[0_4px_14px_rgba(91, 155, 213,0.3)] transition-all cursor-pointer"
+                    className="w-full bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs sm:text-sm tracking-tight py-3 rounded-[4px] shadow-[0_4px_14px_rgba(91, 155, 213,0.3)] transition-all cursor-pointer"
                   >
                     {isSubmitting ? "Submitting Inquiry..." : "Confirm & Schedule Call →"}
                   </button>
@@ -1013,7 +1013,7 @@ export default function ServicesClient() {
                 const el = document.getElementById("payment-portal");
                 if (el) el.scrollIntoView({ behavior: "smooth" });
               }}
-              className="inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs sm:text-sm tracking-wide uppercase px-7 py-3.5 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all text-center whitespace-nowrap cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs sm:text-sm tracking-tight px-7 py-3 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all text-center whitespace-nowrap cursor-pointer"
             >
               <span>Open Payment Portal</span>
               <span>💳 ↓</span>
@@ -1106,10 +1106,10 @@ export default function ServicesClient() {
             {portalStep === 1 && (
               <div className="space-y-6 animate-fadeIn max-w-4xl mx-auto">
                 <div>
-                  <h3 className="font-bebas text-xl sm:text-2xl text-[#0f172a] tracking-[0.14em] uppercase flex items-center gap-2">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0f172a] tracking-tight flex items-center gap-2">
                     <span>1. Which service did you purchase or wish to authorize?</span>
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#475569] mt-1">
+                  <p className="text-xs sm:text-[13px] text-[#475569] mt-1">
                     Select a service from the quick dropdown below, or click custom invoice scope:
                   </p>
                 </div>
@@ -1117,7 +1117,7 @@ export default function ServicesClient() {
                 {/* Streamlined Selection Box */}
                 <div className="p-6 rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] space-y-4">
                   <div>
-                    <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-2">
+                    <label className="block text-xs font-semibold text-[#475569] mb-2">
                       Choose Service from Catalog:
                     </label>
                     <select
@@ -1133,7 +1133,7 @@ export default function ServicesClient() {
                         }
                         setPortalFormError(null);
                       }}
-                      className="w-full bg-white border border-[#bfdbfe] rounded-[4px] px-4 py-3 text-xs font-semibold text-[#0f172a] focus:outline-none focus:border-[#5b9bd5] cursor-pointer"
+                      className="w-full bg-white border border-[#bfdbfe] rounded-[4px] px-4 py-3 text-xs sm:text-[13px] font-semibold text-[#0f172a] focus:outline-none focus:border-[#5b9bd5] cursor-pointer"
                     >
                       {masterServicesList.map((srv) => (
                         <option key={srv.id} value={srv.id} className="bg-white text-[#0f172a]">
@@ -1148,11 +1148,11 @@ export default function ServicesClient() {
                   {!isCustomService ? (
                     <div className="p-5 rounded-[4px] bg-white border border-[#bfdbfe] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                       <div className="flex items-center gap-3">
-                        <span className="text-3xl p-2 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe]">
+                        <span className="text-2xl p-2 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe]">
                           {selectedPortalService.icon3D}
                         </span>
                         <div>
-                          <h4 className="font-bebas text-lg sm:text-xl text-[#0f172a] tracking-[0.12em] uppercase leading-tight">
+                          <h4 className="text-sm sm:text-base font-bold text-[#0f172a] tracking-tight leading-snug">
                             {selectedPortalService.name}
                           </h4>
                           <span className="text-xs text-[#5b9bd5] font-mono block mt-0.5">
@@ -1163,7 +1163,7 @@ export default function ServicesClient() {
 
                       <div className="text-left sm:text-right">
                         <span className="text-xs text-[#64748b] block font-mono">Settlement Price</span>
-                        <span className="font-bebas text-2xl text-[#0f172a] tracking-[0.08em]">
+                        <span className="text-lg sm:text-xl font-extrabold text-[#0f172a] tracking-tight">
                           {currency === "INR" ? selectedPortalService.priceINR : selectedPortalService.priceUSD}
                         </span>
                       </div>
@@ -1171,7 +1171,7 @@ export default function ServicesClient() {
                   ) : (
                     <div className="p-5 rounded-[4px] bg-white border border-[#bfdbfe] grid grid-cols-1 sm:grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1">
+                        <label className="block text-xs font-semibold text-[#475569] mb-1">
                           Custom Scope Title *
                         </label>
                         <input
@@ -1183,7 +1183,7 @@ export default function ServicesClient() {
                         />
                       </div>
                       <div>
-                        <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1">
+                        <label className="block text-xs font-semibold text-[#475569] mb-1">
                           Invoice Settlement Amount ({currency}) *
                         </label>
                         <input
@@ -1212,7 +1212,7 @@ export default function ServicesClient() {
                       setPortalFormError(null);
                       setPortalStep(2);
                     }}
-                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm tracking-[0.16em] uppercase px-8 py-3.5 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
+                    className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs sm:text-sm tracking-tight px-7 py-3 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
                   >
                     <span>Proceed to Client &amp; Domain Details</span>
                     <span>→</span>
@@ -1225,7 +1225,7 @@ export default function ServicesClient() {
             {portalStep === 2 && (
               <div className="space-y-6 animate-fadeIn max-w-4xl mx-auto">
                 <div>
-                  <h3 className="font-bebas text-xl sm:text-2xl text-[#0f172a] tracking-[0.14em] uppercase">
+                  <h3 className="text-base sm:text-lg font-bold text-[#0f172a] tracking-tight">
                     2. Client &amp; Website Domain Details
                   </h3>
                   <p className="text-xs text-[#475569] mt-1">
@@ -1248,7 +1248,7 @@ export default function ServicesClient() {
                 <div className="bg-[#f8fafc] border border-[#bfdbfe] rounded-[4px] p-6 sm:p-8 space-y-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1.5">
+                      <label className="block text-xs font-semibold text-[#475569] mb-1.5">
                         Client Full Name or Business Name *
                       </label>
                       <input
@@ -1262,7 +1262,7 @@ export default function ServicesClient() {
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1.5">
+                      <label className="block text-xs font-semibold text-[#475569] mb-1.5">
                         Work Email (for Invoice PDF &amp; Escrow Proof) *
                       </label>
                       <input
@@ -1277,7 +1277,7 @@ export default function ServicesClient() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1.5">
+                    <label className="block text-xs font-semibold text-[#475569] mb-1.5">
                       Target Website / Domain URL *
                     </label>
                     <input
@@ -1294,7 +1294,7 @@ export default function ServicesClient() {
                   </div>
 
                   <div>
-                    <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1.5">
+                    <label className="block text-xs font-semibold text-[#475569] mb-1.5">
                       Special Requirements or Project Notes (Optional)
                     </label>
                     <textarea
@@ -1312,7 +1312,7 @@ export default function ServicesClient() {
                   <button
                     type="button"
                     onClick={() => setPortalStep(1)}
-                    className="px-6 py-3 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-xs font-bebas tracking-[0.14em] uppercase text-[#1d4ed8] transition-all cursor-pointer"
+                    className="px-5 py-2.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-xs font-bold tracking-tight text-[#1d4ed8] transition-all cursor-pointer"
                   >
                     ← Back to Service
                   </button>
@@ -1327,7 +1327,7 @@ export default function ServicesClient() {
                       setPortalFormError(null);
                       setPortalStep(3);
                     }}
-                    className="inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm tracking-[0.16em] uppercase px-8 py-3.5 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs sm:text-sm tracking-tight px-7 py-3 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
                   >
                     <span>Proceed to Payment Rails</span>
                     <span>→</span>
@@ -1342,10 +1342,10 @@ export default function ServicesClient() {
                 {/* Authorization Summary Banner */}
                 <div className="p-6 rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm">
                   <div>
-                    <span className="font-bebas text-xs tracking-[0.18em] text-[#5b9bd5] uppercase block mb-1">
-                      ✦ Final Authorization Summary
+                    <span className="text-[11px] font-mono font-bold tracking-wider text-[#5b9bd5] uppercase block mb-1">
+                      Final Authorization Summary
                     </span>
-                    <h4 className="font-bebas text-xl sm:text-2xl text-[#0f172a] tracking-[0.12em] uppercase">
+                    <h4 className="text-base sm:text-lg font-bold text-[#0f172a] tracking-tight">
                       {isCustomService ? customServiceName : selectedPortalService.name}
                     </h4>
                     <p className="text-xs text-[#475569] mt-0.5">
@@ -1354,8 +1354,8 @@ export default function ServicesClient() {
                   </div>
 
                   <div className="text-left sm:text-right">
-                    <span className="font-bebas text-xs uppercase text-[#64748b] tracking-[0.16em] block">Total Settlement</span>
-                    <span className="font-bebas text-2xl sm:text-3xl text-[#5b9bd5] tracking-[0.08em]">
+                    <span className="text-[11px] font-mono text-[#64748b] block">Total Settlement</span>
+                    <span className="text-xl sm:text-2xl font-extrabold text-[#5b9bd5] tracking-tight">
                       {isCustomService
                         ? `${currency === "INR" ? "₹" : "$"}${customServiceAmount}`
                         : currency === "INR"
@@ -1367,7 +1367,7 @@ export default function ServicesClient() {
 
                 {/* Payment Rails Selector */}
                 <div>
-                  <label className="block text-xs font-bebas tracking-[0.16em] text-[#475569] uppercase mb-2.5">
+                  <label className="block text-xs font-semibold text-[#475569] mb-2.5">
                     Select Your Payment Rail:
                   </label>
                   <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -1388,7 +1388,7 @@ export default function ServicesClient() {
                             : "bg-[#f8fafc] border-[#bfdbfe] hover:bg-[#edf5fd] text-[#475569]"
                         }`}
                       >
-                        <p className="font-bebas text-sm tracking-[0.12em] uppercase leading-tight">{m.label}</p>
+                        <p className="font-bold text-xs tracking-tight leading-tight">{m.label}</p>
                         <p className="text-[10px] font-mono opacity-80 leading-tight mt-1 truncate">{m.sub}</p>
                       </button>
                     ))}
@@ -1404,7 +1404,7 @@ export default function ServicesClient() {
                         <div className="w-32 h-32 bg-white p-2.5 rounded-[4px] flex flex-col items-center justify-center shrink-0 shadow-md border border-[#5b9bd5]">
                           <div className="w-full h-full border-2 border-dashed border-neutral-300 rounded-[2px] flex flex-col items-center justify-center text-center p-1">
                             <span className="text-2xl">📱</span>
-                            <span className="text-[10px] font-bebas tracking-[0.14em] text-black leading-tight uppercase">SCAN &amp; PAY</span>
+                            <span className="text-[10px] font-bold tracking-wider text-black leading-tight uppercase">Scan &amp; Pay</span>
                             <span className="text-[9px] font-bold text-[#5b9bd5] font-mono">917690868932@ybl</span>
                           </div>
                         </div>
@@ -1422,7 +1422,7 @@ export default function ServicesClient() {
                             <button
                               type="button"
                               onClick={() => copyToClipboard("917690868932@ybl", "UPI ID")}
-                              className="px-4 py-2.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white text-xs font-bebas tracking-[0.14em] uppercase transition-all cursor-pointer shrink-0"
+                              className="px-4 py-2.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white text-xs font-bold tracking-tight transition-all cursor-pointer shrink-0"
                             >
                               {copiedField === "UPI ID" ? "✓ Copied" : "Copy UPI"}
                             </button>
@@ -1435,7 +1435,7 @@ export default function ServicesClient() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1.5">
+                        <label className="block text-xs font-semibold text-[#475569] mb-1.5">
                           UPI Transaction ID / 12-Digit UTR Number (Optional if already sent)
                         </label>
                         <input
@@ -1453,14 +1453,14 @@ export default function ServicesClient() {
                   {portalPaymentMethod === "card" && (
                     <div className="space-y-3.5 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-bebas text-sm tracking-[0.14em] text-[#0f172a] uppercase">Stripe Global Multi-Currency Escrow</span>
+                        <span className="font-bold text-sm tracking-tight text-[#0f172a]">Stripe Global Multi-Currency Escrow</span>
                         <span className="text-xs text-[#5b9bd5] flex items-center gap-1 font-mono">
                           <span>🔒 256-Bit Bank Grade SSL</span>
                         </span>
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1">Cardholder Name</label>
+                        <label className="block text-xs font-semibold text-[#475569] mb-1">Cardholder Name</label>
                         <input
                           type="text"
                           value={portalClientName}
@@ -1471,7 +1471,7 @@ export default function ServicesClient() {
                       </div>
 
                       <div>
-                        <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1">Card Number</label>
+                        <label className="block text-xs font-semibold text-[#475569] mb-1">Card Number</label>
                         <input
                           type="text"
                           maxLength={19}
@@ -1484,7 +1484,7 @@ export default function ServicesClient() {
 
                       <div className="grid grid-cols-2 gap-3">
                         <div>
-                          <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1">Expiry (MM/YY)</label>
+                          <label className="block text-xs font-semibold text-[#475569] mb-1">Expiry (MM/YY)</label>
                           <input
                             type="text"
                             maxLength={5}
@@ -1495,7 +1495,7 @@ export default function ServicesClient() {
                           />
                         </div>
                         <div>
-                          <label className="block text-xs font-bebas tracking-[0.14em] text-[#475569] uppercase mb-1">CVC / CVV</label>
+                          <label className="block text-xs font-semibold text-[#475569] mb-1">CVC / CVV</label>
                           <input
                             type="password"
                             maxLength={4}
@@ -1513,7 +1513,7 @@ export default function ServicesClient() {
                   {portalPaymentMethod === "bank" && (
                     <div className="space-y-3 text-xs">
                       <div className="flex items-center justify-between">
-                        <span className="font-bebas text-sm tracking-[0.14em] text-[#0f172a] uppercase">HDFC Bank Limited Coordinates</span>
+                        <span className="font-bold text-sm tracking-tight text-[#0f172a]">HDFC Bank Limited Coordinates</span>
                         <span className="text-xs text-[#5b9bd5] font-mono">Domestic &amp; SWIFT</span>
                       </div>
 
@@ -1526,7 +1526,7 @@ export default function ServicesClient() {
                           <button
                             type="button"
                             onClick={() => copyToClipboard("Balaji Prime Media", "Beneficiary")}
-                            className="text-xs text-[#5b9bd5] font-bebas tracking-[0.14em] uppercase hover:underline"
+                            className="text-xs text-[#5b9bd5] font-semibold hover:underline"
                           >
                             Copy
                           </button>
@@ -1540,7 +1540,7 @@ export default function ServicesClient() {
                           <button
                             type="button"
                             onClick={() => copyToClipboard("50200084920491", "Account Number")}
-                            className="text-xs text-[#5b9bd5] font-bebas tracking-[0.14em] uppercase hover:underline"
+                            className="text-xs text-[#5b9bd5] font-semibold hover:underline"
                           >
                             Copy
                           </button>
@@ -1554,7 +1554,7 @@ export default function ServicesClient() {
                           <button
                             type="button"
                             onClick={() => copyToClipboard("HDFC0001842", "IFSC Code")}
-                            className="text-xs text-[#5b9bd5] font-bebas tracking-[0.14em] uppercase hover:underline"
+                            className="text-xs text-[#5b9bd5] font-semibold hover:underline"
                           >
                             Copy
                           </button>
@@ -1568,7 +1568,7 @@ export default function ServicesClient() {
                           <button
                             type="button"
                             onClick={() => copyToClipboard("HDFCINBB", "SWIFT Code")}
-                            className="text-xs text-[#5b9bd5] font-bebas tracking-[0.14em] uppercase hover:underline"
+                            className="text-xs text-[#5b9bd5] font-semibold hover:underline"
                           >
                             Copy
                           </button>
@@ -1581,7 +1581,7 @@ export default function ServicesClient() {
                   {portalPaymentMethod === "paypal" && (
                     <div className="space-y-3 text-center py-4 text-xs font-satoshi">
                       <span className="text-4xl block">🅿️</span>
-                      <h4 className="font-bebas text-xl text-[#0f172a] tracking-[0.14em] uppercase">PayPal Express Authorization</h4>
+                      <h4 className="font-bold text-base sm:text-lg text-[#0f172a] tracking-tight">PayPal Express Authorization</h4>
                       <p className="text-xs text-[#475569] max-w-sm mx-auto">
                         Instant global payments with zero transaction fees for USD ($), GBP (£), EUR (€), and AUD (A$).
                       </p>
@@ -1597,7 +1597,7 @@ export default function ServicesClient() {
                       <div className="flex items-center gap-3">
                         <span className="text-3xl">🌍</span>
                         <div>
-                          <h4 className="font-bebas text-lg text-[#0f172a] tracking-[0.14em] uppercase">Wise Multi-Currency Wire</h4>
+                          <h4 className="font-bold text-base text-[#0f172a] tracking-tight">Wise Multi-Currency Wire</h4>
                           <p className="text-xs text-[#475569]">Zero exchange markup bank settlements worldwide</p>
                         </div>
                       </div>
@@ -1622,7 +1622,7 @@ export default function ServicesClient() {
                     type="button"
                     disabled={portalProcessing}
                     onClick={() => setPortalStep(2)}
-                    className="px-6 py-3 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-xs font-bebas tracking-[0.14em] uppercase text-[#1d4ed8] transition-all cursor-pointer disabled:opacity-50"
+                    className="px-5 py-2.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-xs font-bold tracking-tight text-[#1d4ed8] transition-all cursor-pointer disabled:opacity-50"
                   >
                     ← Back
                   </button>
@@ -1631,7 +1631,7 @@ export default function ServicesClient() {
                     type="button"
                     disabled={portalProcessing}
                     onClick={() => handlePortalPayment()}
-                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm tracking-[0.16em] uppercase px-8 py-3.5 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] cursor-pointer disabled:opacity-50"
+                    className="flex-1 sm:flex-initial inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs sm:text-sm tracking-tight px-7 py-3 rounded-[4px] shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] cursor-pointer disabled:opacity-50"
                   >
                     <span>
                       {portalProcessing
@@ -1658,13 +1658,13 @@ export default function ServicesClient() {
                 </div>
 
                 <div>
-                  <span className="inline-block px-4 py-1.5 rounded-[2px] bg-[#edf5fd] border border-[#bfdbfe] text-[#5b9bd5] text-xs font-bebas tracking-[0.16em] uppercase mb-2">
+                  <span className="inline-block px-3.5 py-1 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-[11px] font-mono font-bold tracking-wide mb-2">
                     Settlement Completed &amp; Escrow Verified
                   </span>
-                  <h3 className="font-bebas text-3xl sm:text-4xl text-[#0f172a] tracking-[0.14em] uppercase">
+                  <h3 className="text-xl sm:text-2xl font-extrabold text-[#0f172a] tracking-tight">
                     Payment Authorization Confirmed!
                   </h3>
-                  <p className="text-xs sm:text-sm text-[#475569] mt-1.5 leading-relaxed">
+                  <p className="text-xs sm:text-[13.5px] text-[#475569] mt-1.5 leading-relaxed">
                     Your order has been recorded into the Balaji Prime Media core ledger. An authenticated tax receipt and delivery ticket has been dispatched to{" "}
                     <strong className="text-[#0f172a]">{portalClientEmail || "your email"}</strong>.
                   </p>
@@ -1723,7 +1723,7 @@ export default function ServicesClient() {
                       const el = document.getElementById("services-grid");
                       if (el) el.scrollIntoView({ behavior: "smooth" });
                     }}
-                    className="inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bebas text-sm tracking-[0.16em] uppercase px-8 py-3.5 rounded-[4px] transition-all shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] cursor-pointer"
+                    className="inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs sm:text-sm tracking-tight px-7 py-3 rounded-[4px] transition-all shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] cursor-pointer"
                   >
                     <span>↺ Authorize Another Service / Return to Grid</span>
                   </button>

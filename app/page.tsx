@@ -5,16 +5,11 @@ import Link from "next/link";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Technical3DHero from "./components/Technical3DHero";
-import Real3DTechCard from "./components/Real3DTechCard";
 import TechnicalSchematicBanner from "./components/TechnicalSchematicBanner";
 import Leadership3DCards from "./components/Leadership3DCards";
 import {
   Search,
   Globe,
-  Layers,
-  Smartphone,
-  FileCode,
-  ShieldCheck,
   CheckCircle2,
   ArrowRight,
   Zap,
@@ -205,117 +200,111 @@ export default function Home() {
         <Technical3DHero />
 
         {/* =========================================================================
-            3. BLUEPRINT CORE CAPABILITIES ("Stutber Prespsion" 3D Tech Cards)
+            3. GROWTH & AI SEARCH EXECUTION FRAMEWORK (SEO • GEO • AEO • AXO)
            ========================================================================= */}
-        <section id="services" className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-white relative">
+        <section id="growth-framework" className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-white relative">
           <div className="max-w-7xl mx-auto">
-            
             {/* Section Header */}
-            <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] font-mono text-xs tracking-normal uppercase mb-3 font-bold">
+            <div className="text-center max-w-3xl mx-auto mb-10">
+              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] font-mono text-[11px] tracking-wide uppercase mb-3 font-bold">
                 <Cpu className="w-3.5 h-3.5" />
-                <span>Core Engineering Capabilities</span>
+                <span>Full-Funnel Search &amp; AI Visibility</span>
               </div>
 
               <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] mb-2.5 leading-snug">
-                Precision SEO &amp; Next.js Web Systems
+                How We Scale Organic &amp; AI Search Revenue
               </h2>
 
               <p className="text-[13px] sm:text-[15px] text-[#475569] leading-relaxed max-w-2xl mx-auto font-normal">
-                Every Technical &amp; Semantic SEO, Guest Posting DR 50–90+, and Next.js web architecture module is engineered for Core Web Vitals optimization and measurable organic revenue.
+                A structured, engineering-first workflow built for Google Search, AI answer platforms, and high-converting web storefronts.
               </p>
-
-              {/* Visible Search & Ranking Focus Specialties */}
-              <div className="flex flex-wrap items-center justify-center gap-2 mt-6">
-                {[
-                  { label: "Technical & Semantic SEO", href: "/services/seo-optimization" },
-                  { label: "Next.js Web Development", href: "/services/website-development" },
-                  { label: "White-Hat Digital PR", href: "/guest-posting" },
-                  { label: "Guest Posting DR 50–90+", href: "/guest-posting" },
-                  { label: "Editorial Backlinks", href: "/services/backlink-building" },
-                  { label: "E-Commerce & Programmatic SEO", href: "/projects" },
-                  { label: "Local SEO Jaipur", href: "/contact-us" },
-                  { label: "SEO Services USA", href: "/seo-services-usa" },
-                  { label: "Web Development UK", href: "/web-development-uk" },
-                ].map((tag) => (
-                  <Link
-                    key={tag.label}
-                    href={tag.href}
-                    className="px-3 py-1 rounded-full bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-medium transition-colors"
-                  >
-                    {tag.label}
-                  </Link>
-                ))}
-              </div>
             </div>
 
-            {/* 6 Real 3D Interactive Tilt Cards */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              <Real3DTechCard
-                id="seo-optimization"
-                title="Technical & Semantic SEO"
-                description="Technical on-page architecture, E-Commerce SEO, Programmatic SEO, Local SEO Jaipur, and entity graphs that scale organic traffic and revenue."
-                badge="ENTERPRISE SEO"
-                metric="+340%"
-                metricLabel="Avg Search Acceleration"
-                iconSvg={<Search className="w-6 h-6" />}
-                targetUrl="/services/seo-optimization"
-              />
+            {/* 4-Stage Growth Framework Grid */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+              {[
+                {
+                  step: "01",
+                  tag: "Speed & Core Web Vitals",
+                  title: "Technical & Speed Foundation",
+                  desc: "Clean crawl architecture, indexation fixes, and sub-second Next.js rendering so search bots and visitors load pages instantly.",
+                  metric: "<0.8s LCP",
+                  icon: <Zap className="w-5 h-5" />,
+                },
+                {
+                  step: "02",
+                  tag: "SEO • GEO • AEO • AXO",
+                  title: "Multi-Engine Visibility",
+                  desc: "Structured JSON-LD schema, topical entity clusters, and AI-ready formatting for Google, ChatGPT, Gemini, and Perplexity.",
+                  metric: "4-Layer Search",
+                  icon: <Search className="w-5 h-5" />,
+                },
+                {
+                  step: "03",
+                  tag: "White-Hat Digital PR",
+                  title: "Authority & Media Outreach",
+                  desc: "Manual journalist outreach and contextual editorial placements across 850+ vetted high-authority publications.",
+                  metric: "DR 50–90+",
+                  icon: <Globe className="w-5 h-5" />,
+                },
+                {
+                  step: "04",
+                  tag: "Pipeline & Attribution",
+                  title: "Conversion & Revenue Scaling",
+                  desc: "E-commerce funnel tuning, transparent live dashboards, and weekly reporting tied directly to qualified leads and sales.",
+                  metric: "+340% Avg Lift",
+                  icon: <BarChart3 className="w-5 h-5" />,
+                },
+              ].map((pillar) => (
+                <div
+                  key={pillar.step}
+                  className="rounded-2xl p-6 bg-[#f8fafc] border border-[#bfdbfe] hover:border-[#5b9bd5] hover:bg-white shadow-xs hover:shadow-lg transition-all duration-300 flex flex-col justify-between group"
+                >
+                  <div>
+                    <div className="flex items-center justify-between gap-2 mb-4">
+                      <div className="w-10 h-10 rounded-xl bg-[#edf5fd] border border-[#bfdbfe] flex items-center justify-center text-[#2563eb] group-hover:scale-105 transition-transform">
+                        {pillar.icon}
+                      </div>
+                      <span className="font-mono text-[11px] font-bold text-[#1d4ed8] bg-white border border-[#bfdbfe] px-2.5 py-1 rounded-full">
+                        Phase {pillar.step}
+                      </span>
+                    </div>
 
-              <Real3DTechCard
-                id="website-development"
-                title="Next.js Web Architecture"
-                description="Decoupled headless web applications engineered with Next.js 16, React 19, and Core Web Vitals optimization for sub-0.8s Largest Contentful Paint."
-                badge="HEADLESS REACT"
-                metric="99/100"
-                metricLabel="Core Web Vitals Score"
-                iconSvg={<Globe className="w-6 h-6" />}
-                targetUrl="/services/website-development"
-              />
+                    <div className="text-[11px] font-mono font-semibold text-[#2563eb] mb-1">
+                      {pillar.tag}
+                    </div>
+                    <h3 className="text-base sm:text-[17px] font-bold text-[#0f172a] tracking-tight leading-snug mb-2 group-hover:text-[#2563eb] transition-colors">
+                      {pillar.title}
+                    </h3>
+                    <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed font-normal mb-5">
+                      {pillar.desc}
+                    </p>
+                  </div>
 
-              <Real3DTechCard
-                id="guest-posting"
-                title="White-Hat Digital PR & Guest Posting"
-                description="Editorial media outreach, Guest Posting DR 50–90+, and permanent editorial backlinks on verified high-authority publications."
-                badge="DIGITAL PR"
-                metric="850+"
-                metricLabel="Verified Media Tier"
-                iconSvg={<Layers className="w-6 h-6" />}
-                targetUrl="/guest-posting"
-              />
+                  <div className="pt-3.5 border-t border-slate-200/80 flex items-center justify-between text-xs font-mono">
+                    <span className="text-[#64748b] text-[11px]">Target Benchmark</span>
+                    <span className="font-bold text-[#0f172a]">{pillar.metric}</span>
+                  </div>
+                </div>
+              ))}
+            </div>
 
-              <Real3DTechCard
-                id="flutter-app-dev"
-                title="Flutter Mobile Engineering"
-                description="Cross-platform iOS and Android mobile engineering with single codebase efficiency, tactile micro-interactions, and offline sync."
-                badge="CROSS-PLATFORM"
-                metric="60 FPS"
-                metricLabel="Native Fluid Performance"
-                iconSvg={<Smartphone className="w-6 h-6" />}
-                targetUrl="/services/flutter-app-dev"
-              />
-
-              <Real3DTechCard
-                id="full-stack-php-dev"
-                title="Full-Stack PHP Applications"
-                description="Robust Laravel and custom PHP enterprise backends with relational database schemas, RESTful APIs, and zero security vulnerabilities."
-                badge="ENTERPRISE PHP"
-                metric="100%"
-                metricLabel="Data Integrity SLA"
-                iconSvg={<FileCode className="w-6 h-6" />}
-                targetUrl="/services/full-stack-php-dev"
-              />
-
-              <Real3DTechCard
-                id="website-maintenance"
-                title="24/7 SLA Site Maintenance"
-                description="Continuous infrastructure monitoring, automated disaster recovery backups, dependency security patching, and speed tuning."
-                badge="24/7 DEFENSE"
-                metric="99.98%"
-                metricLabel="Guaranteed Uptime SLA"
-                iconSvg={<ShieldCheck className="w-6 h-6" />}
-                targetUrl="/services/website-maintenance"
-              />
+            {/* Quick Navigation Links to Dedicated Services & Audit */}
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
+              <Link
+                href="/services"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs sm:text-sm font-bold tracking-tight transition-all shadow-sm"
+              >
+                <span>Explore Full Services Catalog</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+              <Link
+                href="/audit"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] text-xs sm:text-sm font-bold tracking-tight transition-all"
+              >
+                <span>Run Instant SEO Audit</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
             </div>
           </div>
         </section>
