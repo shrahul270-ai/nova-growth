@@ -45,6 +45,8 @@ export default function Home() {
       categoryGroup: "NEXT.JS WEB",
       metric: "HEADLESS COMMERCE",
       desc: "Re-engineered monolithic shop into a headless Next.js frontend with sub-0.8s load time and 1,800 SKU schema clusters.",
+      extraDesc:
+        "Migrated from a 4.5s legacy theme to Next.js App Router + Shopify Storefront GraphQL with 99/100 Core Web Vitals. Eliminated 12,000+ duplicate faceted filter URLs through clean canonical collection clustering and automated Product & AggregateRating JSON-LD schema—scaling organic revenue by +340% ($1.4M incremental ARR in 6 months).",
       image: "/images/projects/fashion-brand.jpg",
       alt: "Luxe Fashion US headless Next.js e-commerce storefront with sub-0.8s speed and structured schema",
       span: "lg:col-span-2 lg:row-span-2",
@@ -365,11 +367,11 @@ export default function Home() {
                   key={item.id}
                   className={`group relative rounded-2xl overflow-hidden border border-[#bfdbfe]/80 bg-[#f8fafc] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${item.span}`}
                 >
-                  {/* Image Background Container - Cropped cleanly from bottom without face crop */}
+                  {/* Image Background Container - Compact bottom crop without face crop */}
                   <div
                     className={`relative w-full overflow-hidden flex items-center justify-center ${
                       item.id === "fashion-brand"
-                        ? "h-56 sm:h-64 lg:h-[280px] shrink-0 bg-gradient-to-b from-[#b4b7da] to-[#9fa4cf]"
+                        ? "h-48 sm:h-52 lg:h-[220px] shrink-0 bg-gradient-to-b from-[#b4b7da] to-[#9fa4cf]"
                         : "h-64 sm:h-72 shrink-0 bg-slate-100"
                     }`}
                   >
@@ -378,7 +380,7 @@ export default function Home() {
                       alt={item.alt}
                       className={
                         item.id === "fashion-brand"
-                          ? "w-[260px] sm:w-[320px] lg:w-[360px] h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-500"
+                          ? "w-[220px] sm:w-[260px] lg:w-[290px] h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-500"
                           : "w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
                       }
                     />
@@ -398,9 +400,14 @@ export default function Home() {
                       <h3 className="text-base sm:text-[17px] font-bold text-[#0f172a] mb-1.5 group-hover:text-[#2563eb] transition-colors tracking-tight leading-snug">
                         {item.title}
                       </h3>
-                      <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mb-5 font-normal">
+                      <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mb-3 font-normal">
                         {item.desc}
                       </p>
+                      {"extraDesc" in item && item.extraDesc && (
+                        <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mb-5 font-normal">
+                          {item.extraDesc}
+                        </p>
+                      )}
                     </div>
 
                     <div className="pt-4 border-t border-slate-200/80 flex items-center justify-between">
