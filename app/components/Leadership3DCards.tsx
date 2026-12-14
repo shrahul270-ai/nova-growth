@@ -17,7 +17,7 @@ const TEAM_MEMBERS: TeamMember[] = [
     name: "SEO & Growth Leadership",
     role: "Head of Technical SEO & Strategy",
     bio: "Enterprise search specialists at Balaji Prime Media with over 7 years executing technical SEO, high-DA editorial outreach, and international organic acquisition.",
-    avatarSrc: "/images/leadership/real-avatar-rahul.png",
+    avatarSrc: "/images/leadership/team-lead-avatar.png",
     avatarAlt: "SEO & Growth Leadership - Balaji Prime Media",
   },
   {
