@@ -330,7 +330,7 @@ export default function Footer() {
             </div>
 
             {/* Social Media Channels - Single Horizontal Row with Authentic Brand Colors */}
-            <div className="pt-2 flex items-center gap-2 flex-nowrap">
+            <div className="pt-2 flex items-center gap-2 flex-wrap">
               {SOCIAL_LINKS.map((item) => (
                 <a
                   key={item.name}

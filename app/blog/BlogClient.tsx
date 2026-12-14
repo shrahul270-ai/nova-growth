@@ -81,14 +81,14 @@ export default function BlogClient() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-hidden">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-x-clip">
       {/* Background Grid Pattern & Ambient Glow */}
       <div className="absolute inset-0 bg-[radial-gradient(rgba(91, 155, 213,0.18),transparent_60%)] pointer-events-none" />
       <div className="absolute inset-0 bg-grid-white-240 opacity-40 pointer-events-none" />
 
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed top-24 right-6 z-50 bg-[#0f172a] text-white border border-[#5b9bd5]/50 px-5 py-3 rounded-[4px] shadow-[0_10px_35px_rgba(91, 155, 213,0.4)] flex items-center gap-3 text-xs font-mono uppercase tracking-normal backdrop-blur-xl">
+        <div className="fixed top-20 sm:top-24 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-[#0f172a] text-white border border-[#5b9bd5]/50 px-4 sm:px-5 py-3 rounded-[4px] shadow-[0_10px_35px_rgba(91, 155, 213,0.4)] flex items-center justify-between sm:justify-start gap-3 text-xs font-mono uppercase tracking-normal backdrop-blur-xl">
           <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-ping" />
           <span>{toast}</span>
           <button
@@ -117,7 +117,7 @@ export default function BlogClient() {
       {/* Blog Articles Section */}
       <section
         id="articles-grid"
-        className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 py-16"
+        className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 py-12 sm:py-16"
       >
         {/* Category Filters & Live Search Bar */}
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-6 mb-12 pb-8 border-b border-[#bfdbfe]">

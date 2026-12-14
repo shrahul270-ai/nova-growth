@@ -84,14 +84,14 @@ export default function ContactClient() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] overflow-hidden selection:bg-[#5b9bd5] selection:text-white font-satoshi">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] overflow-x-clip selection:bg-[#5b9bd5] selection:text-white font-satoshi">
       
       {/* Navbar Overlay */}
       <Navbar activePage="contact" />
 
       {/* Floating Toast Notification */}
       {toast && (
-        <div className="fixed top-24 right-6 z-50 bg-[#0f172a] text-white border border-[#5b9bd5] px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 animate-fadeIn text-xs font-semibold backdrop-blur-xl">
+        <div className="fixed top-20 sm:top-24 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-[#0f172a] text-white border border-[#5b9bd5] px-4 sm:px-5 py-3 rounded-xl shadow-2xl flex items-center justify-between sm:justify-start gap-3 animate-fadeIn text-xs font-semibold backdrop-blur-xl">
           <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-ping" />
           <span>{toast}</span>
           <button onClick={() => setToast(null)} className="ml-2 text-slate-400 hover:text-white text-xs cursor-pointer">✕</button>
@@ -163,7 +163,7 @@ export default function ContactClient() {
               </div>
 
               {/* Multi-Currency Link */}
-              <div className="pt-3 flex items-center justify-between text-xs border-t border-slate-100 font-mono">
+              <div className="pt-3 flex flex-wrap items-center justify-between gap-2 text-xs border-t border-slate-100 font-mono">
                 <span className="text-[11px] text-[#64748b]">Paying from US, UK, EU, UAE?</span>
                 <Link
                   href="/services#payment-portal"

@@ -163,8 +163,8 @@ export default function OverviewView({
       {/* 1. Greeting Header */}
       <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2.5">
-            <h1 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-[-0.02em]">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1 className="text-xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-[-0.02em]">
               Welcome back, Rahul Swami 👋
             </h1>
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
@@ -178,7 +178,7 @@ export default function OverviewView({
         </div>
 
         {/* Quick Date and Primary Actions */}
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <div className="px-4 py-2 rounded-2xl bg-white dark:bg-slate-800 border border-[#f1f5f9] dark:border-slate-700/60 text-[12px] font-bold text-slate-700 dark:text-slate-300 shadow-sm flex items-center gap-2">
             <Clock className="w-3.5 h-3.5 text-indigo-500" />
             <span>November 2026 • Live Status</span>
@@ -194,8 +194,8 @@ export default function OverviewView({
         </div>
       </div>
 
-      {/* 2. KPI Grid (5-column grid) */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+      {/* 2. KPI Grid (Responsive: 1 col mobile, 2 col small/tablet, 3 col lg, 5 col xl desktop) */}
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-4 sm:gap-5">
         {/* KPI 1: Total Revenue */}
         <div className="bg-white dark:bg-[#0f172a] p-5 sm:p-6 rounded-[28px] sm:rounded-[36px] border border-slate-200/80 dark:border-slate-800/90 shadow-sm dark:shadow-xl hover:scale-[1.02] transition-all duration-300 flex flex-col justify-between group">
           <div>
@@ -433,7 +433,7 @@ export default function OverviewView({
               </div>
 
               {/* Active Month Interactive Node Summary */}
-              <div className="mt-4 flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
+              <div className="mt-4 flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/50">
                 <div className="flex items-center gap-3">
                   <div className="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 font-extrabold flex items-center justify-center text-sm">
                     {currentMonthData.month}

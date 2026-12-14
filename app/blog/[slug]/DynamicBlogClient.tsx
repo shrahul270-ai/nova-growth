@@ -70,12 +70,12 @@ export default function DynamicBlogClient({ slug }: { slug: string }) {
   const mid = Math.ceil(words.length / 2);
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-hidden">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-x-clip">
       <div className="relative z-50">
         <Navbar activePage="blog" />
       </div>
 
-      <main className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 pt-28 sm:pt-36 pb-20 sm:pb-28">
+      <main className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 pt-20 sm:pt-28 pb-16 sm:pb-24">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-2 text-xs font-mono uppercase tracking-[0.14em] text-[#64748b] mb-8"

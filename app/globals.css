@@ -82,7 +82,7 @@
 html {
   scroll-behavior: smooth;
   scroll-padding-top: 100px;
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
   width: 100%;
 }
@@ -92,7 +92,7 @@ body {
   background-color: var(--bg-main);
   color: var(--text-main);
   font-family: var(--font-sans);
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
   width: 100%;
   -webkit-font-smoothing: antialiased;
@@ -2362,19 +2362,19 @@ html.light-theme .bg-\[\#70a9ec\] span {
 html {
   max-width: 100%;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 body {
   max-width: 100%;
   width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
   position: relative;
 }
 
 #__next, main, [data-nextjs-scroll-focus-boundary] {
   max-width: 100%;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Ensure all images and media are fluid without overriding Tailwind height utilities */

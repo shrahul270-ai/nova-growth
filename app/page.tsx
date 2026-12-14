@@ -187,7 +187,7 @@ export default function Home() {
       />
 
       {/* Main Container - Real 3D Aesthetic Technical European Sky Blue Theme */}
-      <div className="min-h-screen bg-white text-[#0f172a] font-satoshi selection:bg-[#5b9bd5] selection:text-white antialiased overflow-x-hidden w-full max-w-full">
+      <div className="min-h-screen bg-white text-[#0f172a] font-satoshi selection:bg-[#5b9bd5] selection:text-white antialiased overflow-x-clip w-full max-w-full">
         
         {/* =========================================================================
             1. CLEAN EUROPEAN TECHNICAL NAVBAR
@@ -526,7 +526,7 @@ export default function Home() {
         {/* =========================================================================
             8. FREQUENTLY ASKED QUESTIONS
            ========================================================================= */}
-        <section className="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-white overflow-hidden border-t border-slate-100">
+        <section className="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-white overflow-x-clip border-t border-slate-100">
           <div className="max-w-4xl mx-auto">
             <div className="mb-8">
               <span className="font-mono text-[11px] font-bold tracking-wider text-[#2563eb] uppercase block mb-1.5">

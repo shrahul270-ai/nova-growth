@@ -126,7 +126,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-hidden">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }}
@@ -142,7 +142,7 @@ export default async function BlogPostPage({ params }: PageProps) {
       </div>
 
       {/* Main Single Article Wrapper */}
-      <main className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 pt-28 sm:pt-36 pb-20 sm:pb-28">
+      <main className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 pt-20 sm:pt-28 pb-16 sm:pb-24">
         {/* Breadcrumb Navigation in Sharp Mono Style */}
         <nav
           aria-label="Breadcrumb"

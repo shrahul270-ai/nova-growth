@@ -116,7 +116,7 @@ export default function ProjectsClient() {
   ];
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-x-clip">
       
       {/* 240px x 240px White Gridlines at 4.5% Opacity */}
       <div className="absolute inset-0 bg-grid-white-240 pointer-events-none" />
@@ -126,7 +126,7 @@ export default function ProjectsClient() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-24 right-6 z-50 bg-[#0f172a] text-white border border-[#5b9bd5] px-5 py-3 rounded-[4px] shadow-2xl flex items-center gap-3 animate-fadeIn text-xs font-mono backdrop-blur-xl"
+          className="fixed top-20 sm:top-24 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-[#0f172a] text-white border border-[#5b9bd5] px-4 sm:px-5 py-3 rounded-[4px] shadow-2xl flex items-center justify-between sm:justify-start gap-3 animate-fadeIn text-xs font-mono backdrop-blur-xl"
         >
           <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-ping" />
           <span>{toast}</span>
@@ -149,7 +149,7 @@ export default function ProjectsClient() {
          ========================================================================= */}
       <section
         id="projects-hero"
-        className="relative w-full pt-24 sm:pt-28 pb-12 px-6 sm:px-12 text-center z-10 overflow-hidden border-b border-[#bfdbfe]"
+        className="relative w-full pt-20 sm:pt-28 pb-12 px-4 sm:px-8 lg:px-12 text-center z-10 overflow-hidden border-b border-[#bfdbfe]"
       >
         {/* Radial Glow in Top Center */}
         <div
@@ -209,7 +209,7 @@ export default function ProjectsClient() {
             </span>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
+          <div className="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3.5">
             {showcaseCards.map((card) => {
               const isSelected = activeProject.id === card.projectId;
               return (

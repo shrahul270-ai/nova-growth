@@ -199,7 +199,7 @@ export default function Technical3DHero() {
   }, [mounted]);
 
   return (
-    <section className="relative min-h-[540px] sm:min-h-[600px] bg-gradient-to-br from-[#72a9ee] via-[#5295dd] to-[#3a84cf] text-white flex flex-col justify-center overflow-hidden pt-24 sm:pt-28 pb-12 px-4 sm:px-8 lg:px-12 border-b border-blue-200/50 shadow-inner">
+    <section className="relative min-h-[480px] sm:min-h-[580px] lg:min-h-[600px] bg-gradient-to-br from-[#72a9ee] via-[#5295dd] to-[#3a84cf] text-white flex flex-col justify-center overflow-hidden pt-16 sm:pt-24 lg:pt-28 pb-12 px-4 sm:px-8 lg:px-12 border-b border-blue-200/50 shadow-inner">
       {/* 1. Subtle Organic Waves & Blueprint Grid Layer */}
       <div className="absolute inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
         <div className="absolute -top-32 -left-32 w-[650px] h-[650px] bg-white/15 rounded-[40%_60%_70%_30%/40%_50%_60%_50%] blur-3xl transform rotate-12" />
@@ -217,13 +217,13 @@ export default function Technical3DHero() {
       {/* 3. Hero Content Container */}
       <div className="relative z-20 max-w-7xl mx-auto w-full">
         {/* Technical HUD Top Badge */}
-        <div className="inline-flex items-center gap-2 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm mb-5 text-xs sm:text-sm font-mono tracking-normal">
-          <span className="w-2 h-2 rounded-full bg-white animate-ping" />
-          <span className="font-bold uppercase tracking-wide text-[11px] sm:text-xs">
+        <div className="inline-flex flex-wrap items-center gap-1.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm mb-5 text-xs sm:text-sm font-mono tracking-normal max-w-full">
+          <span className="w-2 h-2 rounded-full bg-white animate-ping shrink-0" />
+          <span className="font-bold uppercase tracking-wide text-[10.5px] sm:text-xs">
             SEO Agency &amp; Web Development Jaipur
           </span>
-          <span className="text-white/40">|</span>
-          <span className="text-white/90 text-[11px] sm:text-xs hidden xs:inline">
+          <span className="text-white/40 hidden sm:inline">|</span>
+          <span className="text-white/90 text-[10.5px] sm:text-xs hidden sm:inline">
             Core Web Vitals: 99/100
           </span>
         </div>
@@ -242,10 +242,10 @@ export default function Technical3DHero() {
           </p>
 
           {/* Action CTAs */}
-          <div className="flex flex-wrap items-center gap-3.5 mb-8">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5 mb-8">
             <Link
               href="#audit-tool"
-              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm tracking-wide transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 cursor-pointer"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm tracking-wide transition-all shadow-xl hover:shadow-2xl hover:-translate-y-0.5 cursor-pointer w-full sm:w-auto"
             >
               <Zap className="w-4 h-4 text-sky-400" />
               <span>RUN 3D AUDIT MATRIX</span>
@@ -254,7 +254,7 @@ export default function Technical3DHero() {
 
             <Link
               href="/services"
-              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/40 font-semibold text-xs sm:text-sm transition-all hover:-translate-y-0.5 cursor-pointer shadow-sm"
+              className="inline-flex items-center justify-center gap-2 px-6 sm:px-7 py-3 rounded-full bg-white/20 hover:bg-white/30 text-white backdrop-blur-md border border-white/40 font-semibold text-xs sm:text-sm transition-all hover:-translate-y-0.5 cursor-pointer shadow-sm w-full sm:w-auto"
             >
               <span>EXPLORE SERVICES</span>
             </Link>

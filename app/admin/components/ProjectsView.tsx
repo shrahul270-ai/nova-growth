@@ -281,7 +281,7 @@ export default function ProjectsView({
       </div>
 
       {/* Mode Switcher Tabs */}
-      <div className="inline-flex p-1.5 rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-800 shadow-sm gap-1">
+      <div className="inline-flex flex-wrap w-full sm:w-fit p-1.5 rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-800 shadow-sm gap-1">
         <button
           type="button"
           onClick={() => setActiveTab("portfolio")}

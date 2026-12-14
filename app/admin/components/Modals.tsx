@@ -726,7 +726,7 @@ export function InvoicePreviewModal({
               </p>
             </div>
 
-            <div className="text-right">
+            <div className="sm:text-right">
               <span className="text-2xl font-black text-indigo-600 tracking-tight">
                 INVOICE
               </span>
@@ -740,7 +740,7 @@ export function InvoicePreviewModal({
           </div>
 
           {/* Client & Date Info */}
-          <div className="grid grid-cols-2 gap-6 p-4 rounded-2xl bg-slate-50 text-xs">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 p-4 rounded-2xl bg-slate-50 text-xs">
             <div>
               <span className="font-bold text-slate-400 uppercase tracking-wider block mb-1">
                 Billed To:
@@ -752,7 +752,7 @@ export function InvoicePreviewModal({
               <span className="text-slate-600 block">{invoice.clientAddress}</span>
             </div>
 
-            <div className="text-right">
+            <div className="sm:text-right">
               <span className="font-bold text-slate-400 uppercase tracking-wider block mb-1">
                 Invoice Details:
               </span>
@@ -763,7 +763,8 @@ export function InvoicePreviewModal({
           </div>
 
           {/* Items Table */}
-          <table className="w-full text-left text-xs border-collapse">
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[460px] text-left text-xs border-collapse">
             <thead>
               <tr className="border-b-2 border-slate-200 text-slate-500 uppercase tracking-wider text-[10px]">
                 <th className="py-3">Description</th>
@@ -789,7 +790,8 @@ export function InvoicePreviewModal({
                 </td>
               </tr>
             </tbody>
-          </table>
+            </table>
+          </div>
 
           {/* Calculation */}
           <div className="flex justify-end pt-4 border-t border-slate-200">

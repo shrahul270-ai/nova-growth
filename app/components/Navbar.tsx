@@ -201,10 +201,10 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                 />
               </div>
               <div className="flex flex-col text-left min-w-0">
-                <span className="font-bold text-base sm:text-lg tracking-tight text-[#0f172a] leading-none group-hover:text-[#2563eb] transition-colors">
+                <span className="font-bold text-sm sm:text-lg tracking-tight text-[#0f172a] leading-none group-hover:text-[#2563eb] transition-colors truncate">
                   BALAJI PRIME MEDIA
                 </span>
-                <span className="text-[9px] font-mono tracking-widest text-[#64748b] uppercase leading-none mt-1">
+                <span className="text-[8.5px] sm:text-[9px] font-mono tracking-wider sm:tracking-widest text-[#64748b] uppercase leading-none mt-1 truncate">
                   SEO &amp; 3D WEB ENGINEERING
                 </span>
               </div>
@@ -319,7 +319,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                   setAuthModalMode("login");
                   setAuthModalOpen(true);
                 }}
-                className="px-4 sm:px-6 py-2 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm tracking-wide transition-all shadow-md hover:shadow-lg cursor-pointer"
+                className="px-3.5 sm:px-6 py-2 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm tracking-wide transition-all shadow-md hover:shadow-lg cursor-pointer whitespace-nowrap"
               >
                 SIGN IN
               </button>
@@ -391,6 +391,22 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                   )}
                 </div>
               ))}
+              <div className="sm:hidden pt-3 mt-2 border-t border-slate-200 grid grid-cols-2 gap-2.5">
+                <a
+                  href="tel:+917690868932"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2.5 rounded-xl bg-slate-100 text-[#0f172a] font-bold text-xs text-center border border-slate-200"
+                >
+                  📞 Call Now
+                </a>
+                <Link
+                  href="/pay"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="px-3 py-2.5 rounded-xl bg-[#edf5fd] text-[#1e40af] font-bold text-xs text-center border border-blue-200"
+                >
+                  💳 Client Portal
+                </Link>
+              </div>
             </div>
           </div>
         )}

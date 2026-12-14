@@ -83,9 +83,9 @@ export default function AdminHeader({
   const currentRegionObj = regions.find((r) => r.key === currencyRegion) || regions[0];
 
   return (
-    <header className="sticky top-0 z-30 h-16 sm:h-20 bg-white dark:bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/90 px-3 sm:px-6 lg:px-8 flex items-center justify-between transition-colors duration-200">
+    <header className="sticky top-0 z-30 h-16 sm:h-20 bg-white dark:bg-[#0b0f19]/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/90 px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 transition-colors duration-200">
       {/* Left Side: Mobile Menu Button & Search Bar */}
-      <div className="flex items-center gap-2 sm:gap-4 flex-1 max-w-[540px]">
+      <div className="flex items-center gap-2 sm:gap-4 flex-1 min-w-0 max-w-[540px]">
         {/* Menu Toggle Button */}
         <button
           onClick={onToggleMobileMenu}
@@ -96,7 +96,7 @@ export default function AdminHeader({
         </button>
 
         {/* Search Bar */}
-        <div className="relative w-full max-w-[320px] sm:max-w-[400px]">
+        <div className="relative flex-1 min-w-[90px] max-w-[320px] sm:max-w-[400px]">
           <div className="absolute inset-y-0 left-0 pl-3 sm:pl-3.5 flex items-center pointer-events-none text-slate-400 dark:text-slate-500">
             <Search className="w-4 h-4" />
           </div>
@@ -119,7 +119,7 @@ export default function AdminHeader({
       </div>
 
       {/* Right Side: Quick Tools, Icon Group, Region Selector, Profile */}
-      <div className="flex items-center gap-2 sm:gap-3.5">
+      <div className="flex items-center gap-1.5 sm:gap-3.5 shrink-0">
         {/* Quick Sync Button */}
         <button
           onClick={onSyncDatabase}
@@ -165,7 +165,7 @@ export default function AdminHeader({
 
             {/* Notifications Dropdown Panel */}
             {showNotifMenu && (
-              <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-3xl bg-white dark:bg-[#111827] border border-slate-100 dark:border-slate-800 shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] sm:w-96 rounded-3xl bg-white dark:bg-[#111827] border border-slate-100 dark:border-slate-800 shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-2">
                     <span className="text-[13px] font-extrabold text-slate-900 dark:text-white">

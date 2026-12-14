@@ -69,7 +69,7 @@ export default function DynamicProjectClient({ slug }: { slug: string }) {
   const mid = Math.ceil(words.length / 2);
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-x-clip">
       <div className="pointer-events-none absolute inset-0 z-0 bg-grid-white-240" aria-hidden="true" />
 
       <div className="relative z-40">

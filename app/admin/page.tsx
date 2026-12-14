@@ -495,7 +495,7 @@ export default function AdminMasterDashboard() {
     >
       {/* Toast Notification Pill */}
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 bg-[#0f172a] text-white px-5 py-3 rounded-2xl shadow-2xl border border-slate-700/80 text-xs font-bold flex items-center gap-2.5 animate-in slide-in-from-bottom-4 duration-200">
+        <div className="fixed bottom-4 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-[#0f172a] text-white px-4 sm:px-5 py-3 rounded-2xl shadow-2xl border border-slate-700/80 text-xs font-bold flex items-center gap-2.5 animate-in slide-in-from-bottom-4 duration-200">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
           <span>{toastMessage}</span>
         </div>
@@ -512,9 +512,9 @@ export default function AdminMasterDashboard() {
         paymentCount={payments.length}
       />
 
-      {/* 2. Fluid Main Content Area with Deep Dark Workspace */}
+      {/* 2. Fluid Main Content Area */}
       <div
-        className={`flex-1 flex flex-col min-w-0 min-h-screen overflow-x-hidden ${
+        className={`flex-1 flex flex-col min-w-0 min-h-screen overflow-x-clip ${
           isDark ? "bg-[#090d16]" : "bg-[#f8fafc]"
         }`}
       >

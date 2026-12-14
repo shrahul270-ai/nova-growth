@@ -81,7 +81,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-x-hidden">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-x-clip">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(caseStudyJsonLd) }}
@@ -96,7 +96,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </div>
 
       {/* Breadcrumb Navigation */}
-      <div className="relative z-10 max-w-[1320px] mx-auto px-6 sm:px-12 pt-8 sm:pt-12 text-left">
+      <div className="relative z-10 max-w-[1320px] mx-auto px-4 sm:px-8 lg:px-12 pt-6 sm:pt-10 text-left">
         <nav
           aria-label="Breadcrumb"
           className="flex flex-wrap items-center gap-2 text-xs font-mono text-[#64748b]"

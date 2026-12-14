@@ -560,10 +560,10 @@ export default function ServicesClient() {
   };
 
   return (
-    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-hidden">
+    <div className="relative min-h-screen bg-[#f8fafc] text-[#0f172a] selection:bg-[#5b9bd5] selection:text-white font-satoshi antialiased overflow-x-clip">
       {/* Toast Notification */}
       {toast && (
-        <div className="fixed top-24 right-6 z-50 bg-[#0f172a] text-white border border-[#5b9bd5] px-5 py-3 rounded-[4px] shadow-2xl flex items-center gap-3 animate-fadeIn text-xs font-semibold backdrop-blur-md">
+        <div className="fixed top-20 sm:top-24 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-[#0f172a] text-white border border-[#5b9bd5] px-4 sm:px-5 py-3 rounded-[4px] shadow-2xl flex items-center justify-between sm:justify-start gap-3 animate-fadeIn text-xs font-semibold backdrop-blur-md">
           <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-ping" />
           <span>{toast}</span>
           <button
@@ -1308,7 +1308,7 @@ export default function ServicesClient() {
                 </div>
 
                 {/* Step 2 Actions */}
-                <div className="pt-2 flex items-center justify-between gap-4">
+                <div className="pt-2 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
                   <button
                     type="button"
                     onClick={() => setPortalStep(1)}
@@ -1617,7 +1617,7 @@ export default function ServicesClient() {
                 )}
 
                 {/* Step 3 Actions */}
-                <div className="pt-2 flex items-center justify-between gap-4">
+                <div className="pt-2 flex flex-col-reverse sm:flex-row items-stretch sm:items-center justify-between gap-3 sm:gap-4">
                   <button
                     type="button"
                     disabled={portalProcessing}
@@ -1686,7 +1686,7 @@ export default function ServicesClient() {
                     </div>
                   </div>
 
-                  <div className="grid grid-cols-2 gap-3 text-xs">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                     <div>
                       <span className="text-[#64748b] block font-satoshi">Service:</span>
                       <strong className="text-[#0f172a]">
