@@ -22,11 +22,41 @@ export default function Home() {
   // Work showcase category filter
   const [workFilter, setWorkFilter] = useState<string>("ALL");
 
-  // State for 20-Point SEO Audit Form
+  // State for 20-Point Real SEO Audit Tool
   const [auditUrl, setAuditUrl] = useState("");
   const [auditEmail, setAuditEmail] = useState("");
-  const [auditGoal, setAuditGoal] = useState("traffic");
-  const [auditSuccess, setAuditSuccess] = useState(false);
+  const [auditLoading, setAuditLoading] = useState(false);
+  const [auditError, setAuditError] = useState<string | null>(null);
+  const [auditReport, setAuditReport] = useState<any | null>(null);
+
+  const handleRunLiveAudit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!auditUrl.trim()) return;
+    setAuditLoading(true);
+    setAuditError(null);
+    setAuditReport(null);
+
+    try {
+      const res = await fetch("/api/audit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          url: auditUrl.trim(),
+          email: auditEmail.trim(),
+        }),
+      });
+      const data = await res.json();
+      if (!res.ok || data.error) {
+        setAuditError(data.error || "Unable to scan website. Please verify URL is live.");
+      } else {
+        setAuditReport(data);
+      }
+    } catch {
+      setAuditError("Network timeout while scanning the target website.");
+    } finally {
+      setAuditLoading(false);
+    }
+  };
 
   // State for FAQ Accordion (collapsed by default until user clicks +)
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -457,36 +487,205 @@ export default function Home() {
               </p>
             </div>
 
-            {auditSuccess ? (
-              <div className="p-6 rounded-2xl bg-emerald-50 border border-emerald-200 text-center">
-                <div className="w-12 h-12 rounded-full bg-emerald-500 text-white flex items-center justify-center mx-auto mb-3 shadow-sm">
-                  <CheckCircle2 className="w-6 h-6" />
+            {auditReport ? (
+              <div className="space-y-6 text-left">
+                {/* Report Top Bar */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-[#bfdbfe]">
+                  <div className="min-w-0">
+                    <div className="flex flex-wrap items-center gap-2 mb-1">
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-100 text-emerald-800 border border-emerald-200">
+                        HTTP {auditReport.httpStatus} LIVE SCAN
+                      </span>
+                      <span className="px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-white text-[#1d4ed8] border border-[#bfdbfe]">
+                        {auditReport.metrics?.responseTimeMs}ms TTFB • {auditReport.metrics?.htmlSizeKb} KB HTML
+                      </span>
+                    </div>
+                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0f172a] truncate">
+                      {auditReport.domain}
+                    </h3>
+                    <p className="text-xs font-mono text-[#64748b] truncate">
+                      {auditReport.url}
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAuditReport(null);
+                        setAuditError(null);
+                      }}
+                      className="px-4 py-2 rounded-xl bg-white hover:bg-slate-50 border border-[#bfdbfe] text-xs font-bold text-[#0f172a] cursor-pointer"
+                    >
+                      Scan Another URL
+                    </button>
+                    <Link
+                      href="/audit"
+                      className="px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bold"
+                    >
+                      Full 5-Tab Audit →
+                    </Link>
+                  </div>
                 </div>
-                <h3 className="text-base font-bold text-emerald-900 mb-1">
-                  Audit Telemetry Generated!
-                </h3>
-                <p className="text-xs text-emerald-700">
-                  We have dispatched your comprehensive 20-point diagnostic report to <strong>{auditEmail}</strong>.
-                </p>
+
+                {/* 4 Live Score Cards */}
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                  {[
+                    { label: "On-Page SEO", val: `${auditReport.scores?.seo ?? 0}/100`, sub: "Meta, Headings, Links" },
+                    { label: "Speed & TTFB", val: `${auditReport.scores?.speed ?? 0}/100`, sub: `LCP ${auditReport.coreWebVitals?.lcp || "—"}` },
+                    { label: "Security & SSL", val: `${auditReport.scores?.security ?? 0}/100`, sub: auditReport.metrics?.isHttps ? "HTTPS Active" : "No HTTPS" },
+                    { label: "Google Rank Tier", val: auditReport.scores?.rankingPosition || "—", sub: auditReport.scores?.rankingTier || "Analyzed" },
+                  ].map((s, idx) => (
+                    <div
+                      key={idx}
+                      className="p-4 rounded-2xl bg-white border border-[#bfdbfe] shadow-xs"
+                    >
+                      <span className="text-[11px] font-mono uppercase text-[#64748b] font-bold block">
+                        {s.label}
+                      </span>
+                      <div className="text-xl sm:text-2xl font-extrabold text-[#1d4ed8] mt-1">
+                        {s.val}
+                      </div>
+                      <span className="text-[11px] text-[#475569] block mt-0.5 truncate">
+                        {s.sub}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Live Crawled Page Snapshot */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#bfdbfe] space-y-2.5">
+                    <div className="text-xs font-mono font-bold uppercase text-[#1d4ed8]">
+                      Real HTML &amp; Metadata Extracted
+                    </div>
+                    <div className="text-xs text-[#475569]">
+                      <strong className="text-[#0f172a]">Title ({auditReport.metrics?.titleLength} chars):</strong>{" "}
+                      <span>{auditReport.metrics?.title}</span>
+                    </div>
+                    <div className="text-xs text-[#475569]">
+                      <strong className="text-[#0f172a]">Meta Desc ({auditReport.metrics?.metaDescLength} chars):</strong>{" "}
+                      <span>{auditReport.metrics?.metaDescription}</span>
+                    </div>
+                    <div className="text-xs text-[#475569]">
+                      <strong className="text-[#0f172a]">H1 ({auditReport.metrics?.h1Count}):</strong>{" "}
+                      <span>{auditReport.metrics?.h1}</span>
+                    </div>
+                    <div className="flex flex-wrap gap-2 pt-1 text-[11px] font-mono">
+                      <span className="px-2 py-0.5 rounded bg-[#f8fafc] border border-slate-200">
+                        Words: {auditReport.metrics?.wordCount}
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-[#f8fafc] border border-slate-200">
+                        H2: {auditReport.metrics?.h2Count} • H3: {auditReport.metrics?.h3Count}
+                      </span>
+                      <span className="px-2 py-0.5 rounded bg-[#f8fafc] border border-slate-200">
+                        Images w/o alt: {auditReport.metrics?.imagesWithoutAlt}/{auditReport.metrics?.imagesTotal}
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#bfdbfe] space-y-2.5">
+                    <div className="text-xs font-mono font-bold uppercase text-[#1d4ed8]">
+                      Technical &amp; Indexing Signals
+                    </div>
+                    <div className="grid grid-cols-2 gap-2 text-xs">
+                      <div className="p-2 rounded-lg bg-[#f8fafc] border border-slate-200">
+                        robots.txt: <strong>{auditReport.metrics?.hasRobotsTxt ? "✓ Found" : "✕ Missing"}</strong>
+                      </div>
+                      <div className="p-2 rounded-lg bg-[#f8fafc] border border-slate-200">
+                        sitemap.xml: <strong>{auditReport.metrics?.hasSitemap ? "✓ Found" : "✕ Missing"}</strong>
+                      </div>
+                      <div className="p-2 rounded-lg bg-[#f8fafc] border border-slate-200">
+                        Canonical: <strong>{auditReport.metrics?.hasCanonical ? "✓ Set" : "✕ Missing"}</strong>
+                      </div>
+                      <div className="p-2 rounded-lg bg-[#f8fafc] border border-slate-200">
+                        Schema JSON-LD:{" "}
+                        <strong>
+                          {auditReport.metrics?.schemaFound
+                            ? `✓ ${auditReport.metrics?.schemaTypes?.slice(0, 2).join(", ")}`
+                            : "✕ None"}
+                        </strong>
+                      </div>
+                    </div>
+                    <div className="text-[11px] font-mono text-[#64748b] pt-1">
+                      Server: {auditReport.metrics?.serverHeader} • Links: {auditReport.metrics?.internalLinksCount} int / {auditReport.metrics?.externalLinksCount} ext
+                    </div>
+                  </div>
+                </div>
+
+                {/* Issues & Passed Checks */}
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#bfdbfe]">
+                    <h4 className="text-xs font-mono font-bold uppercase text-rose-600 mb-3">
+                      Detected Bottlenecks ({auditReport.issues?.length || 0})
+                    </h4>
+                    <ul className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                      {(auditReport.issues || []).length === 0 ? (
+                        <li className="text-xs text-emerald-700 font-semibold">
+                          No critical issues detected on this URL.
+                        </li>
+                      ) : (
+                        auditReport.issues.map((iss: any, i: number) => (
+                          <li key={i} className="text-xs text-[#475569] flex items-start gap-2">
+                            <span
+                              className={`px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0 ${
+                                iss.impact === "High"
+                                  ? "bg-rose-100 text-rose-700"
+                                  : iss.impact === "Medium"
+                                  ? "bg-amber-100 text-amber-700"
+                                  : "bg-blue-100 text-blue-700"
+                              }`}
+                            >
+                              {iss.impact}
+                            </span>
+                            <span>{iss.text}</span>
+                          </li>
+                        ))
+                      )}
+                    </ul>
+                  </div>
+
+                  <div className="p-4 sm:p-5 rounded-2xl bg-white border border-[#bfdbfe]">
+                    <h4 className="text-xs font-mono font-bold uppercase text-emerald-700 mb-3">
+                      Verified Passed Checks ({auditReport.passes?.length || 0})
+                    </h4>
+                    <ul className="space-y-2 max-h-56 overflow-y-auto pr-1">
+                      {(auditReport.passes || []).map((pass: any, i: number) => (
+                        <li key={i} className="text-xs text-[#475569] flex items-start gap-2">
+                          <span className="text-emerald-600 font-bold shrink-0">✓</span>
+                          <span>{pass.text}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+
+                {auditEmail && (
+                  <p className="text-xs text-emerald-700 font-medium text-center">
+                    ✓ Live audit telemetry for <strong>{auditReport.domain}</strong> also saved for <strong>{auditEmail}</strong>.
+                  </p>
+                )}
               </div>
             ) : (
               <form
-                onSubmit={(e) => {
-                  e.preventDefault();
-                  if (!auditUrl || !auditEmail) return;
-                  setAuditSuccess(true);
-                }}
+                onSubmit={handleRunLiveAudit}
                 className="space-y-4 max-w-xl mx-auto"
               >
+                {auditError && (
+                  <div className="p-3.5 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700 font-semibold">
+                    {auditError}
+                  </div>
+                )}
+
                 <div>
                   <label className="block text-xs font-mono font-bold text-[#0f172a] uppercase tracking-normal mb-1.5">
-                    Target Domain URL
+                    Target Domain or URL
                   </label>
                   <input
-                    type="url"
+                    type="text"
                     value={auditUrl}
                     onChange={(e) => setAuditUrl(e.target.value)}
-                    placeholder="https://yourcompany.com"
+                    placeholder="https://yourcompany.com or example.com"
                     className="w-full px-4 py-3 rounded-xl bg-white border border-[#bfdbfe] text-[#0f172a] text-sm focus:outline-none focus:border-blue-600 font-mono"
                     required
                   />
@@ -494,7 +693,7 @@ export default function Home() {
 
                 <div>
                   <label className="block text-xs font-mono font-bold text-[#0f172a] uppercase tracking-normal mb-1.5">
-                    Report Destination Email
+                    Report Email (Optional)
                   </label>
                   <input
                     type="email"
@@ -502,15 +701,15 @@ export default function Home() {
                     onChange={(e) => setAuditEmail(e.target.value)}
                     placeholder="name@company.com"
                     className="w-full px-4 py-3 rounded-xl bg-white border border-[#bfdbfe] text-[#0f172a] text-sm focus:outline-none focus:border-blue-600 font-mono"
-                    required
                   />
                 </div>
 
                 <button
                   type="submit"
-                  className="w-full py-4 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-sm tracking-wide uppercase transition-all shadow-md hover:shadow-xl cursor-pointer"
+                  disabled={auditLoading}
+                  className="w-full py-4 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] disabled:opacity-60 text-white font-bold text-sm tracking-wide uppercase transition-all shadow-md hover:shadow-xl cursor-pointer"
                 >
-                  Run Free SEO Audit →
+                  {auditLoading ? "Crawling Live Website Telemetry..." : "Run Live 20-Point SEO Audit →"}
                 </button>
               </form>
             )}

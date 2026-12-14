@@ -111,6 +111,13 @@ export interface AuditItem {
   mobileScore: number;
   status: "Healthy" | "Attention" | "Critical";
   date: string;
+  responseTimeMs?: number;
+  httpStatus?: number;
+  title?: string;
+  issuesCount?: number;
+  topIssues?: string[];
+  hasRobotsTxt?: boolean;
+  hasSitemap?: boolean;
 }
 
 export interface ActivityItem {

@@ -5,6 +5,7 @@ export async function POST(req: Request) {
   try {
     const body = await req.json();
     let { url } = body;
+    const submittedEmail = typeof body?.email === "string" ? body.email.trim() : "";
 
     if (!url || typeof url !== "string") {
       return NextResponse.json(
@@ -24,9 +25,21 @@ export async function POST(req: Request) {
     let parsedUrl: URL;
     try {
       parsedUrl = new URL(url);
-      if (!parsedUrl.hostname.includes(".")) {
+      const host = parsedUrl.hostname.toLowerCase();
+      if (
+        !host.includes(".") ||
+        host === "localhost" ||
+        host.endsWith(".local") ||
+        host.startsWith("127.") ||
+        host.startsWith("10.") ||
+        host.startsWith("192.168.") ||
+        host.startsWith("169.254.") ||
+        /^172\.(1[6-9]|2\d|3[01])\./.test(host) ||
+        host === "0.0.0.0" ||
+        host === "[::1]"
+      ) {
         return NextResponse.json(
-          { error: "Invalid domain name. Please enter a valid address like yourcompany.com" },
+          { error: "Please enter a valid public domain name like example.com." },
           { status: 400 }
         );
       }
@@ -111,7 +124,7 @@ export async function POST(req: Request) {
 
     const responseTimeMs = Math.max(80, Date.now() - startTime);
     const isHttps = finalUrl.startsWith("https://");
-    const serverHeader = res.headers.get("server") || "Cloudflare / Global CDN";
+    const serverHeader = res.headers.get("server") || "Not disclosed";
     const contentEncoding = res.headers.get("content-encoding") || "gzip/br";
 
     // Simultaneously check robots.txt and sitemap.xml in the background
@@ -590,6 +603,7 @@ export async function POST(req: Request) {
         type: "seo_audit",
         domain: parsedUrl.hostname,
         url: finalUrl,
+        ...(submittedEmail ? { emailSubmitted: submittedEmail } : {}),
         clientIp,
         userAgent,
         scores: {

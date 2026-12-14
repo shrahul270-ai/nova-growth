@@ -138,19 +138,58 @@ export default function AuditsView({
                 </div>
 
                 <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
-                  <Smartphone className="w-4 h-4 text-amber-500 mx-auto mb-1" />
+                  <Shield className="w-4 h-4 text-amber-500 mx-auto mb-1" />
                   <span className="text-lg font-black text-slate-900 dark:text-white block">
                     {item.mobileScore}%
                   </span>
-                  <span className="text-[10px] uppercase font-bold text-slate-400">Mobile UX</span>
+                  <span className="text-[10px] uppercase font-bold text-slate-400">Security</span>
                 </div>
               </div>
+
+              {(item.responseTimeMs || item.title || (item.topIssues && item.topIssues.length > 0)) && (
+                <div className="mb-4 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-200/70 dark:border-slate-700/60 space-y-2 text-[11px]">
+                  <div className="flex flex-wrap items-center gap-2 font-mono text-slate-600 dark:text-slate-300">
+                    {item.httpStatus && <span className="font-bold text-emerald-600 dark:text-emerald-400">HTTP {item.httpStatus}</span>}
+                    {item.responseTimeMs && <span>• {item.responseTimeMs}ms TTFB</span>}
+                    {typeof item.hasRobotsTxt === "boolean" && (
+                      <span>• robots.txt: {item.hasRobotsTxt ? "✓" : "✕"}</span>
+                    )}
+                    {typeof item.hasSitemap === "boolean" && (
+                      <span>• sitemap: {item.hasSitemap ? "✓" : "✕"}</span>
+                    )}
+                  </div>
+                  {item.title && (
+                    <div className="text-slate-700 dark:text-slate-300 truncate">
+                      <strong>Title:</strong> {item.title}
+                    </div>
+                  )}
+                  {item.topIssues && item.topIssues.length > 0 && (
+                    <ul className="space-y-1 text-rose-600 dark:text-rose-400">
+                      {item.topIssues.map((iss, idx) => (
+                        <li key={idx} className="truncate">• {iss}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              )}
             </div>
 
             <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
-              <span className="text-emerald-600 font-bold flex items-center gap-1">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                Indexed on Google & Bing
+              <span
+                className={`font-bold flex items-center gap-1 ${
+                  item.status === "Healthy"
+                    ? "text-emerald-600"
+                    : "text-amber-600 dark:text-amber-400"
+                }`}
+              >
+                {item.status === "Healthy" ? (
+                  <CheckCircle2 className="w-3.5 h-3.5" />
+                ) : (
+                  <AlertTriangle className="w-3.5 h-3.5" />
+                )}
+                {typeof item.issuesCount === "number"
+                  ? `${item.issuesCount} Issues Found (${item.status})`
+                  : item.status}
               </span>
               <a
                 href={item.url || `https://${item.domain}`}

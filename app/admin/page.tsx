@@ -424,32 +424,57 @@ export default function AdminMasterDashboard() {
     showToast(`✓ Invoice ${invoice.invoiceNo} issued!`);
   };
 
-  // Run SEO Audit Express
-  const handleRunAudit = (domain: string) => {
+  // Run Real Website SEO Audit Express via /api/audit
+  const handleRunAudit = async (domain: string) => {
     setIsScanningAudit(true);
-    showToast(`🔍 Scanning audit for ${domain}...`);
+    showToast(`🔍 Scanning live website for ${domain}...`);
 
-    setTimeout(() => {
-      const overall = Math.floor(88 + Math.random() * 10);
-      const perf = Math.floor(82 + Math.random() * 16);
-      const seo = Math.floor(90 + Math.random() * 9);
-      const mob = Math.floor(85 + Math.random() * 12);
+    try {
+      const res = await fetch("/api/audit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ url: domain }),
+      });
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        showToast(`⚠️ ${data.error || "Could not scan domain."}`);
+        return;
+      }
+
+      const seo = Math.round(data.scores?.seo ?? 0);
+      const speed = Math.round(data.scores?.speed ?? 0);
+      const security = Math.round(data.scores?.security ?? 0);
+      const overall = Math.round((seo + speed + security) / 3);
 
       const newAudit: AuditItem = {
-        id: `AUD-${Date.now().toString().slice(-4)}`,
-        domain: domain.replace("https://", "").replace("http://", ""),
+        id: data.auditId || `AUD-${Date.now().toString().slice(-4)}`,
+        domain: data.domain || domain.replace(/^https?:\/\//i, ""),
+        url: data.url,
         overallScore: overall,
-        performanceScore: perf,
+        performanceScore: speed,
         seoScore: seo,
-        mobileScore: mob,
-        status: overall > 85 ? "Healthy" : "Attention",
-        date: "Today",
+        mobileScore: security,
+        status: overall >= 75 ? "Healthy" : overall >= 50 ? "Attention" : "Critical",
+        date: "Live Just Now",
+        responseTimeMs: data.metrics?.responseTimeMs,
+        httpStatus: data.httpStatus,
+        title: data.metrics?.title,
+        issuesCount: data.issues?.length ?? 0,
+        topIssues: Array.isArray(data.issues)
+          ? data.issues.slice(0, 3).map((iss: any) => `[${iss.impact}] ${iss.text}`)
+          : [],
+        hasRobotsTxt: data.metrics?.hasRobotsTxt,
+        hasSitemap: data.metrics?.hasSitemap,
       };
 
-      setAudits([newAudit, ...audits]);
+      setAudits((prev) => [newAudit, ...prev]);
+      showToast(`✓ Real Audit Complete (${newAudit.domain}): ${overall}/100`);
+    } catch {
+      showToast("⚠️ Network error while scanning website.");
+    } finally {
       setIsScanningAudit(false);
-      showToast(`✓ Audit generated successfully! Score: ${overall}/100`);
-    }, 1800);
+    }
   };
 
   // Mark Lead Status
