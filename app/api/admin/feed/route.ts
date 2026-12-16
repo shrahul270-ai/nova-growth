@@ -137,9 +137,12 @@ export async function GET(req: NextRequest) {
         id: l.id || `BPM-USR-${200 + idx}`,
         date,
         time,
+        createdAt: l.createdAt || new Date().toISOString(),
         country,
         countryCode,
         flag,
+        city: l.city || "",
+        locationSummary: l.locationSummary || "",
         name: l.name || "Direct Client",
         email: l.email || "client@domain.com",
         number: l.phone || "+91 98000 00000",
@@ -149,6 +152,10 @@ export async function GET(req: NextRequest) {
         socialType: "whatsapp" as const,
         domain: l.website ? l.website.replace(/^https?:\/\//, "") : "inquiry.com",
         serviceInterest: l.service || "Growth Strategy",
+        budget: l.budget || "Custom",
+        message: l.message || "",
+        notes: l.notes || "",
+        sourceUrl: l.sourceUrl || "/",
         authType: l.type || "contact_form",
       };
     });
@@ -253,11 +260,19 @@ export async function GET(req: NextRequest) {
     const waPhoneSet = new Set<string>();
 
     for (const l of leads) {
-      if (l.type === "whatsapp_click" || (l.type as string) === "whatsapp_lead" || (l.notes && l.notes.toLowerCase().includes("whatsapp"))) {
+      const isWaLead =
+        l.type === "whatsapp_click" ||
+        (l.type as string) === "whatsapp_lead" ||
+        (l.type as string) === "guest_post_order" ||
+        (l.type as string) === "guest_post_inquiry" ||
+        (l.type as string) === "guest_post_preferred_sites" ||
+        (l.notes && l.notes.toLowerCase().includes("whatsapp"));
+
+      if (isWaLead) {
         const created = new Date(l.createdAt || Date.now());
         const date = created.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
         const time = created.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + " IST";
-        const key = `${l.phone}_${date}`;
+        const key = l.id ? `LEAD-${l.id}` : `${l.phone}_${l.service}_${date}`;
         if (!waPhoneSet.has(key)) {
           waPhoneSet.add(key);
           whatsapp.push({
@@ -266,10 +281,10 @@ export async function GET(req: NextRequest) {
             time,
             createdAt: l.createdAt || new Date().toISOString(),
             clientName: l.name || "WhatsApp Client",
-            phoneNumber: l.phone || "+91 80004 17058",
+            phoneNumber: l.phone || "Via WhatsApp Direct",
             country: l.country || "India",
             flag: l.countryFlag || "🇮🇳",
-            message: l.message || "Direct WhatsApp inquiry initiated.",
+            message: l.message || `${l.service || "Service"} inquiry received.`,
             status: "Active" as const,
           });
         }
@@ -286,8 +301,8 @@ export async function GET(req: NextRequest) {
         const created = new Date(it.createdAt || Date.now());
         const date = created.toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" });
         const time = created.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + " IST";
-        const phone = it.phone || it.clientIdentifier || "+91 80004 17058";
-        const key = `${phone}_${date}`;
+        const phone = it.phone || it.clientIdentifier || "Via WhatsApp Direct";
+        const key = it.id ? `INT-${it.id}` : `${phone}_${it.title}_${date}`;
         if (!waPhoneSet.has(key)) {
           waPhoneSet.add(key);
           whatsapp.push({

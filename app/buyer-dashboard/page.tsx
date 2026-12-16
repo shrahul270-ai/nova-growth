@@ -325,7 +325,7 @@ export default function BuyerDashboardPage() {
     }
 
     const msg = [
-      `*New Guest Post Order Inquiry - Balaji Prime Media*`,
+      `Hello Balaji Prime Media, I want to place a Guest Post Order:`,
       ``,
       `*Website Domain:* ${site.domain}`,
       `*Service Required:* ${chosenType}`,

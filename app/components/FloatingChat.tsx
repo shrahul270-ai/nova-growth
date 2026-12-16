@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { buildWhatsAppEnquiryUrl, trackWhatsAppServiceClick } from "@/lib/enquiry";
 
 export default function FloatingChat() {
   const [isOpen, setIsOpen] = useState(false);
@@ -39,9 +40,17 @@ export default function FloatingChat() {
           <div className="flex flex-col gap-2">
             {/* WhatsApp direct chat */}
             <a
-              href="https://wa.me/917690868932?text=Hi%20Balaji%20Prime%20Media%20team,%20I%20would%20like%20to%20discuss%20a%20digital%20growth%20project."
+              href={buildWhatsAppEnquiryUrl({
+                service: "Digital Growth Consultation",
+              })}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppServiceClick({
+                  type: "whatsapp_click",
+                  service: "Digital Growth Consultation (Chat Widget)",
+                })
+              }
               className="flex items-center gap-3 p-2.5 rounded-2xl bg-amber-50 hover:bg-amber-100/80 transition-colors border border-amber-200/80 text-xs font-semibold text-[#091427]"
             >
               <span className="text-lg">💬</span>

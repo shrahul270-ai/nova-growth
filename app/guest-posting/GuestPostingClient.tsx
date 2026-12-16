@@ -225,7 +225,7 @@ export default function GuestPostingClient() {
               </ul>
             </div>
             <Link
-              href="/contact-us"
+              href={`/contact-us?service=${encodeURIComponent("Guest Posting - Starter Pack ($750)")}`}
               className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] text-[#1d4ed8] font-bold font-bold text-sm tracking-normal border border-[#bfdbfe] transition-all uppercase"
             >
               ORDER STARTER PACK →
@@ -265,7 +265,7 @@ export default function GuestPostingClient() {
               </ul>
             </div>
             <Link
-              href="/contact-us"
+              href={`/contact-us?service=${encodeURIComponent("Guest Posting - Authority Growth Pack ($1,650)")}`}
               className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-sm tracking-normal transition-all shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] uppercase"
             >
               ORDER GROWTH PACK →
@@ -302,7 +302,7 @@ export default function GuestPostingClient() {
               </ul>
             </div>
             <Link
-              href="/contact-us"
+              href={`/contact-us?service=${encodeURIComponent("Guest Posting - Enterprise Scale ($3,500)")}`}
               className="mt-8 block text-center py-3.5 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] text-[#1d4ed8] font-bold font-bold text-sm tracking-normal border border-[#bfdbfe] transition-all uppercase"
             >
               CUSTOM ENTERPRISE BRIEF →

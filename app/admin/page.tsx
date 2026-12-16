@@ -190,32 +190,34 @@ export default function AdminMasterDashboard() {
         const data = await res.json();
         if (data.success) {
           if (Array.isArray(data.users) && data.users.length > 0) {
-            // Merge with leads
+            // Merge with leads (preserve real message, budget, notes, sourceUrl & createdAt)
             const mappedLeads: LeadItem[] = data.users.map((u: any, idx: number) => ({
               id: u.id || `LEAD-${idx}`,
               name: u.name || "Client Lead",
               email: u.email || "client@domain.com",
-              phone: u.number || "+1 555 000 0000",
+              phone: u.number || "Via WhatsApp",
               country: u.country || "Global",
               countryCode: u.countryCode || "GL",
               countryFlag: u.flag || "🌐",
-              website: u.domain,
-              service: u.serviceInterest || "Website Development & Next.js Architecture",
-              budget: "$3,000+",
-              message: u.message || `Inquiry received from ${u.domain || "website"}.`,
+              website: u.domain && u.domain !== "inquiry.com" ? u.domain : undefined,
+              service: u.serviceInterest || "Growth Strategy Inquiry",
+              budget: u.budget || "Custom",
+              message: u.message || `Inquiry received from ${u.sourceUrl || u.domain || "website"}.`,
+              notes: u.notes || undefined,
               status: u.isNew ? "new" : "contacted",
-              sourceUrl: "/contact",
+              sourceUrl: u.sourceUrl || "/",
               clientIp: u.ip,
-              createdAt: new Date().toISOString(),
+              createdAt: u.createdAt || new Date().toISOString(),
               timeline: "Normal",
             }));
 
-            // Deduplicate
-            const existingIds = new Set(leads.map((l) => l.id));
-            const newOnes = mappedLeads.filter((l) => !existingIds.has(l.id));
-            if (newOnes.length > 0) {
-              setLeads((prev) => [...newOnes, ...prev]);
-            }
+            setLeads((prev) => {
+              const incomingMap = new Map(mappedLeads.map((l) => [l.id, l]));
+              const updatedPrev = prev.map((existing) => incomingMap.get(existing.id) || existing);
+              const existingIds = new Set(updatedPrev.map((l) => l.id));
+              const newOnes = mappedLeads.filter((l) => !existingIds.has(l.id));
+              return [...newOnes, ...updatedPrev];
+            });
           }
 
           if (Array.isArray(data.whatsapp) && data.whatsapp.length > 0) {

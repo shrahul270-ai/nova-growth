@@ -3,6 +3,7 @@
 import React, { useState, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
 import { trackInteraction } from "@/lib/tracker";
+import { buildWhatsAppEnquiryUrl, trackWhatsAppServiceClick } from "@/lib/enquiry";
 
 type ChannelType = "whatsapp" | "email" | "telegram";
 
@@ -65,26 +66,30 @@ export default function FloatingConnect() {
   };
 
   const handleDirectLaunch = (channel: ChannelType) => {
-    // Record interaction in background with live IP/geo
-    trackInteraction({
-      action: channel === "whatsapp" ? "whatsapp" : channel === "email" ? "email" : "other",
-      title: `${channel.toUpperCase()} Direct Connect Launch (No Form)`,
-      details: channel === "whatsapp" ? `+${whatsappNumber}` : channel === "email" ? agencyEmail : "@balajiprimemedia",
-      sourcePage: pathname || "/",
-    });
-
     if (channel === "whatsapp") {
-      window.open(
-        `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
-          "Hi Balaji Prime Media, I want to discuss a digital growth project for my business."
-        )}`,
-        "_blank"
-      );
+      const waUrl = trackWhatsAppServiceClick({
+        type: "whatsapp_click",
+        service: "Digital Growth Project (Floating WhatsApp)",
+        sourcePage: pathname || "/",
+      });
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     } else if (channel === "email") {
+      trackInteraction({
+        action: "email",
+        title: "EMAIL Direct Connect Launch (No Form)",
+        details: agencyEmail,
+        sourcePage: pathname || "/",
+      });
       window.location.href = `mailto:${agencyEmail}?subject=${encodeURIComponent(
         "Direct Inquiry - Balaji Prime Media"
-      )}&body=${encodeURIComponent("Hi Balaji Prime Media team,\n\nI want to discuss a project.")}`;
+      )}&body=${encodeURIComponent("Hello Balaji Prime Media team,\n\nI want to discuss a project.")}`;
     } else if (channel === "telegram") {
+      trackInteraction({
+        action: "other",
+        title: "TELEGRAM Direct Connect Launch (No Form)",
+        details: "@balajiprimemedia",
+        sourcePage: pathname || "/",
+      });
       window.open("https://t.me/balajiprimemedia", "_blank");
     }
 
@@ -134,8 +139,14 @@ export default function FloatingConnect() {
 
       // 3. Seamlessly redirect to WhatsApp or Mail client with their details prefilled
       if (modalChannel === "whatsapp") {
-        const text = `Hello Balaji Prime Media team, my name is ${cleanName} (Contact: ${cleanPhone}). I am interested in ${cleanService}. Project notes: ${cleanMsg}`;
-        window.open(`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`, "_blank");
+        const waUrl = buildWhatsAppEnquiryUrl({
+          service: cleanService,
+          name: cleanName,
+          phone: cleanPhone,
+          message: cleanMsg,
+          sourcePage: pathname || "/",
+        });
+        window.open(waUrl, "_blank", "noopener,noreferrer");
       } else if (modalChannel === "email") {
         const bodyText = `Hi Balaji Prime Media Team,\n\nMy name: ${cleanName}\nContact Phone: ${cleanPhone}\nInterested Service: ${cleanService}\n\nProject details:\n${cleanMsg}`;
         window.location.href = `mailto:${agencyEmail}?subject=${encodeURIComponent(

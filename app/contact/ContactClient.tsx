@@ -1,12 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import NextLayerContactHero from "../components/NextLayerContactHero";
 import { trackInteraction } from "@/lib/tracker";
-import { getClientLiveLocation } from "@/lib/geo";
+import { buildWhatsAppEnquiryUrl, saveEnquiryAndOpenWhatsApp } from "@/lib/enquiry";
 import { CheckCircle2, Copy, ShieldCheck, Zap, Mail, Phone, Lock, CreditCard } from "lucide-react";
 
 export default function ContactClient() {
@@ -47,36 +47,37 @@ export default function ContactClient() {
     message: "",
   });
 
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const requestedService = new URLSearchParams(window.location.search).get("service");
+    if (requestedService && requestedService.trim()) {
+      setFormData((prev) => ({ ...prev, service: requestedService.trim() }));
+    }
+  }, []);
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setFormState("submitting");
 
     try {
-      const clientGeo = await getClientLiveLocation();
+      const fullMessage = formData.paymentRef
+        ? `[Payment UTR/Ref: ${formData.paymentRef}] ${formData.message}`
+        : formData.message;
 
-      const res = await fetch("/api/db/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "contact_form",
-          name: formData.name,
-          email: formData.email,
-          phone: formData.phone,
-          website: formData.website,
-          timezone: formData.timezone,
-          service: formData.service,
-          paymentRef: formData.paymentRef,
-          message: formData.paymentRef
-            ? `[Payment UTR/Ref: ${formData.paymentRef}] ${formData.message}`
-            : formData.message,
-          sourceUrl: "/contact-us",
-          clientGeo,
-        }),
+      await saveEnquiryAndOpenWhatsApp({
+        type: "contact_form",
+        name: formData.name,
+        email: formData.email,
+        phone: formData.phone,
+        website: formData.website,
+        service: formData.service,
+        message: fullMessage,
+        notes: `Timezone: ${formData.timezone}${formData.paymentRef ? ` | Payment Ref: ${formData.paymentRef}` : ""}`,
+        sourcePage: "/contact-us",
       });
 
-      if (!res.ok) throw new Error("Failed to submit inquiry");
       setFormState("success");
-      showToast("💾 Inquiry & payment details recorded to Admin Portal!");
+      showToast("💾 Inquiry saved to Admin Portal & opened on WhatsApp!");
     } catch (err) {
       console.error("Form submit error:", err);
       setFormState("success");
@@ -246,12 +247,30 @@ export default function ContactClient() {
                       Thank you, <strong className="text-[#0f172a]">{formData.name || "Client"}</strong>. Your project details have been successfully recorded.
                     </p>
 
-                    <button
-                      onClick={() => setFormState("idle")}
-                      className="px-6 py-2.5 rounded-full bg-[#0f172a] text-white text-xs font-mono font-bold uppercase transition-all shadow-md cursor-pointer hover:bg-[#1e293b]"
-                    >
-                      Submit Another Inquiry
-                    </button>
+                    <div className="flex flex-wrap items-center justify-center gap-3">
+                      <a
+                        href={buildWhatsAppEnquiryUrl({
+                          service: formData.service,
+                          name: formData.name,
+                          email: formData.email,
+                          phone: formData.phone,
+                          website: formData.website,
+                          message: formData.message,
+                          sourcePage: "/contact-us",
+                        })}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="px-6 py-2.5 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-mono font-bold uppercase transition-all shadow-md cursor-pointer"
+                      >
+                        Continue on WhatsApp 💬
+                      </a>
+                      <button
+                        onClick={() => setFormState("idle")}
+                        className="px-6 py-2.5 rounded-full bg-[#0f172a] text-white text-xs font-mono font-bold uppercase transition-all shadow-md cursor-pointer hover:bg-[#1e293b]"
+                      >
+                        Submit Another Inquiry
+                      </button>
+                    </div>
                   </div>
                 ) : (
                   <form onSubmit={handleSubmit} className="flex flex-col gap-5 text-left">
@@ -331,6 +350,16 @@ export default function ContactClient() {
                         <option value="Flutter Cross-Platform Apps">Flutter Mobile &amp; Web Applications</option>
                         <option value="Full Stack PHP Laravel">Full Stack PHP &amp; Custom Web Systems</option>
                         <option value="24/7 SLA Site Maintenance">24/7 SLA Proactive Site Maintenance</option>
+                        {![
+                          "Full-Funnel Organic Growth",
+                          "Headless Next.js Development",
+                          "Editorial Guest Posting PR",
+                          "Flutter Cross-Platform Apps",
+                          "Full Stack PHP Laravel",
+                          "24/7 SLA Site Maintenance",
+                        ].includes(formData.service) && (
+                          <option value={formData.service}>{formData.service}</option>
+                        )}
                       </select>
                     </div>
 

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { buildWhatsAppEnquiryUrl, trackWhatsAppServiceClick } from "@/lib/enquiry";
 
 export type CountryCode = "IN" | "US" | "GB" | "CA" | "AU" | "AE";
 
@@ -100,10 +101,11 @@ export default function ThreeDServiceCard({
     }
   }
 
-  const whatsappMessage = encodeURIComponent(
-    `Hi Balaji Prime Media, I am interested in ${service.name} (${displayPrice} ${countryConfig.name}).`
-  );
-  const whatsappUrl = `https://wa.me/917690868932?text=${whatsappMessage}`;
+  const whatsappUrl = buildWhatsAppEnquiryUrl({
+    service: service.name,
+    budget: `${displayPrice} (${countryConfig.name})`,
+    sourcePage: "/services",
+  });
 
   return (
     <div
@@ -264,6 +266,14 @@ export default function ThreeDServiceCard({
             href={whatsappUrl}
             target="_blank"
             rel="noopener noreferrer"
+            onClick={() =>
+              trackWhatsAppServiceClick({
+                type: "whatsapp_click",
+                service: service.name,
+                budget: `${displayPrice} (${countryConfig.name})`,
+                sourcePage: "/services",
+              })
+            }
             className="inline-flex items-center justify-center gap-1.5 bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm py-2.5 px-3 rounded-xl shadow-md transition-all cursor-pointer text-center w-full"
           >
             <span>INSTANT QUOTE</span>

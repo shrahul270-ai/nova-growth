@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { buildWhatsAppEnquiryUrl, trackWhatsAppServiceClick } from "@/lib/enquiry";
 
 interface AuditResult {
   auditId?: string;
@@ -927,9 +928,23 @@ export default function SeoAuditWidget() {
 
             <div className="flex items-center gap-3 shrink-0">
               <a
-                href={`https://wa.me/917690868932?text=Hi%20Balaji%20Prime%20Media,%20I%20just%20audited%20my%20website%20(${encodeURIComponent(auditData.domain)})%20and%20want%20your%20team%20to%20fix%20the%20flagged%20SEO%20and%20speed%20issues.`}
+                href={buildWhatsAppEnquiryUrl({
+                  service: `SEO & Speed Audit Fixes for ${auditData.domain}`,
+                  website: auditData.url,
+                  extraDetails: `SEO Score: ${auditData.scores?.seo ?? "N/A"} | Speed Score: ${auditData.scores?.speed ?? "N/A"} | Issues Flagged: ${auditData.scores?.issuesCount ?? 0}`,
+                  sourcePage: "/audit",
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppServiceClick({
+                    type: "whatsapp_click",
+                    service: `SEO & Speed Fixes (${auditData.domain})`,
+                    website: auditData.url,
+                    extraDetails: `Issues Flagged: ${auditData.scores?.issuesCount ?? 0}`,
+                    sourcePage: "/audit",
+                  })
+                }
                 className="bg-[#25D366] hover:bg-[#20ba59] text-white font-bold px-4 py-2.5 rounded-xl text-xs shadow-md transition-all hover:scale-105 inline-flex items-center gap-1.5"
               >
                 <span>WhatsApp Senior Team ↗</span>

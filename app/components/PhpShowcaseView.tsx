@@ -21,6 +21,7 @@ import {
   Target,
   TrendingUp,
 } from "lucide-react";
+import { buildWhatsAppEnquiryUrl, trackWhatsAppServiceClick } from "@/lib/enquiry";
 
 interface PhpShowcaseViewProps {
   onOpenConsultation?: (phpScope?: string) => void;
@@ -124,8 +125,12 @@ export default function PhpShowcaseView({
     if (onOpenConsultation) {
       onOpenConsultation(`PHP Project: ${title}`);
     } else {
-      const msg = encodeURIComponent(`Hi Balaji Prime Media, I am interested in Full-Stack PHP Development for: ${title}`);
-      window.open(`https://wa.me/917690868932?text=${msg}`, "_blank");
+      const waUrl = trackWhatsAppServiceClick({
+        type: "whatsapp_click",
+        service: `Full-Stack PHP Development: ${title}`,
+        sourcePage: "/services/full-stack-php-dev",
+      });
+      window.open(waUrl, "_blank", "noopener,noreferrer");
     }
   };
 
@@ -198,9 +203,19 @@ export default function PhpShowcaseView({
                   <ArrowRight className="w-4 h-4" />
                 </button>
                 <a
-                  href="https://wa.me/917690868932?text=Hi%20Balaji%20Prime%20Media%2C%20I%20want%20a%20PHP%20Web%20Application%20estimate."
+                  href={buildWhatsAppEnquiryUrl({
+                    service: "PHP Web Application Development Estimate",
+                    sourcePage: "/services/full-stack-php-dev",
+                  })}
                   target="_blank"
                   rel="noopener noreferrer"
+                  onClick={() =>
+                    trackWhatsAppServiceClick({
+                      type: "whatsapp_click",
+                      service: "PHP Web Application Development Estimate",
+                      sourcePage: "/services/full-stack-php-dev",
+                    })
+                  }
                   className="px-6 py-3.5 rounded-full bg-white/20 hover:bg-white/30 border border-white/40 text-white font-semibold text-xs sm:text-sm transition-all flex items-center gap-2 cursor-pointer backdrop-blur-md"
                 >
                   <span>💬 WhatsApp Fast Quote</span>
@@ -460,7 +475,7 @@ export default function PhpShowcaseView({
                 <span>Global Cost Efficiency</span>
               </div>
               <p className="text-xs sm:text-sm text-[#475569] leading-relaxed mb-4">
-                Partnering with our Jaipur engineering center delivers identical enterprise Laravel architecture at 60–70% lower overhead than Western agencies.
+                Partnering with our engineering center delivers identical enterprise Laravel architecture at 60–70% lower overhead than Western agencies.
               </p>
               
               <div className="p-3.5 rounded-xl bg-[#edf5fd] border border-[#bfdbfe]">
@@ -552,9 +567,19 @@ export default function PhpShowcaseView({
                 Request Free Architecture Proposal →
               </button>
               <a
-                href="https://wa.me/917690868932?text=Hi%20Balaji%20Prime%20Media%2C%20let%27s%20discuss%20my%20PHP%20web%20project."
+                href={buildWhatsAppEnquiryUrl({
+                  service: "Full-Stack PHP Web Project",
+                  sourcePage: "/services/full-stack-php-dev",
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppServiceClick({
+                    type: "whatsapp_click",
+                    service: "Full-Stack PHP Web Project",
+                    sourcePage: "/services/full-stack-php-dev",
+                  })
+                }
                 className="px-8 py-3.5 rounded-full bg-white/20 hover:bg-white/30 border border-white/40 text-white font-semibold text-xs sm:text-sm transition-all cursor-pointer backdrop-blur-md"
               >
                 Chat on WhatsApp 💬

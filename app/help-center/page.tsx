@@ -18,6 +18,7 @@ import {
   CheckCircle2,
   Send,
 } from "lucide-react";
+import { buildWhatsAppEnquiryUrl, saveEnquiryAndOpenWhatsApp, trackWhatsAppServiceClick } from "@/lib/enquiry";
 
 const SUPPORT_CATEGORIES = [
   {
@@ -77,19 +78,15 @@ export default function HelpCenterPage() {
 
     setIsSubmitting(true);
     try {
-      await fetch("/api/db/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "support_ticket",
-          name: ticketName,
-          email: ticketEmail,
-          phone: "Support Center Ticket",
-          service: `Support Request: ${ticketSubject || "General Inquiry"}`,
-          message: ticketMessage,
-          sourceUrl: "/help-center",
-          notes: `Subject: ${ticketSubject}`,
-        }),
+      await saveEnquiryAndOpenWhatsApp({
+        type: "support_ticket",
+        name: ticketName,
+        email: ticketEmail,
+        phone: "Support Center Ticket",
+        service: `Support Request: ${ticketSubject || "General Inquiry"}`,
+        message: ticketMessage,
+        sourcePage: "/help-center",
+        notes: `Subject: ${ticketSubject}`,
       });
       setIsSent(true);
     } catch {
@@ -236,9 +233,19 @@ export default function HelpCenterPage() {
             <div className="space-y-3.5">
               {/* WhatsApp Card */}
               <a
-                href="https://wa.me/917690868932"
+                href={buildWhatsAppEnquiryUrl({
+                  service: "Live Client Support",
+                  sourcePage: "/help-center",
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppServiceClick({
+                    type: "whatsapp_click",
+                    service: "Live Client Support",
+                    sourcePage: "/help-center",
+                  })
+                }
                 className="flex items-center gap-3.5 p-4 rounded-[4px] bg-[#edf5fd] border border-[#bfdbfe] hover:border-[#25D366] hover:bg-[#25D366]/10 transition-all group cursor-pointer"
               >
                 <div className="w-10 h-10 rounded-[4px] bg-[#25D366] text-white flex items-center justify-center shrink-0">

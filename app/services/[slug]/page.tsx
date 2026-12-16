@@ -9,6 +9,7 @@ import GlobalWebPricingMatrix from "../../components/GlobalWebPricingMatrix";
 import FlutterShowcaseView from "../../components/FlutterShowcaseView";
 import PhpShowcaseView from "../../components/PhpShowcaseView";
 import FaqAccordion from "../../components/FaqAccordion";
+import WhatsAppServiceButton from "../../components/WhatsAppServiceButton";
 import {
   CheckCircle2,
   Clock,
@@ -377,11 +378,18 @@ export default async function ServiceDetailPage({ params }: PageProps) {
           </p>
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link
-              href="/contact-us"
+              href={`/contact-us?service=${encodeURIComponent(service.name)}`}
               className="group inline-flex items-center justify-center gap-2 h-11 px-7 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs sm:text-sm tracking-wide uppercase transition-all shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] cursor-pointer whitespace-nowrap"
             >
               <span>REQUEST CUSTOM PROPOSAL →</span>
             </Link>
+            <WhatsAppServiceButton
+              service={service.name}
+              sourcePage={`/services/${service.id}`}
+              extraDetails={`Price: ${service.priceUSD} (${service.priceINR})`}
+              label="WHATSAPP INSTANT QUOTE 💬"
+              className="group inline-flex items-center justify-center gap-2 h-11 px-7 rounded-[4px] bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs sm:text-sm tracking-wide uppercase transition-all shadow-md cursor-pointer whitespace-nowrap"
+            />
             <Link
               href="/pay"
               className="group inline-flex items-center justify-center gap-2.5 h-11 px-7 rounded-[4px] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] font-bold text-xs sm:text-sm tracking-wide uppercase transition-all cursor-pointer whitespace-nowrap"

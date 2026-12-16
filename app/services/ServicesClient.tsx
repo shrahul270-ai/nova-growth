@@ -11,7 +11,11 @@ import ThreeDServiceCard, {
   COUNTRIES_CONFIG,
 } from "../components/ThreeDServiceCard";
 import { trackInteraction } from "@/lib/tracker";
-import { getClientLiveLocation } from "@/lib/geo";
+import {
+  buildWhatsAppEnquiryUrl,
+  saveEnquiryAndOpenWhatsApp,
+  trackWhatsAppServiceClick,
+} from "@/lib/enquiry";
 
 export const masterServicesList: AgencyService[] = [
   {
@@ -526,31 +530,25 @@ export default function ServicesClient() {
     if (!bookingService) return;
     setIsSubmitting(true);
 
-    try {
-      const clientGeo = await getClientLiveLocation();
-      await fetch("/api/db/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "service_strategy_call",
-          serviceId: bookingService.id,
-          serviceName: bookingService.name,
-          currency,
-          price: currency === "INR" ? bookingService.priceINR : bookingService.priceUSD,
-          formData: bookingForm,
-          clientGeo,
-        }),
-      });
+    const priceLabel = currency === "INR" ? bookingService.priceINR : bookingService.priceUSD;
 
-      trackInteraction({
-        action: "email",
-        title: `Service Strategy Call: ${bookingService.name}`,
-        details: bookingForm.email,
+    try {
+      await saveEnquiryAndOpenWhatsApp({
+        type: "service_strategy_call",
+        name: bookingForm.name,
+        email: bookingForm.email,
+        phone: bookingForm.phone,
+        website: bookingForm.website,
+        service: bookingService.name,
+        budget: priceLabel,
+        message: bookingForm.notes || `Strategy call request for ${bookingService.name} (${priceLabel}).`,
+        notes: `Service ID: ${bookingService.id} | Currency: ${currency} | Price: ${priceLabel} | Website: ${bookingForm.website || "N/A"}`,
         sourcePage: "/services",
+        extraDetails: `Package Price: ${priceLabel}`,
       });
 
       setSubmitSuccess(true);
-      showToast("🎉 Strategy call inquiry submitted! We will respond within 4 hours.");
+      showToast("🎉 Strategy call inquiry saved & opened on WhatsApp!");
     } catch (err) {
       setSubmitSuccess(true);
       showToast("🎉 Inquiry recorded successfully!");
@@ -830,11 +828,21 @@ export default function ServicesClient() {
                 <span>Full Scope Page →</span>
               </Link>
               <a
-                href={`https://wa.me/917690868932?text=${encodeURIComponent(
-                  `Hi Balaji Prime Media, I would like to get a quote for ${activeModalService.name}.`
-                )}`}
+                href={buildWhatsAppEnquiryUrl({
+                  service: activeModalService.name,
+                  budget: currency === "INR" ? activeModalService.priceINR : activeModalService.priceUSD,
+                  sourcePage: "/services",
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppServiceClick({
+                    type: "whatsapp_click",
+                    service: activeModalService.name,
+                    budget: currency === "INR" ? activeModalService.priceINR : activeModalService.priceUSD,
+                    sourcePage: "/services",
+                  })
+                }
                 className="flex-1 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs py-2.5 px-5 rounded-[4px] text-center cursor-pointer shadow-[0_4px_14px_rgba(91, 155, 213,0.3)] transition-all"
               >
                 Instant WhatsApp Quote 💬
@@ -890,7 +898,24 @@ export default function ServicesClient() {
                   Thank you! Our growth team will review your requirements for{" "}
                   <strong className="text-[#5b9bd5]">{bookingService.name}</strong> and reach out via email/WhatsApp within 4 hours.
                 </p>
-                <div className="pt-4">
+                <div className="pt-4 flex flex-wrap items-center justify-center gap-3">
+                  <a
+                    href={buildWhatsAppEnquiryUrl({
+                      service: bookingService.name,
+                      name: bookingForm.name,
+                      email: bookingForm.email,
+                      phone: bookingForm.phone,
+                      website: bookingForm.website,
+                      budget: currency === "INR" ? bookingService.priceINR : bookingService.priceUSD,
+                      message: bookingForm.notes,
+                      sourcePage: "/services",
+                    })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-6 py-2.5 rounded-[4px] bg-[#25D366] hover:bg-[#20ba59] text-white font-bold text-xs tracking-tight cursor-pointer shadow-md"
+                  >
+                    Open WhatsApp Chat 💬
+                  </a>
                   <button
                     onClick={() => setBookingService(null)}
                     className="px-6 py-2.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-xs tracking-tight cursor-pointer shadow-md"

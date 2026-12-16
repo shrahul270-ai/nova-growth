@@ -50,7 +50,7 @@ export const metadata: Metadata = {
     "Web Development UK",
   ],
   verification: {
-    google: "eeg9kD9YKpMbiK9peLhAiYLzjjS7nDfw3sonfKdFrrU",
+    google: "F0iIcKd7_8ghg-RHWPn45-kbfqdmxQlzbTpgYKLVcU0",
   },
   alternates: {
     canonical: "https://balajiprimemedia.in",

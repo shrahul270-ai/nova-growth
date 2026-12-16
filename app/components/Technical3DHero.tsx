@@ -220,7 +220,7 @@ export default function Technical3DHero() {
         <div className="inline-flex flex-wrap items-center gap-1.5 sm:gap-3 px-3.5 sm:px-4 py-1.5 rounded-2xl sm:rounded-full bg-white/20 backdrop-blur-md border border-white/30 text-white shadow-sm mb-5 text-xs sm:text-sm font-mono tracking-normal max-w-full">
           <span className="w-2 h-2 rounded-full bg-white animate-ping shrink-0" />
           <span className="font-bold uppercase tracking-wide text-[10.5px] sm:text-xs">
-            SEO Agency &amp; Web Development Jaipur
+            Global SEO Agency &amp; Web Development
           </span>
           <span className="text-white/40 hidden sm:inline">|</span>
           <span className="text-white/90 text-[10.5px] sm:text-xs hidden sm:inline">
@@ -233,12 +233,12 @@ export default function Technical3DHero() {
           <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-[1.15] drop-shadow-sm mb-4">
             SEO Agency &amp; Next.js{" "}
             <span className="bg-gradient-to-r from-[#fef08a] via-[#bae6fd] to-[#ffffff] bg-clip-text text-transparent">
-              Web Development in Jaipur.
+              Web Development Worldwide.
             </span>
           </h1>
 
           <p className="text-[13px] sm:text-[15px] text-blue-50 max-w-2xl leading-relaxed font-normal mb-6 drop-shadow-sm">
-            Balaji Prime Media scales organic traffic for Jaipur, USA, UK &amp; global brands through Technical &amp; Semantic SEO, White-Hat Digital PR, Guest Posting DR 50–90+, E-Commerce &amp; Programmatic SEO, and sub-second Next.js web architecture.
+            Balaji Prime Media scales organic traffic for USA, UK, India &amp; global brands through Technical &amp; Semantic SEO, White-Hat Digital PR, Guest Posting DR 50–90+, E-Commerce &amp; Programmatic SEO, and sub-second Next.js web architecture.
           </p>
 
           {/* Action CTAs */}

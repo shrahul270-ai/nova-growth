@@ -450,6 +450,18 @@ export default function LeadsView({
                   <span className="text-[10px] font-bold uppercase text-slate-400 block">Estimated Budget</span>
                   <span className="font-bold text-emerald-600 dark:text-emerald-400">{selectedLead.budget || "Custom Scope"}</span>
                 </div>
+                {selectedLead.sourceUrl && (
+                  <div>
+                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Source Page</span>
+                    <span className="font-mono font-bold text-slate-700 dark:text-slate-300">{selectedLead.sourceUrl}</span>
+                  </div>
+                )}
+                {selectedLead.website && (
+                  <div>
+                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Website</span>
+                    <span className="font-bold text-indigo-600 dark:text-indigo-400 break-all">{selectedLead.website}</span>
+                  </div>
+                )}
               </div>
 
               <div>

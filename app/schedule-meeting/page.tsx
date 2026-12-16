@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { Calendar, Clock, Video, Globe, CheckCircle2, ArrowRight, Shield } from "lucide-react";
+import { buildWhatsAppEnquiryUrl, saveEnquiryAndOpenWhatsApp } from "@/lib/enquiry";
 
 const TIMEZONES = [
   { id: "EST", label: "US / Eastern Time (EST/EDT)" },
@@ -49,19 +50,17 @@ export default function ScheduleMeetingPage() {
 
     setIsSubmitting(true);
     try {
-      await fetch("/api/db/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "meeting_scheduled",
-          name,
-          email,
-          phone: "Via Schedule Meeting Page",
-          service: `30-Min Strategy Call: ${primaryGoal}`,
-          sourceUrl: "/schedule-meeting",
-          message: `Scheduled Date: ${selectedDate} at ${selectedSlot} (${selectedTimezone}). Website: ${website || "N/A"}. Goal: ${primaryGoal}. Notes: ${notes || "None"}`,
-          notes: `Date: ${selectedDate} | Slot: ${selectedSlot} | TZ: ${selectedTimezone} | Website: ${website}`,
-        }),
+      await saveEnquiryAndOpenWhatsApp({
+        type: "meeting_scheduled",
+        name,
+        email,
+        phone: "Via Schedule Meeting Page",
+        website,
+        service: `30-Min Strategy Call: ${primaryGoal}`,
+        sourcePage: "/schedule-meeting",
+        message: `Scheduled Date: ${selectedDate} at ${selectedSlot} (${selectedTimezone}). Website: ${website || "N/A"}. Goal: ${primaryGoal}. Notes: ${notes || "None"}`,
+        notes: `Date: ${selectedDate} | Slot: ${selectedSlot} | TZ: ${selectedTimezone} | Website: ${website}`,
+        extraDetails: `Date: ${selectedDate} at ${selectedSlot} (${selectedTimezone})`,
       });
       setIsBooked(true);
     } catch {
@@ -129,7 +128,15 @@ export default function ScheduleMeetingPage() {
             </p>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-3">
               <a
-                href={`https://wa.me/917690868932?text=Hello%20Balaji%20Prime%20Media,%20I%20just%20scheduled%20a%20meeting%20for%20${encodeURIComponent(selectedDate)}%20at%20${encodeURIComponent(selectedSlot)}.`}
+                href={buildWhatsAppEnquiryUrl({
+                  service: `30-Min Strategy Call: ${primaryGoal}`,
+                  name,
+                  email,
+                  website,
+                  message: notes,
+                  extraDetails: `Scheduled for ${selectedDate} at ${selectedSlot} (${selectedTimezone})`,
+                  sourcePage: "/schedule-meeting",
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="px-6 py-2.5 rounded-[4px] bg-[#5b9bd5] hover:bg-[#428bca] text-white text-xs font-bold tracking-normal uppercase transition-all flex items-center gap-2 shadow-xs cursor-pointer"

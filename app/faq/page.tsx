@@ -5,6 +5,7 @@ import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import Link from "next/link";
 import { Plus, Minus, HelpCircle, ArrowRight } from "lucide-react";
+import { buildWhatsAppEnquiryUrl, trackWhatsAppServiceClick } from "@/lib/enquiry";
 
 interface FAQItem {
   id: string;
@@ -212,9 +213,19 @@ export default function FAQPage() {
           </div>
           <div className="flex flex-wrap items-center gap-3 shrink-0">
             <a
-              href="https://wa.me/917690868932"
+              href={buildWhatsAppEnquiryUrl({
+                service: "Growth Strategy & FAQ Inquiry",
+                sourcePage: "/faq",
+              })}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppServiceClick({
+                  type: "whatsapp_click",
+                  service: "Growth Strategy & FAQ Inquiry",
+                  sourcePage: "/faq",
+                })
+              }
               className="px-6 py-3 rounded-[4px] bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bold tracking-normal uppercase transition-all shadow-md flex items-center gap-2 cursor-pointer"
             >
               <span>WHATSAPP DIRECT</span>

@@ -5,6 +5,11 @@ import Link from "next/link";
 import SearchableSelect from "./SearchableSelect";
 import { getCustomPublishers } from "../data/publishersData";
 import { getClientLiveLocation } from "@/lib/geo";
+import {
+  buildWhatsAppEnquiryUrl,
+  saveEnquiryAndOpenWhatsApp,
+  trackWhatsAppServiceClick,
+} from "@/lib/enquiry";
 
 export interface PublisherSite {
   id: string;
@@ -781,48 +786,27 @@ export default function GuestPostMarketplace() {
 
     setIsSavingPreferred(true);
     try {
-      const clientGeo = await getClientLiveLocation();
       const totalEstimate = preferredSites.reduce((sum, s) => sum + (Number(s.price) || 0), 0);
       const preferredSummary = preferredSites
         .map((s) => `${s.domain} (DR ${s.dr}, DA ${s.da}, Niche: ${s.niche}, Price: $${s.price})`)
         .join(" | ");
 
-      await fetch("/api/db/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "guest_post_preferred_sites",
-          name: buyerUser.name || buyerUser.email.split("@")[0],
-          email: buyerUser.email,
-          phone: buyerUser.phone || "Not specified",
-          website: buyerUser.website || "",
-          service: `Preferred Guest Post Sites (${preferredSites.length} Selected)`,
-          budget: `$${totalEstimate}`,
-          sourceUrl: "/guest-posting",
-          message: `Client selected ${preferredSites.length} preferred guest posting sites: ${preferredSummary}`,
-          notes: `Preferred Domains (${preferredSites.length}): ${preferredSites.map((s) => s.domain).join(", ")} | Estimated Total: $${totalEstimate}`,
-          clientGeo,
-        }),
+      await saveEnquiryAndOpenWhatsApp({
+        type: "guest_post_preferred_sites",
+        name: buyerUser.name || buyerUser.email.split("@")[0],
+        email: buyerUser.email,
+        phone: buyerUser.phone || "Not specified",
+        website: buyerUser.website || "",
+        service: `Preferred Guest Post Sites (${preferredSites.length} Selected)`,
+        budget: `$${totalEstimate}`,
+        sourcePage: "/guest-posting",
+        message: `Client selected ${preferredSites.length} preferred guest posting sites: ${preferredSummary}`,
+        notes: `Preferred Domains (${preferredSites.length}): ${preferredSites.map((s) => s.domain).join(", ")} | Estimated Total: $${totalEstimate}`,
+        extraDetails: `Preferred Domains: ${preferredSites.map((s) => `${s.domain} ($${s.price})`).join(", ")}`,
       });
 
-      await fetch("/api/db/interactions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "guest_post_preferred_sites",
-          action: "prefer_sites",
-          name: buyerUser.name || buyerUser.email.split("@")[0],
-          email: buyerUser.email,
-          phone: buyerUser.phone || "",
-          title: `Preferred Sites Submitted (${preferredSites.length}): ${buyerUser.email}`,
-          details: `Domains: ${preferredSites.map((s) => s.domain).join(", ")} | Est: $${totalEstimate}`,
-          sourcePage: "/guest-posting",
-          clientGeo,
-        }),
-      }).catch(() => {});
-
       setInquiryFeedback(
-        `Saved! Your ${preferredSites.length} preferred guest post site(s) and contact details have been sent to our editorial team.`
+        `Saved! Your ${preferredSites.length} preferred guest post site(s) and contact details have been sent to our editorial team & opened on WhatsApp.`
       );
       setTimeout(() => setInquiryFeedback(null), 7000);
     } catch (err) {
@@ -832,7 +816,7 @@ export default function GuestPostMarketplace() {
     }
   };
 
-  // Submit Guest Posting Inquiry -> Save all client info to Database & Admin Panel -> Unlock Directory to Prefer Sites
+  // Submit Guest Posting Inquiry -> Save all client info to Database & Admin Panel + Open WhatsApp -> Unlock Directory to Prefer Sites
   const handleAuthSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setAuthError(null);
@@ -872,53 +856,31 @@ export default function GuestPostMarketplace() {
       setBuyerUser(userRecord);
       setIsBuyerLoggedIn(true);
 
-      const clientGeo = await getClientLiveLocation();
       const preferredText =
         preferredSites.length > 0
           ? ` | Preferred Sites (${preferredSites.length}): ${preferredSites.map((s) => `${s.domain} ($${s.price})`).join(", ")}`
           : "";
 
-      // Save complete client inquiry & site preferences to database & Admin Panel
-      await fetch("/api/db/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "guest_post_inquiry",
-          name: cleanName,
-          email: cleanEmail,
-          phone: cleanPhone,
-          website: cleanWebsite,
-          service: "Guest Posting Sites Inquiry",
-          budget: cleanBudget || "Custom",
-          sourceUrl: "/guest-posting",
-          message: `${cleanMessage || `Client ${cleanName} requested guest posting sites.`}${cleanNiche ? ` | Niche: ${cleanNiche}` : ""}${preferredText}`,
-          notes: `Inquiry Type: Guest Posting Sites | Niche: ${cleanNiche || "Any"} | Budget: ${cleanBudget || "Flexible"} | Website: ${cleanWebsite || "N/A"}${preferredText}`,
-          clientGeo,
-        }),
+      // Save complete client inquiry & site preferences to database & Admin Panel + Open WhatsApp
+      await saveEnquiryAndOpenWhatsApp({
+        type: "guest_post_inquiry",
+        name: cleanName,
+        email: cleanEmail,
+        phone: cleanPhone,
+        website: cleanWebsite,
+        service: "Guest Posting Sites Inquiry",
+        budget: cleanBudget || "Custom",
+        sourcePage: "/guest-posting",
+        message: `${cleanMessage || `Client ${cleanName} requested guest posting sites.`}${cleanNiche ? ` | Niche: ${cleanNiche}` : ""}${preferredText}`,
+        notes: `Inquiry Type: Guest Posting Sites | Niche: ${cleanNiche || "Any"} | Budget: ${cleanBudget || "Flexible"} | Website: ${cleanWebsite || "N/A"}${preferredText}`,
+        extraDetails: `${cleanNiche ? `Niche: ${cleanNiche}` : ""}${preferredText}`,
       });
-
-      // Also track in interactions table for live admin activity stream
-      await fetch("/api/db/interactions", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "guest_post_inquiry",
-          action: "inquiry",
-          name: cleanName,
-          email: cleanEmail,
-          phone: cleanPhone,
-          title: `Guest Post Inquiry: ${cleanName} (${cleanEmail})`,
-          details: `Website: ${cleanWebsite || "N/A"} | Niche: ${cleanNiche || "Any"}${preferredText}`,
-          sourcePage: "/guest-posting",
-          clientGeo,
-        }),
-      }).catch(() => {});
 
       setIsAuthModalOpen(false);
       setInquiryFeedback(
         preferredSites.length > 0
-          ? `Inquiry & ${preferredSites.length} preferred site(s) saved! You can browse all publisher sites below and shortlist more anytime.`
-          : "Inquiry submitted! Your details are saved. Now browse the full publisher list below and click Prefer on the sites you want."
+          ? `Inquiry & ${preferredSites.length} preferred site(s) saved & opened on WhatsApp! You can browse all publisher sites below.`
+          : "Inquiry submitted & opened on WhatsApp! Your details are saved. Now browse the full publisher list below."
       );
       setTimeout(() => setInquiryFeedback(null), 8000);
     } catch (err) {
@@ -1961,11 +1923,31 @@ export default function GuestPostMarketplace() {
               </button>
 
               <a
-                href={`https://wa.me/917690868932?text=${encodeURIComponent(
-                  `Hi Balaji Prime Media! I want to order a guest post on ${selectedSiteForOrder.domain} (DR ${selectedSiteForOrder.dr}, Price: $${selectedSiteForOrder.price}). Please send payment details.`
-                )}`}
+                href={buildWhatsAppEnquiryUrl({
+                  service: `Guest Post Order on ${selectedSiteForOrder.domain}`,
+                  name: buyerUser?.name,
+                  email: buyerUser?.email,
+                  phone: buyerUser?.phone,
+                  website: buyerUser?.website,
+                  budget: `$${selectedSiteForOrder.price}`,
+                  extraDetails: `DR ${selectedSiteForOrder.dr}, DA ${selectedSiteForOrder.da}, Niche: ${selectedSiteForOrder.niche}`,
+                  sourcePage: "/guest-posting",
+                })}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() =>
+                  trackWhatsAppServiceClick({
+                    type: "guest_post_order",
+                    service: `Guest Post Order: ${selectedSiteForOrder.domain} ($${selectedSiteForOrder.price})`,
+                    name: buyerUser?.name,
+                    email: buyerUser?.email,
+                    phone: buyerUser?.phone,
+                    website: buyerUser?.website,
+                    budget: `$${selectedSiteForOrder.price}`,
+                    extraDetails: `DR ${selectedSiteForOrder.dr} | DA ${selectedSiteForOrder.da} | Niche: ${selectedSiteForOrder.niche}`,
+                    sourcePage: "/guest-posting",
+                  })
+                }
                 className="w-full block text-center py-3 rounded-full bg-[#25d366] hover:bg-[#22bf5b] text-white font-bold text-xs shadow-md transition-all cursor-pointer"
               >
                 Instant Order via WhatsApp 💬

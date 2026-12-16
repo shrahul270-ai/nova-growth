@@ -1,74 +1,83 @@
+
 "use client";
 
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import Script from "next/script";
 import { usePathname } from "next/navigation";
-import { GA_MEASUREMENT_ID, trackPageView, trackAnalyticsEvent } from "@/lib/analytics";
+import {
+  GA_MEASUREMENT_ID,
+  trackPageView,
+  trackAnalyticsEvent,
+} from "@/lib/analytics";
 
 export default function GoogleAnalytics() {
   const pathname = usePathname();
+  const [gaReady, setGaReady] = useState(false);
 
-  // Expose global helper and track page transitions
   useEffect(() => {
-    if (typeof window !== "undefined") {
-      window.trackAnalyticsEvent = trackAnalyticsEvent;
-      if (pathname && !pathname.startsWith("/admin")) {
-        trackPageView(pathname);
-      }
+    window.trackAnalyticsEvent = trackAnalyticsEvent;
+  }, []);
+
+  // Track each page only once when the route changes
+  useEffect(() => {
+    if (gaReady && pathname && !pathname.startsWith("/admin")) {
+      trackPageView(pathname);
     }
-  }, [pathname]);
+  }, [pathname, gaReady]);
 
-  // Set up automatic click and form listeners
+  // Track clicks and form submissions
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
     const handleClick = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       if (!target) return;
 
-      // Find closest link or button
       const link = target.closest("a") as HTMLAnchorElement | null;
       const button = target.closest("button") as HTMLButtonElement | null;
 
       if (link) {
         const href = link.href || "";
 
-        // WhatsApp - Global universal lead capture interceptor
         if (href.includes("wa.me") || href.includes("whatsapp.com")) {
           trackAnalyticsEvent("whatsapp_click", "contact", href);
+
           if (
-            typeof window !== "undefined" &&
             !window.location.pathname.startsWith("/admin") &&
             !link.getAttribute("data-direct")
           ) {
             e.preventDefault();
-            window.dispatchEvent(new CustomEvent("open-connect-modal", { detail: { channel: "whatsapp" } }));
+            window.dispatchEvent(
+              new CustomEvent("open-connect-modal", {
+                detail: { channel: "whatsapp" },
+              })
+            );
           }
           return;
         }
 
-        // Phone call
         if (href.startsWith("tel:")) {
           trackAnalyticsEvent("phone_call_click", "contact", href);
           return;
         }
 
-        // Email - Global universal lead capture interceptor
         if (href.startsWith("mailto:")) {
           trackAnalyticsEvent("email_click", "contact", href);
+
           if (
-            typeof window !== "undefined" &&
             !window.location.pathname.startsWith("/admin") &&
             !link.getAttribute("data-direct")
           ) {
             e.preventDefault();
-            window.dispatchEvent(new CustomEvent("open-connect-modal", { detail: { channel: "email" } }));
+            window.dispatchEvent(
+              new CustomEvent("open-connect-modal", {
+                detail: { channel: "email" },
+              })
+            );
           }
           return;
         }
 
-        // Primary navigation or CTA links
         const linkText = (link.textContent || "").trim().slice(0, 40);
+
         if (
           link.classList.contains("btn-3d") ||
           link.dataset.track === "cta" ||
@@ -77,7 +86,11 @@ export default function GoogleAnalytics() {
           href.includes("/pay") ||
           href.includes("/guest-posting")
         ) {
-          trackAnalyticsEvent("cta_click", "navigation", `${linkText} -> ${href}`);
+          trackAnalyticsEvent(
+            "cta_click",
+            "navigation",
+            `${linkText} -> ${href}`
+          );
         }
       }
 
@@ -93,12 +106,21 @@ export default function GoogleAnalytics() {
       const form = e.target as HTMLFormElement | null;
       if (!form) return;
 
-      const formId = form.id || form.getAttribute("name") || form.className || "generic_form";
-      trackAnalyticsEvent("form_submit", "lead", formId.toString().slice(0, 40));
+      const formId =
+        form.id ||
+        form.getAttribute("name") ||
+        form.className ||
+        "generic_form";
+
+      trackAnalyticsEvent(
+        "form_submit",
+        "lead",
+        formId.toString().slice(0, 40)
+      );
     };
 
-    document.addEventListener("click", handleClick, false);
-    document.addEventListener("submit", handleSubmit, { passive: true });
+    document.addEventListener("click", handleClick);
+    document.addEventListener("submit", handleSubmit);
 
     return () => {
       document.removeEventListener("click", handleClick);
@@ -110,24 +132,27 @@ export default function GoogleAnalytics() {
 
   return (
     <>
-      {/* Global Site Tag (gtag.js) - Google Analytics */}
-      <Script
-        strategy="afterInteractive"
-        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
-      />
       <Script
         id="google-analytics-init"
         strategy="afterInteractive"
         dangerouslySetInnerHTML={{
           __html: `
             window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', '${GA_MEASUREMENT_ID}', {
-              page_path: window.location.pathname,
-              send_page_view: true
-            });
+            window.gtag = window.gtag || function(){window.dataLayer.push(arguments);};
+            window.gtag('js', new Date());
           `,
+        }}
+      />
+
+      <Script
+        id="google-analytics"
+        src={`https://www.googletagmanager.com/gtag/js?id=${GA_MEASUREMENT_ID}`}
+        strategy="afterInteractive"
+        onReady={() => {
+          window.gtag?.("config", GA_MEASUREMENT_ID, {
+            send_page_view: false,
+          });
+          setGaReady(true);
         }}
       />
     </>

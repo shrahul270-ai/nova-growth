@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, CheckCircle2, ShieldCheck, Mail, Phone, MapPin, Zap } from "lucide-react";
+import { buildWhatsAppEnquiryUrl, trackWhatsAppServiceClick } from "@/lib/enquiry";
 
 const SOCIAL_LINKS = [
   {
@@ -128,7 +129,7 @@ export default function Footer() {
               </span>
             </Link>
             <p className="text-xs sm:text-[13px] text-blue-50 max-w-lg leading-relaxed font-normal drop-shadow-xs">
-              Balaji Prime Media — SEO agency &amp; Next.js web development firm in Jaipur delivering Technical &amp; Semantic SEO, White-Hat Digital PR, Guest Posting DR 50–90+, Local SEO Jaipur, SEO Services USA, and Web Development UK.
+              Balaji Prime Media — Global SEO agency &amp; Next.js web development firm delivering Technical &amp; Semantic SEO, White-Hat Digital PR, Guest Posting DR 50–90+, Local SEO, SEO Services USA, and Web Development UK.
             </p>
           </div>
 
@@ -141,9 +142,17 @@ export default function Footer() {
               <ArrowUpRight className="w-4 h-4" />
             </Link>
             <a
-              href="https://wa.me/917690868932"
+              href={buildWhatsAppEnquiryUrl({
+                service: "Digital Growth Inquiry (Footer)",
+              })}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackWhatsAppServiceClick({
+                  type: "whatsapp_click",
+                  service: "Digital Growth Inquiry (Footer)",
+                })
+              }
               className="px-5 py-2.5 rounded-full bg-white/20 hover:bg-white/30 border border-white/40 text-white font-bold text-xs tracking-wide uppercase transition-all inline-flex items-center gap-2 cursor-pointer backdrop-blur-md shadow-sm"
             >
               <span>WHATSAPP DIRECT</span>

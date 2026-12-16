@@ -4,6 +4,7 @@ import React, { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import { Star, CheckCircle2, MessageSquare, ThumbsUp, Send, Sparkles } from "lucide-react";
+import { saveEnquiryAndOpenWhatsApp } from "@/lib/enquiry";
 
 const VERIFIED_REVIEWS = [
   {
@@ -56,19 +57,15 @@ export default function FeedbackPage() {
 
     setIsSubmitting(true);
     try {
-      await fetch("/api/db/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "client_feedback",
-          name,
-          email,
-          phone: company || "Not specified",
-          service: `Client Review (${rating} Stars) - ${service}`,
-          message: review,
-          sourceUrl: "/feedback",
-          notes: `Rating: ${rating}/5 | Recommend: ${recommend} | Company: ${company}`,
-        }),
+      await saveEnquiryAndOpenWhatsApp({
+        type: "client_feedback",
+        name,
+        email,
+        phone: company || "Not specified",
+        service: `Client Review (${rating} Stars) - ${service}`,
+        message: review,
+        sourcePage: "/feedback",
+        notes: `Rating: ${rating}/5 | Recommend: ${recommend} | Company: ${company}`,
       });
       setIsSubmitted(true);
     } catch {

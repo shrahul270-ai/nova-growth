@@ -295,7 +295,7 @@ export default function GlobalWebPricingMatrix({
                 <span>BUSINESS OPPORTUNITY</span>
               </div>
               <p className="text-xs text-[#64748b] leading-relaxed mb-4 font-normal">
-                Partnering with our Jaipur engineering center delivers enterprise PHP &amp; Laravel architecture at 60–70% lower overhead than Western agencies.
+                Partnering with our engineering center delivers enterprise PHP &amp; Laravel architecture at 60–70% lower overhead than Western agencies.
               </p>
               
               <div className="p-4 rounded-[4px] bg-[#f8fafc] border border-[#bfdbfe]">

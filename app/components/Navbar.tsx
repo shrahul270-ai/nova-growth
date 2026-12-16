@@ -132,7 +132,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
       href: "/about-us",
       key: "about",
       dropdown: [
-        { name: "Our Agency & Story", href: "/about-us", desc: "Engineering-first growth firm in Jaipur" },
+        { name: "Our Agency & Story", href: "/about-us", desc: "Engineering-first global growth firm" },
         { name: "Agency Leadership", href: "/about-us#founders", desc: "SEO & Web Engineering Specialists" },
         { name: "Core Principles & Standards", href: "/about-us#principles", desc: "Radical transparency & engineering rigor" },
         { name: "Schedule Technical Consultation", href: "/schedule-meeting", desc: "Direct 30-min architecture session" },
@@ -150,19 +150,46 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
       {/* Clean European Technical Navbar */}
       <header className="sticky top-0 z-50 w-full bg-white/95 backdrop-blur-md border-b border-[#bfdbfe]/80 transition-all font-satoshi shadow-sm">
         
-        {/* Tier 1: Micro-utility Bar */}
-        <div className="hidden sm:block w-full bg-[#f0f7ff] border-b border-[#bfdbfe]/50 py-1.5 px-3 sm:px-6 xl:px-8">
-          <div className="max-w-[1360px] mx-auto flex items-center justify-between text-xs font-mono text-[#475569]">
+        {/* Tier 1: Micro-utility Marquee Bar */}
+        <div className="w-full bg-[#f0f7ff] border-b border-[#bfdbfe]/50 py-1.5 px-3 sm:px-6 xl:px-8 overflow-hidden">
+          <div className="max-w-[1360px] mx-auto flex items-center justify-between gap-3 text-xs font-mono text-[#475569]">
             
-            {/* Left: Global Support Signal */}
-            <div className="flex items-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar py-0.5 shrink-0">
-              <div className="inline-flex items-center gap-2 text-[#0f172a]">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75" />
-                  <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600" />
-                </span>
-                <span className="font-bold text-xs tracking-wider text-[#1e3a8a] uppercase">TECHNICAL 3D ENGINE •</span>
-                <span className="text-[#64748b] text-[11px]">EST • GMT • IST TIMINGS</span>
+            {/* Left/Center: Continuous Smooth Marquee */}
+            <div className="relative flex-1 min-w-0 overflow-hidden [mask-image:linear-gradient(90deg,transparent_0%,#000_6%,#000_94%,transparent_100%)]">
+              <div className="animate-marquee-scroll flex items-center gap-8 whitespace-nowrap py-0.5">
+                {[0, 1].map((dupIdx) => (
+                  <div key={dupIdx} className="flex items-center gap-6 sm:gap-8 shrink-0 pr-6 sm:pr-8">
+                    <span className="inline-flex items-center gap-2 text-[#0f172a]">
+                      <span className="relative flex h-2 w-2 shrink-0">
+                        <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-500 opacity-75" />
+                        <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600" />
+                      </span>
+                      <span className="font-bold text-[11px] sm:text-xs tracking-wider text-[#1e3a8a] uppercase">
+                        TECHNICAL 3D ENGINE
+                      </span>
+                    </span>
+                    <span className="text-blue-400">•</span>
+                    <span className="text-[#475569] text-[11px] font-semibold">
+                      EST • GMT • IST TIMINGS
+                    </span>
+                    <span className="text-blue-400">•</span>
+                    <span className="text-[#1d4ed8] text-[11px] font-bold">
+                      CORE WEB VITALS 99/100
+                    </span>
+                    <span className="text-blue-400">•</span>
+                    <span className="text-[#475569] text-[11px] font-semibold">
+                      GLOBAL SEO &amp; DIGITAL PR
+                    </span>
+                    <span className="text-blue-400">•</span>
+                    <span className="text-[#1e3a8a] text-[11px] font-bold">
+                      NEXT.JS 16 &amp; FLUTTER ENGINEERING
+                    </span>
+                    <span className="text-blue-400">•</span>
+                    <span className="text-[#475569] text-[11px] font-semibold">
+                      24/7 GLOBAL CLIENT SUPPORT
+                    </span>
+                  </div>
+                ))}
               </div>
             </div>
 
@@ -178,7 +205,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
               <span className="hidden md:inline-block text-slate-300">|</span>
               <Link
                 href="/pay"
-                className="group relative inline-flex items-center gap-1.5 px-3 py-0.5 rounded-full text-[11px] sm:text-xs font-mono tracking-wider text-[#1e40af] hover:text-white border border-blue-200 hover:border-blue-600 bg-white hover:bg-blue-600 transition-all shadow-xs"
+                className="group relative inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-0.5 rounded-full text-[10.5px] sm:text-xs font-mono tracking-wider text-[#1e40af] hover:text-white border border-blue-200 hover:border-blue-600 bg-white hover:bg-blue-600 transition-all shadow-xs whitespace-nowrap"
               >
                 <span>CLIENT PORTAL</span>
                 <span className="text-xs">💳</span>

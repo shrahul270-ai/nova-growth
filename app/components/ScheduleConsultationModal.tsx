@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import { Calendar as CalendarIcon, Clock, ChevronLeft, ChevronRight, Check, X, Sparkles } from "lucide-react";
+import { buildWhatsAppEnquiryUrl, saveEnquiryAndOpenWhatsApp } from "@/lib/enquiry";
 
 interface ScheduleConsultationModalProps {
   isOpen: boolean;
@@ -134,29 +135,24 @@ export default function ScheduleConsultationModal({
     setErrorMessage("");
 
     try {
-      const response = await fetch("/api/db/leads", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          type: "consultation_modal",
-          name: name || "Strategy Call Inquirer",
-          email,
-          phone,
-          website: website || "Not specified",
-          service: service || "All Services",
-          sourceUrl: typeof window !== "undefined" ? window.location.pathname : "/",
-          message: `Scheduled Consultation: ${formattedSelectedDate} at ${selectedTime}. Focus: ${service}`,
-        }),
+      const sourcePage = typeof window !== "undefined" ? window.location.pathname : "/";
+      const { ok } = await saveEnquiryAndOpenWhatsApp({
+        type: "consultation_modal",
+        name: name || "Strategy Call Inquirer",
+        email,
+        phone,
+        website: website || "Not specified",
+        service: service || "All Services",
+        sourcePage,
+        message: `Scheduled Consultation: ${formattedSelectedDate} at ${selectedTime}. Focus: ${service}`,
+        extraDetails: `Preferred Slot: ${formattedSelectedDate} at ${selectedTime}`,
       });
 
-      if (!response.ok) {
+      if (!ok) {
         throw new Error("Failed to submit inquiry. Please try again.");
       }
 
       setFormStatus("success");
-      setTimeout(() => {
-        // Auto reset after 4s
-      }, 4000);
     } catch (err: unknown) {
       const error = err as Error;
       setErrorMessage(error.message || "An unexpected error occurred.");
@@ -253,13 +249,30 @@ export default function ScheduleConsultationModal({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={onClose}
-                className="w-full py-3.5 px-6 rounded-full font-bold text-sm bg-white hover:bg-slate-100 text-slate-950 transition-all shadow-lg cursor-pointer"
-              >
-                Done &amp; Return to Website
-              </button>
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href={buildWhatsAppEnquiryUrl({
+                    service: service || "Strategy Consultation",
+                    name,
+                    email,
+                    phone,
+                    website,
+                    extraDetails: `Slot: ${formattedSelectedDate} at ${selectedTime}`,
+                  })}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="w-full py-3.5 px-6 rounded-full font-bold text-sm bg-[#25D366] hover:bg-[#20ba59] text-white transition-all shadow-lg cursor-pointer text-center"
+                >
+                  Open WhatsApp Chat 💬
+                </a>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="w-full py-3.5 px-6 rounded-full font-bold text-sm bg-white hover:bg-slate-100 text-slate-950 transition-all shadow-lg cursor-pointer"
+                >
+                  Done &amp; Return to Website
+                </button>
+              </div>
             </div>
           ) : (
             /* 2-Column Responsive Layout: Calendar (Left) + Glass Form (Right) */
