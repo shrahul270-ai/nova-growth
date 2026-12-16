@@ -23,9 +23,9 @@ export default function NextLayerContactHero() {
         </div>
 
         {/* Heading */}
-        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white tracking-tight leading-[1.15] max-w-4xl mx-auto mb-4 drop-shadow-sm">
+        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-white [text-shadow:0_2px_12px_rgba(15,23,42,0.18)] tracking-tight leading-[1.15] max-w-4xl mx-auto mb-4">
           Engineering Your Next{" "}
-          <span className="bg-gradient-to-r from-[#fef08a] via-[#bae6fd] to-[#ffffff] bg-clip-text text-transparent">
+          <span className="text-[#0f172a] [text-shadow:none]">
             Digital Growth Engine.
           </span>
         </h1>

@@ -322,12 +322,14 @@ export default function Footer() {
 
             <div className="pt-1 text-xs text-blue-50 space-y-1.5 leading-relaxed">
               <a
-                href="https://www.google.com/search?sca_esv=8526718378b2d644&sxsrf=AKL5yDjf7ti54iYzfM7v-_60SrSNIp36XQ:1797170325869&q=mmoc+teach+address&ludocid=4876225974114397552&sa=X&ved=2ahUKEwiI5_6WxdCYAxVZluEIHbK6MSkQ6BN6BAg2EAI"
+                href="https://www.google.com/maps/search/?api=1&query=RR64%2B7JH%2C+Sheopur+Rd%2C+opp.+Pinjarapol+Goushala%2C+Sanganer%2C+Pratap+Nagar%2C+Jaipur%2C+Rajasthan+302029"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-start gap-2 hover:text-white underline-offset-2 hover:underline transition-colors"
+                aria-label="Open Balaji Prime Media office location on Google Maps"
+                title="Open in Google Maps"
+                className="group flex items-start gap-2 hover:text-white underline-offset-2 hover:underline transition-colors cursor-pointer"
               >
-                <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-white" />
+                <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-white group-hover:scale-110 transition-transform" />
                 <span>
                   RR64+7JH, Sheopur Rd, opp. Pinjarapol Goushala, Sanganer, Pratap Nagar, Jaipur, Rajasthan 302029
                 </span>

@@ -230,9 +230,9 @@ export default function Technical3DHero() {
 
         {/* Main Display Heading */}
         <div className="max-w-3xl">
-          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white leading-[1.15] drop-shadow-sm mb-4">
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-white [text-shadow:0_2px_12px_rgba(15,23,42,0.18)] leading-[1.15] mb-4">
             SEO Agency &amp; Next.js{" "}
-            <span className="bg-gradient-to-r from-[#fef08a] via-[#bae6fd] to-[#ffffff] bg-clip-text text-transparent">
+            <span className="text-[#0f172a] [text-shadow:none]">
               Web Development Worldwide.
             </span>
           </h1>
