@@ -127,24 +127,24 @@ export default function Leadership3DCards() {
       {/* Continuous Horizontal Sliding Marquee Container */}
       <div className="relative w-full overflow-hidden py-4 [mask-image:linear-gradient(90deg,transparent_0%,#000_4%,#000_96%,transparent_100%)]">
         <div
-          className="animate-marquee-scroll [animation-duration:36s] flex items-stretch"
+          className="animate-marquee-scroll [animation-duration:36s] flex items-start"
           style={{ animationPlayState: isPaused ? "paused" : undefined }}
         >
           {[0, 1].map((dupIdx) => (
             <div
               key={dupIdx}
               aria-hidden={dupIdx === 1}
-              className="flex items-stretch gap-5 sm:gap-6 shrink-0 pr-5 sm:pr-6"
+              className="flex items-start gap-5 sm:gap-6 shrink-0 pr-5 sm:pr-6"
             >
               {TEAM_MEMBERS.map((member) => (
                 <article
                   key={`${dupIdx}-${member.handle}`}
-                  className="group relative w-[300px] sm:w-[348px] shrink-0 rounded-[22px] bg-white border border-slate-200/90 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.12)] hover:-translate-y-2 hover:border-blue-400/90 hover:shadow-[0_24px_54px_-12px_rgba(37,99,235,0.22)] transition-all duration-300 flex flex-col justify-between overflow-hidden text-left"
+                  className="group relative w-[300px] sm:w-[348px] shrink-0 rounded-[22px] bg-white border border-slate-200/90 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.12)] hover:-translate-y-2 hover:border-blue-400/90 hover:shadow-[0_24px_54px_-12px_rgba(37,99,235,0.22)] transition-all duration-300 flex flex-col overflow-hidden text-left"
                 >
                   <div>
                     {/* Solid Rich Executive Header Banner */}
                     <div
-                      className={`relative h-24 w-full bg-gradient-to-br ${member.bannerGradient} px-5 pt-4 overflow-hidden`}
+                      className={`relative h-[88px] w-full bg-gradient-to-br ${member.bannerGradient} px-5 pt-3.5 overflow-hidden`}
                     >
                       {/* Subtle Architectural Grid & Specular Glow */}
                       <div
@@ -170,22 +170,22 @@ export default function Leadership3DCards() {
                     </div>
 
                     {/* Overlapping Avatar + Core Info */}
-                    <div className="px-5 sm:px-6 pb-5">
-                      <div className="relative flex items-end justify-between -mt-10 mb-3.5">
+                    <div className="px-5 sm:px-6 pb-3.5">
+                      <div className="relative flex items-end justify-between -mt-9 mb-2.5">
                         <div className="relative shrink-0">
                           {member.avatarSrc ? (
-                            <div className="w-20 h-20 rounded-2xl bg-[#0f172a] ring-4 ring-white shadow-lg overflow-hidden group-hover:scale-[1.03] transition-transform duration-300">
+                            <div className="w-[72px] h-[72px] rounded-2xl bg-[#0f172a] ring-4 ring-white shadow-lg overflow-hidden group-hover:scale-[1.03] transition-transform duration-300">
                               <Image
                                 src={member.avatarSrc}
                                 alt={`${member.name} - ${member.role}`}
-                                width={80}
-                                height={80}
+                                width={72}
+                                height={72}
                                 className="w-full h-full object-cover object-[50%_20%]"
                               />
                             </div>
                           ) : (
                             <div
-                              className={`w-20 h-20 rounded-2xl bg-gradient-to-br ${member.avatarGradient} ring-4 ring-white shadow-lg flex items-center justify-center border border-white/20 group-hover:scale-[1.03] transition-transform duration-300`}
+                              className={`w-[72px] h-[72px] rounded-2xl bg-gradient-to-br ${member.avatarGradient} ring-4 ring-white shadow-lg flex items-center justify-center border border-white/20 group-hover:scale-[1.03] transition-transform duration-300`}
                             >
                               <span className="text-xl font-extrabold tracking-tight text-white font-mono">
                                 {member.initials}
@@ -205,7 +205,7 @@ export default function Leadership3DCards() {
                       </div>
 
                       {/* Name & Role */}
-                      <div className="mb-3">
+                      <div className="mb-2">
                         <h3 className="text-[18px] sm:text-[19px] font-extrabold text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors tracking-tight leading-snug flex items-center gap-1.5">
                           <span>{member.name}</span>
                           <BadgeCheck
@@ -214,21 +214,21 @@ export default function Leadership3DCards() {
                           />
                         </h3>
                         <p
-                          className={`text-xs font-bold mt-1 leading-snug ${member.roleColor}`}
+                          className={`text-xs font-bold mt-0.5 leading-snug ${member.roleColor}`}
                         >
                           {member.role}
                         </p>
                       </div>
 
                       {/* Bio */}
-                      <p className="text-[13px] text-[#475569] leading-relaxed font-normal">
+                      <p className="text-[13px] text-[#475569] leading-snug font-normal">
                         {member.bio}
                       </p>
                     </div>
                   </div>
 
                   {/* Solid Crisp Expertise Footer */}
-                  <div className="bg-[#f8fafc] border-t border-slate-100 px-5 sm:px-6 py-3.5 flex flex-wrap items-center gap-1.5">
+                  <div className="bg-[#f8fafc] border-t border-slate-100 px-5 sm:px-6 py-2.5 flex flex-wrap items-center gap-1.5">
                     {member.skills.map((skill) => (
                       <span
                         key={skill}
