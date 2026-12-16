@@ -127,10 +127,10 @@ const structuredData = {
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 26.8037,
-        longitude: 75.8065,
+        latitude: 26.810688,
+        longitude: 75.806609,
       },
-      hasMap: "https://www.google.com/maps/search/?api=1&query=RR64%2B7JH%2C+Sheopur+Rd%2C+opp.+Pinjarapol+Goushala%2C+Sanganer%2C+Pratap+Nagar%2C+Jaipur%2C+Rajasthan+302029",
+      hasMap: "https://www.google.com/maps/search/?api=1&query=26.810688,75.806609",
       sameAs: [
         "https://www.facebook.com/balajiprimemedia",
         "https://www.instagram.com/balajiprimemedia",
@@ -186,10 +186,10 @@ const structuredData = {
       },
       geo: {
         "@type": "GeoCoordinates",
-        latitude: 26.8037,
-        longitude: 75.8065,
+        latitude: 26.810688,
+        longitude: 75.806609,
       },
-      hasMap: "https://www.google.com/maps/search/?api=1&query=RR64%2B7JH%2C+Sheopur+Rd%2C+opp.+Pinjarapol+Goushala%2C+Sanganer%2C+Pratap+Nagar%2C+Jaipur%2C+Rajasthan+302029",
+      hasMap: "https://www.google.com/maps/search/?api=1&query=26.810688,75.806609",
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",

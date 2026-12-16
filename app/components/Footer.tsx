@@ -1,9 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, ShieldCheck, Mail, Phone, MapPin, Zap } from "lucide-react";
+import {
+  ArrowUpRight,
+  Mail,
+  Phone,
+  MapPin,
+  X,
+  Navigation,
+  ExternalLink,
+} from "lucide-react";
 import { buildWhatsAppEnquiryUrl, trackWhatsAppServiceClick } from "@/lib/enquiry";
+
+const OFFICE_ADDRESS =
+  "RR64+7JH, Sheopur Rd, opp. Pinjarapol Goushala, Sanganer, Pratap Nagar, Jaipur, Rajasthan 302029";
+const GOOGLE_MAPS_LIVE_URL =
+  "https://www.google.com/maps/search/?api=1&query=26.810688,75.806609";
+const GOOGLE_MAPS_DIRECTIONS_URL =
+  "https://www.google.com/maps/dir/?api=1&destination=26.810688,75.806609";
+const GOOGLE_MAPS_EMBED_URL =
+  "https://maps.google.com/maps?q=26.810688,75.806609&t=&z=17&ie=UTF8&iwloc=&output=embed";
 
 const SOCIAL_LINKS = [
   {
@@ -74,6 +91,16 @@ export default function Footer() {
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
   const [loading, setLoading] = useState(false);
+  const [mapOpen, setMapOpen] = useState(false);
+
+  useEffect(() => {
+    if (!mapOpen) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMapOpen(false);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mapOpen]);
 
   const handleSubscribe = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -104,6 +131,7 @@ export default function Footer() {
   };
 
   return (
+    <>
     <footer className="relative bg-gradient-to-br from-[#6ba4e8] via-[#5295dd] to-[#3a84cf] text-white font-satoshi border-t border-blue-200/50 shadow-inner overflow-hidden">
       {/* Background Blueprint Grid Pattern & Soft Light Blobs */}
       <div className="absolute inset-0 bg-grid-white-240 opacity-20 pointer-events-none" />
@@ -320,20 +348,23 @@ export default function Footer() {
               </button>
             </form>
 
-            <div className="pt-1 text-xs text-blue-50 space-y-1.5 leading-relaxed">
-              <a
-                href="https://www.google.com/maps/search/?api=1&query=RR64%2B7JH%2C+Sheopur+Rd%2C+opp.+Pinjarapol+Goushala%2C+Sanganer%2C+Pratap+Nagar%2C+Jaipur%2C+Rajasthan+302029"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Open Balaji Prime Media office location on Google Maps"
-                title="Open in Google Maps"
-                className="group flex items-start gap-2 hover:text-white underline-offset-2 hover:underline transition-colors cursor-pointer"
+            <div className="pt-1 text-xs text-blue-50 space-y-2 leading-relaxed">
+              <button
+                type="button"
+                onClick={() => setMapOpen(true)}
+                aria-label="Open live office location map"
+                title="Click to open live map"
+                className="group w-full flex items-start gap-2 text-left hover:text-white transition-colors cursor-pointer rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 p-2.5 backdrop-blur-xs"
               >
                 <MapPin className="w-4 h-4 shrink-0 mt-0.5 text-white group-hover:scale-110 transition-transform" />
-                <span>
-                  RR64+7JH, Sheopur Rd, opp. Pinjarapol Goushala, Sanganer, Pratap Nagar, Jaipur, Rajasthan 302029
-                </span>
-              </a>
+                <div className="space-y-1">
+                  <span className="block leading-relaxed">{OFFICE_ADDRESS}</span>
+                  <span className="inline-flex items-center gap-1 text-[10.5px] font-bold uppercase tracking-wider text-white/95 underline underline-offset-2">
+                    <span>Open Live Map</span>
+                    <ArrowUpRight className="w-3 h-3" />
+                  </span>
+                </div>
+              </button>
               <div className="flex items-center gap-2 text-blue-100">
                 <Phone className="w-3.5 h-3.5 shrink-0 text-white" />
                 <a href="tel:+919829000000" className="hover:text-white">+91 98290 00000</a>
@@ -378,5 +409,89 @@ export default function Footer() {
         </div>
       </div>
     </footer>
+
+    {/* Live Interactive Office Map Modal */}
+    {mapOpen && (
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-label="Balaji Prime Media Live Office Map"
+        onClick={() => setMapOpen(false)}
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4 font-satoshi"
+      >
+        <div
+          onClick={(e) => e.stopPropagation()}
+          className="relative w-full max-w-2xl rounded-2xl bg-white border border-slate-200 shadow-2xl overflow-hidden text-[#0f172a]"
+        >
+          {/* Modal Header */}
+          <div className="flex items-center justify-between gap-3 px-5 py-4 bg-gradient-to-r from-[#0f172a] via-[#1e3a8a] to-[#0284c7] text-white">
+            <div className="flex items-center gap-2.5 min-w-0">
+              <div className="w-8 h-8 rounded-lg bg-white/15 border border-white/25 flex items-center justify-center shrink-0">
+                <MapPin className="w-4 h-4 text-white" />
+              </div>
+              <div className="min-w-0">
+                <h3 className="text-sm sm:text-base font-extrabold tracking-tight truncate">
+                  Balaji Prime Media — Live Location
+                </h3>
+                <p className="text-[11px] text-blue-100 font-mono truncate">
+                  RR64+7JH • Pratap Nagar, Jaipur
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setMapOpen(false)}
+              aria-label="Close live map"
+              className="w-8 h-8 rounded-full bg-white/15 hover:bg-white/25 border border-white/20 flex items-center justify-center text-white transition-colors cursor-pointer shrink-0"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+
+          {/* Live Google Maps Embed */}
+          <div className="relative w-full h-[320px] sm:h-[380px] bg-slate-100">
+            <iframe
+              title="Balaji Prime Media Office Live Map"
+              src={GOOGLE_MAPS_EMBED_URL}
+              className="w-full h-full border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+          </div>
+
+          {/* Address & Direct Google Maps Actions */}
+          <div className="p-4 sm:p-5 bg-[#f8fafc] border-t border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <p className="text-xs text-[#475569] leading-relaxed">
+              <span className="font-bold text-[#0f172a] block mb-0.5">Office Address:</span>
+              {OFFICE_ADDRESS}
+            </p>
+
+            <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+              <a
+                href={GOOGLE_MAPS_LIVE_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-white hover:bg-slate-100 border border-slate-300 text-[#0f172a] font-bold text-xs transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5 text-[#2563eb]" />
+                <span>Open Google Maps</span>
+              </a>
+              <a
+                href={GOOGLE_MAPS_DIRECTIONS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs transition-colors shadow-sm"
+              >
+                <Navigation className="w-3.5 h-3.5 text-sky-400" />
+                <span>Get Directions</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    )}
+    </>
   );
 }
