@@ -196,11 +196,11 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
             {/* Right: Phone direct call + Payment link */}
             <div className="flex items-center gap-2 sm:gap-4 shrink-0 ml-auto">
               <a
-                href="tel:+917690868932"
+                href="tel:+919829000000"
                 className="hidden md:inline-flex items-center gap-1.5 text-xs text-[#475569] hover:text-[#0f172a] transition-colors font-mono font-medium"
               >
                 <span className="text-blue-600">📞</span>
-                <span>CALL: +91 76908 68932</span>
+                <span>CALL: +91 98290 00000</span>
               </a>
               <span className="hidden md:inline-block text-slate-300">|</span>
               <Link
@@ -420,7 +420,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
               ))}
               <div className="sm:hidden pt-3 mt-2 border-t border-slate-200 grid grid-cols-2 gap-2.5">
                 <a
-                  href="tel:+917690868932"
+                  href="tel:+919829000000"
                   onClick={() => setMobileMenuOpen(false)}
                   className="px-3 py-2.5 rounded-xl bg-slate-100 text-[#0f172a] font-bold text-xs text-center border border-slate-200"
                 >

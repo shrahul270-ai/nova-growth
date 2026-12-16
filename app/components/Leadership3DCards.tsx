@@ -127,19 +127,19 @@ export default function Leadership3DCards() {
       {/* Continuous Horizontal Sliding Marquee Container */}
       <div className="relative w-full overflow-hidden py-4 [mask-image:linear-gradient(90deg,transparent_0%,#000_4%,#000_96%,transparent_100%)]">
         <div
-          className="animate-marquee-scroll [animation-duration:36s] flex items-start"
+          className="animate-marquee-scroll [animation-duration:36s] flex items-stretch"
           style={{ animationPlayState: isPaused ? "paused" : undefined }}
         >
           {[0, 1].map((dupIdx) => (
             <div
               key={dupIdx}
               aria-hidden={dupIdx === 1}
-              className="flex items-start gap-5 sm:gap-6 shrink-0 pr-5 sm:pr-6"
+              className="flex items-stretch gap-5 sm:gap-6 shrink-0 pr-5 sm:pr-6"
             >
               {TEAM_MEMBERS.map((member) => (
                 <article
                   key={`${dupIdx}-${member.handle}`}
-                  className="group relative w-[300px] sm:w-[348px] shrink-0 rounded-[22px] bg-white border border-slate-200/90 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.12)] hover:-translate-y-2 hover:border-blue-400/90 hover:shadow-[0_24px_54px_-12px_rgba(37,99,235,0.22)] transition-all duration-300 flex flex-col overflow-hidden text-left"
+                  className="group relative w-[312px] sm:w-[376px] shrink-0 rounded-[22px] bg-white border border-slate-200/90 shadow-[0_14px_38px_-12px_rgba(15,23,42,0.12)] hover:-translate-y-2 hover:border-blue-400/90 hover:shadow-[0_24px_54px_-12px_rgba(37,99,235,0.22)] transition-all duration-300 flex flex-col justify-between overflow-hidden text-left"
                 >
                   <div>
                     {/* Solid Rich Executive Header Banner */}
@@ -205,7 +205,7 @@ export default function Leadership3DCards() {
                       </div>
 
                       {/* Name & Role */}
-                      <div className="mb-2">
+                      <div className="mb-1.5">
                         <h3 className="text-[18px] sm:text-[19px] font-extrabold text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors tracking-tight leading-snug flex items-center gap-1.5">
                           <span>{member.name}</span>
                           <BadgeCheck
@@ -214,14 +214,14 @@ export default function Leadership3DCards() {
                           />
                         </h3>
                         <p
-                          className={`text-xs font-bold mt-0.5 leading-snug ${member.roleColor}`}
+                          className={`text-[11.5px] font-bold mt-0.5 leading-[1.35] min-h-[32px] ${member.roleColor}`}
                         >
                           {member.role}
                         </p>
                       </div>
 
                       {/* Bio */}
-                      <p className="text-[13px] text-[#475569] leading-snug font-normal">
+                      <p className="text-[12.5px] text-[#475569] leading-[1.45] font-normal">
                         {member.bio}
                       </p>
                     </div>
