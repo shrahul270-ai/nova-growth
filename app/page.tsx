@@ -6,11 +6,11 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Technical3DHero from "./components/Technical3DHero";
 import TechnicalSchematicBanner from "./components/TechnicalSchematicBanner";
+import GrowthCapabilitiesShowcase from "./components/GrowthCapabilitiesShowcase";
 import Leadership3DCards from "./components/Leadership3DCards";
 import {
   Search,
   Globe,
-  CheckCircle2,
   ArrowRight,
   Zap,
   BarChart3,
@@ -19,9 +19,6 @@ import {
 } from "lucide-react";
 
 export default function Home() {
-  // Work showcase category filter
-  const [workFilter, setWorkFilter] = useState<string>("ALL");
-
   // State for 20-Point Real SEO Audit Tool
   const [auditUrl, setAuditUrl] = useState("");
   const [auditEmail, setAuditEmail] = useState("");
@@ -60,77 +57,6 @@ export default function Home() {
 
   // State for FAQ Accordion (collapsed by default until user clicks +)
   const [openFaq, setOpenFaq] = useState<number | null>(null);
-
-  // Work Showcase Bento Items
-  const workItems = [
-    {
-      id: "fashion-brand",
-      title: "LUXE FASHION US",
-      category: "NEXT.JS WEB",
-      categoryGroup: "NEXT.JS WEB",
-      metric: "HEADLESS COMMERCE",
-      desc: "Re-engineered monolithic shop into a headless Next.js frontend with sub-0.8s load time and 1,800 SKU schema clusters.",
-      extraDesc:
-        "Migrated from a 4.5s legacy theme to Next.js App Router + Shopify Storefront GraphQL with 99/100 Core Web Vitals. Eliminated 12,000+ duplicate faceted filter URLs through clean canonical collection clustering and automated Product & AggregateRating JSON-LD schema—scaling organic revenue by +340% ($1.4M incremental ARR in 6 months).",
-      image: "/images/projects/fashion-brand.jpg",
-      alt: "Luxe Fashion US headless Next.js e-commerce storefront with sub-0.8s speed and structured schema",
-      span: "lg:col-span-2 lg:row-span-2",
-      height: "min-h-[380px] sm:min-h-[460px] lg:min-h-[500px]",
-    },
-    {
-      id: "saas-pipeline",
-      title: "CLOUDSYNC TECH",
-      category: "TECHNICAL SEO",
-      categoryGroup: "TECHNICAL SEO",
-      metric: "PROGRAMMATIC SEO",
-      desc: "Programmatic search engine deployment with structured comparison clusters outranking legacy SaaS competitors.",
-      image: "/images/projects/saas-analytics.jpg",
-      alt: "CloudSync Tech enterprise B2B SaaS programmatic SEO and comparison search platform",
-      span: "lg:col-span-1 lg:row-span-1",
-      height: "min-h-[260px] sm:min-h-[280px]",
-    },
-    {
-      id: "fitness-app",
-      title: "PULSEFIT PRO",
-      category: "NEXT.JS WEB",
-      categoryGroup: "NEXT.JS WEB",
-      metric: "MOBILE WEB APP",
-      desc: "Full-stack Next.js and React Native platform with member auth and sub-second global latency.",
-      image: "/images/projects/fitness-app.jpg",
-      alt: "PulseFit Pro responsive fitness application with edge computing architecture",
-      span: "lg:col-span-1 lg:row-span-1",
-      height: "min-h-[260px] sm:min-h-[280px]",
-    },
-    {
-      id: "apex-dental",
-      title: "APEX DENTAL UK",
-      category: "TECHNICAL SEO",
-      categoryGroup: "TECHNICAL SEO",
-      metric: "LOCAL CITATIONS",
-      desc: "Multi-location technical local SEO and editorial PR scaling clinic patient inquiries by 280%.",
-      image: "/images/projects/local-growth.jpg",
-      alt: "Apex Dental UK local search architecture and clinic search engine scaling",
-      span: "lg:col-span-1 lg:row-span-1",
-      height: "min-h-[260px] sm:min-h-[280px]",
-    },
-    {
-      id: "fintech-app",
-      title: "VENTUREPAY GLOBAL",
-      category: "NEXT.JS WEB",
-      categoryGroup: "NEXT.JS WEB",
-      metric: "FINTECH UI/UX",
-      desc: "High-security banking interface engineered with React 19, zero-trust token auth, and 99/100 Core Web Vitals.",
-      image: "/images/projects/fintech-app.jpg",
-      alt: "VenturePay Global banking dashboard and edge-rendered fintech architecture",
-      span: "lg:col-span-2 lg:row-span-1",
-      height: "min-h-[260px] sm:min-h-[280px]",
-    },
-  ];
-
-  const filteredWork =
-    workFilter === "ALL"
-      ? workItems
-      : workItems.filter((item) => item.categoryGroup === workFilter);
 
   // FAQs (Normal Sentence Case)
   const faqs = [
@@ -345,108 +271,9 @@ export default function Home() {
         <TechnicalSchematicBanner />
 
         {/* =========================================================================
-            5. WORK SHOWCASE (Clean European Agency Bento Grid)
+            5. INTERACTIVE CORE CAPABILITIES & VERIFIED IMPACT SHOWCASE
            ========================================================================= */}
-        <section id="work" className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-white border-b border-slate-100">
-          <div className="max-w-7xl mx-auto">
-            
-            {/* Header + Filter Tabs */}
-            <div className="flex flex-col md:flex-row md:items-end justify-between gap-5 mb-10 sm:mb-12">
-              <div>
-                <span className="font-mono text-[11px] font-bold tracking-wider text-[#2563eb] uppercase block mb-1.5">
-                  Proven Impact
-                </span>
-                <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] leading-snug">
-                  Selected Client Systems
-                </h2>
-              </div>
-
-              {/* Filter Tabs */}
-              <div className="flex flex-wrap items-center gap-2 p-1.5 rounded-full bg-[#f0f7ff] border border-blue-200">
-                {["ALL", "NEXT.JS WEB", "TECHNICAL SEO"].map((filter) => (
-                  <button
-                    key={filter}
-                    onClick={() => setWorkFilter(filter)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-mono font-bold tracking-normal transition-all cursor-pointer ${
-                      workFilter === filter
-                        ? "bg-[#0f172a] text-white shadow-sm"
-                        : "text-[#475569] hover:text-[#0f172a]"
-                    }`}
-                  >
-                    {filter}
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            {/* Bento Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-              {filteredWork.map((item) => (
-                <div
-                  key={item.id}
-                  className={`group relative rounded-2xl overflow-hidden border border-[#bfdbfe]/80 bg-[#f8fafc] shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between ${item.span}`}
-                >
-                  {/* Image Background Container - Compact bottom crop without face crop */}
-                  <div
-                    className={`relative w-full overflow-hidden flex items-center justify-center ${
-                      item.id === "fashion-brand"
-                        ? "h-48 sm:h-52 lg:h-[220px] shrink-0 bg-gradient-to-b from-[#b4b7da] to-[#9fa4cf]"
-                        : "h-64 sm:h-72 shrink-0 bg-slate-100"
-                    }`}
-                  >
-                    <img
-                      src={item.image}
-                      alt={item.alt}
-                      className={
-                        item.id === "fashion-brand"
-                          ? "w-[220px] sm:w-[260px] lg:w-[290px] h-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-500"
-                          : "w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-                      }
-                    />
-                    <div className="absolute top-4 left-4 z-10">
-                      <span className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md text-[#0f172a] font-mono text-xs font-bold border border-white/40 shadow-xs">
-                        {item.metric}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Content Container */}
-                  <div className="p-6 sm:p-7 flex flex-col justify-between flex-1">
-                    <div>
-                      <div className="text-[11px] font-mono font-bold text-[#2563eb] uppercase tracking-wide mb-1">
-                        {item.category}
-                      </div>
-                      <h3 className="text-base sm:text-[17px] font-bold text-[#0f172a] mb-1.5 group-hover:text-[#2563eb] transition-colors tracking-tight leading-snug">
-                        {item.title}
-                      </h3>
-                      <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mb-3 font-normal">
-                        {item.desc}
-                      </p>
-                      {"extraDesc" in item && item.extraDesc && (
-                        <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mb-5 font-normal">
-                          {item.extraDesc}
-                        </p>
-                      )}
-                    </div>
-
-                    <div className="pt-4 border-t border-slate-200/80 flex items-center justify-between">
-                      <span className="text-xs font-mono text-[#64748b]">
-                        ARCHITECTURE CASE STUDY
-                      </span>
-                      <Link
-                        href={`/projects/${item.id}`}
-                        className="inline-flex items-center gap-1.5 text-xs font-bold text-[#1d4ed8] group-hover:underline cursor-pointer"
-                      >
-                        <span>VIEW DEBRIEF</span>
-                        <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </section>
+        <GrowthCapabilitiesShowcase />
 
         {/* =========================================================================
             6. EXECUTIVE LEADERS TEAM SHOWCASE
