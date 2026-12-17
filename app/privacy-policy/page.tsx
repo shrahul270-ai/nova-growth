@@ -2,6 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PageHeaderBackdrop, { HeaderVisualCard } from "../components/PageHeaderBackdrop";
 
 export const metadata: Metadata = {
   title: "Privacy Policy | Balaji Prime Media",
@@ -23,21 +24,36 @@ export default function PrivacyPolicyPage() {
         <Navbar />
       </div>
 
-      <main className="flex-1 max-w-[1000px] mx-auto px-6 sm:px-12 pt-24 sm:pt-28 pb-14 relative z-10 w-full">
-        <div className="mb-10 border-b border-[#bfdbfe] pb-6">
-          <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-2">
-            Legal &amp; Compliance
-          </span>
-          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15]">
-            Privacy{" "}
-            <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
-              Policy
+      {/* Hero Header */}
+      <section className="relative z-10 w-full pt-24 sm:pt-28 pb-10 px-6 sm:px-12 border-b border-[#bfdbfe] overflow-hidden">
+        <PageHeaderBackdrop imageSrc="/images/headers/pay-header.jpg" variant="light" />
+        <div className="relative z-10 max-w-[1000px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <div className="lg:col-span-7">
+            <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-2">
+              Legal &amp; Compliance
             </span>
-          </h1>
-          <p className="text-xs font-mono text-[#64748b] mt-3">
-            Last Updated: November 1, 2026 • Balaji Prime Media
-          </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15]">
+              Privacy{" "}
+              <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+                Policy
+              </span>
+            </h1>
+            <p className="text-xs font-mono text-[#64748b] mt-3">
+              Last Updated: November 1, 2026 • Balaji Prime Media
+            </p>
+          </div>
+          <div className="lg:col-span-5">
+            <HeaderVisualCard
+              imageSrc="/images/headers/pay-header.jpg"
+              alt="Data governance and privacy security shield"
+              badge="GDPR & CCPA Compliant"
+              variant="light"
+            />
+          </div>
         </div>
+      </section>
+
+      <main className="flex-1 max-w-[1000px] mx-auto px-6 sm:px-12 pt-10 pb-14 relative z-10 w-full">
 
         <div className="space-y-8 text-[13.5px] leading-relaxed text-[#475569] font-normal">
           <section className="space-y-5">

@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PageHeaderBackdrop, { HeaderVisualCard } from "../components/PageHeaderBackdrop";
 import Link from "next/link";
 import {
   Search,
@@ -117,32 +118,46 @@ export default function HelpCenterPage() {
       </div>
 
       {/* Hero Header */}
-      <section className="relative z-10 pt-24 sm:pt-28 pb-10 max-w-5xl mx-auto px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold mb-4">
-          <LifeBuoy className="w-3.5 h-3.5 text-[#5b9bd5]" />
-          <span>Knowledge Base &amp; Client Assistance</span>
-        </div>
+      <section className="relative z-10 w-full pt-24 sm:pt-28 pb-12 px-6 text-center border-b border-[#bfdbfe] overflow-hidden">
+        <PageHeaderBackdrop imageSrc="/images/headers/help-center-header.jpg" variant="light" />
+        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center text-left">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold mb-4">
+              <LifeBuoy className="w-3.5 h-3.5 text-[#5b9bd5]" />
+              <span>Knowledge Base &amp; Client Assistance</span>
+            </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-3">
-          Balaji Prime Media{" "}
-          <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
-            Help Center
-          </span>
-        </h1>
-        <p className="text-[#475569] text-[13px] sm:text-[15px] max-w-2xl mx-auto leading-relaxed">
-          Find onboarding documentation, dashboard instructions, billing FAQs, and direct engineering escalation paths.
-        </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-3">
+              Balaji Prime Media{" "}
+              <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+                Help Center
+              </span>
+            </h1>
+            <p className="text-[#475569] text-[13px] sm:text-[15px] max-w-2xl leading-relaxed">
+              Find onboarding documentation, dashboard instructions, billing FAQs, and direct engineering escalation paths.
+            </p>
 
-        {/* Global Search */}
-        <div className="mt-7 max-w-xl mx-auto relative">
-          <Search className="w-4 h-4 text-[#64748b] absolute left-4 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Search help topics (e.g. Looker Studio, GSC access, invoices)..."
-            className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-xl bg-[#edf5fd] border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none transition-all text-[#0f172a] placeholder-neutral-500 font-satoshi shadow-xs"
-          />
+            {/* Global Search */}
+            <div className="mt-7 max-w-xl relative">
+              <Search className="w-4 h-4 text-[#64748b] absolute left-4 top-1/2 -translate-y-1/2" />
+              <input
+                type="text"
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                placeholder="Search help topics (e.g. Looker Studio, GSC access, invoices)..."
+                className="w-full pl-11 pr-4 py-3.5 text-xs sm:text-sm rounded-xl bg-white/90 border border-[#bfdbfe] focus:border-[#5b9bd5] focus:outline-none transition-all text-[#0f172a] placeholder-neutral-500 font-satoshi shadow-xs backdrop-blur-xs"
+              />
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <HeaderVisualCard
+              imageSrc="/images/headers/help-center-header.jpg"
+              alt="Knowledge base and client assistance portal visual"
+              badge="Support Knowledge Base"
+              variant="light"
+            />
+          </div>
         </div>
       </section>
 

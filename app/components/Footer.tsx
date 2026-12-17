@@ -307,12 +307,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/sitemap" className="hover:text-white transition-colors">
+                <Link href="/sitemap" rel="nofollow" className="hover:text-white transition-colors">
                   HTML Website Sitemap
                 </Link>
               </li>
               <li>
-                <a href="/sitemap.xml" className="hover:text-white transition-colors">
+                <a href="/sitemap.xml" rel="nofollow" className="hover:text-white transition-colors">
                   XML Sitemap
                 </a>
               </li>
@@ -395,11 +395,11 @@ export default function Footer() {
           <div className="flex flex-wrap items-center gap-3">
             <span>© 2026 Balaji Prime Media. All rights reserved.</span>
             <span className="text-blue-200/70">|</span>
-            <Link href="/sitemap" className="hover:text-white underline underline-offset-2 transition-colors">
+            <Link href="/sitemap" rel="nofollow" className="hover:text-white underline underline-offset-2 transition-colors">
               Sitemap
             </Link>
             <span className="text-blue-200/70">|</span>
-            <a href="/sitemap.xml" className="hover:text-white underline underline-offset-2 transition-colors">
+            <a href="/sitemap.xml" rel="nofollow" className="hover:text-white underline underline-offset-2 transition-colors">
               XML Sitemap
             </a>
           </div>

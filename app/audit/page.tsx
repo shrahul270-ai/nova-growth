@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PageHeaderBackdrop, { HeaderVisualCard } from "../components/PageHeaderBackdrop";
 import SeoAuditWidget from "../components/SeoAuditWidget";
 
 export const metadata: Metadata = {
@@ -30,7 +31,8 @@ export default function AuditPage() {
 
       {/* 1. Header Banner */}
       <section className="relative w-full pt-24 sm:pt-28 pb-12 px-4 sm:px-6 md:px-12 z-10 overflow-hidden border-b border-[#bfdbfe]">
-        <div className="max-w-4xl mx-auto relative z-10">
+        <PageHeaderBackdrop imageSrc="/images/headers/audit-header.jpg" variant="light" />
+        <div className="max-w-7xl mx-auto relative z-10">
           {/* Top Back Navigation Bar */}
           <div className="flex items-center justify-between mb-6">
             <Link
@@ -44,20 +46,30 @@ export default function AuditPage() {
             </div>
           </div>
 
-          <div className="text-center">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold uppercase mb-4">
-              <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
-              <span>Real-Time Technical &amp; On-Page Audit</span>
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center text-left">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold uppercase mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
+                <span>Real-Time Technical &amp; On-Page Audit</span>
+              </div>
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0f172a] tracking-tight leading-[1.15] mb-3">
+                Instant Website &amp;{" "}
+                <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+                  SEO Health Diagnostic
+                </span>
+              </h1>
+              <p className="text-[13px] sm:text-[15px] text-[#475569] mt-2 max-w-xl leading-relaxed font-normal">
+                Scan page speed, metadata, Core Web Vitals, and indexing health in seconds.
+              </p>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold text-[#0f172a] tracking-tight leading-[1.15] mb-3">
-              Instant Website &amp;{" "}
-              <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
-                SEO Health Diagnostic
-              </span>
-            </h1>
-            <p className="text-[13px] sm:text-[15px] text-[#475569] mt-2 max-w-xl mx-auto leading-relaxed font-normal">
-              Scan page speed, metadata, Core Web Vitals, and indexing health in seconds.
-            </p>
+            <div className="lg:col-span-5">
+              <HeaderVisualCard
+                imageSrc="/images/headers/audit-header.jpg"
+                alt="Instant SEO health diagnostic and Core Web Vitals radar"
+                badge="20-Point Live Audit"
+                variant="light"
+              />
+            </div>
           </div>
         </div>
       </section>

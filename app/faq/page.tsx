@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PageHeaderBackdrop, { HeaderVisualCard } from "../components/PageHeaderBackdrop";
 import Link from "next/link";
 import { Plus, Minus, HelpCircle, ArrowRight } from "lucide-react";
 import { buildWhatsAppEnquiryUrl, trackWhatsAppServiceClick } from "@/lib/enquiry";
@@ -97,43 +98,57 @@ export default function FAQPage() {
       </div>
 
       {/* Hero Header */}
-      <section className="relative z-10 pt-24 sm:pt-28 pb-12 max-w-5xl mx-auto px-4 sm:px-6 text-center border-b border-[#bfdbfe]">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal uppercase text-[#1d4ed8] font-bold mb-4">
-          <HelpCircle className="w-3.5 h-3.5 text-[#1d4ed8]" />
-          <span>Knowledge &amp; Clarity • FAQ</span>
-        </div>
+      <section className="relative z-10 w-full pt-24 sm:pt-28 pb-12 px-4 sm:px-6 text-center border-b border-[#bfdbfe] overflow-hidden">
+        <PageHeaderBackdrop imageSrc="/images/headers/faq-header.jpg" variant="light" />
+        <div className="relative z-10 max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center text-left">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal uppercase text-[#1d4ed8] font-bold mb-4">
+              <HelpCircle className="w-3.5 h-3.5 text-[#1d4ed8]" />
+              <span>Knowledge &amp; Clarity • FAQ</span>
+            </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] mb-4 leading-[1.15]">
-          Frequently Asked{" "}
-          <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
-            Questions
-          </span>
-        </h1>
-        <p className="font-satoshi text-[13px] sm:text-[15px] text-[#475569] max-w-2xl mx-auto leading-relaxed font-normal">
-          Clear, direct answers about our white-hat search methodology, editorial outreach, Next.js engineering standards, pricing, and client reporting.
-        </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] mb-4 leading-[1.15]">
+              Frequently Asked{" "}
+              <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+                Questions
+              </span>
+            </h1>
+            <p className="font-satoshi text-[13px] sm:text-[15px] text-[#475569] max-w-2xl leading-relaxed font-normal">
+              Clear, direct answers about our white-hat search methodology, editorial outreach, Next.js engineering standards, pricing, and client reporting.
+            </p>
 
-        {/* Category Filter Pills */}
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
-          {[
-            { id: "all", label: "All Questions" },
-            { id: "seo", label: "SEO & Rankings" },
-            { id: "guest-post", label: "Guest Posting & Outreach" },
-            { id: "web-dev", label: "Next.js Web Dev" },
-            { id: "pricing", label: "Pricing & Retainers" },
-          ].map((cat) => (
-            <button
-              key={cat.id}
-              onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-lg text-xs font-bold tracking-normal transition-all cursor-pointer ${
-                activeCategory === cat.id
-                  ? "bg-[#0f172a] hover:bg-[#1e293b] text-white shadow-md"
-                  : "bg-[#edf5fd] text-[#475569] hover:text-[#1d4ed8] border border-[#bfdbfe] hover:bg-[#dbeafe]"
-              }`}
-            >
-              {cat.label}
-            </button>
-          ))}
+            {/* Category Filter Pills */}
+            <div className="mt-7 flex flex-wrap items-center gap-2">
+              {[
+                { id: "all", label: "All Questions" },
+                { id: "seo", label: "SEO & Rankings" },
+                { id: "guest-post", label: "Guest Posting & Outreach" },
+                { id: "web-dev", label: "Next.js Web Dev" },
+                { id: "pricing", label: "Pricing & Retainers" },
+              ].map((cat) => (
+                <button
+                  key={cat.id}
+                  onClick={() => setActiveCategory(cat.id)}
+                  className={`px-4 py-2 rounded-lg text-xs font-bold tracking-normal transition-all cursor-pointer ${
+                    activeCategory === cat.id
+                      ? "bg-[#0f172a] hover:bg-[#1e293b] text-white shadow-md"
+                      : "bg-[#edf5fd] text-[#475569] hover:text-[#1d4ed8] border border-[#bfdbfe] hover:bg-[#dbeafe]"
+                  }`}
+                >
+                  {cat.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <HeaderVisualCard
+              imageSrc="/images/headers/faq-header.jpg"
+              alt="Knowledge and clarity FAQ visual artwork"
+              badge="Client Clarity & Docs"
+              variant="light"
+            />
+          </div>
         </div>
       </section>
 

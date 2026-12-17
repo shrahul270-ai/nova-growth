@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PageHeaderBackdrop, { HeaderVisualCard } from "../components/PageHeaderBackdrop";
 import { Star, CheckCircle2, MessageSquare, ThumbsUp, Send, Sparkles } from "lucide-react";
 import { saveEnquiryAndOpenWhatsApp } from "@/lib/enquiry";
 
@@ -87,21 +88,35 @@ export default function FeedbackPage() {
       </div>
 
       {/* Hero Header */}
-      <section className="relative z-10 pt-24 sm:pt-28 pb-10 max-w-5xl mx-auto px-6 text-center">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold mb-4">
-          <Sparkles className="w-3.5 h-3.5 text-[#5b9bd5]" />
-          <span>Client Voice &amp; Transparency</span>
-        </div>
+      <section className="relative z-10 w-full pt-24 sm:pt-28 pb-12 px-6 text-center border-b border-[#bfdbfe] overflow-hidden mb-10">
+        <PageHeaderBackdrop imageSrc="/images/headers/faq-header.jpg" variant="light" />
+        <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center text-left">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold mb-4">
+              <Sparkles className="w-3.5 h-3.5 text-[#5b9bd5]" />
+              <span>Client Voice &amp; Transparency</span>
+            </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-3">
-          Client Feedback &amp;{" "}
-          <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
-            Verified Reviews
-          </span>
-        </h1>
-        <p className="text-[#475569] text-[13px] sm:text-[15px] max-w-xl mx-auto leading-relaxed">
-          Your feedback directly drives our engineering and campaign quality. Share your experience working with Balaji Prime Media.
-        </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-3">
+              Client Feedback &amp;{" "}
+              <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+                Verified Reviews
+              </span>
+            </h1>
+            <p className="text-[#475569] text-[13px] sm:text-[15px] max-w-xl leading-relaxed">
+              Your feedback directly drives our engineering and campaign quality. Share your experience working with Balaji Prime Media.
+            </p>
+          </div>
+
+          <div className="lg:col-span-5">
+            <HeaderVisualCard
+              imageSrc="/images/headers/faq-header.jpg"
+              alt="Client feedback and verified review ratings showcase"
+              badge="Verified Client Reviews"
+              variant="light"
+            />
+          </div>
+        </div>
       </section>
 
       {/* Main Feedback Form Container */}

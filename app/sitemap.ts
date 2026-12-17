@@ -125,12 +125,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.75,
     },
     {
-      url: `${baseUrl}/sitemap`,
-      lastModified: new Date("2026-12-14"),
-      changeFrequency: "weekly",
-      priority: 0.7,
-    },
-    {
       url: `${baseUrl}/privacy-policy`,
       lastModified: new Date("2026-12-14"),
       changeFrequency: "yearly",

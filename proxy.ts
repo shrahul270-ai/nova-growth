@@ -124,6 +124,17 @@ export function proxy(req: NextRequest) {
   // 7. Pass request and enforce strict security headers
   const response = NextResponse.next();
 
+  // Prevent indexing and link following on admin and sitemap routes
+  if (
+    pathname === "/admin" ||
+    pathname.startsWith("/admin/") ||
+    pathname === "/sitemap" ||
+    pathname.startsWith("/sitemap/") ||
+    pathname === "/sitemap.xml"
+  ) {
+    response.headers.set("X-Robots-Tag", "noindex, nofollow");
+  }
+
   response.headers.set("X-Content-Type-Options", "nosniff");
   response.headers.set("X-Frame-Options", "SAMEORIGIN");
   response.headers.set("X-XSS-Protection", "1; mode=block");

@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PageHeaderBackdrop, { HeaderVisualCard } from "../components/PageHeaderBackdrop";
 import { Calendar, Clock, Video, Globe, CheckCircle2, ArrowRight, Shield } from "lucide-react";
 import { buildWhatsAppEnquiryUrl, saveEnquiryAndOpenWhatsApp } from "@/lib/enquiry";
 
@@ -78,21 +79,35 @@ export default function ScheduleMeetingPage() {
       </div>
 
       {/* Hero Header */}
-      <section className="relative z-10 pt-24 sm:pt-28 pb-10 max-w-4xl mx-auto px-4 sm:px-6 text-center border-b border-[#bfdbfe]">
-        <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold mb-4">
-          <Calendar className="w-3.5 h-3.5 text-[#5b9bd5]" />
-          <span>Direct 1-on-1 Consultation</span>
-        </div>
+      <section className="relative z-10 w-full pt-24 sm:pt-28 pb-10 px-4 sm:px-6 text-center border-b border-[#bfdbfe] overflow-hidden">
+        <PageHeaderBackdrop imageSrc="/images/headers/contact-header.jpg" variant="light" />
+        <div className="relative z-10 max-w-5xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center text-left">
+          <div className="lg:col-span-7">
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-xs font-mono tracking-normal text-[#1d4ed8] font-bold mb-4">
+              <Calendar className="w-3.5 h-3.5 text-[#5b9bd5]" />
+              <span>Direct 1-on-1 Consultation</span>
+            </div>
 
-        <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] mb-3 leading-[1.15]">
-          Schedule a Growth{" "}
-          <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
-            Strategy Meeting
-          </span>
-        </h1>
-        <p className="font-satoshi text-[13px] sm:text-[15px] text-[#475569] max-w-xl mx-auto leading-relaxed font-normal">
-          Book a 30-minute private call directly with our lead search strategist. We audit your current organic baseline and map out actionable high-DA growth targets.
-        </p>
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] mb-3 leading-[1.15]">
+              Schedule a Growth{" "}
+              <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+                Strategy Meeting
+              </span>
+            </h1>
+            <p className="font-satoshi text-[13px] sm:text-[15px] text-[#475569] max-w-xl leading-relaxed font-normal">
+              Book a 30-minute private call directly with our lead search strategist. We audit your current organic baseline and map out actionable high-DA growth targets.
+            </p>
+          </div>
+
+          <div className="lg:col-span-5">
+            <HeaderVisualCard
+              imageSrc="/images/headers/contact-header.jpg"
+              alt="1-on-1 strategy meeting and consultation booking visual"
+              badge="30-Min Strategy Call"
+              variant="light"
+            />
+          </div>
+        </div>
       </section>
 
       {/* Main Scheduling Section */}

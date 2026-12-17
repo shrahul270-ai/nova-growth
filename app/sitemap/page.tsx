@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PageHeaderBackdrop, { HeaderVisualCard } from "../components/PageHeaderBackdrop";
 import { servicesData } from "../services/servicesData";
 import { caseStudiesData } from "../projects/projectsData";
 import { blogPosts } from "../blog/blogData";
@@ -10,6 +11,16 @@ export const metadata: Metadata = {
   title: "Website Sitemap | Balaji Prime Media",
   description:
     "Complete HTML sitemap of Balaji Prime Media — browse all SEO, Next.js web development, Digital PR, Guest Posting DR 50-90+, regional pages, case studies, and blog guides.",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
   keywords: [
     "Balaji Prime Media Sitemap",
     "SEO Agency & Web Development Jaipur",
@@ -76,37 +87,52 @@ export default function SitemapPage() {
 
       <main className="flex-1 pt-24 sm:pt-28 pb-14 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
         {/* Header Schematic Card */}
-        <section className="rounded-3xl border border-[#bfdbfe] bg-gradient-to-br from-white via-[#f8fbff] to-[#edf5fd] p-8 sm:p-10 shadow-sm mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e0f2fe] border border-[#bae6fd] text-[#0369a1] text-xs font-mono uppercase tracking-normal mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
-            <span>Website Directory ({totalUrls} Pages)</span>
-          </div>
+        <section className="relative overflow-hidden rounded-3xl border border-[#bfdbfe] bg-gradient-to-br from-white via-[#f8fbff] to-[#edf5fd] p-8 sm:p-10 shadow-sm mb-8">
+          <PageHeaderBackdrop imageSrc="/images/headers/projects-header.jpg" variant="light" />
+          <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div className="lg:col-span-7">
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#e0f2fe] border border-[#bae6fd] text-[#0369a1] text-xs font-mono uppercase tracking-normal mb-4">
+                <span className="w-2 h-2 rounded-full bg-[#2563eb] animate-pulse" />
+                <span>Website Directory ({totalUrls} Pages)</span>
+              </div>
 
-          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] text-[#0f172a] mb-4">
-            Website{" "}
-            <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
-              Sitemap
-            </span>
-          </h1>
-          <p className="text-[#475569] text-[13px] sm:text-[15px] max-w-3xl leading-relaxed mb-6">
-            Complete directory of every page on Balaji Prime Media — Technical &amp; Semantic SEO,
-            White-Hat Digital PR, Guest Posting DR 50–90+, Next.js Web Architecture, Case Studies,
-            and Engineering Resources.
-          </p>
+              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight leading-[1.15] text-[#0f172a] mb-4">
+                Website{" "}
+                <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+                  Sitemap
+                </span>
+              </h1>
+              <p className="text-[#475569] text-[13px] sm:text-[15px] max-w-3xl leading-relaxed mb-6">
+                Complete directory of every page on Balaji Prime Media — Technical &amp; Semantic SEO,
+                White-Hat Digital PR, Guest Posting DR 50–90+, Next.js Web Architecture, Case Studies,
+                and Engineering Resources.
+              </p>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <Link
-              href="/audit"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all"
-            >
-              Run Free SEO Audit
-            </Link>
-            <a
-              href="/sitemap.xml"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#bfdbfe] text-[#1e40af] font-mono text-xs sm:text-sm hover:bg-[#eff6ff] transition-colors"
-            >
-              View /sitemap.xml
-            </a>
+              <div className="flex flex-wrap items-center gap-3">
+                <Link
+                  href="/audit"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-[#2563eb] to-[#1d4ed8] text-white font-semibold text-sm shadow-md hover:shadow-lg transition-all"
+                >
+                  Run Free SEO Audit
+                </Link>
+                <a
+                  href="/sitemap.xml"
+                  rel="nofollow"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white border border-[#bfdbfe] text-[#1e40af] font-mono text-xs sm:text-sm hover:bg-[#eff6ff] transition-colors"
+                >
+                  View /sitemap.xml
+                </a>
+              </div>
+            </div>
+
+            <div className="lg:col-span-5">
+              <HeaderVisualCard
+                imageSrc="/images/headers/projects-header.jpg"
+                alt="Balaji Prime Media architectural sitemap directory visual"
+                badge="Site Architecture"
+                variant="light"
+              />
+            </div>
           </div>
         </section>
 
@@ -174,6 +200,7 @@ export default function SitemapPage() {
                   {item.external ? (
                     <a
                       href={item.href}
+                      rel="nofollow"
                       className="group flex items-center justify-between gap-3 rounded-xl px-3 py-2.5 border border-transparent hover:border-[#bfdbfe] hover:bg-[#f0f7ff] transition-all"
                     >
                       <span className="text-sm font-medium text-[#1e293b] group-hover:text-[#2563eb]">

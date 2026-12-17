@@ -4,6 +4,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
+import PageHeaderBackdrop, { HeaderVisualCard } from "../components/PageHeaderBackdrop";
 import { caseStudiesData, type CaseStudyData } from "./projectsData";
 
 export default function ProjectsClient() {
@@ -151,6 +152,7 @@ export default function ProjectsClient() {
         id="projects-hero"
         className="relative w-full pt-20 sm:pt-28 pb-12 px-4 sm:px-8 lg:px-12 text-center z-10 overflow-hidden border-b border-[#bfdbfe]"
       >
+        <PageHeaderBackdrop imageSrc="/images/headers/projects-header.jpg" variant="light" />
         {/* Radial Glow in Top Center */}
         <div
           className="absolute -top-32 left-1/2 -translate-x-1/2 w-[900px] h-[500px] rounded-full pointer-events-none blur-[140px] opacity-25"
@@ -159,47 +161,57 @@ export default function ProjectsClient() {
         />
 
         {/* Master Heading Block */}
-        <div className="max-w-4xl mx-auto relative z-20 mb-10 text-left sm:text-center">
-          
-          {/* Micro-badge */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-mono tracking-normal font-bold mb-4 shadow-xs">
-            <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
-            <span>Verified Commercial Case Studies &amp; Outcomes</span>
+        <div className="max-w-[1320px] mx-auto relative z-20 mb-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center text-left">
+          <div className="lg:col-span-7">
+            {/* Micro-badge */}
+            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] text-xs font-mono tracking-normal font-bold mb-4 shadow-xs">
+              <span className="w-2 h-2 rounded-full bg-[#5b9bd5] animate-pulse" />
+              <span>Verified Commercial Case Studies &amp; Outcomes</span>
+            </div>
+
+            {/* Unified H1 Heading (Half Simple, Half Colorful) */}
+            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-4 drop-shadow-sm">
+              Proven Digital Growth &amp;{" "}
+              <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+                Verified Client Results.
+              </span>
+            </h1>
+
+            {/* Subtitle */}
+            <p className="text-[13px] sm:text-[15px] text-[#475569] max-w-2xl font-normal leading-relaxed mb-7">
+              Explore 6 comprehensive case studies showcasing compounding organic search traffic, international search dominance, and high-converting headless Next.js web applications across US, UK &amp; GCC brands.
+            </p>
+
+            {/* Action Buttons */}
+            <div className="flex flex-wrap items-center justify-start gap-4">
+              <a
+                href="#case-studies-archive"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-sm tracking-wide shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
+              >
+                <span>Explore All 6 Case Studies</span>
+                <span>↓</span>
+              </a>
+              <Link
+                href="/contact-us"
+                className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] font-bold text-sm tracking-wide transition-all cursor-pointer"
+              >
+                <span>Request Growth Audit →</span>
+              </Link>
+            </div>
           </div>
 
-          {/* Unified H1 Heading (Half Simple, Half Colorful) */}
-          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-4 drop-shadow-sm">
-            Proven Digital Growth &amp;{" "}
-            <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
-              Verified Client Results.
-            </span>
-          </h1>
-
-          {/* Subtitle */}
-          <p className="text-[13px] sm:text-[15px] text-[#475569] max-w-2xl mx-auto font-normal leading-relaxed mb-7">
-            Explore 6 comprehensive case studies showcasing compounding organic search traffic, international search dominance, and high-converting headless Next.js web applications across US, UK &amp; GCC brands.
-          </p>
-
-          {/* Action Buttons */}
-          <div className="flex flex-wrap items-center justify-start sm:justify-center gap-4">
-            <a
-              href="#case-studies-archive"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-sm tracking-wide shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
-            >
-              <span>Explore All 6 Case Studies</span>
-              <span>↓</span>
-            </a>
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-xl bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] font-bold text-sm tracking-wide transition-all cursor-pointer"
-            >
-              <span>Request Growth Audit →</span>
-            </Link>
+          <div className="lg:col-span-5">
+            <HeaderVisualCard
+              imageSrc="/images/headers/projects-header.jpg"
+              alt="Client portfolio and case study architecture visual"
+              badge="6 Verified Case Studies"
+              variant="light"
+            />
           </div>
         </div>
 
         {/* Quick Client Switcher Cards */}
-        <div className="max-w-[1320px] mx-auto mb-14 text-left">
+        <div className="max-w-[1320px] mx-auto mb-14 text-left relative z-20">
           <div className="mb-4 flex items-center justify-between">
             <span className="font-bold text-xs sm:text-sm tracking-normal text-[#64748b] uppercase">
               Quick Client Switcher (Click Any Card To Preview)
