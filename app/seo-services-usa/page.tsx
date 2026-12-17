@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import PageHeaderBackdrop, { HeaderVisualCard } from "../components/PageHeaderBackdrop";
+import PageHeaderBackdrop from "../components/PageHeaderBackdrop";
 import SeoAuditWidget from "../components/SeoAuditWidget";
 
 export const metadata: Metadata = {
@@ -112,65 +112,52 @@ export default function SeoServicesUsaPage() {
 
       {/* Hero Header */}
       <section className="relative w-full pt-24 sm:pt-28 pb-12 px-6 sm:px-12 text-center z-10 overflow-hidden border-b border-[#bfdbfe]">
-        <PageHeaderBackdrop imageSrc="/images/headers/usa-seo-header.jpg" variant="light" />
-        <div className="max-w-[1320px] mx-auto relative z-10">
+        <PageHeaderBackdrop imageSrc="/images/headers/usa-seo-header.jpg" />
+        <div className="max-w-4xl mx-auto relative z-10">
           {/* Top Breadcrumb Navigation */}
           <div className="flex flex-wrap items-center justify-between gap-4 mb-6 text-xs font-mono tracking-normal">
             <Link
               href="/"
-              className="inline-flex items-center gap-1.5 text-[#64748b] hover:text-[#0f172a] transition-colors bg-[#edf5fd] border border-[#bfdbfe] px-3.5 py-1.5 rounded-lg"
+              className="inline-flex items-center gap-1.5 text-[#475569] hover:text-[#0f172a] transition-colors bg-white/85 backdrop-blur-md border border-[#bfdbfe] px-3.5 py-1.5 rounded-lg"
             >
               <span>←</span>
               <span>Back to Home</span>
             </Link>
-            <div className="text-[#64748b]">
+            <div className="text-[#475569]">
               <Link href="/" className="hover:text-[#0f172a] transition-colors">Home</Link> /{" "}
               <Link href="/services" className="hover:text-[#0f172a] transition-colors">Services</Link> /{" "}
               <span className="text-[#1d4ed8] font-bold">SEO Services USA</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center text-left">
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] font-mono text-xs tracking-normal text-[#1d4ed8] font-bold mb-4">
-                <span>🇺🇸 Tailored for United States Enterprises</span>
-              </div>
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/85 backdrop-blur-md border border-[#bfdbfe] font-mono text-xs tracking-normal text-[#1d4ed8] font-bold mb-4 shadow-xs">
+            <span>🇺🇸 Tailored for United States Enterprises</span>
+          </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-4">
-                High-Intent SEO Services for{" "}
-                <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
-                  US Brands &amp; Startups
-                </span>
-              </h1>
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15] mb-4">
+            High-Intent SEO Services for{" "}
+            <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+              US Brands &amp; Startups
+            </span>
+          </h1>
 
-              <p className="font-satoshi text-[#475569] text-[13px] sm:text-[15px] leading-relaxed max-w-2xl mb-7 font-normal">
-                Tired of paying $10,000/mo to bloated US agencies with zero organic pipeline? We deliver high-velocity technical SEO, commercial keyword clustering, and verified digital PR tailored for the American market.
-              </p>
+          <p className="font-satoshi text-[#334155] text-[13px] sm:text-[15px] leading-relaxed max-w-2xl mx-auto mb-7 font-medium">
+            Tired of paying $10,000/mo to bloated US agencies with zero organic pipeline? We deliver high-velocity technical SEO, commercial keyword clustering, and verified digital PR tailored for the American market.
+          </p>
 
-              <div className="flex flex-wrap items-center gap-4">
-                <Link
-                  href="/contact-us"
-                  className="inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-sm tracking-wide px-7 py-3.5 rounded-xl shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
-                >
-                  <span>Book US Strategy Call (EST / PST) →</span>
-                </Link>
-                <Link
-                  href="/projects"
-                  className="inline-flex items-center justify-center gap-2 bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] font-bold text-sm tracking-wide px-7 py-3.5 rounded-xl transition-all cursor-pointer"
-                >
-                  <span>View US Case Studies</span>
-                </Link>
-              </div>
-            </div>
-
-            <div className="lg:col-span-5">
-              <HeaderVisualCard
-                imageSrc="/images/headers/usa-seo-header.jpg"
-                alt="US enterprise SEO growth skyline and search analytics"
-                badge="USA Enterprise SEO"
-                variant="light"
-              />
-            </div>
+          <div className="flex flex-wrap items-center justify-center gap-4">
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center justify-center gap-2 bg-[#5b9bd5] hover:bg-[#428bca] text-white font-bold text-sm tracking-wide px-7 py-3.5 rounded-xl shadow-[0_10px_25px_rgba(91, 155, 213,0.35)] transition-all cursor-pointer"
+            >
+              <span>Book US Strategy Call (EST / PST) →</span>
+            </Link>
+            <Link
+              href="/projects"
+              className="inline-flex items-center justify-center gap-2 bg-white/85 backdrop-blur-md hover:bg-[#dbeafe] border border-[#bfdbfe] text-[#1d4ed8] font-bold text-sm tracking-wide px-7 py-3.5 rounded-xl transition-all cursor-pointer"
+            >
+              <span>View US Case Studies</span>
+            </Link>
           </div>
         </div>
       </section>

@@ -2,7 +2,7 @@ import React from "react";
 import type { Metadata } from "next";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
-import PageHeaderBackdrop, { HeaderVisualCard } from "../components/PageHeaderBackdrop";
+import PageHeaderBackdrop from "../components/PageHeaderBackdrop";
 
 export const metadata: Metadata = {
   title: "Terms of Service | Balaji Prime Media",
@@ -26,30 +26,20 @@ export default function TermsOfServicePage() {
 
       {/* Hero Header */}
       <section className="relative z-10 w-full pt-24 sm:pt-28 pb-10 px-6 sm:px-12 border-b border-[#bfdbfe] overflow-hidden">
-        <PageHeaderBackdrop imageSrc="/images/headers/help-center-header.jpg" variant="light" />
-        <div className="relative z-10 max-w-[1000px] mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-          <div className="lg:col-span-7">
-            <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-2">
-              Service Agreement
+        <PageHeaderBackdrop imageSrc="/images/headers/help-center-header.jpg" />
+        <div className="relative z-10 max-w-[1000px] mx-auto">
+          <span className="text-xs font-mono font-bold tracking-wide text-[#1d4ed8] uppercase block mb-2">
+            Service Agreement
+          </span>
+          <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15]">
+            Terms of{" "}
+            <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
+              Service
             </span>
-            <h1 className="text-3xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.15]">
-              Terms of{" "}
-              <span className="bg-gradient-to-r from-[#2563eb] via-[#0ea5e9] to-[#6366f1] bg-clip-text text-transparent">
-                Service
-              </span>
-            </h1>
-            <p className="text-xs font-mono text-[#64748b] mt-3">
-              Last Updated: November 1, 2026 • Balaji Prime Media
-            </p>
-          </div>
-          <div className="lg:col-span-5">
-            <HeaderVisualCard
-              imageSrc="/images/headers/help-center-header.jpg"
-              alt="Enterprise SLA and service agreement documentation visual"
-              badge="Enterprise SLA Terms"
-              variant="light"
-            />
-          </div>
+          </h1>
+          <p className="text-xs font-mono text-[#475569] mt-3">
+            Last Updated: November 1, 2026 • Balaji Prime Media
+          </p>
         </div>
       </section>
 
