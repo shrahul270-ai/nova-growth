@@ -53,8 +53,8 @@ export default function WhatsAppView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               WhatsApp Messaging Hub
             </h1>
             <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
@@ -68,7 +68,7 @@ export default function WhatsAppView({
 
         <button
           onClick={onOpenAddWhatsAppModal}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-[13px] hover:bg-emerald-700 transition-all shadow-md active:scale-95"
+          className="flex items-center justify-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-600 text-white font-bold text-[13px] hover:bg-emerald-700 transition-all shadow-md active:scale-95 w-full sm:w-auto"
         >
           <Plus className="w-4 h-4" />
           <span>Add Manual Chat</span>
@@ -162,7 +162,7 @@ export default function WhatsAppView({
               </div>
             </div>
 
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <span className="text-slate-400">
                 {conv.date} • {conv.time}
               </span>

@@ -54,8 +54,8 @@ export default function ServicesView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Official Services & Pricing Catalog
             </h1>
             <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
@@ -107,25 +107,25 @@ export default function ServicesView({
                 </div>
 
                 {/* Pricing Box (INR & USD Dual Display) */}
-                <div className="my-5 p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-indigo-50/30 dark:from-slate-800/60 dark:to-indigo-950/20 border border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
+                <div className="my-5 p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-indigo-50/30 dark:from-slate-800/60 dark:to-indigo-950/20 border border-slate-100 dark:border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div>
                     <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider">
                       Official Client Rate
                     </span>
-                    <div className="flex items-baseline gap-2 mt-0.5">
-                      <span className="text-2xl font-black text-slate-900 dark:text-white">
+                    <div className="flex flex-wrap items-baseline gap-1.5 sm:gap-2 mt-0.5">
+                      <span className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                         {svc.priceUSD}
                       </span>
-                      <span className="text-sm font-bold text-slate-400">USD</span>
+                      <span className="text-xs sm:text-sm font-bold text-slate-400">USD</span>
                       <span className="text-sm font-bold text-slate-300 dark:text-slate-600">/</span>
-                      <span className="text-xl font-black text-emerald-600 dark:text-emerald-400">
+                      <span className="text-lg sm:text-xl font-black text-emerald-600 dark:text-emerald-400">
                         {svc.priceINR}
                       </span>
                       <span className="text-xs font-bold text-slate-400">INR</span>
                     </div>
                   </div>
 
-                  <div className="text-right">
+                  <div className="sm:text-right">
                     <span className="text-[10px] font-bold uppercase text-slate-400 tracking-wider block">
                       Delivery TAT
                     </span>
@@ -194,10 +194,10 @@ export default function ServicesView({
               </div>
 
               {/* Action Buttons */}
-              <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-3">
+              <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2.5">
                 <button
                   onClick={() => handleCopyQuote(svc)}
-                  className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[12px] font-bold transition-all flex items-center gap-1.5 active:scale-95"
+                  className="flex-1 sm:flex-none justify-center px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[12px] font-bold transition-all flex items-center gap-1.5 active:scale-95"
                 >
                   {copiedId === svc.id ? (
                     <>
@@ -214,7 +214,7 @@ export default function ServicesView({
 
                 <button
                   onClick={() => onOpenCreateInvoiceWithService(svc)}
-                  className="px-4 py-2 rounded-xl bg-[#4f46e5] text-white hover:bg-indigo-700 text-[12px] font-bold transition-all shadow-md flex items-center gap-1.5 active:scale-95"
+                  className="flex-1 sm:flex-none justify-center px-4 py-2 rounded-xl bg-[#4f46e5] text-white hover:bg-indigo-700 text-[12px] font-bold transition-all shadow-md flex items-center gap-1.5 active:scale-95"
                 >
                   <FileText className="w-3.5 h-3.5" />
                   <span>Invoice this Service</span>

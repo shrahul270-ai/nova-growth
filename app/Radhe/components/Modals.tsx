@@ -111,7 +111,7 @@ export function AddLeadModal({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 my-5 text-[13px]">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
                 Full Name *
@@ -140,7 +140,7 @@ export function AddLeadModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
                 Phone / WhatsApp
@@ -190,7 +190,7 @@ export function AddLeadModal({
             </select>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
                 Estimated Budget
@@ -322,7 +322,7 @@ export function AddPaymentModal({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 my-5 text-[13px]">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
                 Client / Company *
@@ -350,7 +350,7 @@ export function AddPaymentModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
                 Currency
@@ -382,7 +382,7 @@ export function AddPaymentModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
                 Total Project Value *
@@ -419,7 +419,7 @@ export function AddPaymentModal({
             </div>
           </div>
 
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
                 Payment Status
@@ -547,7 +547,7 @@ export function CreateInvoiceModal({
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4 my-5 text-[13px]">
-          <div className="grid grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
                 Client / Business Name *
@@ -586,7 +586,7 @@ export function CreateInvoiceModal({
             />
           </div>
 
-          <div className="grid grid-cols-3 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div>
               <label className="text-[10px] font-bold uppercase text-slate-400 block mb-1">
                 Unit Rate *
@@ -680,9 +680,9 @@ export function InvoicePreviewModal({
 
   return (
     <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-      <div className="bg-white text-slate-900 w-full max-w-2xl rounded-3xl shadow-2xl p-8 sm:p-10 my-8 animate-in fade-in zoom-in-95 duration-200 print:shadow-none print:m-0 print:p-0">
+      <div className="bg-white text-slate-900 w-full max-w-2xl rounded-2xl sm:rounded-3xl shadow-2xl p-4 sm:p-8 lg:p-10 my-4 sm:my-8 animate-in fade-in zoom-in-95 duration-200 print:shadow-none print:m-0 print:p-0">
         {/* Modal Top Control Bar (Hidden when printing) */}
-        <div className="flex items-center justify-between pb-6 border-b border-slate-200 print:hidden">
+        <div className="flex flex-wrap items-center justify-between gap-2 pb-4 sm:pb-6 border-b border-slate-200 print:hidden">
           <span className="text-xs font-bold uppercase tracking-wider text-slate-500">
             PDF Invoice Preview
           </span>
@@ -706,7 +706,7 @@ export function InvoicePreviewModal({
         {/* Printable Document Body */}
         <div className="pt-6 space-y-6">
           {/* Header Brand */}
-          <div className="flex justify-between items-start">
+          <div className="flex flex-col sm:flex-row justify-between items-start gap-4">
             <div>
               <div className="flex items-center gap-2">
                 <div className="w-9 h-9 rounded-xl bg-indigo-600 text-white font-black flex items-center justify-center text-sm">
@@ -795,7 +795,7 @@ export function InvoicePreviewModal({
 
           {/* Calculation */}
           <div className="flex justify-end pt-4 border-t border-slate-200">
-            <div className="w-64 space-y-2 text-xs">
+            <div className="w-full sm:w-64 space-y-2 text-xs">
               <div className="flex justify-between text-slate-600">
                 <span>Subtotal:</span>
                 <span className="font-bold">{symbol}{subtotal.toLocaleString()}</span>

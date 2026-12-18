@@ -59,8 +59,8 @@ export default function PublishersView({ publishers }: PublishersViewProps) {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Publishers Database & Backlink Inventory
             </h1>
             <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
@@ -73,7 +73,7 @@ export default function PublishersView({ publishers }: PublishersViewProps) {
         </div>
 
         {/* Quick Metrics */}
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <div className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200/80 dark:border-slate-700 text-xs font-bold text-slate-700 dark:text-slate-300 shadow-sm">
             Average DR: <span className="text-indigo-600 font-extrabold">89.4</span>
           </div>
@@ -96,9 +96,9 @@ export default function PublishersView({ publishers }: PublishersViewProps) {
           />
         </div>
 
-        <div className="flex items-center gap-3 w-full md:w-auto">
+        <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
           {/* DR Minimum Filter */}
-          <div className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400">
             <span>Minimum DR:</span>
             <div className="flex gap-1">
               {[0, 85, 90].map((val) => (
@@ -126,20 +126,20 @@ export default function PublishersView({ publishers }: PublishersViewProps) {
           {filteredPublishers.map((pub) => (
             <div key={pub.id} className="p-4 space-y-3">
               <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 font-black text-sm flex items-center justify-center border border-indigo-200/50 dark:border-indigo-800/60">
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <div className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 font-black text-sm flex items-center justify-center shrink-0 border border-indigo-200/50 dark:border-indigo-800/60">
                     {pub.domain.slice(0, 2).toUpperCase()}
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5 text-sm">
-                      <span>{pub.domain}</span>
-                      <span className="text-xs">{pub.countryFlag}</span>
+                      <span className="truncate">{pub.domain}</span>
+                      <span className="text-xs shrink-0">{pub.countryFlag}</span>
                     </div>
-                    <span className="text-[11px] text-slate-400 block">{pub.niche}</span>
+                    <span className="text-[11px] text-slate-400 block truncate">{pub.niche}</span>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-1.5">
+                <div className="flex items-center gap-1.5 shrink-0">
                   <span className="px-2 py-0.5 rounded-lg text-[10px] font-black bg-indigo-50 dark:bg-indigo-950/80 text-indigo-700 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60">
                     DR {pub.dr}
                   </span>

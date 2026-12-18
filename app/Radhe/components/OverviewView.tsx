@@ -399,10 +399,10 @@ export default function OverviewView({
 
       {/* 3. Main Analytics Area (12-column grid layout) */}
       <div className="space-y-6">
-        {/* Top Row: (6-col) line chart | (3-col) donut chart | (3-col) top-performing items */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* (6-col) Line Chart for Monthly Trends with Interactive Nodes */}
-          <div className="lg:col-span-6 bg-white dark:bg-[#0f172a] p-5 sm:p-8 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
+        {/* Top Row: full width on mobile, tablet-friendly 2-col split for donuts, 6/3/3 on lg+ */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+          {/* (6-col on lg, full width on md) Line Chart for Monthly Trends with Interactive Nodes */}
+          <div className="md:col-span-12 lg:col-span-6 bg-white dark:bg-[#0f172a] p-4 sm:p-6 lg:p-8 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-6 border-b border-slate-100 dark:border-slate-800">
                 <div>
@@ -460,8 +460,9 @@ export default function OverviewView({
                 </div>
               </div>
 
-              {/* Interactive SVG Line Chart */}
-              <div className="mt-6 relative h-56 w-full">
+              {/* Interactive SVG Line Chart (horizontally scrollable on very small screens) */}
+              <div className="mt-6 overflow-x-auto pb-1">
+              <div className="relative h-52 sm:h-56 min-w-[330px] w-full">
                 <svg
                   className="w-full h-full overflow-visible"
                   viewBox="0 0 550 200"
@@ -550,7 +551,7 @@ export default function OverviewView({
                 </svg>
 
                 {/* X-Axis Month Labels */}
-                <div className="flex justify-between mt-2 pt-1 border-t border-slate-100 dark:border-slate-800 text-[11px] font-bold text-slate-400">
+                <div className="flex justify-between mt-2 pt-1 border-t border-slate-100 dark:border-slate-800 text-[10px] sm:text-[11px] font-bold text-slate-400">
                   {monthlyData.map((d, i) => (
                     <button
                       key={d.month}
@@ -564,10 +565,11 @@ export default function OverviewView({
                   ))}
                 </div>
               </div>
+              </div>
             </div>
 
-            <div className="mt-4 flex items-center justify-between text-[11px] text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-4">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 pt-3 border-t border-slate-100 dark:border-slate-800">
+              <div className="flex flex-wrap items-center gap-3 sm:gap-4">
                 <span className="flex items-center gap-1.5 font-bold text-slate-700 dark:text-slate-300">
                   <span className="w-2.5 h-2.5 rounded-full bg-[#4f46e5]" />
                   Actual Revenue 2026
@@ -587,8 +589,8 @@ export default function OverviewView({
             </div>
           </div>
 
-          {/* (3-col) Interactive Donut Chart for Distribution with Custom Legend */}
-          <div className="lg:col-span-3 bg-white dark:bg-[#0f172a] p-5 sm:p-7 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
+          {/* (3-col on lg, 6-col on md tablet) Interactive Donut Chart for Distribution */}
+          <div className="md:col-span-6 lg:col-span-3 bg-white dark:bg-[#0f172a] p-5 sm:p-7 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
@@ -603,7 +605,7 @@ export default function OverviewView({
               </div>
 
               {/* Custom SVG Donut (Hole 70%, stroke 5px, centered total) */}
-              <div className="relative w-48 h-48 mx-auto my-4 flex items-center justify-center">
+              <div className="relative w-40 h-40 sm:w-48 sm:h-48 mx-auto my-4 flex items-center justify-center">
                 <svg className="w-full h-full -rotate-90 transform" viewBox="0 0 100 100">
                   {/* Background Track */}
                   <circle
@@ -721,8 +723,8 @@ export default function OverviewView({
             </button>
           </div>
 
-          {/* (3-col) List of Top-Performing Items with Avatars and Star Ratings */}
-          <div className="lg:col-span-3 bg-white dark:bg-[#0f172a] p-5 sm:p-7 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
+          {/* (3-col on lg, 6-col on md tablet) List of Top-Performing Items */}
+          <div className="md:col-span-6 lg:col-span-3 bg-white dark:bg-[#0f172a] p-5 sm:p-7 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
@@ -785,10 +787,10 @@ export default function OverviewView({
           </div>
         </div>
 
-        {/* Bottom Row: (4-col) vertical timeline | (5-col) vertical bar chart for revenue | (3-col) status summary */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          {/* (4-col) Vertical Timeline for Recent Activity */}
-          <div className="lg:col-span-4 bg-white dark:bg-[#0f172a] p-5 sm:p-7 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
+        {/* Bottom Row: tablet 2-col split + full-width deliverables, desktop 4/5/3 */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-5 sm:gap-6">
+          {/* (4-col on lg, 6-col on md) Vertical Timeline for Recent Activity */}
+          <div className="md:col-span-6 lg:col-span-4 bg-white dark:bg-[#0f172a] p-5 sm:p-7 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
@@ -847,18 +849,18 @@ export default function OverviewView({
             </button>
           </div>
 
-          {/* (5-col) Vertical Bar Chart for Revenue with Large Currency Total */}
-          <div className="lg:col-span-5 bg-white dark:bg-[#0f172a] p-5 sm:p-7 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
+          {/* (5-col on lg, 6-col on md) Vertical Bar Chart for Revenue with Large Currency Total */}
+          <div className="md:col-span-6 lg:col-span-5 bg-white dark:bg-[#0f172a] p-5 sm:p-7 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
             <div>
-              <div className="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+              <div className="flex flex-wrap items-start justify-between gap-2 pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
                   <span className="text-[10px] font-bold uppercase tracking-[0.1em] text-slate-400 select-none">
                     Financial Tracking & Cash Flow
                   </span>
                   {/* Large Currency Total */}
-                  <div className="text-3xl font-black text-slate-900 dark:text-white mt-1 tracking-tight">
+                  <div className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white mt-1 tracking-tight">
                     $128,450{" "}
-                    <span className="text-xs font-bold text-slate-400 tracking-normal">
+                    <span className="block sm:inline text-xs font-bold text-slate-400 tracking-normal">
                       | ₹94,50,000 INR
                     </span>
                   </div>
@@ -931,8 +933,8 @@ export default function OverviewView({
             </div>
           </div>
 
-          {/* (3-col) Status Summary with Centered Donut & Percentage Breakdown */}
-          <div className="lg:col-span-3 bg-white dark:bg-[#0f172a] p-5 sm:p-7 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
+          {/* (3-col on lg, full width on md) Status Summary with Centered Donut */}
+          <div className="md:col-span-12 lg:col-span-3 bg-white dark:bg-[#0f172a] p-5 sm:p-7 rounded-[28px] sm:rounded-[40px] border border-slate-200/80 dark:border-slate-800 shadow-sm dark:shadow-xl flex flex-col justify-between">
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
                 <div>
@@ -1061,7 +1063,7 @@ export default function OverviewView({
       {/* 4. Bottom Utility Section */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
         {/* Left (8-col): Glassmorphism Promo Banner */}
-        <div className="lg:col-span-8 relative overflow-hidden rounded-[48px] p-8 sm:p-12 bg-gradient-to-br from-[#4f46e5] to-[#3730a3] text-white shadow-2xl flex flex-col justify-between min-h-[300px]">
+        <div className="lg:col-span-8 relative overflow-hidden rounded-[28px] sm:rounded-[40px] lg:rounded-[48px] p-5 sm:p-8 lg:p-12 xl:pr-72 bg-gradient-to-br from-[#4f46e5] to-[#3730a3] text-white shadow-2xl flex flex-col justify-between min-h-[260px] sm:min-h-[300px]">
           {/* Subtle background circles for depth */}
           <div className="absolute -top-16 -left-16 w-64 h-64 bg-white/10 rounded-full blur-2xl pointer-events-none" />
           <div className="absolute -bottom-20 -right-20 w-80 h-80 bg-indigo-900/40 rounded-full blur-3xl pointer-events-none" />
@@ -1097,8 +1099,8 @@ export default function OverviewView({
             </button>
           </div>
 
-          {/* Floating 'Glass' window tilted at 6 degrees using backdrop-filter blur(12px) and white/10 */}
-          <div className="hidden md:flex flex-col justify-between absolute right-8 top-8 bottom-8 w-60 rounded-3xl bg-white/10 backdrop-blur-[12px] border border-white/20 p-5 rotate-6 shadow-2xl pointer-events-none transform hover:rotate-3 transition-transform duration-500">
+          {/* Floating 'Glass' window tilted at 6 degrees (xl+ only so it never overlaps text on tablet) */}
+          <div className="hidden xl:flex flex-col justify-between absolute right-8 top-8 bottom-8 w-60 rounded-3xl bg-white/10 backdrop-blur-[12px] border border-white/20 p-5 rotate-6 shadow-2xl pointer-events-none transform hover:rotate-3 transition-transform duration-500">
             <div className="flex items-center justify-between">
               <div className="w-8 h-8 rounded-xl bg-white/20 flex items-center justify-center text-sm font-black">
                 NG
@@ -1140,7 +1142,7 @@ export default function OverviewView({
           </div>
 
           {/* 2x2 Grid of Square Cards */}
-          <div className="grid grid-cols-2 gap-3.5 my-4 flex-1">
+          <div className="grid grid-cols-2 gap-2.5 sm:gap-3.5 my-4 flex-1">
             {/* Action 1: New Lead */}
             <button
               onClick={onOpenAddLeadModal}

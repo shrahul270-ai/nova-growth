@@ -512,7 +512,7 @@ export default function AdminMasterDashboard() {
 
   return (
     <div
-      className={`min-h-screen font-sans flex flex-row relative transition-colors duration-300 ${
+      className={`min-h-screen w-full overflow-x-hidden font-sans flex flex-row relative transition-colors duration-300 ${
         isDark ? "bg-[#090d16] text-slate-100 dark" : "bg-[#f8fafc] text-slate-900"
       }`}
     >
@@ -563,7 +563,7 @@ export default function AdminMasterDashboard() {
         />
 
         {/* Dynamic View Router with Soft Professional Padding */}
-        <main className="flex-1 p-4 sm:p-6 lg:p-8 max-w-7xl w-full mx-auto">
+        <main className="flex-1 p-3 sm:p-5 lg:p-8 max-w-7xl w-full mx-auto">
           {activeView === "overview" && (
             <OverviewView
               leads={leads}

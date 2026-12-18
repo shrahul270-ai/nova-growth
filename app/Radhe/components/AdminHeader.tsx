@@ -120,29 +120,31 @@ export default function AdminHeader({
 
       {/* Right Side: Quick Tools, Icon Group, Region Selector, Profile */}
       <div className="flex items-center gap-1.5 sm:gap-3.5 shrink-0">
-        {/* Quick Sync Button */}
+        {/* Quick Sync Button (compact icon on mobile, full pill on md+) */}
         <button
           onClick={onSyncDatabase}
           disabled={isSyncing}
           title="Sync with Supabase & Neon cloud database"
-          className="hidden md:flex items-center gap-2 px-3.5 py-2 rounded-2xl text-[12px] font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all border border-slate-200/60 dark:border-slate-700 active:scale-95"
+          aria-label="Sync database"
+          className="flex items-center gap-1.5 px-2.5 md:px-3.5 py-2 rounded-2xl text-[12px] font-bold text-slate-700 dark:text-slate-200 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all border border-slate-200/60 dark:border-slate-700 active:scale-95"
         >
           <RefreshCw
             className={`w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400 ${
               isSyncing ? "animate-spin" : ""
             }`}
           />
-          <span>{isSyncing ? "Syncing..." : "Sync DB"}</span>
+          <span className="hidden md:inline">{isSyncing ? "Syncing..." : "Sync DB"}</span>
         </button>
 
         {/* Export to Excel (.xlsx) */}
         <button
           onClick={onExportExcel}
           title="Export all database tables into Microsoft Excel (.xlsx)"
-          className="hidden sm:flex items-center gap-2 px-3.5 py-2 rounded-2xl text-[12px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-all active:scale-95"
+          aria-label="Export Excel"
+          className="flex items-center gap-1.5 px-2.5 sm:px-3.5 py-2 rounded-2xl text-[12px] font-bold text-emerald-700 dark:text-emerald-300 bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800/60 hover:bg-emerald-100 dark:hover:bg-emerald-900/40 transition-all active:scale-95"
         >
           <Download className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-          <span>Export Excel</span>
+          <span className="hidden lg:inline">Export Excel</span>
         </button>
 
         {/* Divider */}
@@ -165,7 +167,7 @@ export default function AdminHeader({
 
             {/* Notifications Dropdown Panel */}
             {showNotifMenu && (
-              <div className="absolute right-0 mt-2 w-80 max-w-[calc(100vw-2rem)] sm:w-96 rounded-3xl bg-white dark:bg-[#111827] border border-slate-100 dark:border-slate-800 shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
+              <div className="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-16 sm:top-auto sm:mt-2 sm:w-96 rounded-3xl bg-white dark:bg-[#111827] border border-slate-100 dark:border-slate-800 shadow-2xl p-4 z-50 animate-in fade-in slide-in-from-top-2 duration-200">
                 <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
                   <div className="flex items-center gap-2">
                     <span className="text-[13px] font-extrabold text-slate-900 dark:text-white">

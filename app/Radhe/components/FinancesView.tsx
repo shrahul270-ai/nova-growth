@@ -64,8 +64,8 @@ export default function FinancesView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               Finances, Cash Flow & Invoicing
             </h1>
             <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
@@ -77,7 +77,7 @@ export default function FinancesView({
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
           <button
             onClick={onOpenAddPaymentModal}
             className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold text-[13px] hover:bg-slate-200 dark:hover:bg-slate-700 transition-all border border-slate-200/60 dark:border-slate-700 active:scale-95"
@@ -143,10 +143,10 @@ export default function FinancesView({
       </div>
 
       {/* Tab Switcher: Payments vs Invoices */}
-      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800">
+      <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 overflow-x-auto scrollbar-none">
         <button
           onClick={() => setActiveTab("payments")}
-          className={`pb-3 px-4 text-[13px] font-extrabold border-b-2 transition-all flex items-center gap-2 ${
+          className={`pb-3 px-3 sm:px-4 text-[13px] font-extrabold border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
             activeTab === "payments"
               ? "border-[#4f46e5] text-[#4f46e5] dark:text-indigo-400"
               : "border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"
@@ -158,7 +158,7 @@ export default function FinancesView({
 
         <button
           onClick={() => setActiveTab("invoices")}
-          className={`pb-3 px-4 text-[13px] font-extrabold border-b-2 transition-all flex items-center gap-2 ${
+          className={`pb-3 px-3 sm:px-4 text-[13px] font-extrabold border-b-2 transition-all flex items-center gap-2 whitespace-nowrap ${
             activeTab === "invoices"
               ? "border-[#4f46e5] text-[#4f46e5] dark:text-indigo-400"
               : "border-transparent text-slate-400 hover:text-slate-700 dark:hover:text-slate-200"

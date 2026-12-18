@@ -161,9 +161,9 @@ export default function AdminSidebar({
         />
       )}
 
-      {/* Sidebar Container: 280px fixed width, #0f172a */}
+      {/* Sidebar Container: 280px fixed width on desktop, max 85vw on mobile */}
       <aside
-        className={`fixed top-0 bottom-0 left-0 z-50 w-[280px] bg-[#0f172a] text-slate-300 flex flex-col justify-between border-r border-[#1e293b] shadow-2xl transition-transform duration-300 lg:static lg:translate-x-0 ${
+        className={`fixed top-0 bottom-0 left-0 z-50 w-[280px] max-w-[85vw] bg-[#0f172a] text-slate-300 flex flex-col justify-between border-r border-[#1e293b] shadow-2xl transition-transform duration-300 lg:static lg:translate-x-0 ${
           isOpenMobile ? "translate-x-0" : "-translate-x-full"
         }`}
       >

@@ -40,8 +40,8 @@ export default function AuditsView({
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
               SEO Audits & Technical Website Diagnostics
             </h1>
             <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
@@ -55,7 +55,7 @@ export default function AuditsView({
       </div>
 
       {/* Live Domain Scanner Input */}
-      <div className="p-6 rounded-[36px] bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl relative overflow-hidden">
+      <div className="p-5 sm:p-6 rounded-[28px] sm:rounded-[36px] bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-xl relative overflow-hidden">
         <div className="max-w-2xl relative z-10">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[10px] font-black uppercase tracking-wider bg-indigo-500/30 text-indigo-300 border border-indigo-400/30 mb-3">
             <Sparkles className="w-3.5 h-3.5 text-amber-300" />
@@ -120,26 +120,26 @@ export default function AuditsView({
               </div>
 
               {/* 3 Metric Gauges */}
-              <div className="grid grid-cols-3 gap-2 my-5 text-center">
-                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+              <div className="grid grid-cols-3 gap-2 my-4 sm:my-5 text-center">
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
                   <Gauge className="w-4 h-4 text-emerald-500 mx-auto mb-1" />
-                  <span className="text-lg font-black text-slate-900 dark:text-white block">
+                  <span className="text-base sm:text-lg font-black text-slate-900 dark:text-white block">
                     {item.performanceScore}%
                   </span>
                   <span className="text-[10px] uppercase font-bold text-slate-400">Speed</span>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
                   <Zap className="w-4 h-4 text-indigo-500 mx-auto mb-1" />
-                  <span className="text-lg font-black text-slate-900 dark:text-white block">
+                  <span className="text-base sm:text-lg font-black text-slate-900 dark:text-white block">
                     {item.seoScore}%
                   </span>
                   <span className="text-[10px] uppercase font-bold text-slate-400">On-Page SEO</span>
                 </div>
 
-                <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+                <div className="p-2.5 sm:p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
                   <Shield className="w-4 h-4 text-amber-500 mx-auto mb-1" />
-                  <span className="text-lg font-black text-slate-900 dark:text-white block">
+                  <span className="text-base sm:text-lg font-black text-slate-900 dark:text-white block">
                     {item.mobileScore}%
                   </span>
                   <span className="text-[10px] uppercase font-bold text-slate-400">Security</span>
@@ -174,7 +174,7 @@ export default function AuditsView({
               )}
             </div>
 
-            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+            <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px]">
               <span
                 className={`font-bold flex items-center gap-1 ${
                   item.status === "Healthy"

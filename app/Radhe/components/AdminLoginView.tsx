@@ -209,13 +209,13 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
   };
 
   return (
-    <div className="min-h-screen w-full bg-[#090d16] text-white flex flex-col justify-center items-center p-4 sm:p-6 lg:p-8 relative overflow-hidden font-sans">
+    <div className="min-h-screen min-h-[100dvh] w-full bg-[#090d16] text-white flex flex-col justify-center items-center p-3.5 sm:p-6 lg:p-8 relative overflow-hidden font-sans">
       {/* Background Decorative Glow Elements */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-indigo-600/15 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-[300px] h-[300px] bg-emerald-600/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[280px] sm:w-[500px] h-[280px] sm:h-[500px] bg-indigo-600/15 rounded-full blur-[90px] sm:blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-10 right-10 w-[200px] sm:w-[300px] h-[200px] sm:h-[300px] bg-emerald-600/10 rounded-full blur-[80px] sm:blur-[100px] pointer-events-none" />
 
       {/* Main Login Card */}
-      <div className="w-full max-w-md bg-[#0f172a]/90 backdrop-blur-2xl rounded-[36px] border border-slate-800 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-6 sm:p-10 relative z-10 animate-in fade-in zoom-in-95 duration-300">
+      <div className="w-full max-w-md bg-[#0f172a]/90 backdrop-blur-2xl rounded-[28px] sm:rounded-[36px] border border-slate-800 shadow-[0_20px_50px_rgba(0,0,0,0.5)] p-5 sm:p-8 lg:p-10 relative z-10 animate-in fade-in zoom-in-95 duration-300">
         {/* Brand Header */}
         <div className="text-center space-y-3">
           <div className="inline-flex items-center justify-center relative">
@@ -279,7 +279,7 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
             </div>
 
             <div>
-              <div className="flex items-center justify-between mb-1.5">
+              <div className="flex flex-wrap items-center justify-between gap-1.5 mb-1.5">
                 <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   Personal Password
                 </label>
@@ -287,7 +287,7 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
                   type="button"
                   disabled={isLoading}
                   onClick={() => sendOtpToEmail(email)}
-                  className="text-[11px] text-indigo-400 hover:text-indigo-300 font-bold transition-colors disabled:opacity-50"
+                  className="text-[11px] text-indigo-400 hover:text-indigo-300 font-bold transition-colors disabled:opacity-50 text-left"
                 >
                   Open without password (Email OTP)
                 </button>
@@ -407,7 +407,7 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
         )}
 
         {/* Security Badge Footer */}
-        <div className="mt-6 pt-5 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-500">
+        <div className="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
           <div className="flex items-center gap-1.5 text-emerald-400">
             <ShieldCheck className="w-4 h-4" />
             <span className="font-semibold">256-Bit SSL + OTP Protected</span>
