@@ -6,7 +6,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Technical3DHero from "./components/Technical3DHero";
 import TechnicalSchematicBanner from "./components/TechnicalSchematicBanner";
-import GrowthCapabilitiesShowcase from "./components/GrowthCapabilitiesShowcase";
+import ServicesGrowthHub from "./components/ServicesGrowthHub";
 import Leadership3DCards from "./components/Leadership3DCards";
 import {
   Search,
@@ -271,9 +271,9 @@ export default function Home() {
         <TechnicalSchematicBanner />
 
         {/* =========================================================================
-            5. INTERACTIVE CORE CAPABILITIES & VERIFIED IMPACT SHOWCASE
+            5. INTERACTIVE CORE SERVICES & GROWTH ENGINE HUB
            ========================================================================= */}
-        <GrowthCapabilitiesShowcase />
+        <ServicesGrowthHub />
 
         {/* =========================================================================
             6. EXECUTIVE LEADERS TEAM SHOWCASE
