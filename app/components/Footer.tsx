@@ -391,7 +391,7 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex items-center justify-start text-xs text-blue-100">
+        <div className="pt-6 flex items-center justify-center text-center text-sm sm:text-base font-medium text-blue-100">
           <span>© 2026 Balaji Prime Media. All rights reserved.</span>
         </div>
       </div>
