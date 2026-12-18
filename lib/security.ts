@@ -16,7 +16,7 @@ const AUTHORIZED_ADMIN_EMAILS = (
   .map((e) => e.trim().toLowerCase())
   .filter(Boolean);
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "NehRah#786";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "NehaS@9513";
 const ACCEPTED_PASSWORDS = [ADMIN_PASSWORD];
 
 // In-Memory Brute Force / Rate Limit Tracker
