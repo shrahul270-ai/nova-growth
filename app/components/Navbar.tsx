@@ -346,9 +346,12 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                   setAuthModalMode("login");
                   setAuthModalOpen(true);
                 }}
-                className="px-3.5 sm:px-6 py-2 rounded-full bg-[#0f172a] hover:bg-[#1e293b] text-white font-bold text-xs sm:text-sm tracking-wide transition-all shadow-md hover:shadow-lg cursor-pointer whitespace-nowrap"
+                className="group relative inline-flex items-center gap-1.5 px-3.5 sm:px-6 py-2 rounded-full bg-[#0f172a] hover:bg-blue-600 text-white border border-[#0f172a] hover:border-blue-600 font-bold text-xs sm:text-sm tracking-wide transition-all duration-200 shadow-md hover:shadow-[0_10px_24px_-6px_rgba(37,99,235,0.55)] hover:-translate-y-0.5 active:translate-y-0 cursor-pointer whitespace-nowrap"
               >
-                SIGN IN
+                <span>SIGN IN</span>
+                <span className="inline-block text-sky-300 group-hover:text-white transition-transform duration-200 group-hover:translate-x-0.5">
+                  →
+                </span>
               </button>
 
               {/* Mobile Hamburger Toggle */}
