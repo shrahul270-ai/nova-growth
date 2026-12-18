@@ -391,21 +391,8 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-blue-100">
-          <div className="flex flex-wrap items-center gap-3">
-            <span>© 2026 Balaji Prime Media. All rights reserved.</span>
-            <span className="text-blue-200/70">|</span>
-            <Link href="/sitemap" rel="nofollow" className="hover:text-white underline underline-offset-2 transition-colors">
-              Sitemap
-            </Link>
-            <span className="text-blue-200/70">|</span>
-            <a href="/sitemap.xml" rel="nofollow" className="hover:text-white underline underline-offset-2 transition-colors">
-              XML Sitemap
-            </a>
-          </div>
-          <div className="flex flex-wrap items-center gap-3 text-blue-50">
-            <span>Technical SEO • Digital PR • Next.js Web Development</span>
-          </div>
+        <div className="pt-6 flex items-center justify-start text-xs text-blue-100">
+          <span>© 2026 Balaji Prime Media. All rights reserved.</span>
         </div>
       </div>
     </footer>
