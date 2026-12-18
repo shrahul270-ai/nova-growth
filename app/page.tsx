@@ -6,7 +6,7 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import Technical3DHero from "./components/Technical3DHero";
 import TechnicalSchematicBanner from "./components/TechnicalSchematicBanner";
-import AgencyDifferenceSection from "./components/AgencyDifferenceSection";
+import IndustriesShowcaseSection from "./components/IndustriesShowcaseSection";
 import Leadership3DCards from "./components/Leadership3DCards";
 import {
   Search,
@@ -271,9 +271,9 @@ export default function Home() {
         <TechnicalSchematicBanner />
 
         {/* =========================================================================
-            5. THE BALAJI PRIME ADVANTAGE & VERIFIED CLIENT OUTCOMES
+            5. INDUSTRIES & DIGITAL ECOSYSTEMS SHOWCASE (WITH CUSTOM VISUALS)
            ========================================================================= */}
-        <AgencyDifferenceSection />
+        <IndustriesShowcaseSection />
 
         {/* =========================================================================
             6. EXECUTIVE LEADERS TEAM SHOWCASE
