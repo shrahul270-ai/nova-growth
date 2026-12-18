@@ -5,7 +5,6 @@ import Image from "next/image";
 import {
   Code2,
   Video,
-  Palette,
   ShoppingBag,
   Search,
   Globe,
@@ -60,20 +59,6 @@ const TEAM_MEMBERS: TeamMember[] = [
     tag: "creative",
     icon: <Video className="w-3.5 h-3.5" />,
     avatarSrc: "/images/leadership/rupesh.jpg",
-  },
-  {
-    name: "Dimple",
-    handle: "dimple.design",
-    role: "Website Designer",
-    bio: "Crafts clean, responsive UI/UX layouts and conversion-focused website designs tailored to modern brand identities.",
-    initials: "D",
-    bannerGradient: "from-[#1e1b4b] via-[#3730a3] to-[#4f46e5]",
-    avatarGradient: "from-[#1e1b4b] via-[#4338ca] to-[#6366f1]",
-    roleColor: "text-[#4338ca]",
-    badgeLabel: "UI/UX Design",
-    skills: ["UI/UX", "Web Design", "Responsive"],
-    tag: "design",
-    icon: <Palette className="w-3.5 h-3.5" />,
   },
   {
     name: "Jyoti",
