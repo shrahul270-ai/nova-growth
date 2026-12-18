@@ -114,7 +114,16 @@ const nextConfig: NextConfig = {
         ],
       },
       {
-        source: "/admin/:path*",
+        source: "/Radhe",
+        headers: [
+          {
+            key: "X-Robots-Tag",
+            value: "noindex, nofollow",
+          },
+        ],
+      },
+      {
+        source: "/Radhe/:path*",
         headers: [
           {
             key: "X-Robots-Tag",

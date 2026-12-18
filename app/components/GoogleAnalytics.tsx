@@ -20,7 +20,7 @@ export default function GoogleAnalytics() {
 
   // Track each page only once when the route changes
   useEffect(() => {
-    if (gaReady && pathname && !pathname.startsWith("/admin")) {
+    if (gaReady && pathname && !pathname.toLowerCase().startsWith("/radhe")) {
       trackPageView(pathname);
     }
   }, [pathname, gaReady]);
@@ -41,7 +41,7 @@ export default function GoogleAnalytics() {
           trackAnalyticsEvent("whatsapp_click", "contact", href);
 
           if (
-            !window.location.pathname.startsWith("/admin") &&
+            !window.location.pathname.toLowerCase().startsWith("/radhe") &&
             !link.getAttribute("data-direct")
           ) {
             e.preventDefault();
@@ -63,7 +63,7 @@ export default function GoogleAnalytics() {
           trackAnalyticsEvent("email_click", "contact", href);
 
           if (
-            !window.location.pathname.startsWith("/admin") &&
+            !window.location.pathname.toLowerCase().startsWith("/radhe") &&
             !link.getAttribute("data-direct")
           ) {
             e.preventDefault();

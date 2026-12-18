@@ -44,8 +44,8 @@ export default function CookieConsent() {
   };
 
   useEffect(() => {
-    // Never show on admin workspace
-    if (pathname?.startsWith("/admin")) return;
+    // Never show on private portal workspace
+    if (pathname?.toLowerCase().startsWith("/radhe")) return;
 
     // Check if user has already made a choice
     const savedConsent = getStoredConsent();
@@ -85,8 +85,8 @@ export default function CookieConsent() {
     setShowPreferences(false);
   };
 
-  // Completely hidden on admin pages or once dismissed
-  if (pathname?.startsWith("/admin") || !isVisible) return null;
+  // Completely hidden on private portal pages or once dismissed
+  if (pathname?.toLowerCase().startsWith("/radhe") || !isVisible) return null;
 
   return (
     <div className="fixed bottom-4 left-4 right-4 sm:left-6 sm:right-auto sm:max-w-md z-50 transition-all duration-300">

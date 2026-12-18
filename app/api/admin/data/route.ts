@@ -15,6 +15,14 @@ import { verifyAdminRequest } from "@/lib/security";
  */
 export async function GET(req: NextRequest) {
   try {
+    const auth = verifyAdminRequest(req);
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized: Admin session required" },
+        { status: 401 }
+      );
+    }
+
     const { searchParams } = new URL(req.url);
     const key = searchParams.get("key");
     const category = searchParams.get("category");

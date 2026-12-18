@@ -1,21 +1,23 @@
 import crypto from "crypto";
-import { NextRequest } from "next/server";
+import { NextRequest, NextResponse } from "next/server";
 
 // Fallback secret key (in production, set ADMIN_SESSION_SECRET in env)
 const SESSION_SECRET =
   process.env.ADMIN_SESSION_SECRET ||
   "nova-growth-super-secret-cryptographic-signing-key-2025-secure";
 
+export const PRIMARY_ADMIN_EMAIL = "shrahul270@gmail.com";
+
 // Fixed Admin Credentials (stored strictly on server, NEVER sent to client)
 const AUTHORIZED_ADMIN_EMAILS = (
-  process.env.ADMIN_AUTHORIZED_EMAILS ||
-  "admin@balajiprimemedia.in,rahul@balajiprimemedia.in,shrahul270@gmail.com,admin@novagrowth.agency,dd965220@gmail.com"
+  process.env.ADMIN_AUTHORIZED_EMAILS || PRIMARY_ADMIN_EMAIL
 )
   .split(",")
-  .map((e) => e.trim().toLowerCase());
+  .map((e) => e.trim().toLowerCase())
+  .filter(Boolean);
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "balaji2026";
-const ACCEPTED_PASSWORDS = [ADMIN_PASSWORD, "BalajiAdmin@2026", "balaji2026", "NovaAdmin@2025"];
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "NehRah#786";
+const ACCEPTED_PASSWORDS = [ADMIN_PASSWORD];
 
 // In-Memory Brute Force / Rate Limit Tracker
 interface RateLimitRecord {
@@ -138,15 +140,27 @@ export function checkSubmissionRateLimit(ip: string): boolean {
   return record.count <= 15;
 }
 
+export function isAuthorizedAdminEmail(email: string): boolean {
+  if (!email || typeof email !== "string") return false;
+  return AUTHORIZED_ADMIN_EMAILS.includes(email.trim().toLowerCase());
+}
+
 /**
  * Verify Admin Credentials Server-Side
  */
 export function verifyAdminCredentials(email: string, pass: string): boolean {
   if (!email || !pass) return false;
-  const cleanEmail = email.trim().toLowerCase();
-  const isEmailValid = AUTHORIZED_ADMIN_EMAILS.includes(cleanEmail);
-  const isPasswordValid = ACCEPTED_PASSWORDS.includes(pass);
-  return isEmailValid && isPasswordValid;
+  if (!isAuthorizedAdminEmail(email)) return false;
+
+  const providedHash = crypto.createHash("sha256").update(pass).digest();
+  return ACCEPTED_PASSWORDS.some((accepted) => {
+    const expectedHash = crypto.createHash("sha256").update(accepted).digest();
+    return crypto.timingSafeEqual(providedHash, expectedHash);
+  });
+}
+
+export function getSessionSecret(): string {
+  return SESSION_SECRET;
 }
 
 /**
@@ -198,10 +212,11 @@ export function verifySessionToken(token: string): {
     .digest("base64url");
 
   // Constant-time comparison to prevent timing attacks
-  const isSignatureValid = crypto.timingSafeEqual(
-    Buffer.from(providedSignature),
-    Buffer.from(expectedSignature)
-  );
+  const providedBuf = Buffer.from(providedSignature);
+  const expectedBuf = Buffer.from(expectedSignature);
+  const isSignatureValid =
+    providedBuf.length === expectedBuf.length &&
+    crypto.timingSafeEqual(providedBuf, expectedBuf);
 
   if (!isSignatureValid) {
     return { valid: false, error: "Invalid cryptographic signature" };
@@ -224,6 +239,22 @@ export function verifySessionToken(token: string): {
   } catch {
     return { valid: false, error: "Corrupted session payload" };
   }
+}
+
+export function setAdminSessionCookies(response: NextResponse, email: string): NextResponse {
+  const sessionToken = createSessionToken(email);
+  const isProduction = process.env.NODE_ENV === "production";
+  const cookieOpts = {
+    httpOnly: true,
+    secure: isProduction,
+    sameSite: "lax" as const,
+    maxAge: 24 * 60 * 60, // 24 hours
+    path: "/",
+  };
+
+  response.cookies.set("bpm_admin_token", sessionToken, cookieOpts);
+  response.cookies.set("nova_admin_token", sessionToken, cookieOpts);
+  return response;
 }
 
 /**

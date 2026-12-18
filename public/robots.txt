@@ -1,8 +1,6 @@
 # Balaji Prime Media Official Robots.txt
 User-agent: *
 Allow: /
-Disallow: /admin
-Disallow: /admin/
 Disallow: /api/
 Disallow: /upload-database
 Disallow: /pay

@@ -109,8 +109,8 @@ export default function AIVoiceWidget() {
     window.speechSynthesis.onvoiceschanged = loadVoices;
   }, []);
 
-  // Hide on admin portal
-  if (pathname?.startsWith("/admin")) {
+  // Hide on private portal
+  if (pathname?.toLowerCase().startsWith("/radhe")) {
     return null;
   }
 

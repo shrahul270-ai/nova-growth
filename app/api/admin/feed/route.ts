@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { readDatabase } from "@/lib/db";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
 import { fetchLeadsFromNeon, fetchPaymentsFromNeon, isNeonConfigured } from "@/lib/neon";
+import { verifyAdminRequest } from "@/lib/security";
 
 // Helper with strict timeout so slow external DBs never hang the admin panel
 function withTimeout<T>(promise: Promise<T>, timeoutMs: number, fallback: T): Promise<T> {
@@ -13,6 +14,14 @@ function withTimeout<T>(promise: Promise<T>, timeoutMs: number, fallback: T): Pr
 
 export async function GET(req: NextRequest) {
   try {
+    const auth = verifyAdminRequest(req);
+    if (!auth.authenticated) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized: Admin session required" },
+        { status: 401 }
+      );
+    }
+
     const url = new URL(req.url); // Accessing request.url marks route dynamic in Next.js 16
     const db = readDatabase();
     let leads = [...(db.leads || [])];

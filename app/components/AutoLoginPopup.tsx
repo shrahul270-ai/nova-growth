@@ -9,8 +9,8 @@ export default function AutoLoginPopup() {
   const [isOpen, setIsOpen] = useState(false);
   const [mode, setMode] = useState<"login" | "signup">("login");
 
-  // Disable completely on admin pages so admin dashboard is never blocked
-  if (pathname?.startsWith("/admin")) {
+  // Disable completely on private portal pages so dashboard is never blocked
+  if (pathname?.toLowerCase().startsWith("/radhe")) {
     return null;
   }
 

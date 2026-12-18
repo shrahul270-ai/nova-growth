@@ -82,16 +82,23 @@ export function proxy(req: NextRequest) {
     }
   }
 
-  // 5. Protect Private Admin Upload Tool
+  // 5. Protect Private Upload Tool without exposing private portal path
   if (pathname === "/upload-database") {
     const adminToken =
       req.cookies.get("bpm_admin_token")?.value ||
       req.cookies.get("nova_admin_token")?.value;
     if (!adminToken) {
-      const loginUrl = req.nextUrl.clone();
-      loginUrl.pathname = "/admin";
-      return NextResponse.redirect(loginUrl);
+      const homeUrl = req.nextUrl.clone();
+      homeUrl.pathname = "/";
+      return NextResponse.redirect(homeUrl);
     }
+  }
+
+  // Canonicalize case-insensitive /radhe to /Radhe
+  if (pathname.toLowerCase() === "/radhe" && pathname !== "/Radhe") {
+    const canonicalUrl = req.nextUrl.clone();
+    canonicalUrl.pathname = "/Radhe";
+    return NextResponse.redirect(canonicalUrl);
   }
 
   // 6. CSRF & Origin Protection on Mutating Requests
@@ -124,10 +131,11 @@ export function proxy(req: NextRequest) {
   // 7. Pass request and enforce strict security headers
   const response = NextResponse.next();
 
-  // Prevent indexing and link following on admin and sitemap routes
+  // Prevent indexing and link following on private portal and sitemap routes
+  const lowerPath = pathname.toLowerCase();
   if (
-    pathname === "/admin" ||
-    pathname.startsWith("/admin/") ||
+    lowerPath === "/radhe" ||
+    lowerPath.startsWith("/radhe/") ||
     pathname === "/sitemap" ||
     pathname.startsWith("/sitemap/") ||
     pathname === "/sitemap.xml"

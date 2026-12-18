@@ -88,34 +88,29 @@ export default function AdminMasterDashboard() {
   const [isScanningAudit, setIsScanningAudit] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Verify Admin Session on mount
+  // Verify session strictly on server
   useEffect(() => {
     const checkAuth = async () => {
       try {
-        const localAuth = localStorage.getItem("bpm_admin_authenticated");
-        if (localAuth === "true") {
-          setIsAuthenticated(true);
-        }
-
-        const res = await fetch("/api/admin/verify");
+        const res = await fetch("/api/admin/verify", { cache: "no-store" });
         if (res.ok) {
           const data = await res.json();
           if (data.authenticated) {
             setIsAuthenticated(true);
             try {
               localStorage.setItem("bpm_admin_authenticated", "true");
+              if (data.user) localStorage.setItem("bpm_admin_user", data.user);
             } catch {}
             return;
           }
         }
+      } catch {}
 
-        if (localAuth !== "true") {
-          setIsAuthenticated(false);
-        }
-      } catch {
-        const localAuth = localStorage.getItem("bpm_admin_authenticated");
-        setIsAuthenticated(localAuth === "true");
-      }
+      try {
+        localStorage.removeItem("bpm_admin_authenticated");
+        localStorage.removeItem("bpm_admin_user");
+      } catch {}
+      setIsAuthenticated(false);
     };
 
     checkAuth();
@@ -243,12 +238,13 @@ export default function AdminMasterDashboard() {
     }
   };
 
-  // Auto-sync on mount
+  // Auto-sync only after authenticated
   useEffect(() => {
+    if (!isAuthenticated) return;
     syncDatabaseFeed(false);
     const interval = setInterval(() => syncDatabaseFeed(false), 20000);
     return () => clearInterval(interval);
-  }, []);
+  }, [isAuthenticated]);
 
   // Export Complete Multi-Sheet Excel Workbook (.xlsx)
   const handleExportExcel = () => {
@@ -386,7 +382,7 @@ export default function AdminMasterDashboard() {
           message: newLead.message,
           website: newLead.website,
           notes: newLead.notes,
-          sourceUrl: "/admin",
+          sourceUrl: "/Radhe",
         }),
       });
     } catch {}
@@ -497,7 +493,7 @@ export default function AdminMasterDashboard() {
               <span className="font-black text-xl text-white tracking-wider">BP</span>
             </div>
           </div>
-          <span className="text-xs font-bold text-slate-400">Verifying Rahul Swami Admin Session...</span>
+          <span className="text-xs font-bold text-slate-400">Verifying Session...</span>
         </div>
       </div>
     );

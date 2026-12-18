@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Admin Portal | Balaji Prime Media",
+  title: "Radhe | Balaji Prime Media",
   robots: {
     index: false,
     follow: false,

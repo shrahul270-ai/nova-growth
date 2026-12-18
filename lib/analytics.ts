@@ -17,7 +17,7 @@ declare global {
 
 export function trackPageView(url: string) {
   if (typeof window === "undefined") return;
-  if (url.includes("/admin")) return;
+  if (url.toLowerCase().includes("/radhe")) return;
 
   window.gtag?.("event", "page_view", {
     page_path: url,
@@ -33,7 +33,7 @@ export function trackAnalyticsEvent(
   value?: number
 ) {
   if (typeof window === "undefined") return;
-  if (window.location.pathname.includes("/admin")) return;
+  if (window.location.pathname.toLowerCase().includes("/radhe")) return;
 
   window.gtag?.("event", action, {
     event_category: category,

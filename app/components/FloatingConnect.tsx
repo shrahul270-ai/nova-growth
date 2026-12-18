@@ -23,8 +23,8 @@ export default function FloatingConnect() {
   const whatsappNumber = "917690868932";
   const agencyEmail = "support@balajiprimemedia.in";
 
-  // Hide FloatingConnect completely on admin pages
-  const isAdmin = pathname?.startsWith("/admin");
+  // Hide FloatingConnect completely on private portal pages
+  const isAdmin = pathname?.toLowerCase().startsWith("/radhe");
 
   // Close speed dial on outside click
   useEffect(() => {

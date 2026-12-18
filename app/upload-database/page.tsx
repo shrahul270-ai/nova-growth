@@ -502,11 +502,11 @@ export default function PrivateUploadDatabasePage() {
           </p>
           <div className="pt-2">
             <Link
-              href="/admin"
+              href="/"
               rel="nofollow"
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-black font-black text-xs transition-transform hover:scale-102 active:scale-98 shadow-lg shadow-emerald-500/20"
             >
-              <span>Go to Admin Login</span>
+              <span>Return to Home</span>
               <span>→</span>
             </Link>
           </div>

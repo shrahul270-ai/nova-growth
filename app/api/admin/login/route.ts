@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   verifyAdminCredentials,
-  createSessionToken,
+  setAdminSessionCookies,
   checkLoginRateLimit,
   recordFailedLogin,
   resetLoginAttempts,
@@ -17,6 +17,17 @@ export async function POST(req: NextRequest) {
     const body = await req.json();
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
+
+    if (!password) {
+      return NextResponse.json(
+        {
+          success: false,
+          requiresOtp: true,
+          error: "Password is empty. Please verify via Email OTP or enter your password.",
+        },
+        { status: 400 }
+      );
+    }
 
     const identifier = `${ip}:${email}`;
 
@@ -67,35 +78,14 @@ export async function POST(req: NextRequest) {
     // 3. Clear failed attempts on success
     resetLoginAttempts(identifier);
 
-    // 4. Create cryptographically signed session token
-    const sessionToken = createSessionToken(email);
-
-    // 5. Send secure response with HTTP-only cookie
+    // 4. Send secure response with HTTP-only signed session cookies
     const response = NextResponse.json({
       success: true,
       message: "Authentication successful",
       user: email,
     });
 
-    const isProduction = process.env.NODE_ENV === "production";
-
-    response.cookies.set("bpm_admin_token", sessionToken, {
-      httpOnly: true,
-      secure: isProduction,
-      sameSite: "lax",
-      maxAge: 24 * 60 * 60, // 24 hours
-      path: "/",
-    });
-
-    response.cookies.set("nova_admin_token", sessionToken, {
-      httpOnly: true,
-      secure: isProduction,
-      sameSite: "lax",
-      maxAge: 24 * 60 * 60, // 24 hours
-      path: "/",
-    });
-
-    return response;
+    return setAdminSessionCookies(response, email);
   } catch (error) {
     console.error("Admin Login Error:", error);
     return NextResponse.json(
