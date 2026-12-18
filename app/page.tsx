@@ -7,7 +7,7 @@ import Footer from "./components/Footer";
 import Technical3DHero from "./components/Technical3DHero";
 import TechnicalSchematicBanner from "./components/TechnicalSchematicBanner";
 import IndustriesShowcaseSection from "./components/IndustriesShowcaseSection";
-import Leadership3DCards from "./components/Leadership3DCards";
+import BrandCollaborationsSection from "./components/BrandCollaborationsSection";
 import {
   Search,
   Globe,
@@ -276,25 +276,9 @@ export default function Home() {
         <IndustriesShowcaseSection />
 
         {/* =========================================================================
-            6. EXECUTIVE LEADERS TEAM SHOWCASE
+            6. BRAND COLLABORATIONS SHOWCASE
            ========================================================================= */}
-        <section id="leadership" className="py-12 sm:py-14 px-4 sm:px-8 lg:px-12 bg-[#f0f7ff] border-y border-blue-100 relative overflow-hidden">
-          <div className="max-w-7xl mx-auto">
-            <div className="text-center max-w-2xl mx-auto mb-9">
-              <span className="font-mono text-[11px] font-bold tracking-wider text-[#2563eb] uppercase block mb-1.5">
-                Our Specialists
-              </span>
-              <h2 className="text-xl sm:text-2xl font-extrabold tracking-tight text-[#0f172a] mb-2 leading-snug">
-                Executive Leaders Team
-              </h2>
-              <p className="text-[13px] sm:text-[15px] text-[#475569] max-w-xl mx-auto leading-relaxed font-normal">
-                Dedicated development, design, SEO, social media, and e-commerce specialists driving client growth at Balaji Prime Media.
-              </p>
-            </div>
-
-            <Leadership3DCards />
-          </div>
-        </section>
+        <BrandCollaborationsSection />
 
         {/* =========================================================================
             7. INTERACTIVE 20-POINT SEO & GROWTH AUDIT TERMINAL
