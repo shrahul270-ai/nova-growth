@@ -310,7 +310,7 @@ export default function Home() {
                 Diagnose Your Website&apos;s Bottlenecks
               </h2>
               <p className="text-xs sm:text-[13.5px] text-[#475569] leading-relaxed font-normal">
-                Enter your production URL below. Our automated diagnostic crawler evaluates Core Web Vitals, indexation health, schema markup, and backlink topology.
+                Enter your production URL below. Our live crawler inspects HTTP latency, HTML metadata, indexability, Schema JSON-LD, and security headers.
               </p>
             </div>
 
@@ -347,7 +347,7 @@ export default function Home() {
                       Scan Another URL
                     </button>
                     <Link
-                      href="/audit"
+                      href={`/audit?url=${encodeURIComponent(auditReport.url || auditUrl.trim())}`}
                       className="px-4 py-2 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bold"
                     >
                       Full 5-Tab Audit →
@@ -358,10 +358,16 @@ export default function Home() {
                 {/* 4 Live Score Cards */}
                 <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
                   {[
-                    { label: "On-Page SEO", val: `${auditReport.scores?.seo ?? 0}/100`, sub: "Meta, Headings, Links" },
-                    { label: "Speed & TTFB", val: `${auditReport.scores?.speed ?? 0}/100`, sub: `LCP ${auditReport.coreWebVitals?.lcp || "—"}` },
-                    { label: "Security & SSL", val: `${auditReport.scores?.security ?? 0}/100`, sub: auditReport.metrics?.isHttps ? "HTTPS Active" : "No HTTPS" },
-                    { label: "Google Rank Tier", val: auditReport.scores?.rankingPosition || "—", sub: auditReport.scores?.rankingTier || "Analyzed" },
+                    { label: "On-Page SEO", val: `${auditReport.scores?.seo ?? 0}/100`, sub: "Meta, Headings, Indexability" },
+                    {
+                      label: "Speed & Payload",
+                      val: `${auditReport.scores?.speed ?? 0}/100`,
+                      sub: auditReport.coreWebVitals?.verified
+                        ? `LCP ${auditReport.coreWebVitals.lcp}`
+                        : `TTFB ${auditReport.metrics?.responseTimeMs ?? 0}ms • ${auditReport.metrics?.htmlSizeKb ?? 0} KB`,
+                    },
+                    { label: "Security & SSL", val: `${auditReport.scores?.security ?? 0}/100`, sub: auditReport.metrics?.isHttps ? "HTTPS + Headers" : "No HTTPS" },
+                    { label: "Audit Grade", val: auditReport.scores?.rankingPosition || "—", sub: auditReport.scores?.rankingTier || "Analyzed" },
                   ].map((s, idx) => (
                     <div
                       key={idx}
@@ -417,13 +423,23 @@ export default function Home() {
                     </div>
                     <div className="grid grid-cols-2 gap-2 text-xs">
                       <div className="p-2 rounded-lg bg-[#f8fafc] border border-slate-200">
-                        robots.txt: <strong>{auditReport.metrics?.hasRobotsTxt ? "✓ Found" : "✕ Missing"}</strong>
+                        robots.txt:{" "}
+                        <strong>
+                          {auditReport.metrics?.robotsBlocksAll
+                            ? "⚠ Disallow: /"
+                            : auditReport.metrics?.hasRobotsTxt
+                            ? "✓ Valid"
+                            : "✕ Missing"}
+                        </strong>
                       </div>
                       <div className="p-2 rounded-lg bg-[#f8fafc] border border-slate-200">
-                        sitemap.xml: <strong>{auditReport.metrics?.hasSitemap ? "✓ Found" : "✕ Missing"}</strong>
+                        XML Sitemap: <strong>{auditReport.metrics?.hasSitemap ? "✓ Valid XML" : "✕ Missing"}</strong>
                       </div>
                       <div className="p-2 rounded-lg bg-[#f8fafc] border border-slate-200">
-                        Canonical: <strong>{auditReport.metrics?.hasCanonical ? "✓ Set" : "✕ Missing"}</strong>
+                        Indexable:{" "}
+                        <strong>
+                          {auditReport.metrics?.isNoindex ? "⚠ noindex" : "✓ Indexable"}
+                        </strong>
                       </div>
                       <div className="p-2 rounded-lg bg-[#f8fafc] border border-slate-200">
                         Schema JSON-LD:{" "}

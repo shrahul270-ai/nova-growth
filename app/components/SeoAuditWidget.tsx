@@ -19,6 +19,7 @@ interface AuditResult {
     issuesCount: number;
   };
   coreWebVitals?: {
+    verified?: boolean;
     lcp: string;
     lcpStatus: string;
     fid: string;
@@ -27,6 +28,17 @@ interface AuditResult {
     clsStatus: string;
     fcp: string;
     fcpStatus: string;
+  } | null;
+  measuredTelemetry?: {
+    ttfbMs: number;
+    ttfbStatus: string;
+    totalLoadMs: number;
+    htmlSizeKb: number;
+    payloadStatus: string;
+    compression: string;
+    renderBlockingScripts: number;
+    stylesheetsCount: number;
+    cacheControl: string;
   };
   rankingDetails: {
     estimatedPosition: string;
@@ -69,13 +81,28 @@ interface AuditResult {
     imagesTotal: number;
     imagesWithoutAlt: number;
     modernImagesCount: number;
+    renderBlockingScripts?: number;
+    stylesheetsCount?: number;
+    contentEncoding?: string;
     isHttps: boolean;
+    hasHsts?: boolean;
+    hasXcto?: boolean;
+    hasXfo?: boolean;
+    hasCsp?: boolean;
+    hasReferrerPolicy?: boolean;
+    hasPermissionsPolicy?: boolean;
     hasRobotsTxt: boolean;
+    robotsBlocksAll?: boolean;
     hasSitemap: boolean;
+    verifiedSitemapUrl?: string | null;
     hasCanonical: boolean;
     canonicalUrl?: string | null;
+    canonicalMismatch?: boolean;
+    hasViewport?: boolean;
+    hasFavicon?: boolean;
     pageLang?: string | null;
     robotsMeta?: string;
+    isNoindex?: boolean;
     ogTitle?: string | null;
     ogDescription?: string | null;
     ogImage?: string | null;
@@ -104,19 +131,13 @@ export default function SeoAuditWidget() {
   const widgetTopRef = useRef<HTMLDivElement | null>(null);
 
   const scanSteps = [
-    "Establishing secure connection & inspecting SSL certificate...",
-    "Measuring real TTFB response latency & server CDN speed...",
-    "Analyzing <title>, meta description & H1/H2 semantic hierarchy...",
-    "Verifying robots.txt, XML sitemap & search indexability...",
-    "Extracting Open Graph tags, Twitter card & Schema JSON-LD...",
-    "Calculating genuine Core Web Vitals & Google SERP ranking...",
+    "Establishing HTTPS connection & checking HTTP status...",
+    "Measuring real TTFB server latency & HTML compression...",
+    "Parsing <title>, meta description & H1/H2 hierarchy...",
+    "Verifying robots.txt, XML sitemap & indexability directives...",
+    "Validating Schema JSON-LD, OpenGraph & render-blocking scripts...",
+    "Auditing security headers & compiling verified audit grade...",
   ];
-
-  useEffect(() => {
-    return () => {
-      if (scanIntervalRef.current) clearInterval(scanIntervalRef.current);
-    };
-  }, []);
 
   const scrollToTop = () => {
     if (widgetTopRef.current) {
@@ -124,9 +145,9 @@ export default function SeoAuditWidget() {
     }
   };
 
-  const handleStartAudit = async (e?: React.FormEvent) => {
-    if (e) e.preventDefault();
-    if (!url.trim()) return;
+  const runAuditForUrl = async (targetUrl: string) => {
+    const cleanTarget = targetUrl.trim();
+    if (!cleanTarget) return;
 
     setStage("scanning");
     setScanStep(0);
@@ -134,20 +155,16 @@ export default function SeoAuditWidget() {
     setAuditData(null);
     setActiveTab("overview");
 
+    if (scanIntervalRef.current) clearInterval(scanIntervalRef.current);
     scanIntervalRef.current = setInterval(() => {
-      setScanStep((prev) => {
-        if (prev < scanSteps.length - 1) {
-          return prev + 1;
-        }
-        return prev;
-      });
+      setScanStep((prev) => (prev < scanSteps.length - 1 ? prev + 1 : prev));
     }, 550);
 
     try {
       const res = await fetch("/api/audit", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ url: url.trim() }),
+        body: JSON.stringify({ url: cleanTarget }),
       });
 
       const data = await res.json();
@@ -166,6 +183,31 @@ export default function SeoAuditWidget() {
       setErrorMessage("Network timeout or unreachable domain. Please verify that the URL is accessible.");
       setStage("error");
     }
+  };
+
+  useEffect(() => {
+    let initTimer: ReturnType<typeof setTimeout> | undefined;
+    if (typeof window !== "undefined") {
+      const params = new URLSearchParams(window.location.search);
+      const queryUrl = params.get("url");
+      if (queryUrl && queryUrl.trim()) {
+        const clean = queryUrl.trim();
+        initTimer = setTimeout(() => {
+          setUrl(clean);
+          void runAuditForUrl(clean);
+        }, 0);
+      }
+    }
+    return () => {
+      if (initTimer) clearTimeout(initTimer);
+      if (scanIntervalRef.current) clearInterval(scanIntervalRef.current);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const handleStartAudit = async (e?: React.FormEvent) => {
+    if (e) e.preventDefault();
+    await runAuditForUrl(url);
   };
 
   const handleBackToAudit = () => {
@@ -215,13 +257,13 @@ export default function SeoAuditWidget() {
         <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-10 animate-mark-fade-up relative z-10">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] text-[#1d4ed8] text-xs font-bold mb-4 border border-[#bfdbfe] shadow-xs">
             <span className="text-[#2563eb]">⚡</span>
-            <span>Instant Global Performance &amp; Ranking Checker</span>
+            <span>Live Technical SEO &amp; Latency Diagnostic</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0f172a] tracking-tight leading-tight">
-            Audit Your Website&apos;s SEO, Speed &amp; Ranking in 30 Seconds
+            Audit Your Website&apos;s SEO, Speed &amp; Security in Seconds
           </h2>
           <p className="text-xs sm:text-sm text-[#475569] mt-2.5 max-w-xl mx-auto leading-relaxed">
-            Enter your live domain to inspect real-time meta tags, Google SERP ranking position, TTFB speed, Core Web Vitals, and indexing health.
+            Enter your live domain to inspect real-time HTML metadata, TTFB latency, robots.txt &amp; XML sitemaps, Schema JSON-LD, and security headers.
           </p>
         </div>
       )}
@@ -382,10 +424,10 @@ export default function SeoAuditWidget() {
               </p>
             </div>
 
-            {/* Ranking Position Badge */}
+            {/* Overall Readiness Grade Badge */}
             <div className="bg-[#edf5fd] border border-[#bfdbfe] rounded-2xl p-3 sm:p-4 text-center sm:text-right shrink-0">
               <span className="text-[10px] uppercase font-bold text-[#64748b] tracking-wider block">
-                Google Search Position
+                Overall Audit Grade
               </span>
               <span className="text-lg sm:text-xl font-black text-[#1d4ed8] block">
                 {auditData.rankingDetails.estimatedPosition}
@@ -410,21 +452,21 @@ export default function SeoAuditWidget() {
             <div className={`p-4 rounded-2xl border text-center ${getScoreColor(auditData.scores.speed)}`}>
               <span className="text-2xl sm:text-3xl font-black block">{auditData.scores.speed}/100</span>
               <span className="text-[11px] font-bold uppercase tracking-wider block mt-1 text-[#0f172a]">
-                Speed &amp; Latency
+                Speed &amp; Payload
               </span>
             </div>
 
             <div className={`p-4 rounded-2xl border text-center ${getScoreColor(auditData.scores.security)}`}>
               <span className="text-2xl sm:text-3xl font-black block">{auditData.scores.security}/100</span>
               <span className="text-[11px] font-bold uppercase tracking-wider block mt-1 text-[#0f172a]">
-                Security &amp; SSL
+                Security &amp; Headers
               </span>
             </div>
 
             <div className={`p-4 rounded-2xl border text-center ${getScoreColor(auditData.scores.ranking)}`}>
               <span className="text-2xl sm:text-3xl font-black block">{auditData.scores.ranking}/100</span>
               <span className="text-[11px] font-bold uppercase tracking-wider block mt-1 text-[#0f172a]">
-                Overall Ranking
+                Overall Readiness
               </span>
             </div>
           </div>
@@ -516,81 +558,137 @@ export default function SeoAuditWidget() {
                 </div>
               </div>
 
-              {/* Core Web Vitals Metric Cards */}
+              {/* Measured Speed & Core Web Vitals Cards (100% Real Telemetry — No Fake Numbers) */}
               <div>
                 <h4 className="text-xs font-bold uppercase tracking-wider text-[#475569] mb-3">
-                  Core Web Vitals Metrics (Field &amp; Lab Data)
+                  {auditData.coreWebVitals?.verified
+                    ? "Verified Core Web Vitals (Google Lighthouse)"
+                    : "Live Measured Performance & Payload Telemetry"}
                 </h4>
-                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-                  <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                    <span className="text-[11px] text-[#64748b] block font-semibold">LCP (Largest Paint)</span>
-                    <span className="text-lg font-bold text-[#0f172a] block my-1">
-                      {auditData.coreWebVitals?.lcp || "1.2s"}
-                    </span>
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full inline-block">
-                      {auditData.coreWebVitals?.lcpStatus || "Good"}
-                    </span>
-                  </div>
+                {auditData.coreWebVitals?.verified ? (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
+                      <span className="text-[11px] text-[#64748b] block font-semibold">LCP (Largest Paint)</span>
+                      <span className="text-lg font-bold text-[#0f172a] block my-1">
+                        {auditData.coreWebVitals.lcp}
+                      </span>
+                      <span className="text-[10px] font-bold text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-2 py-0.5 rounded-full inline-block">
+                        {auditData.coreWebVitals.lcpStatus}
+                      </span>
+                    </div>
 
-                  <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                    <span className="text-[11px] text-[#64748b] block font-semibold">FID / INP (Latency)</span>
-                    <span className="text-lg font-bold text-[#0f172a] block my-1">
-                      {auditData.coreWebVitals?.fid || "24ms"}
-                    </span>
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full inline-block">
-                      {auditData.coreWebVitals?.fidStatus || "Good"}
-                    </span>
-                  </div>
+                    <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
+                      <span className="text-[11px] text-[#64748b] block font-semibold">TBT / INP (Blocking)</span>
+                      <span className="text-lg font-bold text-[#0f172a] block my-1">
+                        {auditData.coreWebVitals.fid}
+                      </span>
+                      <span className="text-[10px] font-bold text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-2 py-0.5 rounded-full inline-block">
+                        {auditData.coreWebVitals.fidStatus}
+                      </span>
+                    </div>
 
-                  <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                    <span className="text-[11px] text-[#64748b] block font-semibold">CLS (Visual Shift)</span>
-                    <span className="text-lg font-bold text-[#0f172a] block my-1">
-                      {auditData.coreWebVitals?.cls || "0.02"}
-                    </span>
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full inline-block">
-                      {auditData.coreWebVitals?.clsStatus || "Good"}
-                    </span>
-                  </div>
+                    <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
+                      <span className="text-[11px] text-[#64748b] block font-semibold">CLS (Visual Shift)</span>
+                      <span className="text-lg font-bold text-[#0f172a] block my-1">
+                        {auditData.coreWebVitals.cls}
+                      </span>
+                      <span className="text-[10px] font-bold text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-2 py-0.5 rounded-full inline-block">
+                        {auditData.coreWebVitals.clsStatus}
+                      </span>
+                    </div>
 
-                  <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
-                    <span className="text-[11px] text-[#64748b] block font-semibold">FCP (First Contentful)</span>
-                    <span className="text-lg font-bold text-[#0f172a] block my-1">
-                      {auditData.coreWebVitals?.fcp || "0.8s"}
-                    </span>
-                    <span className="text-[10px] font-bold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full inline-block">
-                      {auditData.coreWebVitals?.fcpStatus || "Good"}
-                    </span>
+                    <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
+                      <span className="text-[11px] text-[#64748b] block font-semibold">FCP (First Paint)</span>
+                      <span className="text-lg font-bold text-[#0f172a] block my-1">
+                        {auditData.coreWebVitals.fcp}
+                      </span>
+                      <span className="text-[10px] font-bold text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-2 py-0.5 rounded-full inline-block">
+                        {auditData.coreWebVitals.fcpStatus}
+                      </span>
+                    </div>
                   </div>
-                </div>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
+                      <span className="text-[11px] text-[#64748b] block font-semibold">Server TTFB</span>
+                      <span className="text-lg font-bold text-[#0f172a] block my-1">
+                        {auditData.metrics.responseTimeMs} ms
+                      </span>
+                      <span className="text-[10px] font-bold text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-2 py-0.5 rounded-full inline-block">
+                        {auditData.measuredTelemetry?.ttfbStatus || "Measured"}
+                      </span>
+                    </div>
+
+                    <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
+                      <span className="text-[11px] text-[#64748b] block font-semibold">HTML Payload</span>
+                      <span className="text-lg font-bold text-[#0f172a] block my-1">
+                        {auditData.metrics.htmlSizeKb} KB
+                      </span>
+                      <span className="text-[10px] font-bold text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-2 py-0.5 rounded-full inline-block">
+                        {auditData.metrics.contentEncoding && auditData.metrics.contentEncoding !== "none"
+                          ? auditData.metrics.contentEncoding
+                          : "Uncompressed"}
+                      </span>
+                    </div>
+
+                    <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
+                      <span className="text-[11px] text-[#64748b] block font-semibold">Blocking Scripts</span>
+                      <span className="text-lg font-bold text-[#0f172a] block my-1">
+                        {auditData.metrics.renderBlockingScripts ?? 0}
+                      </span>
+                      <span className="text-[10px] font-bold text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-2 py-0.5 rounded-full inline-block">
+                        {(auditData.metrics.renderBlockingScripts ?? 0) === 0 ? "Clean <head>" : "Needs Defer"}
+                      </span>
+                    </div>
+
+                    <div className="bg-[#f8fafc] border border-[#bfdbfe] p-3.5 rounded-xl text-center">
+                      <span className="text-[11px] text-[#64748b] block font-semibold">Indexable Words</span>
+                      <span className="text-lg font-bold text-[#0f172a] block my-1">
+                        {auditData.metrics.wordCount.toLocaleString()}
+                      </span>
+                      <span className="text-[10px] font-bold text-[#1d4ed8] bg-[#edf5fd] border border-[#bfdbfe] px-2 py-0.5 rounded-full inline-block">
+                        {auditData.metrics.wordCount >= 350 ? "Strong Depth" : auditData.metrics.wordCount >= 150 ? "Moderate" : "Thin Content"}
+                      </span>
+                    </div>
+                  </div>
+                )}
               </div>
 
-              {/* Ranking Strengths & Growth Levers */}
+              {/* Strengths & Flagged Opportunities */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="bg-emerald-50 border border-emerald-200 p-4 rounded-2xl">
                   <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 block mb-2.5">
-                    ✓ Verified Ranking Strengths
+                    ✓ Verified Strengths ({auditData.rankingDetails.strengths.length})
                   </span>
                   <ul className="space-y-1.5 text-xs text-emerald-950">
-                    {auditData.rankingDetails.strengths.map((s, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-emerald-700 font-bold">✓</span>
-                        <span>{s}</span>
-                      </li>
-                    ))}
+                    {auditData.rankingDetails.strengths.length > 0 ? (
+                      auditData.rankingDetails.strengths.map((s, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="text-emerald-700 font-bold">✓</span>
+                          <span>{s}</span>
+                        </li>
+                      ))
+                    ) : (
+                      <li className="text-emerald-800/80">No major verified strengths yet — see fixes tab.</li>
+                    )}
                   </ul>
                 </div>
 
                 <div className="bg-amber-50 border border-amber-200 p-4 rounded-2xl">
                   <span className="text-xs font-bold uppercase tracking-wider text-amber-800 block mb-2.5">
-                    ⚡ High-Impact Growth Opportunities
+                    ⚡ Top Detected Opportunities ({auditData.rankingDetails.opportunities.length})
                   </span>
                   <ul className="space-y-1.5 text-xs text-amber-950">
-                    {auditData.rankingDetails.opportunities.map((o, idx) => (
-                      <li key={idx} className="flex items-start gap-2">
-                        <span className="text-amber-700 font-bold">→</span>
-                        <span>{o}</span>
-                      </li>
-                    ))}
+                    {auditData.rankingDetails.opportunities.length > 0 ? (
+                      auditData.rankingDetails.opportunities.map((o, idx) => (
+                        <li key={idx} className="flex items-start gap-2">
+                          <span className="text-amber-700 font-bold">→</span>
+                          <span>{o}</span>
+                        </li>
+                      ))
+                    ) : (
+                      <li className="text-emerald-800 font-semibold">✓ Zero critical on-page bottlenecks detected!</li>
+                    )}
                   </ul>
                 </div>
               </div>
@@ -739,22 +837,46 @@ export default function SeoAuditWidget() {
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
                   <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
                     <span className="text-[#0f172a] font-medium">Robots.txt File</span>
-                    <span className={`font-bold ${auditData.metrics.hasRobotsTxt ? "text-emerald-700" : "text-rose-700"}`}>
-                      {auditData.metrics.hasRobotsTxt ? "✓ Verified Online" : "✗ Missing (/robots.txt)"}
+                    <span
+                      className={`font-bold ${
+                        auditData.metrics.robotsBlocksAll
+                          ? "text-rose-700"
+                          : auditData.metrics.hasRobotsTxt
+                          ? "text-emerald-700"
+                          : "text-rose-700"
+                      }`}
+                    >
+                      {auditData.metrics.robotsBlocksAll
+                        ? "⚠ Disallow: / (Blocking)"
+                        : auditData.metrics.hasRobotsTxt
+                        ? "✓ Verified Online"
+                        : "✗ Missing (/robots.txt)"}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
                     <span className="text-[#0f172a] font-medium">XML Sitemap</span>
                     <span className={`font-bold ${auditData.metrics.hasSitemap ? "text-emerald-700" : "text-amber-700"}`}>
-                      {auditData.metrics.hasSitemap ? "✓ Verified Online" : "✗ Missing (/sitemap.xml)"}
+                      {auditData.metrics.hasSitemap ? "✓ Valid XML Verified" : "✗ Missing XML Sitemap"}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
                     <span className="text-[#0f172a] font-medium">Canonical Tag</span>
-                    <span className={`font-bold ${auditData.metrics.hasCanonical ? "text-emerald-700" : "text-amber-700"}`}>
-                      {auditData.metrics.hasCanonical ? "✓ Present & Active" : "✗ Missing Canonical"}
+                    <span
+                      className={`font-bold ${
+                        auditData.metrics.canonicalMismatch
+                          ? "text-rose-700"
+                          : auditData.metrics.hasCanonical
+                          ? "text-emerald-700"
+                          : "text-amber-700"
+                      }`}
+                    >
+                      {auditData.metrics.canonicalMismatch
+                        ? "⚠ Cross-Domain Canonical"
+                        : auditData.metrics.hasCanonical
+                        ? "✓ Present & Active"
+                        : "✗ Missing Canonical"}
                     </span>
                   </div>
 
@@ -767,15 +889,15 @@ export default function SeoAuditWidget() {
 
                   <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
                     <span className="text-[#0f172a] font-medium">Robots Meta Directive</span>
-                    <span className="text-[#475569] font-mono">
-                      {auditData.metrics.robotsMeta || "index, follow"}
+                    <span className={`font-mono font-semibold ${auditData.metrics.isNoindex ? "text-rose-700" : "text-[#475569]"}`}>
+                      {auditData.metrics.robotsMeta || "index, follow (default)"}
                     </span>
                   </div>
 
                   <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
                     <span className="text-[#0f172a] font-medium">HTML Language Tag</span>
-                    <span className="text-[#475569] font-mono">
-                      {auditData.metrics.pageLang || "en"}
+                    <span className={`font-mono font-semibold ${auditData.metrics.pageLang ? "text-[#475569]" : "text-amber-700"}`}>
+                      {auditData.metrics.pageLang || "Not declared"}
                     </span>
                   </div>
                 </div>
@@ -797,13 +919,37 @@ export default function SeoAuditWidget() {
                   <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
                     <span className="text-[#0f172a] font-medium">SSL / HTTPS Encryption</span>
                     <span className={`font-bold ${auditData.metrics.isHttps ? "text-emerald-700" : "text-rose-700"}`}>
-                      {auditData.metrics.isHttps ? "✓ Valid SSL Certificate" : "✗ Not Secure (HTTP)"}
+                      {auditData.metrics.isHttps ? "✓ Valid HTTPS Connection" : "✗ Not Secure (HTTP)"}
                     </span>
                   </div>
                   <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
                     <span className="text-[#0f172a] font-medium">Server Status</span>
                     <span className="text-emerald-700 font-bold">
                       HTTP {auditData.httpStatus} OK
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
+                    <span className="text-[#0f172a] font-medium">HSTS Header</span>
+                    <span className={`font-bold ${auditData.metrics.hasHsts ? "text-emerald-700" : "text-amber-700"}`}>
+                      {auditData.metrics.hasHsts ? "✓ Active" : "✗ Missing"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
+                    <span className="text-[#0f172a] font-medium">X-Content-Type-Options</span>
+                    <span className={`font-bold ${auditData.metrics.hasXcto ? "text-emerald-700" : "text-amber-700"}`}>
+                      {auditData.metrics.hasXcto ? "✓ nosniff" : "✗ Missing"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
+                    <span className="text-[#0f172a] font-medium">Clickjacking Guard</span>
+                    <span className={`font-bold ${auditData.metrics.hasXfo ? "text-emerald-700" : "text-amber-700"}`}>
+                      {auditData.metrics.hasXfo ? "✓ Active" : "✗ Missing"}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
+                    <span className="text-[#0f172a] font-medium">Content-Security-Policy</span>
+                    <span className={`font-bold ${auditData.metrics.hasCsp ? "text-emerald-700" : "text-slate-600"}`}>
+                      {auditData.metrics.hasCsp ? "✓ Configured" : "— Not set"}
                     </span>
                   </div>
                 </div>
@@ -828,9 +974,15 @@ export default function SeoAuditWidget() {
                     </span>
                   </div>
                   <div className="flex items-start justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
+                    <span className="text-[#64748b] shrink-0 mr-4">og:image</span>
+                    <span className="text-[#475569] text-right font-mono truncate max-w-sm">
+                      {auditData.metrics.ogImage || "Not configured"}
+                    </span>
+                  </div>
+                  <div className="flex items-start justify-between p-2.5 bg-white rounded-xl border border-[#bfdbfe]">
                     <span className="text-[#64748b] shrink-0 mr-4">twitter:card</span>
-                    <span className="text-[#1d4ed8] font-mono font-bold">
-                      {auditData.metrics.twitterCard || "summary"}
+                    <span className={`font-mono font-bold ${auditData.metrics.twitterCard ? "text-[#1d4ed8]" : "text-amber-700"}`}>
+                      {auditData.metrics.twitterCard || "Not configured"}
                     </span>
                   </div>
                 </div>
