@@ -129,28 +129,28 @@ export async function GET(req: NextRequest) {
         const [sbLeads, sbPayments, sbInteractions, sbAudits] = await Promise.all([
           withTimeout(
             Promise.resolve(
-              supabase.from("leads").select("*").order("createdAt", { ascending: false }).limit(250)
+              supabase.from("leads").select("*").order("createdAt", { ascending: false }).limit(1000)
             ) as Promise<{ data: typeof leads | null }>,
             3000,
             { data: null }
           ),
           withTimeout(
             Promise.resolve(
-              supabase.from("payments").select("*").order("createdAt", { ascending: false }).limit(250)
+              supabase.from("payments").select("*").order("createdAt", { ascending: false }).limit(1000)
             ) as Promise<{ data: typeof payments | null }>,
             3000,
             { data: null }
           ),
           withTimeout(
             Promise.resolve(
-              supabase.from("interactions").select("*").order("createdAt", { ascending: false }).limit(250)
+              supabase.from("interactions").select("*").order("createdAt", { ascending: false }).limit(1000)
             ) as Promise<{ data: typeof interactions | null }>,
             3000,
             { data: null }
           ),
           withTimeout(
             Promise.resolve(
-              supabase.from("audits").select("*").order("createdAt", { ascending: false }).limit(200)
+              supabase.from("audits").select("*").order("createdAt", { ascending: false }).limit(500)
             ) as Promise<{ data: typeof audits | null }>,
             3000,
             { data: null }

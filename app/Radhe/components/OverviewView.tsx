@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   Users,
@@ -14,17 +14,21 @@ import {
   ExternalLink,
   Inbox,
   Sparkles,
+  CalendarDays,
 } from "lucide-react";
 import { LeadItem, PaymentItem, AuditItem, WhatsAppItem } from "../types";
 import { AdminViewType } from "./AdminSidebar";
+import { getCurrentMonthIST, getISTDateKey, getISTMonthKey, getTodayIST } from "@/lib/dateFilter";
 
 interface OverviewViewProps {
   leads: LeadItem[];
+  allLeads: LeadItem[];
   whatsapp: WhatsAppItem[];
   payments: PaymentItem[];
   audits: AuditItem[];
   liveBlogsCount: number;
   liveProjectsCount: number;
+  activeFilterLabel: string;
   onNavigate: (view: AdminViewType) => void;
   onOpenAddLeadModal: () => void;
   onOpenAddPaymentModal: () => void;
@@ -34,16 +38,40 @@ interface OverviewViewProps {
 
 export default function OverviewView({
   leads,
+  allLeads,
   whatsapp,
   payments,
   audits,
   liveBlogsCount,
   liveProjectsCount,
+  activeFilterLabel,
   onNavigate,
   onOpenAddLeadModal,
 }: OverviewViewProps) {
   const newInquiriesCount = leads.filter((l) => l.status === "new").length;
   const recentInquiries = leads.slice(0, 8);
+
+  const [todayKey, setTodayKey] = useState("");
+  const [monthKey, setMonthKey] = useState("");
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      setTodayKey(getTodayIST());
+      setMonthKey(getCurrentMonthIST());
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  const { todayCount, monthCount } = useMemo(() => {
+    if (!todayKey || !monthKey) return { todayCount: 0, monthCount: 0 };
+    let tCount = 0;
+    let mCount = 0;
+    for (const item of allLeads) {
+      if (getISTDateKey(item.createdAt) === todayKey) tCount++;
+      if (getISTMonthKey(item.createdAt) === monthKey) mCount++;
+    }
+    return { todayCount: tCount, monthCount: mCount };
+  }, [allLeads, todayKey, monthKey]);
 
   return (
     <div className="space-y-6 animate-in fade-in duration-300">
@@ -56,11 +84,11 @@ export default function OverviewView({
             </h1>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-              Live Website Sync
+              Live Data Only
             </span>
           </div>
           <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-1">
-            Centralized CRM, all website inquiries, WhatsApp chats, SEO audits, and Blog / Project CMS for{" "}
+            Showing real-time synced data for <strong>{activeFilterLabel}</strong> from{" "}
             <Link href="/" target="_blank" className="text-indigo-500 font-semibold hover:underline">
               balajiprimemedia.in
             </Link>.
@@ -95,7 +123,34 @@ export default function OverviewView({
         </div>
       </div>
 
-      {/* 4 Clean Real-Time Metric Tiles */}
+      {/* Live Day & Month Pulse Banner */}
+      <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="px-4 py-3 rounded-xl bg-white dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs">
+          <span className="text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-2">
+            <CalendarDays className="w-4 h-4 text-emerald-500" />
+            <span>Today&apos;s Live Inquiries (IST)</span>
+          </span>
+          <strong className="text-base font-black text-slate-900 dark:text-white">{todayCount}</strong>
+        </div>
+
+        <div className="px-4 py-3 rounded-xl bg-white dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs">
+          <span className="text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-2">
+            <CalendarDays className="w-4 h-4 text-indigo-500" />
+            <span>This Month&apos;s Inquiries</span>
+          </span>
+          <strong className="text-base font-black text-slate-900 dark:text-white">{monthCount}</strong>
+        </div>
+
+        <div className="px-4 py-3 rounded-xl bg-white dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-800 flex items-center justify-between text-xs">
+          <span className="text-slate-500 dark:text-slate-400 font-semibold flex items-center gap-2">
+            <CalendarDays className="w-4 h-4 text-blue-500" />
+            <span>All-Time Stored Inquiries</span>
+          </span>
+          <strong className="text-base font-black text-slate-900 dark:text-white">{allLeads.length}</strong>
+        </div>
+      </div>
+
+      {/* 4 Clean Real-Time Metric Tiles (Synced to Selected Date/Month) */}
       <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
         <button
           type="button"
@@ -111,7 +166,7 @@ export default function OverviewView({
             </span>
           </div>
           <div className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
-            All Website Inquiries
+            Filtered Inquiries
           </div>
           <div className="text-2xl font-black text-slate-900 dark:text-white mt-0.5">
             {leads.length}
@@ -192,7 +247,7 @@ export default function OverviewView({
             {payments.length} Orders
           </div>
           <div className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center justify-between">
-            <span>Checkout &amp; audit telemetry</span>
+            <span>Filtered period totals</span>
             <ArrowRight className="w-3.5 h-3.5 opacity-60 group-hover:translate-x-0.5 transition-transform" />
           </div>
         </button>
@@ -204,10 +259,10 @@ export default function OverviewView({
           <div className="px-5 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
             <div>
               <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
-                Recent Website Inquiries
+                Inquiries in Selected Period ({activeFilterLabel})
               </h2>
               <p className="text-[11px] text-slate-400">
-                Latest live submissions across Contact, Services, Guest Post, Email &amp; WhatsApp
+                100% live records across Contact, Services, Guest Post, Email &amp; WhatsApp
               </p>
             </div>
             <button
@@ -223,7 +278,7 @@ export default function OverviewView({
             <div className="py-12 px-6 text-center">
               <Inbox className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto mb-2" />
               <p className="text-xs font-semibold text-slate-500 dark:text-slate-400">
-                No inquiries received yet. When visitors submit forms or click WhatsApp/Email on balajiprimemedia.in, they appear here automatically.
+                No live inquiries found for <strong>{activeFilterLabel}</strong>. Try selecting another date, month, or &ldquo;All Time&rdquo;.
               </p>
             </div>
           ) : (
@@ -263,7 +318,7 @@ export default function OverviewView({
                           {lead.service}
                         </div>
                         <div className="text-[11px] text-slate-400 truncate">
-                          {lead.date || lead.createdAt.slice(0, 10)}
+                          {lead.date || lead.createdAt.slice(0, 10)} {lead.time ? `• ${lead.time}` : ""}
                         </div>
                       </td>
                       <td className="py-3 px-5 whitespace-nowrap">
@@ -287,14 +342,14 @@ export default function OverviewView({
           )}
         </div>
 
-        {/* Website Modules Quick Panel */}
+        {/* Quick CMS & Live Pages Panel */}
         <div className="lg:col-span-4 space-y-4">
           <div className="p-5 rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
             <h2 className="text-sm font-extrabold text-slate-900 dark:text-white">
               Quick Website Publishing
             </h2>
             <p className="text-xs text-slate-500 dark:text-slate-400">
-              Add content from Admin and publish directly to your public website:
+              Publish articles &amp; projects straight to your live website:
             </p>
             <div className="space-y-2 pt-1">
               <button

@@ -545,7 +545,7 @@ export async function fetchLeadsFromNeon(): Promise<any[]> {
 
   try {
     await initNeonTables();
-    const result = await pool.query(`SELECT * FROM leads WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 400`);
+    const result = await pool.query(`SELECT * FROM leads WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 1000`);
     return result.rows || [];
   } catch (err) {
     console.warn("[Neon Fetch Leads Error]:", err);
@@ -562,7 +562,7 @@ export async function fetchPaymentsFromNeon(): Promise<any[]> {
 
   try {
     await initNeonTables();
-    const result = await pool.query(`SELECT * FROM payments WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 300`);
+    const result = await pool.query(`SELECT * FROM payments WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 1000`);
     return result.rows || [];
   } catch (err) {
     console.warn("[Neon Fetch Payments Error]:", err);
@@ -580,7 +580,7 @@ export async function fetchInteractionsFromNeon(): Promise<any[]> {
   try {
     await initNeonTables();
     const result = await pool.query(
-      `SELECT * FROM interactions WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 400`
+      `SELECT * FROM interactions WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 1000`
     );
     return result.rows || [];
   } catch (err) {
@@ -599,7 +599,7 @@ export async function fetchAuditsFromNeon(): Promise<any[]> {
   try {
     await initNeonTables();
     const result = await pool.query(
-      `SELECT * FROM audits WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 300`
+      `SELECT * FROM audits WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 500`
     );
     return result.rows || [];
   } catch (err) {

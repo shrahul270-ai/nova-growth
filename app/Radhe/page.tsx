@@ -1,10 +1,18 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import * as XLSX from "xlsx";
 
 import AdminSidebar, { AdminViewType } from "./components/AdminSidebar";
 import AdminHeader from "./components/AdminHeader";
+import AdminDateFilterBar from "./components/AdminDateFilterBar";
+import {
+  AdminDateFilter,
+  formatAdminDateFilterLabel,
+  getCurrentMonthIST,
+  getTodayIST,
+  matchesAdminDateFilter,
+} from "@/lib/dateFilter";
 import OverviewView from "./components/OverviewView";
 import LeadsView from "./components/LeadsView";
 import ServicesView from "./components/ServicesView";
@@ -47,6 +55,22 @@ export default function AdminMasterDashboard() {
 
   const [searchQuery, setSearchQuery] = useState("");
   const [currencyRegion, setCurrencyRegion] = useState<"USD" | "INR" | "GBP" | "AED">("USD");
+  const [dateFilter, setDateFilter] = useState<AdminDateFilter>({
+    mode: "all",
+    specificDate: "",
+    specificMonth: "",
+  });
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => {
+      setDateFilter((prev) => ({
+        ...prev,
+        specificDate: prev.specificDate || getTodayIST(),
+        specificMonth: prev.specificMonth || getCurrentMonthIST(),
+      }));
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
 
   // Clean Real Live Database States (no fake demo clutter mixing with real clients)
   const [leads, setLeads] = useState<LeadItem[]>([]);
@@ -479,6 +503,35 @@ export default function AdminMasterDashboard() {
     } catch {}
   };
 
+  const filteredLeads = useMemo(
+    () => leads.filter((l) => matchesAdminDateFilter(l.createdAt, dateFilter)),
+    [leads, dateFilter]
+  );
+
+  const filteredWhatsApp = useMemo(
+    () => whatsapp.filter((w) => matchesAdminDateFilter(w.createdAt, dateFilter)),
+    [whatsapp, dateFilter]
+  );
+
+  const filteredPayments = useMemo(
+    () => payments.filter((p) => matchesAdminDateFilter(p.createdAt, dateFilter)),
+    [payments, dateFilter]
+  );
+
+  const filteredAudits = useMemo(
+    () => audits.filter((a) => matchesAdminDateFilter(a.createdAt, dateFilter)),
+    [audits, dateFilter]
+  );
+
+  const activeFilterLabel = formatAdminDateFilterLabel(dateFilter);
+  const showDateFilterBar =
+    activeView === "overview" ||
+    activeView === "leads" ||
+    activeView === "whatsapp" ||
+    activeView === "finances" ||
+    activeView === "invoices" ||
+    activeView === "audits";
+
   if (isAuthenticated === null) {
     return (
       <div className="min-h-screen bg-[#090d16] flex items-center justify-center p-4">
@@ -524,10 +577,10 @@ export default function AdminMasterDashboard() {
         isOpenMobile={isOpenMobile}
         setIsOpenMobile={setIsOpenMobile}
         onLogout={handleLogout}
-        leadCount={leads.filter((l) => l.status === "new").length}
-        whatsappCount={whatsapp.length}
-        paymentCount={payments.length}
-        auditCount={audits.length}
+        leadCount={filteredLeads.filter((l) => l.status === "new").length}
+        whatsappCount={filteredWhatsApp.length}
+        paymentCount={filteredPayments.length}
+        auditCount={filteredAudits.length}
         blogCount={liveBlogsCount}
         projectCount={liveProjectsCount}
       />
@@ -558,14 +611,41 @@ export default function AdminMasterDashboard() {
         />
 
         <main className="flex-1 p-3 sm:p-5 lg:p-8 max-w-7xl w-full mx-auto">
+          {showDateFilterBar && (
+            <AdminDateFilterBar
+              filter={dateFilter}
+              onChange={setDateFilter}
+              filteredCount={
+                activeView === "whatsapp"
+                  ? filteredWhatsApp.length
+                  : activeView === "finances" || activeView === "invoices"
+                  ? filteredPayments.length
+                  : activeView === "audits"
+                  ? filteredAudits.length
+                  : filteredLeads.length
+              }
+              totalCount={
+                activeView === "whatsapp"
+                  ? whatsapp.length
+                  : activeView === "finances" || activeView === "invoices"
+                  ? payments.length
+                  : activeView === "audits"
+                  ? audits.length
+                  : leads.length
+              }
+            />
+          )}
+
           {activeView === "overview" && (
             <OverviewView
-              leads={leads}
-              whatsapp={whatsapp}
-              payments={payments}
-              audits={audits}
+              leads={filteredLeads}
+              allLeads={leads}
+              whatsapp={filteredWhatsApp}
+              payments={filteredPayments}
+              audits={filteredAudits}
               liveBlogsCount={liveBlogsCount}
               liveProjectsCount={liveProjectsCount}
+              activeFilterLabel={activeFilterLabel}
               onNavigate={(v) => setActiveView(v)}
               onOpenAddLeadModal={() => setIsAddLeadOpen(true)}
               onOpenAddPaymentModal={() => setIsAddPaymentOpen(true)}
@@ -580,7 +660,7 @@ export default function AdminMasterDashboard() {
 
           {activeView === "leads" && (
             <LeadsView
-              leads={leads}
+              leads={filteredLeads}
               globalSearch={searchQuery}
               onOpenAddLeadModal={() => setIsAddLeadOpen(true)}
               onOpenCreateInvoiceWithLead={(lead) => {
@@ -643,7 +723,7 @@ export default function AdminMasterDashboard() {
 
           {(activeView === "finances" || activeView === "invoices") && (
             <FinancesView
-              payments={payments}
+              payments={filteredPayments}
               invoices={invoices}
               globalSearch={searchQuery}
               onOpenAddPaymentModal={() => setIsAddPaymentOpen(true)}
@@ -659,7 +739,7 @@ export default function AdminMasterDashboard() {
 
           {activeView === "audits" && (
             <AuditsView
-              audits={audits}
+              audits={filteredAudits}
               globalSearch={searchQuery}
               onRunAudit={handleRunAudit}
               isScanning={isScanningAudit}
@@ -668,7 +748,7 @@ export default function AdminMasterDashboard() {
 
           {activeView === "whatsapp" && (
             <WhatsAppView
-              conversations={whatsapp}
+              conversations={filteredWhatsApp}
               globalSearch={searchQuery}
               onOpenAddWhatsAppModal={() => setIsAddLeadOpen(true)}
               onUpdateStatus={handleUpdateWhatsAppStatus}

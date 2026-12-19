@@ -5,6 +5,7 @@ import {
   recordFailedLogin,
   resetLoginAttempts,
   setAdminSessionCookies,
+  PRIMARY_ADMIN_EMAIL,
 } from "@/lib/security";
 
 export async function POST(req: NextRequest) {
@@ -15,11 +16,12 @@ export async function POST(req: NextRequest) {
       "127.0.0.1";
 
     const body = await req.json().catch(() => ({}));
-    const email = body.email ? String(body.email).trim().toLowerCase() : "";
+    const rawEmail = body.email ? String(body.email).trim().toLowerCase() : "";
     const otp = body.otp ? String(body.otp).trim() : "";
     const accessToken = body.accessToken ? String(body.accessToken).trim() : "";
     const tokenHash = body.tokenHash ? String(body.tokenHash).trim() : "";
     const type = body.type ? String(body.type).trim() : "";
+    const email = rawEmail || PRIMARY_ADMIN_EMAIL;
 
     const identifier = `${ip}:otp:${email || "token"}`;
     const rateCheck = checkLoginRateLimit(identifier);

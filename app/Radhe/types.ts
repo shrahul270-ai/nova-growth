@@ -85,6 +85,7 @@ export interface PaymentItem {
   id: string;
   date: string;
   time: string;
+  createdAt?: string;
   clientName: string;
   clientEmail: string;
   domain: string;
@@ -126,6 +127,7 @@ export interface AuditItem {
   mobileScore: number;
   status: "Healthy" | "Attention" | "Critical";
   date: string;
+  createdAt?: string;
   responseTimeMs?: number;
   httpStatus?: number;
   title?: string;

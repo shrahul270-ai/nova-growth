@@ -16,7 +16,7 @@ const AUTHORIZED_ADMIN_EMAILS = (
   .map((e) => e.trim().toLowerCase())
   .filter(Boolean);
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "NehaS@9513";
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || "NehaS@0906";
 const ACCEPTED_PASSWORDS = [ADMIN_PASSWORD];
 
 // In-Memory Brute Force / Rate Limit Tracker
@@ -286,7 +286,7 @@ export function verifyAdminRequest(req: NextRequest): {
 /**
  * Sanitize User Inputs against XSS, null-bytes, & script injection
  */
-export function sanitizeInput(input: any): any {
+export function sanitizeInput<T>(input: T): T {
   if (typeof input !== "string") return input;
 
   return input
@@ -304,7 +304,7 @@ export function sanitizeInput(input: any): any {
     .replace(/onmouseover\s*=/gi, "")
     .replace(/eval\s*\(/gi, "")
     .replace(/expression\s*\(/gi, "")
-    .trim();
+    .trim() as T;
 }
 
 /**
