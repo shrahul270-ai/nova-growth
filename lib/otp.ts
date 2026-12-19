@@ -248,7 +248,7 @@ function buildOtpSubject(otp: string, reason: OtpAccessReason): string {
 }
 
 export function isEmailOtpConfigured(): boolean {
-  return hasCustomMailerConfigured();
+  return hasCustomMailerConfigured() || (isSupabaseConfigured && Boolean(supabase));
 }
 
 function hasCustomMailerConfigured(): boolean {
@@ -488,11 +488,50 @@ export async function requestAdminOtp(params: {
     };
   }
 
+  // Priority 3: Fallback to Supabase Auth Email OTP (if project is active & reachable)
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { error } = await supabase.auth.signInWithOtp({
+        email: targetEmail,
+        options: {
+          shouldCreateUser: true,
+          emailRedirectTo: `${params.originUrl.replace(/\/$/, "")}/Radhe`,
+        },
+      });
+
+      if (!error) {
+        updateRateTracker();
+        return {
+          success: true,
+          status: 200,
+          mode: "supabase",
+          message:
+            reason === "authorized_credentials"
+              ? `Password verified! OTP / verification email sent to ${targetEmail} via Supabase.`
+              : `Verification email sent to ${targetEmail} via Supabase. Confirm OTP to open Radhe.`,
+        };
+      }
+
+      return {
+        success: false,
+        status: 502,
+        error: `Supabase OTP unreachable (${error.message}). Add GMAIL_APP_PASSWORD in Vercel or check your active Supabase project.`,
+      };
+    } catch {
+      return {
+        success: false,
+        status: 502,
+        error:
+          "Supabase Auth project could not be reached and GMAIL_APP_PASSWORD is not set in Vercel.",
+      };
+    }
+  }
+
   return {
     success: false,
     status: 503,
     error:
-      "Gmail App Password is not set in Vercel yet. Add GMAIL_APP_PASSWORD in Vercel Settings -> Environment Variables and Redeploy so simple OTP & alert emails can be delivered to shrahul270@gmail.com.",
+      "Email OTP is not configured yet. Add GMAIL_APP_PASSWORD or an active Supabase URL in Vercel Environment Variables.",
   };
 }
 

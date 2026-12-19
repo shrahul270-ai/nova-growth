@@ -4,7 +4,7 @@ import dns from "dns";
 const NEON_CONNECTION_STRING =
   process.env.DATABASE_URL ||
   process.env.NEON_DATABASE_URL ||
-  "postgresql://neondb_owner:npg_yF6XDmWs2OYZ@ep-damp-wind-beoyl1fo-pooler.c-9.us-east-2.aws.neon.tech/neondb?sslmode=require&channel_binding=require";
+  "";
 
 export const isNeonConfigured = Boolean(NEON_CONNECTION_STRING);
 

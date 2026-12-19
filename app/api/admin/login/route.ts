@@ -112,9 +112,21 @@ export async function POST(req: NextRequest) {
     // 4. Credentials valid
     resetLoginAttempts(identifier);
 
-    // If Gmail App Password / Resend is not set in Vercel yet, allow authorized email + password
-    // to open /Radhe cleanly while still logging & blocking unauthorized attempts.
-    if (!isEmailOtpConfigured()) {
+    // Try sending 2-Step Email OTP (via Resend / Gmail SMTP / Supabase Auth).
+    // If no working email provider is reachable yet, allow verified email + password
+    // to open /Radhe so the owner is never locked out while configuring email/Supabase.
+    const otpResult = isEmailOtpConfigured()
+      ? await requestAdminOtp({
+          email: PRIMARY_ADMIN_EMAIL,
+          ip,
+          originUrl,
+          userAgent,
+          reason: "authorized_credentials",
+          attemptedEmail: email,
+        })
+      : { success: false, status: 503, mode: undefined, message: undefined };
+
+    if (!otpResult.success) {
       const response = NextResponse.json({
         success: true,
         authenticated: true,
@@ -122,28 +134,6 @@ export async function POST(req: NextRequest) {
         message: "Login successful! Welcome back to Radhe.",
       });
       return setAdminSessionCookies(response, PRIMARY_ADMIN_EMAIL);
-    }
-
-    // When email transport IS configured, enforce 2-Step Email OTP confirmation
-    const otpResult = await requestAdminOtp({
-      email: PRIMARY_ADMIN_EMAIL,
-      ip,
-      originUrl,
-      userAgent,
-      reason: "authorized_credentials",
-      attemptedEmail: email,
-    });
-
-    if (!otpResult.success) {
-      return NextResponse.json(
-        {
-          success: false,
-          requiresOtp: false,
-          cooldownSeconds: otpResult.cooldownSeconds,
-          error: otpResult.error || "Password verified, but failed to deliver OTP email.",
-        },
-        { status: otpResult.status }
-      );
     }
 
     return NextResponse.json({
