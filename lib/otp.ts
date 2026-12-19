@@ -247,8 +247,16 @@ function buildOtpSubject(otp: string, reason: OtpAccessReason): string {
   return `Your Radhe login OTP: ${otp}`;
 }
 
+const PRIMARY_ADMIN_WHATSAPP = (
+  process.env.ADMIN_WHATSAPP_NUMBER || "917690868932"
+).replace(/[^0-9]/g, "");
+
 export function isEmailOtpConfigured(): boolean {
   return hasCustomMailerConfigured() || (isSupabaseConfigured && Boolean(supabase));
+}
+
+function hasWhatsAppConfigured(): boolean {
+  return Boolean(process.env.WHATSAPP_ACCESS_TOKEN && process.env.WHATSAPP_PHONE_NUMBER_ID);
 }
 
 function hasCustomMailerConfigured(): boolean {
@@ -257,7 +265,53 @@ function hasCustomMailerConfigured(): boolean {
     (process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD) &&
       (process.env.SMTP_USER || process.env.GMAIL_USER || PRIMARY_ADMIN_EMAIL)
   );
-  return hasResend || hasSmtp;
+  return hasResend || hasSmtp || hasWhatsAppConfigured();
+}
+
+async function sendViaWhatsAppCloud(
+  otp: string,
+  reason: OtpAccessReason,
+  attemptedEmail?: string
+): Promise<{ ok: boolean; error?: string }> {
+  const token = process.env.WHATSAPP_ACCESS_TOKEN;
+  const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
+  if (!token || !phoneNumberId || !PRIMARY_ADMIN_WHATSAPP) {
+    return { ok: false, error: "WhatsApp Cloud API not configured" };
+  }
+
+  const bodyText =
+    reason !== "authorized_credentials"
+      ? `Alert: Someone tried to open your Radhe page${
+          attemptedEmail ? ` (${attemptedEmail})` : " without valid email/password"
+        }. Confirmation OTP: ${otp}`
+      : `Your Radhe login verification OTP is: ${otp}. Valid for 10 minutes.`;
+
+  try {
+    const res = await fetch(`https://graph.facebook.com/v20.0/${phoneNumberId}/messages`, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        messaging_product: "whatsapp",
+        to: PRIMARY_ADMIN_WHATSAPP,
+        type: "text",
+        text: { body: bodyText },
+      }),
+    });
+
+    if (!res.ok) {
+      const errText = await res.text().catch(() => "WhatsApp API error");
+      return { ok: false, error: errText };
+    }
+    return { ok: true };
+  } catch (err: unknown) {
+    return {
+      ok: false,
+      error: err instanceof Error ? err.message : "WhatsApp delivery failed",
+    };
+  }
 }
 
 async function sendViaResend(
@@ -451,15 +505,15 @@ export async function requestAdminOtp(params: {
 
     await saveOtpChallenge(challenge);
 
-    let delivery = await sendViaResend(
+    let emailDelivery = await sendViaResend(
       targetEmail,
       otp,
       reason,
       params.ip,
       attempted
     );
-    if (!delivery.ok) {
-      delivery = await sendViaSmtp(
+    if (!emailDelivery.ok) {
+      emailDelivery = await sendViaSmtp(
         targetEmail,
         otp,
         reason,
@@ -468,13 +522,24 @@ export async function requestAdminOtp(params: {
       );
     }
 
-    if (!delivery.ok) {
+    const whatsappDelivery = hasWhatsAppConfigured()
+      ? await sendViaWhatsAppCloud(otp, reason, attempted)
+      : { ok: false, error: "WhatsApp not configured" };
+
+    if (!emailDelivery.ok && !whatsappDelivery.ok) {
       return {
         success: false,
         status: 502,
-        error: `Could not send verification email (${delivery.error || "mailer error"}).`,
+        error: `Could not send verification OTP (${emailDelivery.error || whatsappDelivery.error || "mailer error"}).`,
       };
     }
+
+    const deliveredChannels = [
+      emailDelivery.ok ? `Email (${targetEmail})` : null,
+      whatsappDelivery.ok ? `WhatsApp (+${PRIMARY_ADMIN_WHATSAPP})` : null,
+    ]
+      .filter(Boolean)
+      .join(" & ");
 
     updateRateTracker();
     return {
@@ -483,8 +548,8 @@ export async function requestAdminOtp(params: {
       mode: "code",
       message:
         reason === "authorized_credentials"
-          ? `Password verified! 6-digit confirmation OTP sent to ${targetEmail}.`
-          : `Security alert ("Someone wants to open your Radhe page") + confirmation OTP sent to ${targetEmail}.`,
+          ? `Password verified! 6-digit OTP sent to ${deliveredChannels}.`
+          : `Alert ("Someone tried to open your Radhe page") + OTP sent to ${deliveredChannels}.`,
     };
   }
 

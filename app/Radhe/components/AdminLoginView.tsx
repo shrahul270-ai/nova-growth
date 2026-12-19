@@ -333,7 +333,7 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
                   <span>Verifying...</span>
                 ) : (
                   <>
-                    <span>{password.trim() ? "Open Radhe Portal" : "Send Owner Email OTP"}</span>
+                    <span>{password.trim() ? "Verify Password & Get OTP" : "Send Owner OTP"}</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}

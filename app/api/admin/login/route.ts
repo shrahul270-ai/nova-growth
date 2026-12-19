@@ -1,13 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   verifyAdminCredentials,
-  setAdminSessionCookies,
   checkLoginRateLimit,
   recordFailedLogin,
   resetLoginAttempts,
   PRIMARY_ADMIN_EMAIL,
 } from "@/lib/security";
-import { requestAdminOtp, isEmailOtpConfigured } from "@/lib/otp";
+import { requestAdminOtp } from "@/lib/otp";
 
 export async function POST(req: NextRequest) {
   try {
@@ -109,31 +108,30 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. Credentials valid
+    // 4. Credentials valid -> STRICTLY require 2-Step OTP verification before opening /Radhe!
     resetLoginAttempts(identifier);
 
-    // Try sending 2-Step Email OTP (via Resend / Gmail SMTP / Supabase Auth).
-    // If no working email provider is reachable yet, allow verified email + password
-    // to open /Radhe so the owner is never locked out while configuring email/Supabase.
-    const otpResult = isEmailOtpConfigured()
-      ? await requestAdminOtp({
-          email: PRIMARY_ADMIN_EMAIL,
-          ip,
-          originUrl,
-          userAgent,
-          reason: "authorized_credentials",
-          attemptedEmail: email,
-        })
-      : { success: false, status: 503, mode: undefined, message: undefined };
+    const otpResult = await requestAdminOtp({
+      email: PRIMARY_ADMIN_EMAIL,
+      ip,
+      originUrl,
+      userAgent,
+      reason: "authorized_credentials",
+      attemptedEmail: email,
+    });
 
     if (!otpResult.success) {
-      const response = NextResponse.json({
-        success: true,
-        authenticated: true,
-        user: PRIMARY_ADMIN_EMAIL,
-        message: "Login successful! Welcome back to Radhe.",
-      });
-      return setAdminSessionCookies(response, PRIMARY_ADMIN_EMAIL);
+      return NextResponse.json(
+        {
+          success: false,
+          requiresOtp: false,
+          cooldownSeconds: otpResult.cooldownSeconds,
+          error:
+            otpResult.error ||
+            "Password verified, but OTP could not be sent. Add GMAIL_APP_PASSWORD, RESEND_API_KEY, WHATSAPP_ACCESS_TOKEN, or an active SUPABASE_URL in Vercel.",
+        },
+        { status: otpResult.status || 503 }
+      );
     }
 
     return NextResponse.json({
@@ -143,7 +141,7 @@ export async function POST(req: NextRequest) {
       user: PRIMARY_ADMIN_EMAIL,
       message:
         otpResult.message ||
-        `Password verified! Enter the 6-digit OTP sent to ${PRIMARY_ADMIN_EMAIL} to open Radhe.`,
+        `Password verified! Enter the OTP sent to ${PRIMARY_ADMIN_EMAIL} to open Radhe.`,
     });
   } catch (error) {
     console.error("Admin Login Error:", error);
