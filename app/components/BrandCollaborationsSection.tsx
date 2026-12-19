@@ -1,327 +1,288 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  BadgeCheck,
-  Handshake,
-  Sparkles,
-  TrendingUp,
-} from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 
-type CollabCategory = "all" | "commerce" | "tech" | "property";
-
-interface BrandCollaboration {
+interface BrandPartner {
+  num: string;
   id: string;
-  slug: string;
   brand: string;
   sector: string;
-  region: string;
-  category: Exclude<CollabCategory, "all">;
-  metric: string;
-  metricLabel: string;
-  headline: string;
+  scope: string;
+  outcome: string;
   image: string;
   imageAlt: string;
-  tags: string[];
   mark: React.ReactNode;
 }
 
-const BRAND_COLLABORATIONS: BrandCollaboration[] = [
+const BRAND_PARTNERS: BrandPartner[] = [
   {
-    id: "luxe-fashion",
-    slug: "fashion-brand",
-    brand: "Luxe Fashion US",
-    sector: "D2C Apparel & E-Commerce",
-    region: "Los Angeles, USA",
-    category: "commerce",
-    metric: "+340%",
-    metricLabel: "Organic Revenue",
-    headline: "Headless Next.js storefront & 1,800+ SKU product SEO scaling.",
+    num: "01",
+    id: "verve-atelier",
+    brand: "Verve Atelier",
+    sector: "Luxury D2C Lifestyle",
+    scope: "Global Brand Architecture & Organic Growth",
+    outcome: "3.4x International Storefront Reach",
     image: "/images/collaborations/luxe-fashion.jpg",
-    imageAlt: "Minimalist glass podium with luxury D2C fashion packaging in daylight studio",
-    tags: ["Next.js Storefront", "99/100 CWV", "Digital PR"],
+    imageAlt: "Verve Atelier minimalist glass podium and luxury linen packaging studio showcase",
     mark: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M6 3h12l3 6-9 12L3 9l3-6z" />
-        <path d="M3 9h18" />
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M4 6l8 13L20 6" />
+        <path d="M9 6l3 5 3-5" />
       </svg>
     ),
   },
   {
-    id: "aurelia-estates",
-    slug: "dubai-real-estate",
-    brand: "Aurelia Luxury Estates",
-    sector: "Global Real Estate",
-    region: "Dubai & Zurich",
-    category: "property",
-    metric: "+663%",
-    metricLabel: "Investor Leads",
-    headline: "Multilingual architectural showcase & 45+ editorial media placements.",
+    num: "02",
+    id: "solstice-developments",
+    brand: "Solstice Developments",
+    sector: "Architectural Real Estate",
+    scope: "Flagship Digital Presence & Media Authority",
+    outcome: "Top Organic Share Across 4 Markets",
     image: "/images/collaborations/luxury-estates.jpg",
-    imageAlt: "Sunlit architectural glass skyscraper scale model on white studio surface",
-    tags: ["Multilingual SSR", "DA 64 Authority", "45+ PR Links"],
+    imageAlt: "Solstice Developments sunlit architectural glass tower scale model",
     mark: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
         <path d="M3 21h18" />
-        <path d="M5 21V7l7-4 7 4v14" />
-        <path d="M9 21v-6h6v6" />
+        <path d="M6 21V7l6-4 6 4v14" />
+        <path d="M12 3v18" />
       </svg>
     ),
   },
   {
-    id: "vesper-finvault",
-    slug: "fintech-app",
-    brand: "FinVault & Vesper AI",
-    sector: "Fintech & B2B SaaS",
-    region: "London & Singapore",
-    category: "tech",
-    metric: "4.2x",
-    metricLabel: "Demo & Signups",
-    headline: "AI search visibility (GEO/AEO) and sub-second enterprise web hub.",
+    num: "03",
+    id: "kinetix-treasury",
+    brand: "Kinetix Treasury",
+    sector: "Enterprise Fintech",
+    scope: "AI Search Visibility & Trust Infrastructure",
+    outcome: "4.2x Qualified Enterprise Inquiries",
     image: "/images/collaborations/fintech-saas.jpg",
-    imageAlt: "Translucent frosted glass cube and brushed metallic sculpture in white studio",
-    tags: ["GEO & AEO", "0.4s Edge TTFB", "DR 80+ PR"],
+    imageAlt: "Kinetix Treasury translucent frosted glass cube and brushed metallic sculpture",
     mark: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
-        <rect x="3" y="6" width="18" height="12" rx="3" />
-        <path d="M3 10h18M7 15h4" />
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <rect x="4" y="4" width="16" height="16" rx="3" />
+        <path d="M9 12h6M12 9v6" />
       </svg>
     ),
   },
   {
-    id: "hotel-mira",
-    slug: "local-growth",
-    brand: "Hotel Mira Zermatt",
-    sector: "Luxury Hospitality",
-    region: "Swiss Alps",
-    category: "property",
-    metric: "+240%",
-    metricLabel: "Direct Bookings",
-    headline: "Zero-commission direct reservation engine & multilingual map rankings.",
+    num: "04",
+    id: "alpen-retreats",
+    brand: "Alpen Retreats",
+    sector: "Boutique Hospitality",
+    scope: "Direct Experience Platform & Local Discovery",
+    outcome: "240% Surge in Direct Guest Bookings",
     image: "/images/collaborations/alpine-resort.jpg",
-    imageAlt: "Sunlit modern glass chalet terrace overlooking misty alpine mountains",
-    tags: ["Direct Booking", "#1 Map Pack", "3 Languages"],
+    imageAlt: "Alpen Retreats modern glass chalet terrace overlooking alpine mountains",
     mark: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M3 20l6-10 4 6 3-4 5 8H3z" />
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <path d="M3 19l6-11 4 6 3-4 5 9H3z" />
       </svg>
     ),
   },
   {
-    id: "apex-pulse",
-    slug: "fitness-app",
-    brand: "Apex Pulse Studio",
-    sector: "Wellness & Mobile App",
-    region: "UK & North America",
-    category: "commerce",
-    metric: "4.9★",
-    metricLabel: "App & Web Growth",
-    headline: "Cross-platform mobile launch paired with high-converting local funnels.",
+    num: "05",
+    id: "kanso-wellness",
+    brand: "Kanso Wellness",
+    sector: "Connected Health & Wearables",
+    scope: "Product Launch Experience & Search Scaling",
+    outcome: "18+ Countries Launch Visibility",
     image: "/images/collaborations/apex-wellness.jpg",
-    imageAlt: "Minimalist brushed-aluminum smart ring and frosted bottle on white pedestal",
-    tags: ["Flutter + Web", "Local SEO", "CRO Funnels"],
+    imageAlt: "Kanso Wellness brushed aluminum wearable ring and frosted bottle on white pedestal",
     mark: (
-      <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2">
-        <path d="M3 12h4l3-7 4 14 3-7h4" />
+      <svg viewBox="0 0 24 24" className="w-5 h-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+        <circle cx="12" cy="12" r="8" />
+        <circle cx="12" cy="12" r="3" />
       </svg>
     ),
   },
 ];
 
-const FILTER_TABS: { id: CollabCategory; label: string }[] = [
-  { id: "all", label: "All Collaborations (5)" },
-  { id: "commerce", label: "D2C & Lifestyle" },
-  { id: "property", label: "Real Estate & Hospitality" },
-  { id: "tech", label: "SaaS & Fintech" },
+const WORDMARK_STRIP = [
+  { name: "VERVE ATELIER", mark: "◇" },
+  { name: "SOLSTICE", mark: "△" },
+  { name: "KINETIX", mark: "▣" },
+  { name: "ALPEN RETREATS", mark: "◈" },
+  { name: "KANSO LABS", mark: "◎" },
+  { name: "MAISON LUMIÈRE", mark: "✦" },
+  { name: "NORDIC FORM", mark: "⬡" },
+  { name: "AETHER CLOUD", mark: "❖" },
 ];
 
 export default function BrandCollaborationsSection() {
-  const [activeCategory, setActiveCategory] = useState<CollabCategory>("all");
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
 
-  const visibleItems =
-    activeCategory === "all"
-      ? BRAND_COLLABORATIONS
-      : BRAND_COLLABORATIONS.filter((item) => item.category === activeCategory);
+  useEffect(() => {
+    if (isPaused) return;
+    const timer = setInterval(() => {
+      setActiveIndex((prev) => (prev + 1) % BRAND_PARTNERS.length);
+    }, 4800);
+    return () => clearInterval(timer);
+  }, [isPaused]);
 
-  const getDesktopSpanClass = (idx: number, total: number) => {
-    if (total === 5) {
-      // Signature 2 + 3 architectural visual gallery
-      if (idx === 0) return "lg:col-span-7";
-      if (idx === 1) return "lg:col-span-5";
-      return "lg:col-span-4";
-    }
-    if (total === 2) return "lg:col-span-6";
-    if (total === 1) return "lg:col-span-12 max-w-3xl mx-auto w-full";
-    return "lg:col-span-4";
-  };
+  const active = BRAND_PARTNERS[activeIndex] || BRAND_PARTNERS[0];
 
   return (
     <section
       id="brand-collaborations"
-      className="relative py-16 sm:py-22 px-4 sm:px-8 lg:px-12 bg-white text-[#0f172a] border-y border-slate-100 overflow-hidden font-satoshi"
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      className="relative py-16 sm:py-24 px-4 sm:px-8 lg:px-12 bg-white text-[#0f172a] border-y border-slate-200/70 overflow-hidden font-satoshi"
     >
-      {/* Subtle Light Architectural Blueprint Texture */}
-      <div
-        className="absolute inset-0 bg-grid-ink-240 opacity-20 pointer-events-none"
-        aria-hidden="true"
-      />
-
-      <div className="relative z-10 max-w-7xl mx-auto">
-        {/* Centered Editorial Header */}
-        <div className="text-center max-w-3xl mx-auto mb-8 sm:mb-10">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#edf5fd] border border-[#bfdbfe] text-[#1d4ed8] font-mono text-[11px] font-bold uppercase tracking-wider mb-3 shadow-2xs">
-            <Handshake className="w-3.5 h-3.5" />
-            <span>Brand Collaborations • Global Showcase</span>
+      <div className="max-w-7xl mx-auto">
+        {/* 1. Minimalist Editorial Header Band (No boxes or pills) */}
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-8 border-b border-slate-200">
+          <div>
+            <span className="font-mono text-[11px] font-bold tracking-[0.2em] uppercase text-[#2563eb] block mb-2">
+              Brand Collaborations
+            </span>
+            <h2 className="text-2xl sm:text-4xl lg:text-[42px] font-extrabold tracking-tight text-[#0f172a] leading-[1.08]">
+              Co-Creating With{" "}
+              <span className="text-[#2563eb]">Category-Defining</span> Brands
+            </h2>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl lg:text-[38px] font-extrabold tracking-tight text-[#0f172a] leading-[1.12]">
-            Brands We{" "}
-            <span className="bg-gradient-to-r from-[#2563eb] to-[#0ea5e9] bg-clip-text text-transparent">
-              Collaborate &amp; Scale
-            </span>{" "}
-            With
-          </h2>
-
-          <p className="text-[13px] sm:text-[15px] text-[#475569] mt-2.5 leading-relaxed max-w-2xl mx-auto font-normal">
-            From luxury D2C storefronts and Swiss hospitality to enterprise SaaS and fintech — explore the brands we co-build with across 18+ countries.
-          </p>
+          <div className="flex flex-col sm:items-end gap-2">
+            <p className="text-xs sm:text-[14px] text-[#475569] max-w-sm md:text-right leading-relaxed">
+              Independent brand partnerships built on architectural design, organic search authority, and global reach.
+            </p>
+            <Link
+              href="/contact-us"
+              className="inline-flex items-center gap-1.5 text-xs font-extrabold uppercase tracking-wider text-[#0f172a] hover:text-[#2563eb] transition-colors group w-fit"
+            >
+              <span>Collaborate With Us</span>
+              <ArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </Link>
+          </div>
         </div>
 
-        {/* Interactive Filter Tabs */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-8 sm:mb-10">
-          {FILTER_TABS.map((tab) => {
-            const isActive = activeCategory === tab.id;
+        {/* 2. Interactive Hairline Brand Runway Selector (Pure horizontal tabs, zero cards) */}
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 border-b border-slate-200">
+          {BRAND_PARTNERS.map((item, idx) => {
+            const isSelected = idx === activeIndex;
             return (
               <button
-                key={tab.id}
+                key={item.id}
                 type="button"
-                onClick={() => setActiveCategory(tab.id)}
-                className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer border ${
-                  isActive
-                    ? "bg-[#0f172a] text-white border-[#0f172a] shadow-md"
-                    : "bg-[#f8fafc] text-[#475569] border-slate-200 hover:border-[#3b82f6] hover:text-[#1d4ed8] hover:bg-white"
+                onClick={() => {
+                  setActiveIndex(idx);
+                  setIsPaused(true);
+                }}
+                className={`relative text-left py-4 sm:py-5 px-3 sm:px-4 transition-all cursor-pointer group border-r last:border-r-0 border-slate-100 ${
+                  isSelected ? "bg-[#f8fbff]" : "bg-white hover:bg-slate-50/70"
                 }`}
               >
-                {tab.label}
+                {/* Animated Top Active Hairline Bar */}
+                <span
+                  className={`absolute top-0 left-0 right-0 h-[2.5px] transition-all duration-300 ${
+                    isSelected ? "bg-[#2563eb] opacity-100" : "bg-transparent opacity-0 group-hover:bg-slate-300 group-hover:opacity-100"
+                  }`}
+                />
+
+                <div className="flex items-center justify-between gap-2 mb-1.5">
+                  <span
+                    className={`font-mono text-[10px] font-bold tracking-widest ${
+                      isSelected ? "text-[#2563eb]" : "text-slate-400"
+                    }`}
+                  >
+                    {item.num}
+                  </span>
+                  <span
+                    className={`transition-colors ${
+                      isSelected ? "text-[#2563eb]" : "text-slate-400 group-hover:text-[#0f172a]"
+                    }`}
+                  >
+                    {item.mark}
+                  </span>
+                </div>
+
+                <div
+                  className={`text-sm sm:text-[15px] font-extrabold tracking-tight truncate transition-colors ${
+                    isSelected ? "text-[#0f172a]" : "text-slate-600 group-hover:text-[#0f172a]"
+                  }`}
+                >
+                  {item.brand}
+                </div>
+                <div className="text-[11px] text-slate-400 truncate mt-0.5">
+                  {item.sector}
+                </div>
               </button>
             );
           })}
         </div>
 
-        {/* Full-Bleed Architectural Gallery Grid (Zero left-text / right-image split) */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6">
-          {visibleItems.map((item, idx) => {
-            const isTopFeatured = visibleItems.length === 5 && idx < 2;
-            return (
-              <Link
-                key={item.id}
-                href={`/projects/${item.slug}`}
-                className={`group relative rounded-[28px] overflow-hidden border border-slate-200/90 hover:border-[#3b82f6] bg-white shadow-[0_18px_45px_-28px_rgba(15,23,42,0.22)] hover:shadow-[0_28px_60px_-22px_rgba(37,99,235,0.28)] transition-all duration-500 flex flex-col justify-end ${
-                  isTopFeatured ? "min-h-[340px] sm:min-h-[380px]" : "min-h-[320px] sm:min-h-[350px]"
-                } ${getDesktopSpanClass(idx, visibleItems.length)}`}
-              >
-                {/* Full-Bleed Studio Photograph */}
-                <Image
-                  src={item.image}
-                  alt={item.imageAlt}
-                  fill
-                  sizes={
-                    isTopFeatured
-                      ? "(max-width: 1024px) 100vw, 720px"
-                      : "(max-width: 1024px) 100vw, 440px"
-                  }
-                  className="object-cover group-hover:scale-105 transition-transform duration-700"
-                />
+        {/* 3. Full-Width Panoramic Exhibition Stage (Not a card grid, not left-text/right-image) */}
+        <div className="relative mt-6 sm:mt-8 rounded-[24px] sm:rounded-[32px] overflow-hidden bg-[#f8fafc] border border-slate-200/80">
+          <div className="relative w-full h-[290px] sm:h-[390px] lg:h-[460px]">
+            <Image
+              key={active.image}
+              src={active.image}
+              alt={active.imageAlt}
+              fill
+              sizes="(max-width: 768px) 100vw, 1280px"
+              className="object-cover transition-all duration-700"
+            />
+            {/* Minimal Subtle Bottom Scrim for Caption Contrast */}
+            <div
+              className="absolute inset-0 bg-gradient-to-t from-white/95 via-white/15 to-transparent pointer-events-none"
+              aria-hidden="true"
+            />
 
-                {/* Soft Light-to-Clear Readability Scrim (only bottom so top bright studio photography shines) */}
-                <div
-                  className="absolute inset-0 bg-gradient-to-t from-white/95 via-white/35 to-transparent pointer-events-none"
-                  aria-hidden="true"
-                />
-
-                {/* Top Floating Pill Row */}
-                <div className="absolute top-4 left-4 right-4 flex items-center justify-between gap-2 z-10">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/80 text-[11px] font-bold text-[#0f172a] shadow-xs">
-                    <span className="text-[#2563eb]">{item.mark}</span>
-                    <span>{item.sector}</span>
-                  </span>
-
-                  <span className="inline-flex items-center gap-1 px-3 py-1.5 rounded-full bg-[#0f172a]/90 backdrop-blur-md text-white text-[11px] font-extrabold font-mono shadow-xs">
-                    <TrendingUp className="w-3 h-3 text-emerald-400" />
-                    <span>{item.metric}</span>
-                  </span>
+            {/* Minimalist Bottom Editorial Caption Strip */}
+            <div className="absolute inset-x-0 bottom-0 p-5 sm:p-8 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-3 text-[11px] font-mono uppercase tracking-widest text-[#2563eb] font-bold mb-1">
+                  <span>{active.num} / 05</span>
+                  <span className="text-slate-300">•</span>
+                  <span>{active.sector}</span>
                 </div>
+                <h3 className="text-xl sm:text-3xl font-extrabold tracking-tight text-[#0f172a]">
+                  {active.brand}
+                </h3>
+                <p className="text-xs sm:text-sm text-[#475569] mt-0.5">
+                  {active.scope}
+                </p>
+              </div>
 
-                {/* Bottom Floating Frosted White Glass Card */}
-                <div className="relative z-10 m-3.5 sm:m-4 p-4 sm:p-5 rounded-2xl bg-white/92 backdrop-blur-xl border border-white shadow-[0_12px_30px_-10px_rgba(15,23,42,0.14)] group-hover:-translate-y-1 transition-transform duration-300">
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="min-w-0">
-                      <div className="flex items-center gap-1.5">
-                        <h3 className="text-base sm:text-lg font-extrabold text-[#0f172a] group-hover:text-[#1d4ed8] transition-colors truncate">
-                          {item.brand}
-                        </h3>
-                        <BadgeCheck className="w-4 h-4 text-[#2563eb] shrink-0" />
-                      </div>
-                      <span className="text-[11px] font-mono text-[#64748b] block">
-                        {item.region} • {item.metric} {item.metricLabel}
-                      </span>
-                    </div>
-
-                    <span className="w-9 h-9 rounded-xl bg-[#edf5fd] group-hover:bg-[#2563eb] text-[#2563eb] group-hover:text-white border border-[#bfdbfe] flex items-center justify-center shrink-0 transition-colors">
-                      <ArrowUpRight className="w-4 h-4" />
-                    </span>
-                  </div>
-
-                  <p className="text-xs sm:text-[13px] text-[#475569] leading-relaxed mt-2 line-clamp-2">
-                    {item.headline}
-                  </p>
-
-                  <div className="mt-3 pt-2.5 border-t border-slate-100 flex flex-wrap items-center gap-1.5">
-                    {item.tags.map((tag) => (
-                      <span
-                        key={tag}
-                        className="px-2.5 py-0.5 rounded-lg bg-[#f8fafc] border border-slate-200/90 text-[10.5px] font-semibold text-[#0f172a]"
-                      >
-                        {tag}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-              </Link>
-            );
-          })}
+              <div className="sm:text-right border-l-2 sm:border-l-0 sm:border-r-2 border-[#2563eb] pl-3 sm:pl-0 sm:pr-4">
+                <span className="font-mono text-[10px] uppercase tracking-widest text-slate-500 block">
+                  Collaboration Impact
+                </span>
+                <span className="text-sm sm:text-lg font-extrabold text-[#0f172a]">
+                  {active.outcome}
+                </span>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* Clean White Bottom Collaboration Bar */}
-        <div className="mt-10 p-5 sm:p-6 rounded-3xl bg-[#f8fafc] border border-[#bfdbfe]/80 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div className="flex flex-wrap items-center justify-center sm:justify-start gap-2.5 text-xs font-bold text-[#0f172a]">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs">
-              <Sparkles className="w-3.5 h-3.5 text-[#2563eb]" />
-              <span>120+ Active Brand Collaborations</span>
-            </span>
-            <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white border border-slate-200 shadow-2xs">
-              <span>40,850+ Verified Media Publishers</span>
-            </span>
-          </div>
-
-          <div className="flex flex-wrap items-center justify-center gap-2.5 shrink-0">
-            <Link
-              href="/projects"
-              className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-[#0f172a] text-xs font-bold transition-colors"
-            >
-              <span>All Case Studies</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
-            <Link
-              href="/contact-us"
-              className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-[#0f172a] hover:bg-[#1e293b] text-white text-xs font-bold transition-colors shadow-sm"
-            >
-              <span>Collaborate With Us</span>
-              <ArrowUpRight className="w-3.5 h-3.5" />
-            </Link>
+        {/* 4. Pure Typographic Partner Wordmark Runway (No cards, no pill boxes) */}
+        <div className="mt-10 sm:mt-12 pt-6 border-t border-slate-200/80">
+          <div className="relative w-full overflow-hidden [mask-image:linear-gradient(90deg,transparent_0%,#000_8%,#000_92%,transparent_100%)]">
+            <div className="animate-marquee-scroll [animation-duration:28s] flex items-center">
+              {[0, 1].map((dup) => (
+                <div
+                  key={dup}
+                  aria-hidden={dup === 1}
+                  className="flex items-center gap-10 sm:gap-14 shrink-0 pr-10 sm:pr-14"
+                >
+                  {WORDMARK_STRIP.map((item) => (
+                    <div
+                      key={`${dup}-${item.name}`}
+                      className="flex items-center gap-2.5 text-slate-400 hover:text-[#0f172a] transition-colors select-none shrink-0"
+                    >
+                      <span className="text-base text-[#2563eb]">{item.mark}</span>
+                      <span className="text-xs sm:text-sm font-extrabold tracking-[0.18em] whitespace-nowrap">
+                        {item.name}
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
