@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { ChevronDown, Globe2, Eye, EyeOff, Check, Search } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SellixServicesHeader from "../components/SellixServicesHeader";
@@ -9,6 +10,7 @@ import ThreeDServiceCard, {
   AgencyService,
   CountryCode,
   COUNTRIES_CONFIG,
+  getServicePricingForCountry,
 } from "../components/ThreeDServiceCard";
 import { trackInteraction } from "@/lib/tracker";
 import {
@@ -425,6 +427,32 @@ export default function ServicesClient() {
   const [country, setCountry] = useState<CountryCode>("US");
   const [currency, setCurrency] = useState<"INR" | "USD">("USD");
   const [toast, setToast] = useState<string | null>(null);
+  const [isCurrencyMenuOpen, setIsCurrencyMenuOpen] = useState(false);
+  const [showAllPrices, setShowAllPrices] = useState(false);
+  const [modalShowPrice, setModalShowPrice] = useState(false);
+  const currencyMenuRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleOutsideClick = (event: MouseEvent) => {
+      if (
+        currencyMenuRef.current &&
+        !currencyMenuRef.current.contains(event.target as Node)
+      ) {
+        setIsCurrencyMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsCurrencyMenuOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleOutsideClick);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
 
   // Modal States
   const [activeModalService, setActiveModalService] = useState<AgencyService | null>(null);
@@ -600,125 +628,182 @@ export default function ServicesClient() {
           </p>
         </div>
 
-        {/* Global Currency & Country Selector Toolbar */}
-        <div className="mb-8 p-5 rounded-[4px] bg-white border border-[#bfdbfe] shadow-lg">
-          <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-[#bfdbfe]">
-            <div className="flex items-center gap-2 text-xs font-bold tracking-wide text-[#0f172a] uppercase">
-              <span className="text-[#5b9bd5]">🌍</span>
-              <span>SELECT SETTLEMENT CURRENCY &amp; COUNTRY:</span>
-            </div>
-            <span className="text-xs text-[#64748b] font-mono">
-              Showing pricing in: <strong className="text-[#0f172a]">{COUNTRIES_CONFIG[country].name} ({COUNTRIES_CONFIG[country].currency})</strong>
-            </span>
-          </div>
-
-          {/* Unified 6-Country Selector Grid */}
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
-            {Object.values(COUNTRIES_CONFIG).map((c) => {
-              const isActive = country === c.code;
-              return (
+        {/* Sleek Unified Filter, Search & On-Demand Currency Toolbar */}
+        <div className="relative z-30 mb-10 rounded-2xl bg-white border border-slate-200/90 shadow-[0_12px_32px_rgba(15,23,42,0.05)] p-3.5 sm:p-4">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5">
+            {/* Category Tabs */}
+            <div className="flex flex-wrap items-center gap-1.5">
+              {["All", "Development", "Optimization", "Marketing & Content", "Support"].map((cat) => (
                 <button
-                  key={c.code}
+                  key={cat}
                   type="button"
-                  onClick={() => switchCountry(c.code)}
-                  className={`flex items-center justify-between gap-2 p-2.5 rounded-[4px] text-xs font-semibold tracking-normal transition-all cursor-pointer border ${
-                    isActive
-                      ? "bg-[#5b9bd5] border-[#5b9bd5] text-white shadow-[0_4px_14px_rgba(91, 155, 213,0.3)]"
-                      : "bg-[#edf5fd] hover:bg-[#dbeafe] text-[#1e293b] border-[#bfdbfe]"
+                  onClick={() => setActiveCategory(cat)}
+                  className={`px-3.5 py-2 rounded-xl font-semibold text-xs tracking-wide transition-all cursor-pointer ${
+                    activeCategory === cat
+                      ? "bg-[#0f172a] text-white shadow-sm"
+                      : "bg-slate-50 text-slate-700 hover:bg-blue-50 hover:text-[#1d4ed8] border border-slate-200/80"
                   }`}
                 >
-                  <div className="flex items-center gap-2 text-left">
-                    <span className="text-lg">{c.flag}</span>
-                    <div>
-                      <span className="block font-bold text-xs">{c.name}</span>
-                      <span className={`text-[10px] block font-mono ${isActive ? "text-white" : "text-[#64748b]"}`}>
-                        {c.currency} ({c.symbol.trim()})
-                      </span>
-                    </div>
-                  </div>
-                  <span
-                    className={`w-2 h-2 rounded-full shrink-0 ${
-                      isActive ? "bg-white" : "bg-white/20"
+                  {cat} {cat === "All" && `(${masterServicesList.length})`}
+                </button>
+              ))}
+            </div>
+
+            {/* Right Controls: Search + On-Demand Country/Currency Dropdown + Price Visibility Toggle */}
+            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+              {/* Search Box */}
+              <div className="relative flex-1 sm:w-64 min-w-[200px]">
+                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <input
+                  type="text"
+                  placeholder="Search services or tech..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full bg-slate-50 border border-slate-200 focus:border-[#5b9bd5] focus:bg-white rounded-xl pl-9 pr-8 py-2 text-xs text-[#0f172a] placeholder-slate-400 outline-none transition-all font-satoshi"
+                />
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={() => setSearchQuery("")}
+                    aria-label="Clear search"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 text-xs cursor-pointer"
+                  >
+                    ✕
+                  </button>
+                )}
+              </div>
+
+              {/* Compact Country / Currency Dropdown Button */}
+              <div ref={currencyMenuRef} className="relative shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setIsCurrencyMenuOpen((prev) => !prev)}
+                  aria-expanded={isCurrencyMenuOpen}
+                  aria-haspopup="listbox"
+                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/80 text-xs font-semibold text-[#0f172a] transition-all cursor-pointer"
+                >
+                  <Globe2 className="w-3.5 h-3.5 text-[#2563eb]" />
+                  <span>{COUNTRIES_CONFIG[country].flag}</span>
+                  <span>{COUNTRIES_CONFIG[country].currency}</span>
+                  <ChevronDown
+                    className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${
+                      isCurrencyMenuOpen ? "rotate-180" : ""
                     }`}
                   />
                 </button>
-              );
-            })}
-          </div>
-        </div>
 
-        {/* Live Filter & Search Controls */}
-        <div className="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3 p-3 rounded-[4px] bg-white border border-[#bfdbfe] shadow-sm mb-10">
-          {/* Category Tabs */}
-          <div className="flex flex-wrap items-center gap-1.5">
-            {["All", "Development", "Optimization", "Marketing & Content", "Support"].map((cat) => (
+                {isCurrencyMenuOpen && (
+                  <div
+                    role="listbox"
+                    aria-label="Select country currency"
+                    className="absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200 shadow-[0_20px_50px_rgba(15,23,42,0.14)] p-2 z-50"
+                  >
+                    <div className="px-2.5 py-1.5 mb-1 border-b border-slate-100">
+                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                        Choose Country &amp; Currency
+                      </p>
+                    </div>
+                    <div className="space-y-1">
+                      {Object.values(COUNTRIES_CONFIG).map((c) => {
+                        const isActive = country === c.code;
+                        return (
+                          <button
+                            key={c.code}
+                            type="button"
+                            role="option"
+                            aria-selected={isActive}
+                            onClick={() => {
+                              switchCountry(c.code);
+                              setIsCurrencyMenuOpen(false);
+                            }}
+                            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all cursor-pointer ${
+                              isActive
+                                ? "bg-blue-50 text-[#1d4ed8] font-bold"
+                                : "text-slate-700 hover:bg-slate-50 font-medium"
+                            }`}
+                          >
+                            <span className="flex items-center gap-2.5">
+                              <span className="text-sm font-bold text-slate-500">{c.flag}</span>
+                              <span>{c.name}</span>
+                            </span>
+                            <span className="flex items-center gap-1.5 font-mono text-[11px]">
+                              <span className={isActive ? "text-[#1d4ed8]" : "text-slate-500"}>
+                                {c.currency} ({c.symbol.trim()})
+                              </span>
+                              {isActive && <Check className="w-3.5 h-3.5 text-[#1d4ed8]" />}
+                            </span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {/* Optional Global Price Reveal Toggle */}
               <button
-                key={cat}
-                onClick={() => setActiveCategory(cat)}
-                className={`px-4 py-2 rounded-[4px] font-bold text-xs tracking-wide uppercase transition-all cursor-pointer ${
-                  activeCategory === cat
-                    ? "bg-[#5b9bd5] text-white shadow-[0_4px_14px_rgba(91, 155, 213,0.35)]"
-                    : "bg-[#edf5fd] text-[#1e293b] hover:bg-[#dbeafe] border border-[#bfdbfe]"
+                type="button"
+                onClick={() => setShowAllPrices((prev) => !prev)}
+                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer shrink-0 ${
+                  showAllPrices
+                    ? "bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-sm"
+                    : "bg-white hover:bg-slate-50 text-slate-700 border-slate-200"
                 }`}
               >
-                {cat} {cat === "All" && `(${masterServicesList.length})`}
+                {showAllPrices ? (
+                  <>
+                    <EyeOff className="w-3.5 h-3.5" />
+                    <span>Hide Prices</span>
+                  </>
+                ) : (
+                  <>
+                    <Eye className="w-3.5 h-3.5 text-[#2563eb]" />
+                    <span>View All Prices</span>
+                  </>
+                )}
               </button>
-            ))}
-          </div>
-
-          {/* Search Box */}
-          <div className="relative w-full lg:w-72">
-            <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[#64748b] text-xs">🔍</span>
-            <input
-              type="text"
-              placeholder="Search deliverables, tech, tags..."
-              value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full bg-[#f8fafc] border border-[#bfdbfe] focus:border-[#5b9bd5] rounded-[4px] pl-9 pr-8 py-2 text-xs text-[#0f172a] placeholder-neutral-500 outline-none transition-all font-satoshi"
-            />
-            {searchQuery && (
-              <button
-                onClick={() => setSearchQuery("")}
-                className="absolute right-3 top-1/2 -translate-y-1/2 text-[#64748b] hover:text-[#0f172a] text-xs cursor-pointer"
-              >
-                ✕
-              </button>
-            )}
+            </div>
           </div>
         </div>
 
         {/* Service Cards Responsive Grid */}
         {filteredServices.length === 0 ? (
-          <div className="text-center py-16 bg-white border border-[#bfdbfe] rounded-[4px] p-8">
+          <div className="text-center py-16 bg-white border border-slate-200 rounded-2xl p-8 shadow-sm">
             <span className="text-4xl block mb-3">🔍</span>
             <h3 className="font-bold text-lg text-[#0f172a] tracking-tight mb-1">No services found</h3>
             <p className="text-xs text-[#64748b] mb-4 font-satoshi">
               We couldn&apos;t find any service matching &quot;{searchQuery}&quot;.
             </p>
             <button
+              type="button"
               onClick={() => {
                 setSearchQuery("");
                 setActiveCategory("All");
               }}
-              className="px-5 py-2 rounded-[4px] bg-[#edf5fd] hover:bg-[#edf5fd] text-xs font-bold tracking-wide text-[#1d4ed8] border border-[#bfdbfe] cursor-pointer uppercase"
+              className="px-5 py-2 rounded-xl bg-blue-50 hover:bg-blue-100 text-xs font-bold tracking-wide text-[#1d4ed8] border border-blue-200 cursor-pointer uppercase"
             >
               Reset Filters
             </button>
           </div>
         ) : (
-          <div key={activeCategory} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+          <div key={activeCategory} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-7 items-stretch">
             {filteredServices.map((service, idx) => (
               <div key={service.id} className="h-full flex">
                 <ThreeDServiceCard
                   service={service}
                   currency={currency}
                   country={country}
+                  onSelectCountry={switchCountry}
+                  forceShowPrice={showAllPrices}
                   index={idx}
                   onBookCall={(svc) => {
                     setBookingService(svc);
                     setSubmitSuccess(false);
                   }}
-                  onViewScope={(svc) => setActiveModalService(svc)}
+                  onViewScope={(svc) => {
+                    setModalShowPrice(false);
+                    setActiveModalService(svc);
+                  }}
                 />
               </div>
             ))}
@@ -765,30 +850,70 @@ export default function ServicesClient() {
               {activeModalService.tagline}
             </p>
 
-            <div className="bg-[#f8fafc] p-4 rounded-[4px] border border-[#bfdbfe] mb-6 space-y-2 text-xs font-mono">
+            <div className="bg-[#f8fafc] p-4 rounded-xl border border-slate-200 mb-6 space-y-3 text-xs">
               <div className="flex justify-between items-center">
-                <span className="text-[#64748b]">
-                  {COUNTRIES_CONFIG[country].flag} {COUNTRIES_CONFIG[country].name} Pricing ({COUNTRIES_CONFIG[country].currency}):
-                </span>
-                <span className="font-bold text-[#0f172a] text-sm">
-                  {(() => {
-                    const custom = activeModalService.countryPricing?.[country];
-                    if (custom?.price) return `${custom.price} ${custom.suffix || ""}`;
-                    if (country === "IN") return `${activeModalService.priceINR} ${activeModalService.pricingSuffixINR}`;
-                    if (country === "US") return `${activeModalService.priceUSD} ${activeModalService.pricingSuffixUSD}`;
-                    const cfg = COUNTRIES_CONFIG[country];
-                    const converted = Math.round(activeModalService.numericUSD * cfg.rateFromUSD);
-                    return `${cfg.symbol}${converted.toLocaleString()} ${activeModalService.pricingSuffixUSD}`;
-                  })()}
-                </span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[#64748b]">Turnaround Time (TAT):</span>
+                <span className="text-[#64748b] font-medium">Turnaround Time (TAT):</span>
                 <span className="font-semibold text-[#0f172a]">⏱ {activeModalService.tat}</span>
               </div>
-              <div className="flex justify-between">
-                <span className="text-[#64748b]">Escrow Security:</span>
-                <span className="font-semibold text-[#5b9bd5]">✓ 100% Milestone Based</span>
+              <div className="flex justify-between items-center">
+                <span className="text-[#64748b] font-medium">Escrow Security:</span>
+                <span className="font-semibold text-[#2563eb]">✓ 100% Milestone Based</span>
+              </div>
+
+              <div className="pt-2 border-t border-slate-200/80">
+                {!modalShowPrice ? (
+                  <button
+                    type="button"
+                    onClick={() => setModalShowPrice(true)}
+                    className="w-full py-2.5 px-3 rounded-lg bg-blue-50 hover:bg-blue-100/80 border border-blue-200 text-[#1d4ed8] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
+                  >
+                    <Eye className="w-3.5 h-3.5" />
+                    <span>View Price in {COUNTRIES_CONFIG[country].currency}</span>
+                  </button>
+                ) : (
+                  <div className="space-y-2.5 bg-white p-3 rounded-lg border border-blue-200">
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-slate-500 font-medium">
+                        {COUNTRIES_CONFIG[country].flag} {COUNTRIES_CONFIG[country].name} ({COUNTRIES_CONFIG[country].currency})
+                      </span>
+                      <button
+                        type="button"
+                        onClick={() => setModalShowPrice(false)}
+                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
+                      >
+                        <EyeOff className="w-3 h-3" />
+                        <span>Hide</span>
+                      </button>
+                    </div>
+                    <div className="flex flex-wrap items-baseline justify-between gap-2">
+                      <span className="font-extrabold text-[#0f172a] text-base">
+                        {(() => {
+                          const { displayPrice, displaySuffix } = getServicePricingForCountry(
+                            activeModalService,
+                            country
+                          );
+                          return `${displayPrice}${displaySuffix ? ` ${displaySuffix}` : ""}`;
+                        })()}
+                      </span>
+                      <div className="flex flex-wrap items-center gap-1">
+                        {Object.values(COUNTRIES_CONFIG).map((c) => (
+                          <button
+                            key={c.code}
+                            type="button"
+                            onClick={() => switchCountry(c.code)}
+                            className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
+                              country === c.code
+                                ? "bg-[#1d4ed8] text-white"
+                                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
+                            }`}
+                          >
+                            {c.flag}
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -1084,7 +1209,7 @@ export default function ServicesClient() {
                 <div
                   key={s.step}
                   onClick={() => {
-                    if (s.step < portalStep) setPortalStep(s.step as any);
+                    if (s.step < portalStep) setPortalStep(s.step as 1 | 2 | 3 | 4);
                   }}
                   className={`p-3.5 rounded-[4px] border transition-all text-left ${
                     portalStep === s.step
@@ -1406,7 +1531,7 @@ export default function ServicesClient() {
                       <button
                         key={m.id}
                         type="button"
-                        onClick={() => setPortalPaymentMethod(m.id as any)}
+                        onClick={() => setPortalPaymentMethod(m.id as "upi" | "card" | "bank" | "paypal" | "wise")}
                         className={`p-3 rounded-[4px] text-left border transition-all cursor-pointer ${
                           portalPaymentMethod === m.id
                             ? "bg-[#5b9bd5] border-[#5b9bd5] text-white shadow-[0_4px_14px_rgba(91, 155, 213,0.3)]"
