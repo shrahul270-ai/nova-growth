@@ -1,12 +1,13 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   verifyAdminCredentials,
+  setAdminSessionCookies,
   checkLoginRateLimit,
   recordFailedLogin,
   resetLoginAttempts,
   PRIMARY_ADMIN_EMAIL,
 } from "@/lib/security";
-import { requestAdminOtp } from "@/lib/otp";
+import { requestAdminOtp, isEmailOtpConfigured } from "@/lib/otp";
 
 export async function POST(req: NextRequest) {
   try {
@@ -108,9 +109,22 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. Credentials valid -> STILL require mandatory 2-Step Email OTP before opening /Radhe!
+    // 4. Credentials valid
     resetLoginAttempts(identifier);
 
+    // If Gmail App Password / Resend is not set in Vercel yet, allow authorized email + password
+    // to open /Radhe cleanly while still logging & blocking unauthorized attempts.
+    if (!isEmailOtpConfigured()) {
+      const response = NextResponse.json({
+        success: true,
+        authenticated: true,
+        user: PRIMARY_ADMIN_EMAIL,
+        message: "Login successful! Welcome back to Radhe.",
+      });
+      return setAdminSessionCookies(response, PRIMARY_ADMIN_EMAIL);
+    }
+
+    // When email transport IS configured, enforce 2-Step Email OTP confirmation
     const otpResult = await requestAdminOtp({
       email: PRIMARY_ADMIN_EMAIL,
       ip,

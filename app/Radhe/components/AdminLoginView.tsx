@@ -141,6 +141,15 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
 
       const data = await res.json();
 
+      if (res.ok && data.authenticated) {
+        try {
+          localStorage.setItem("bpm_admin_authenticated", "true");
+          localStorage.setItem("bpm_admin_user", data.user || cleanEmail);
+        } catch {}
+        onLoginSuccess(data.user || cleanEmail);
+        return;
+      }
+
       if (data.requiresOtp) {
         setAuthStep("otp");
         setOtp("");
@@ -321,10 +330,10 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
                 className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#4f46e5] to-[#4338ca] text-white font-extrabold text-sm hover:from-indigo-600 hover:to-indigo-700 transition-all shadow-[0_10px_20px_-5px_rgba(79,70,229,0.5)] active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
                 {isLoading ? (
-                  <span>Sending OTP Verification...</span>
+                  <span>Verifying...</span>
                 ) : (
                   <>
-                    <span>Continue &amp; Send OTP</span>
+                    <span>{password.trim() ? "Open Radhe Portal" : "Send Owner Email OTP"}</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}

@@ -247,6 +247,10 @@ function buildOtpSubject(otp: string, reason: OtpAccessReason): string {
   return `Your Radhe login OTP: ${otp}`;
 }
 
+export function isEmailOtpConfigured(): boolean {
+  return hasCustomMailerConfigured();
+}
+
 function hasCustomMailerConfigured(): boolean {
   const hasResend = Boolean(process.env.RESEND_API_KEY);
   const hasSmtp = Boolean(
