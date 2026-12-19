@@ -14,16 +14,20 @@ import {
   Sparkles,
 } from "lucide-react";
 import { PublisherSiteItem } from "../types";
+import AdminPagination from "./AdminPagination";
 
 interface PublishersViewProps {
   publishers: PublisherSiteItem[];
+  globalSearch?: string;
 }
 
-export default function PublishersView({ publishers }: PublishersViewProps) {
+export default function PublishersView({ publishers, globalSearch = "" }: PublishersViewProps) {
   const [searchTerm, setSearchTerm] = useState("");
   const [selectedNiche, setSelectedNiche] = useState<string>("all");
   const [minDr, setMinDr] = useState<number>(0);
   const [copiedDomain, setCopiedDomain] = useState<string | null>(null);
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
 
   const niches = [
     { id: "all", label: "All Niches" },
@@ -32,12 +36,15 @@ export default function PublishersView({ publishers }: PublishersViewProps) {
     { id: "marketing", label: "Marketing & SaaS" },
   ];
 
+  const effectiveSearch = (searchTerm || globalSearch).trim().toLowerCase();
+
   const filteredPublishers = useMemo(() => {
     return publishers.filter((pub) => {
       const matchesSearch =
-        pub.domain.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        pub.niche.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        pub.country.toLowerCase().includes(searchTerm.toLowerCase());
+        !effectiveSearch ||
+        pub.domain.toLowerCase().includes(effectiveSearch) ||
+        pub.niche.toLowerCase().includes(effectiveSearch) ||
+        pub.country.toLowerCase().includes(effectiveSearch);
 
       const matchesDr = pub.dr >= minDr;
       const matchesNiche =
@@ -46,7 +53,14 @@ export default function PublishersView({ publishers }: PublishersViewProps) {
 
       return matchesSearch && matchesDr && matchesNiche;
     });
-  }, [publishers, searchTerm, selectedNiche, minDr]);
+  }, [publishers, effectiveSearch, selectedNiche, minDr]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredPublishers.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedPublishers = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return filteredPublishers.slice(start, start + pageSize);
+  }, [filteredPublishers, safePage, pageSize]);
 
   const handleCopy = (domain: string) => {
     navigator.clipboard.writeText(domain);
@@ -123,7 +137,7 @@ export default function PublishersView({ publishers }: PublishersViewProps) {
       <div className="bg-white dark:bg-[#0f172a] rounded-[28px] sm:rounded-[36px] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
         {/* Mobile View: High-contrast cards for smartphones */}
         <div className="block md:hidden divide-y divide-slate-100 dark:divide-slate-800">
-          {filteredPublishers.map((pub) => (
+          {paginatedPublishers.map((pub) => (
             <div key={pub.id} className="p-4 space-y-3">
               <div className="flex items-start justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
@@ -206,7 +220,7 @@ export default function PublishersView({ publishers }: PublishersViewProps) {
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-              {filteredPublishers.map((pub) => (
+              {paginatedPublishers.map((pub) => (
                 <tr
                   key={pub.id}
                   className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors group"
@@ -311,6 +325,15 @@ export default function PublishersView({ publishers }: PublishersViewProps) {
             </tbody>
           </table>
         </div>
+
+        <AdminPagination
+          totalItems={filteredPublishers.length}
+          currentPage={safePage}
+          pageSize={pageSize}
+          onPageChange={setCurrentPage}
+          onPageSizeChange={setPageSize}
+          itemLabel="publishers"
+        />
       </div>
     </div>
   );

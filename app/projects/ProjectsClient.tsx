@@ -295,7 +295,7 @@ export default function ProjectsClient() {
               <div className="flex items-center justify-between pb-4 border-b border-[#bfdbfe] mb-6">
                 <div className="text-center w-full">
                   <span className="font-bold text-sm sm:text-base tracking-normal text-[#334155] uppercase">
-                    {activeProject.shortTitle.toUpperCase()} // {activeProject.country}
+                    {activeProject.shortTitle.toUpperCase()} {"//"} {activeProject.country}
                   </span>
                 </div>
               </div>
@@ -396,7 +396,7 @@ export default function ProjectsClient() {
               </span>
 
               <div className="flex items-center gap-1.5 flex-wrap">
-                {caseStudiesData.map((study, idx) => (
+                {allStudies.map((study, idx) => (
                   <button
                     key={study.id}
                     type="button"

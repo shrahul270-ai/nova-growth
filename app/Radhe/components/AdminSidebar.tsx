@@ -41,7 +41,11 @@ interface AdminSidebarProps {
   setIsOpenMobile: (open: boolean) => void;
   onLogout?: () => void;
   leadCount?: number;
+  whatsappCount?: number;
   paymentCount?: number;
+  auditCount?: number;
+  blogCount?: number;
+  projectCount?: number;
 }
 
 export default function AdminSidebar({
@@ -50,8 +54,12 @@ export default function AdminSidebar({
   isOpenMobile,
   setIsOpenMobile,
   onLogout,
-  leadCount = 8,
-  paymentCount = 5,
+  leadCount = 0,
+  whatsappCount = 0,
+  paymentCount = 0,
+  auditCount = 0,
+  blogCount = 0,
+  projectCount = 0,
 }: AdminSidebarProps) {
   const navSections = [
     {
@@ -67,85 +75,73 @@ export default function AdminSidebar({
       ],
     },
     {
-      group: "MANAGEMENT & LEADS",
+      group: "INQUIRIES & CRM",
       items: [
         {
           id: "leads" as AdminViewType,
-          label: "Inbound Leads",
+          label: "All Inquiries & Leads",
           icon: Users,
           badge: leadCount > 0 ? `${leadCount}` : undefined,
           badgeColor: "bg-indigo-500/30 text-indigo-300 border-indigo-500/40",
         },
         {
           id: "whatsapp" as AdminViewType,
-          label: "WhatsApp Messages",
+          label: "WhatsApp Inbox",
           icon: MessageSquare,
-          badge: "Direct",
+          badge: whatsappCount > 0 ? `${whatsappCount}` : undefined,
           badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
         },
       ],
     },
     {
-      group: "SERVICES & DELIVERABLES",
+      group: "WEBSITE CONTENT (CMS)",
       items: [
-        {
-          id: "services" as AdminViewType,
-          label: "Services Catalog",
-          icon: Layers,
-          badge: "8 Services",
-          badgeColor: "bg-slate-800 text-slate-300 border-slate-700",
-        },
-        {
-          id: "publishers" as AdminViewType,
-          label: "Publishers (40k)",
-          icon: Globe2,
-          badge: "DA 90+",
-          badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
-        },
         {
           id: "blogs" as AdminViewType,
           label: "Blog Posts (/blog)",
           icon: BookOpen,
-          badge: "Publish",
+          badge: blogCount > 0 ? `${blogCount}` : "Publish",
           badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
         },
         {
           id: "projects" as AdminViewType,
           label: "Projects (/projects)",
           icon: Briefcase,
-          badge: "Portfolio",
+          badge: projectCount > 0 ? `${projectCount}` : "Publish",
           badgeColor: "bg-blue-500/20 text-blue-400 border-blue-500/30",
+        },
+        {
+          id: "services" as AdminViewType,
+          label: "Services Catalog",
+          icon: Layers,
+          badge: undefined,
+          badgeColor: "bg-slate-800 text-slate-300 border-slate-700",
+        },
+        {
+          id: "publishers" as AdminViewType,
+          label: "Publishers Inventory",
+          icon: Globe2,
+          badge: undefined,
+          badgeColor: "bg-amber-500/20 text-amber-400 border-amber-500/30",
         },
       ],
     },
     {
-      group: "FINANCES & BILLING",
+      group: "FINANCES & AUDITS",
       items: [
         {
           id: "finances" as AdminViewType,
-          label: "Payments & Cash Flow",
+          label: "Payments & Invoices",
           icon: DollarSign,
-          badge: paymentCount > 0 ? `${paymentCount} Paid` : undefined,
+          badge: paymentCount > 0 ? `${paymentCount}` : undefined,
           badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
         },
-        {
-          id: "invoices" as AdminViewType,
-          label: "Invoice Generator",
-          icon: FileText,
-          badge: "PDF",
-          badgeColor: "bg-indigo-500/20 text-indigo-400 border-indigo-500/30",
-        },
-      ],
-    },
-    {
-      group: "TOOLS & AUDITS",
-      items: [
         {
           id: "audits" as AdminViewType,
           label: "SEO Site Audits",
           icon: Search,
-          badge: "96%",
-          badgeColor: "bg-emerald-500/20 text-emerald-400 border-emerald-500/30",
+          badge: auditCount > 0 ? `${auditCount}` : undefined,
+          badgeColor: "bg-indigo-500/20 text-indigo-400 border-indigo-500/30",
         },
       ],
     },

@@ -28,49 +28,38 @@ import {
   ProjectItem,
   InvoiceItem,
   AuditItem,
-  ActivityItem,
   NotificationItem,
   WhatsAppItem,
   ServiceDetailItem,
 } from "./types";
 
 import {
-  MOCK_LEADS,
   MOCK_SERVICES,
   MOCK_PUBLISHERS,
-  MOCK_PROJECTS,
-  MOCK_PAYMENTS,
-  MOCK_INVOICES,
-  MOCK_AUDITS,
-  MOCK_TIMELINE,
-  MOCK_NOTIFICATIONS,
-  MOCK_WHATSAPP,
 } from "./mockData";
 
 export default function AdminMasterDashboard() {
-  // Theme State (Executive Dark Theme #090d16 by default for maximum clarity on all screens)
   const [theme, setTheme] = useState<"light" | "dark">("dark");
   const isDark = theme === "dark";
 
-  // Navigation View State
   const [activeView, setActiveView] = useState<AdminViewType>("overview");
   const [isOpenMobile, setIsOpenMobile] = useState(false);
 
-  // Search & Currency
   const [searchQuery, setSearchQuery] = useState("");
   const [currencyRegion, setCurrencyRegion] = useState<"USD" | "INR" | "GBP" | "AED">("USD");
 
-  // Live Database States
-  const [leads, setLeads] = useState<LeadItem[]>(MOCK_LEADS);
+  // Clean Real Live Database States (no fake demo clutter mixing with real clients)
+  const [leads, setLeads] = useState<LeadItem[]>([]);
   const [services] = useState<ServiceDetailItem[]>(MOCK_SERVICES);
   const [publishers] = useState(MOCK_PUBLISHERS);
-  const [projects, setProjects] = useState<ProjectItem[]>(MOCK_PROJECTS);
-  const [payments, setPayments] = useState<PaymentItem[]>(MOCK_PAYMENTS);
-  const [invoices, setInvoices] = useState<InvoiceItem[]>(MOCK_INVOICES);
-  const [audits, setAudits] = useState<AuditItem[]>(MOCK_AUDITS);
-  const [timeline, setTimeline] = useState<ActivityItem[]>(MOCK_TIMELINE);
-  const [notifications, setNotifications] = useState<NotificationItem[]>(MOCK_NOTIFICATIONS);
-  const [whatsapp, setWhatsapp] = useState<WhatsAppItem[]>(MOCK_WHATSAPP);
+  const [projects, setProjects] = useState<ProjectItem[]>([]);
+  const [payments, setPayments] = useState<PaymentItem[]>([]);
+  const [invoices, setInvoices] = useState<InvoiceItem[]>([]);
+  const [audits, setAudits] = useState<AuditItem[]>([]);
+  const [whatsapp, setWhatsapp] = useState<WhatsAppItem[]>([]);
+  const [notifications, setNotifications] = useState<NotificationItem[]>([]);
+  const [liveBlogsCount, setLiveBlogsCount] = useState<number>(0);
+  const [liveProjectsCount, setLiveProjectsCount] = useState<number>(0);
 
   // Modal States
   const [isAddLeadOpen, setIsAddLeadOpen] = useState(false);
@@ -88,7 +77,6 @@ export default function AdminMasterDashboard() {
   const [isScanningAudit, setIsScanningAudit] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Verify session strictly on server
   useEffect(() => {
     const checkAuth = async () => {
       try {
@@ -128,21 +116,18 @@ export default function AdminMasterDashboard() {
     showToast("Logged out successfully");
   };
 
-  // Load saved theme
   useEffect(() => {
-    try {
-      const saved = localStorage.getItem("bpm_admin_theme");
-      if (saved === "light" || saved === "dark") {
-        setTheme(saved);
-      } else {
-        setTheme("dark");
-      }
-    } catch {
-      setTheme("dark");
-    }
+    const id = requestAnimationFrame(() => {
+      try {
+        const saved = localStorage.getItem("bpm_admin_theme");
+        if (saved === "light" || saved === "dark") {
+          setTheme(saved);
+        }
+      } catch {}
+    });
+    return () => cancelAnimationFrame(id);
   }, []);
 
-  // Sync dark class on document root (Tailwind v4 uses .dark; never add .light-theme which breaks admin contrast)
   useEffect(() => {
     if (typeof document !== "undefined") {
       document.documentElement.classList.remove("light-theme");
@@ -173,7 +158,7 @@ export default function AdminMasterDashboard() {
     showToast(`${next === "dark" ? "Dark Mode" : "Light Mode"} enabled`);
   };
 
-  // Sync Live Data Feed from /api/admin/feed
+  // Sync Complete Live Website Feed (/api/admin/feed)
   const syncDatabaseFeed = async (showManualToast = true) => {
     setIsSyncing(true);
     try {
@@ -184,47 +169,44 @@ export default function AdminMasterDashboard() {
       if (res.ok) {
         const data = await res.json();
         if (data.success) {
-          if (Array.isArray(data.users) && data.users.length > 0) {
-            // Merge with leads (preserve real message, budget, notes, sourceUrl & createdAt)
-            const mappedLeads: LeadItem[] = data.users.map((u: any, idx: number) => ({
-              id: u.id || `LEAD-${idx}`,
-              name: u.name || "Client Lead",
-              email: u.email || "client@domain.com",
-              phone: u.number || "Via WhatsApp",
-              country: u.country || "Global",
-              countryCode: u.countryCode || "GL",
-              countryFlag: u.flag || "🌐",
-              website: u.domain && u.domain !== "inquiry.com" ? u.domain : undefined,
-              service: u.serviceInterest || "Growth Strategy Inquiry",
-              budget: u.budget || "Custom",
-              message: u.message || `Inquiry received from ${u.sourceUrl || u.domain || "website"}.`,
-              notes: u.notes || undefined,
-              status: u.isNew ? "new" : "contacted",
-              sourceUrl: u.sourceUrl || "/",
-              clientIp: u.ip,
-              createdAt: u.createdAt || new Date().toISOString(),
-              timeline: "Normal",
-            }));
-
-            setLeads((prev) => {
-              const incomingMap = new Map(mappedLeads.map((l) => [l.id, l]));
-              const updatedPrev = prev.map((existing) => incomingMap.get(existing.id) || existing);
-              const existingIds = new Set(updatedPrev.map((l) => l.id));
-              const newOnes = mappedLeads.filter((l) => !existingIds.has(l.id));
-              return [...newOnes, ...updatedPrev];
-            });
+          if (Array.isArray(data.inquiries)) {
+            setLeads(data.inquiries);
+            const liveNotifications: NotificationItem[] = data.inquiries
+              .slice(0, 6)
+              .map((inq: LeadItem) => ({
+                id: `notif-${inq.id}`,
+                title: `${inq.channelLabel || "Inquiry"}: ${inq.name}`,
+                description: `${inq.service} — ${inq.message.slice(0, 70)}`,
+                time: inq.date || "Recent",
+                unread: inq.status === "new",
+                type: inq.channel === "audit" ? "audit" : "lead",
+              }));
+            setNotifications(liveNotifications);
           }
 
-          if (Array.isArray(data.whatsapp) && data.whatsapp.length > 0) {
-            setWhatsapp((prev) => {
-              const existingIds = new Set(prev.map((w) => w.id));
-              const newWa = data.whatsapp.filter((w: any) => !existingIds.has(w.id));
-              return [...newWa, ...prev];
-            });
+          if (Array.isArray(data.whatsapp)) {
+            setWhatsapp(data.whatsapp);
+          }
+
+          if (Array.isArray(data.payments)) {
+            setPayments(data.payments);
+          }
+
+          if (Array.isArray(data.audits)) {
+            setAudits(data.audits);
+          }
+
+          if (data.stats) {
+            if (typeof data.stats.liveBlogsCount === "number") {
+              setLiveBlogsCount(data.stats.liveBlogsCount);
+            }
+            if (typeof data.stats.liveProjectsCount === "number") {
+              setLiveProjectsCount(data.stats.liveProjectsCount);
+            }
           }
 
           if (showManualToast) {
-            showToast("✓ Supabase & Neon synced successfully!");
+            showToast("✓ Website inquiries, CMS & database synced!");
           }
         }
       }
@@ -238,23 +220,29 @@ export default function AdminMasterDashboard() {
     }
   };
 
-  // Auto-sync only after authenticated
   useEffect(() => {
     if (!isAuthenticated) return;
-    syncDatabaseFeed(false);
-    const interval = setInterval(() => syncDatabaseFeed(false), 20000);
-    return () => clearInterval(interval);
+    const initTimer = setTimeout(() => {
+      void syncDatabaseFeed(false);
+    }, 0);
+    const interval = setInterval(() => {
+      void syncDatabaseFeed(false);
+    }, 25000);
+    return () => {
+      clearTimeout(initTimer);
+      clearInterval(interval);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [isAuthenticated]);
 
-  // Export Complete Multi-Sheet Excel Workbook (.xlsx)
   const handleExportExcel = () => {
     try {
       const wb = XLSX.utils.book_new();
 
-      // 1. Leads Sheet
       const wsLeads = XLSX.utils.json_to_sheet(
         leads.map((l) => ({
           ID: l.id,
+          Channel: l.channelLabel || "Form",
           Name: l.name,
           Email: l.email,
           Phone: l.phone,
@@ -262,13 +250,26 @@ export default function AdminMasterDashboard() {
           Service: l.service,
           Budget: l.budget,
           Status: l.status,
+          SourcePage: l.sourceUrl,
           Message: l.message,
           Date: l.createdAt,
         }))
       );
-      XLSX.utils.book_append_sheet(wb, wsLeads, "Leads & Inquiries");
+      XLSX.utils.book_append_sheet(wb, wsLeads, "All Website Inquiries");
 
-      // 2. Payments Sheet
+      const wsWhatsApp = XLSX.utils.json_to_sheet(
+        whatsapp.map((w) => ({
+          ID: w.id,
+          Client: w.clientName,
+          Phone: w.phoneNumber,
+          Country: w.country,
+          Message: w.message,
+          Status: w.status,
+          Date: `${w.date} ${w.time}`,
+        }))
+      );
+      XLSX.utils.book_append_sheet(wb, wsWhatsApp, "WhatsApp Inbox");
+
       const wsPayments = XLSX.utils.json_to_sheet(
         payments.map((p) => ({
           ID: p.id,
@@ -286,91 +287,45 @@ export default function AdminMasterDashboard() {
       );
       XLSX.utils.book_append_sheet(wb, wsPayments, "Payments Ledger");
 
-      // 3. Projects Sheet
-      const wsProjects = XLSX.utils.json_to_sheet(
-        projects.map((pr) => ({
-          ID: pr.id,
-          Name: pr.name,
-          Client: pr.clientName,
-          Domain: pr.domain,
-          Category: pr.category,
-          Budget: pr.budget,
-          Timeline: pr.timeline,
-          Progress: `${pr.progress}%`,
-          Status: pr.status,
+      const wsAudits = XLSX.utils.json_to_sheet(
+        audits.map((a) => ({
+          ID: a.id,
+          Domain: a.domain,
+          OverallScore: a.overallScore,
+          Speed: a.performanceScore,
+          SEO: a.seoScore,
+          Security: a.mobileScore,
+          Status: a.status,
+          Date: a.date,
         }))
       );
-      XLSX.utils.book_append_sheet(wb, wsProjects, "Projects & Sprints");
-
-      // 4. Services Sheet
-      const wsServices = XLSX.utils.json_to_sheet(
-        services.map((s) => ({
-          Service_Name: s.name,
-          Category: s.category,
-          Price_USD: s.priceUSD,
-          Price_INR: s.priceINR,
-          TAT_Turnaround: s.tat,
-          Billing_Period: s.billingPeriod,
-          Headline: s.headline,
-        }))
-      );
-      XLSX.utils.book_append_sheet(wb, wsServices, "Services Catalog");
-
-      // 5. Publishers Sheet
-      const wsPublishers = XLSX.utils.json_to_sheet(
-        publishers.map((pub) => ({
-          Domain: pub.domain,
-          Niche: pub.niche,
-          DR: pub.dr,
-          DA: pub.da,
-          Traffic: pub.ahrefsTraffic,
-          Price_USD: pub.priceUSD,
-          Price_INR: pub.priceINR,
-          Link_Type: pub.linkType,
-          TAT: `${pub.tatDays} days`,
-        }))
-      );
-      XLSX.utils.book_append_sheet(wb, wsPublishers, "Media Publishers Database");
+      XLSX.utils.book_append_sheet(wb, wsAudits, "SEO Audits");
 
       XLSX.writeFile(
         wb,
         `BalajiPrimeMedia_Master_Database_${new Date().toISOString().slice(0, 10)}.xlsx`
       );
-      showToast("✓ Excel master workbook exported successfully!");
+      showToast("✓ Excel workbook exported successfully!");
     } catch (err) {
       console.error("Export Excel error:", err);
       showToast("⚠️ Error exporting Excel file.");
     }
   };
 
-  // Add Lead Handler
-  const handleAddLead = (newLeadData: Omit<LeadItem, "id" | "createdAt">) => {
+  const handleAddLead = async (newLeadData: Omit<LeadItem, "id" | "createdAt">) => {
     const newLead: LeadItem = {
       ...newLeadData,
       id: `BPM-LEAD-${Date.now().toString().slice(-4)}`,
+      rawCollection: "leads",
+      channel: "form",
+      channelLabel: "Manual Entry",
       createdAt: new Date().toISOString(),
     };
-    setLeads([newLead, ...leads]);
+    setLeads((prev) => [newLead, ...prev]);
+    showToast(`✓ Inquiry for ${newLead.name} saved!`);
 
-    // Also add to Timeline
-    const newAct: ActivityItem = {
-      id: `ACT-${Date.now()}`,
-      title: "New Qualified Lead",
-      description: `${newLead.name} (${newLead.country}) interested in ${newLead.service}.`,
-      timestamp: "Just now",
-      user: newLead.name,
-      avatarText: newLead.name.slice(0, 2).toUpperCase(),
-      type: "lead",
-      statusBadge: "New",
-      statusColor: "emerald",
-    };
-    setTimeline([newAct, ...timeline]);
-
-    showToast(`✓ Lead ${newLead.name} saved successfully!`);
-
-    // Sync to backend DB asynchronously
     try {
-      fetch("/api/db/leads", {
+      await fetch("/api/db/leads", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
@@ -385,10 +340,10 @@ export default function AdminMasterDashboard() {
           sourceUrl: "/Radhe",
         }),
       });
+      await syncDatabaseFeed(false);
     } catch {}
   };
 
-  // Add Payment Handler
   const handleAddPayment = (payData: Omit<PaymentItem, "id" | "date" | "time">) => {
     const newPayment: PaymentItem = {
       ...payData,
@@ -396,36 +351,19 @@ export default function AdminMasterDashboard() {
       date: new Date().toLocaleDateString("en-GB", { day: "2-digit", month: "short", year: "numeric" }),
       time: new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" }) + " IST",
     };
-    setPayments([newPayment, ...payments]);
-
-    // Timeline event
-    const newAct: ActivityItem = {
-      id: `ACT-${Date.now()}`,
-      title: "Payment Received",
-      description: `${newPayment.paidAmount} received from ${newPayment.clientName} via ${newPayment.rail}.`,
-      timestamp: "Just now",
-      user: newPayment.clientName,
-      avatarText: newPayment.clientName.slice(0, 2).toUpperCase(),
-      type: "payment",
-      statusBadge: newPayment.status,
-      statusColor: "indigo",
-    };
-    setTimeline([newAct, ...timeline]);
-
+    setPayments((prev) => [newPayment, ...prev]);
     showToast(`✓ Payment of ${newPayment.amount} recorded!`);
   };
 
-  // Create Invoice Handler
   const handleCreateInvoice = (invoice: InvoiceItem) => {
-    setInvoices([invoice, ...invoices]);
+    setInvoices((prev) => [invoice, ...prev]);
     setPreviewInvoice(invoice);
     showToast(`✓ Invoice ${invoice.invoiceNo} issued!`);
   };
 
-  // Run Real Website SEO Audit Express via /api/audit
   const handleRunAudit = async (domain: string) => {
     setIsScanningAudit(true);
-    showToast(`🔍 Scanning live website for ${domain}...`);
+    showToast(`🔍 Scanning ${domain}...`);
 
     try {
       const res = await fetch("/api/audit", {
@@ -460,14 +398,14 @@ export default function AdminMasterDashboard() {
         title: data.metrics?.title,
         issuesCount: data.issues?.length ?? 0,
         topIssues: Array.isArray(data.issues)
-          ? data.issues.slice(0, 3).map((iss: any) => `[${iss.impact}] ${iss.text}`)
+          ? data.issues.slice(0, 3).map((iss: { impact: string; text: string }) => `[${iss.impact}] ${iss.text}`)
           : [],
         hasRobotsTxt: data.metrics?.hasRobotsTxt,
         hasSitemap: data.metrics?.hasSitemap,
       };
 
       setAudits((prev) => [newAudit, ...prev]);
-      showToast(`✓ Real Audit Complete (${newAudit.domain}): ${overall}/100`);
+      showToast(`✓ Audit Complete (${newAudit.domain}): ${overall}/100`);
     } catch {
       showToast("⚠️ Network error while scanning website.");
     } finally {
@@ -475,15 +413,72 @@ export default function AdminMasterDashboard() {
     }
   };
 
-  // Mark Lead Status
-  const handleUpdateLeadStatus = (leadId: string, newStatus: LeadItem["status"]) => {
+  // Persist Lead/Inquiry Status Updates to Neon & Local DB
+  const handleUpdateLeadStatus = async (
+    leadId: string,
+    newStatus: LeadItem["status"],
+    rawCollection: "leads" | "interactions" = "leads"
+  ) => {
     setLeads((prev) =>
       prev.map((l) => (l.id === leadId ? { ...l, status: newStatus } : l))
     );
-    showToast("✓ Lead status updated");
+
+    const endpoint = rawCollection === "interactions" ? "/api/db/interactions" : "/api/db/leads";
+    try {
+      await fetch(endpoint, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: leadId, status: newStatus }),
+      });
+      showToast("✓ Status saved to database");
+    } catch {
+      showToast("⚠️ Status updated locally");
+    }
   };
 
-  // Guard: If authentication checking or unauthenticated, show login screen
+  const handleDeleteInquiry = async (
+    leadId: string,
+    rawCollection: "leads" | "interactions" = "leads"
+  ) => {
+    setLeads((prev) => prev.filter((l) => l.id !== leadId));
+    const endpoint = rawCollection === "interactions" ? "/api/db/interactions" : "/api/db/leads";
+    try {
+      await fetch(`${endpoint}?id=${encodeURIComponent(leadId)}`, { method: "DELETE" });
+      showToast("✓ Inquiry archived");
+    } catch {
+      showToast("⚠️ Could not remove inquiry from server");
+    }
+  };
+
+  const handleUpdateWhatsAppStatus = async (
+    item: WhatsAppItem,
+    nextStatus: WhatsAppItem["status"]
+  ) => {
+    setWhatsapp((prev) =>
+      prev.map((w) => (w.id === item.id ? { ...w, status: nextStatus } : w))
+    );
+    const dbStatus: LeadItem["status"] =
+      nextStatus === "Converted" ? "converted" : nextStatus === "Follow-up" ? "contacted" : "new";
+    const endpoint = item.rawCollection === "interactions" ? "/api/db/interactions" : "/api/db/leads";
+    try {
+      await fetch(endpoint, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id: item.id, status: dbStatus }),
+      });
+      showToast("✓ WhatsApp status saved");
+    } catch {}
+  };
+
+  const handleDeleteWhatsApp = async (item: WhatsAppItem) => {
+    setWhatsapp((prev) => prev.filter((w) => w.id !== item.id));
+    const endpoint = item.rawCollection === "interactions" ? "/api/db/interactions" : "/api/db/leads";
+    try {
+      await fetch(`${endpoint}?id=${encodeURIComponent(item.id)}`, { method: "DELETE" });
+      showToast("✓ Conversation archived");
+    } catch {}
+  };
+
   if (isAuthenticated === null) {
     return (
       <div className="min-h-screen bg-[#090d16] flex items-center justify-center p-4">
@@ -516,7 +511,6 @@ export default function AdminMasterDashboard() {
         isDark ? "bg-[#090d16] text-slate-100 dark" : "bg-[#f8fafc] text-slate-900"
       }`}
     >
-      {/* Toast Notification Pill */}
       {toastMessage && (
         <div className="fixed bottom-4 sm:bottom-6 left-4 right-4 sm:left-auto sm:right-6 z-50 bg-[#0f172a] text-white px-4 sm:px-5 py-3 rounded-2xl shadow-2xl border border-slate-700/80 text-xs font-bold flex items-center gap-2.5 animate-in slide-in-from-bottom-4 duration-200">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
@@ -524,7 +518,6 @@ export default function AdminMasterDashboard() {
         </div>
       )}
 
-      {/* 1. Fixed-Width Dark Navy Sidebar (280px, #0f172a) */}
       <AdminSidebar
         activeView={activeView}
         setActiveView={setActiveView}
@@ -532,16 +525,18 @@ export default function AdminMasterDashboard() {
         setIsOpenMobile={setIsOpenMobile}
         onLogout={handleLogout}
         leadCount={leads.filter((l) => l.status === "new").length}
+        whatsappCount={whatsapp.length}
         paymentCount={payments.length}
+        auditCount={audits.length}
+        blogCount={liveBlogsCount}
+        projectCount={liveProjectsCount}
       />
 
-      {/* 2. Fluid Main Content Area */}
       <div
         className={`flex-1 flex flex-col min-w-0 min-h-screen overflow-x-clip ${
           isDark ? "bg-[#090d16]" : "bg-[#f8fafc]"
         }`}
       >
-        {/* Sticky Header (80px, #ffffff) */}
         <AdminHeader
           onToggleMobileMenu={() => setIsOpenMobile(!isOpenMobile)}
           searchQuery={searchQuery}
@@ -562,16 +557,15 @@ export default function AdminMasterDashboard() {
           onNavigateToWhatsApp={() => setActiveView("whatsapp")}
         />
 
-        {/* Dynamic View Router with Soft Professional Padding */}
         <main className="flex-1 p-3 sm:p-5 lg:p-8 max-w-7xl w-full mx-auto">
           {activeView === "overview" && (
             <OverviewView
               leads={leads}
+              whatsapp={whatsapp}
               payments={payments}
-              projects={projects}
               audits={audits}
-              timeline={timeline}
-              services={services}
+              liveBlogsCount={liveBlogsCount}
+              liveProjectsCount={liveProjectsCount}
               onNavigate={(v) => setActiveView(v)}
               onOpenAddLeadModal={() => setIsAddLeadOpen(true)}
               onOpenAddPaymentModal={() => setIsAddPaymentOpen(true)}
@@ -580,7 +574,6 @@ export default function AdminMasterDashboard() {
                 setPrefillServiceForInvoice(null);
                 setIsCreateInvoiceOpen(true);
               }}
-              onOpenQuickAuditModal={() => setActiveView("audits")}
               currencyRegion={currencyRegion}
             />
           )}
@@ -588,6 +581,7 @@ export default function AdminMasterDashboard() {
           {activeView === "leads" && (
             <LeadsView
               leads={leads}
+              globalSearch={searchQuery}
               onOpenAddLeadModal={() => setIsAddLeadOpen(true)}
               onOpenCreateInvoiceWithLead={(lead) => {
                 setPrefillLeadForInvoice(lead);
@@ -595,6 +589,7 @@ export default function AdminMasterDashboard() {
                 setIsCreateInvoiceOpen(true);
               }}
               onUpdateLeadStatus={handleUpdateLeadStatus}
+              onDeleteLead={handleDeleteInquiry}
               onExportExcel={handleExportExcel}
             />
           )}
@@ -602,6 +597,7 @@ export default function AdminMasterDashboard() {
           {activeView === "services" && (
             <ServicesView
               services={services}
+              globalSearch={searchQuery}
               onOpenCreateInvoiceWithService={(svc) => {
                 setPrefillServiceForInvoice(svc);
                 setPrefillLeadForInvoice(null);
@@ -611,37 +607,45 @@ export default function AdminMasterDashboard() {
           )}
 
           {activeView === "publishers" && (
-            <PublishersView publishers={publishers} />
+            <PublishersView publishers={publishers} globalSearch={searchQuery} />
           )}
 
-          {activeView === "blogs" && <BlogsView />}
+          {activeView === "blogs" && (
+            <BlogsView
+              globalSearch={searchQuery}
+              onCountChange={(count) => setLiveBlogsCount(count)}
+            />
+          )}
 
           {activeView === "projects" && (
             <ProjectsView
               projects={projects}
-              onOpenCreateProjectModal={() => setIsAddLeadOpen(true)}
-            />
-          )}
-
-          {activeView === "finances" && (
-            <FinancesView
-              payments={payments}
-              invoices={invoices}
-              onOpenAddPaymentModal={() => setIsAddPaymentOpen(true)}
-              onOpenCreateInvoiceModal={() => {
-                setPrefillLeadForInvoice(null);
-                setPrefillServiceForInvoice(null);
-                setIsCreateInvoiceOpen(true);
+              globalSearch={searchQuery}
+              onOpenCreateProjectModal={() => {
+                const newPr: ProjectItem = {
+                  id: `PRJ-${Date.now().toString().slice(-4)}`,
+                  name: "Client Delivery Sprint",
+                  clientName: "New Client",
+                  domain: "client.com",
+                  category: "Web & SEO",
+                  budget: "$2,500",
+                  timeline: "4 Weeks",
+                  progress: 25,
+                  status: "Planning",
+                  createdAt: new Date().toISOString(),
+                };
+                setProjects((prev) => [newPr, ...prev]);
+                showToast("✓ Internal client sprint added");
               }}
-              onPreviewInvoice={(inv) => setPreviewInvoice(inv)}
-              currencyRegion={currencyRegion}
+              onCountChange={(count) => setLiveProjectsCount(count)}
             />
           )}
 
-          {activeView === "invoices" && (
+          {(activeView === "finances" || activeView === "invoices") && (
             <FinancesView
               payments={payments}
               invoices={invoices}
+              globalSearch={searchQuery}
               onOpenAddPaymentModal={() => setIsAddPaymentOpen(true)}
               onOpenCreateInvoiceModal={() => {
                 setPrefillLeadForInvoice(null);
@@ -656,6 +660,7 @@ export default function AdminMasterDashboard() {
           {activeView === "audits" && (
             <AuditsView
               audits={audits}
+              globalSearch={searchQuery}
               onRunAudit={handleRunAudit}
               isScanning={isScanningAudit}
             />
@@ -664,13 +669,15 @@ export default function AdminMasterDashboard() {
           {activeView === "whatsapp" && (
             <WhatsAppView
               conversations={whatsapp}
+              globalSearch={searchQuery}
               onOpenAddWhatsAppModal={() => setIsAddLeadOpen(true)}
+              onUpdateStatus={handleUpdateWhatsAppStatus}
+              onDeleteConversation={handleDeleteWhatsApp}
             />
           )}
         </main>
       </div>
 
-      {/* Modals Container */}
       <AddLeadModal
         isOpen={isAddLeadOpen}
         onClose={() => setIsAddLeadOpen(false)}

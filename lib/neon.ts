@@ -545,7 +545,7 @@ export async function fetchLeadsFromNeon(): Promise<any[]> {
 
   try {
     await initNeonTables();
-    const result = await pool.query(`SELECT * FROM leads ORDER BY "createdAt" DESC LIMIT 300`);
+    const result = await pool.query(`SELECT * FROM leads WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 400`);
     return result.rows || [];
   } catch (err) {
     console.warn("[Neon Fetch Leads Error]:", err);
@@ -562,11 +562,88 @@ export async function fetchPaymentsFromNeon(): Promise<any[]> {
 
   try {
     await initNeonTables();
-    const result = await pool.query(`SELECT * FROM payments ORDER BY "createdAt" DESC LIMIT 300`);
+    const result = await pool.query(`SELECT * FROM payments WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 300`);
     return result.rows || [];
   } catch (err) {
     console.warn("[Neon Fetch Payments Error]:", err);
     return [];
+  }
+}
+
+/**
+ * Fetch all interactions from Neon Postgres
+ */
+export async function fetchInteractionsFromNeon(): Promise<any[]> {
+  const pool = await getNeonPool();
+  if (!pool) return [];
+
+  try {
+    await initNeonTables();
+    const result = await pool.query(
+      `SELECT * FROM interactions WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 400`
+    );
+    return result.rows || [];
+  } catch (err) {
+    console.warn("[Neon Fetch Interactions Error]:", err);
+    return [];
+  }
+}
+
+/**
+ * Fetch all SEO audits from Neon Postgres
+ */
+export async function fetchAuditsFromNeon(): Promise<any[]> {
+  const pool = await getNeonPool();
+  if (!pool) return [];
+
+  try {
+    await initNeonTables();
+    const result = await pool.query(
+      `SELECT * FROM audits WHERE COALESCE("isDeleted", FALSE) = FALSE ORDER BY "createdAt" DESC LIMIT 300`
+    );
+    return result.rows || [];
+  } catch (err) {
+    console.warn("[Neon Fetch Audits Error]:", err);
+    return [];
+  }
+}
+
+/**
+ * Update status / notes / soft-delete flag directly in Neon Postgres
+ */
+export async function updateRecordInNeon(
+  table: "leads" | "interactions" | "audits" | "payments",
+  id: string,
+  updates: { status?: string; notes?: string; isDeleted?: boolean }
+): Promise<boolean> {
+  const pool = await getNeonPool();
+  if (!pool) return false;
+
+  try {
+    await initNeonTables();
+    const setClauses: string[] = [`"updatedAt" = NOW()`];
+    const values: unknown[] = [];
+
+    if (updates.status !== undefined) {
+      values.push(updates.status);
+      setClauses.push(`status = $${values.length}`);
+    }
+    if (updates.notes !== undefined) {
+      values.push(updates.notes);
+      setClauses.push(`notes = $${values.length}`);
+    }
+    if (updates.isDeleted !== undefined) {
+      values.push(Boolean(updates.isDeleted));
+      setClauses.push(`"isDeleted" = $${values.length}`);
+    }
+
+    values.push(id);
+    const query = `UPDATE ${table} SET ${setClauses.join(", ")} WHERE id = $${values.length}`;
+    const res = await pool.query(query, values);
+    return (res.rowCount ?? 0) > 0;
+  } catch (err) {
+    console.warn(`[Neon Update ${table} Error]:`, err);
+    return false;
   }
 }
 

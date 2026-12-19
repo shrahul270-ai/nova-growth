@@ -1,11 +1,24 @@
+export type InquiryChannel =
+  | "form"
+  | "whatsapp"
+  | "email"
+  | "guest_post"
+  | "audit"
+  | "voice_chat"
+  | "account";
+
 export interface LeadItem {
   id: string;
+  rawCollection?: "leads" | "interactions";
+  channel?: InquiryChannel;
+  channelLabel?: string;
   name: string;
   email: string;
   phone: string;
   country: string;
   countryCode: string;
   countryFlag: string;
+  city?: string;
   website?: string;
   service: string;
   budget?: string;
@@ -14,6 +27,8 @@ export interface LeadItem {
   sourceUrl?: string;
   clientIp?: string;
   createdAt: string;
+  date?: string;
+  time?: string;
   timeline?: string;
   notes?: string;
 }
@@ -143,12 +158,16 @@ export interface NotificationItem {
 
 export interface WhatsAppItem {
   id: string;
+  rawCollection?: "leads" | "interactions";
   date: string;
   time: string;
+  createdAt?: string;
   clientName: string;
   phoneNumber: string;
   country: string;
   flag: string;
+  service?: string;
+  sourceUrl?: string;
   message: string;
   status: "Active" | "Converted" | "Follow-up";
 }

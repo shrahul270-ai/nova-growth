@@ -14,6 +14,7 @@ import {
   sanitizeInput,
 } from "@/lib/security";
 import { extractGeoFromRequest, resolveIpGeolocation, resolveGeoForRequest } from "@/lib/geo";
+import { updateRecordInNeon } from "@/lib/neon";
 
 export async function GET(req: NextRequest) {
   try {
@@ -161,12 +162,18 @@ export async function PATCH(req: NextRequest) {
     if (notes !== undefined) updates.notes = sanitizeInput(notes);
 
     const updated = await updateRecord("interactions", id, updates);
+    const updatedNeon = updated
+      ? true
+      : await updateRecordInNeon("interactions", id, {
+          status: typeof updates.status === "string" ? updates.status : undefined,
+          notes: typeof updates.notes === "string" ? updates.notes : undefined,
+        });
 
-    if (!updated) {
+    if (!updated && !updatedNeon) {
       return NextResponse.json({ success: false, error: "Interaction not found" }, { status: 404 });
     }
 
-    return NextResponse.json({ success: true, data: updated });
+    return NextResponse.json({ success: true, data: updated || { id, ...updates } });
   } catch (error) {
     console.error("Error updating interaction:", error);
     return NextResponse.json({ success: false, error: "Failed to update interaction" }, { status: 500 });
@@ -194,8 +201,9 @@ export async function DELETE(req: NextRequest) {
     const success = permanent
       ? await permanentDeleteRecord("interactions", id)
       : await softDeleteRecord("interactions", id);
+    const neonDeleted = success ? true : await updateRecordInNeon("interactions", id, { isDeleted: true });
 
-    if (!success) {
+    if (!success && !neonDeleted) {
       return NextResponse.json({ success: false, error: "Interaction not found" }, { status: 404 });
     }
 

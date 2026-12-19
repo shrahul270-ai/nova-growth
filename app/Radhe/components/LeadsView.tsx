@@ -2,115 +2,185 @@
 
 import React, { useState, useMemo } from "react";
 import {
-  Users,
   Search,
-  Filter,
   Download,
   Plus,
-  Phone,
   Mail,
-  ExternalLink,
   MessageSquare,
   Globe,
-  Calendar,
-  CheckCircle2,
-  Clock,
-  AlertCircle,
   FileText,
-  DollarSign,
-  ChevronRight,
+  X,
+  Trash2,
+  Inbox,
   MapPin,
-  Sparkles,
+  Clock,
 } from "lucide-react";
 import { LeadItem } from "../types";
+import AdminPagination from "./AdminPagination";
 
 interface LeadsViewProps {
   leads: LeadItem[];
   onOpenAddLeadModal: () => void;
   onOpenCreateInvoiceWithLead: (lead: LeadItem) => void;
-  onUpdateLeadStatus: (leadId: string, newStatus: LeadItem["status"]) => void;
+  onUpdateLeadStatus: (leadId: string, newStatus: LeadItem["status"], rawCollection?: "leads" | "interactions") => void;
+  onDeleteLead?: (leadId: string, rawCollection?: "leads" | "interactions") => void;
   onExportExcel: () => void;
+  globalSearch?: string;
 }
+
+const CHANNEL_BADGE_MAP: Record<string, string> = {
+  form: "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800",
+  whatsapp: "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800",
+  guest_post: "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800",
+  email: "bg-sky-50 text-sky-700 border-sky-200 dark:bg-sky-950/60 dark:text-sky-300 dark:border-sky-800",
+  voice_chat: "bg-purple-50 text-purple-700 border-purple-200 dark:bg-purple-950/60 dark:text-purple-300 dark:border-purple-800",
+  audit: "bg-rose-50 text-rose-700 border-rose-200 dark:bg-rose-950/60 dark:text-rose-300 dark:border-rose-800",
+  account: "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700",
+};
 
 export default function LeadsView({
   leads,
   onOpenAddLeadModal,
   onOpenCreateInvoiceWithLead,
   onUpdateLeadStatus,
+  onDeleteLead,
   onExportExcel,
+  globalSearch = "",
 }: LeadsViewProps) {
   const [searchTerm, setSearchTerm] = useState("");
+  const [channelFilter, setChannelFilter] = useState<string>("all");
   const [statusFilter, setStatusFilter] = useState<"all" | LeadItem["status"]>("all");
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
   const [selectedLead, setSelectedLead] = useState<LeadItem | null>(null);
+
+  const effectiveSearch = (searchTerm || globalSearch).trim().toLowerCase();
 
   const filteredLeads = useMemo(() => {
     return leads.filter((lead) => {
-      const matchesSearch =
-        lead.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        lead.email.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        lead.phone.includes(searchTerm) ||
-        lead.country.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        lead.service.toLowerCase().includes(searchTerm.toLowerCase()) ||
-        (lead.website && lead.website.toLowerCase().includes(searchTerm.toLowerCase()));
-
       const matchesStatus = statusFilter === "all" || lead.status === statusFilter;
-      return matchesSearch && matchesStatus;
+      if (!matchesStatus) return false;
+
+      if (channelFilter !== "all") {
+        const ch = lead.channel || "form";
+        if (channelFilter === "email_chat") {
+          if (ch !== "email" && ch !== "voice_chat" && ch !== "account") return false;
+        } else if (ch !== channelFilter) {
+          return false;
+        }
+      }
+
+      if (!effectiveSearch) return true;
+      return (
+        lead.name.toLowerCase().includes(effectiveSearch) ||
+        lead.email.toLowerCase().includes(effectiveSearch) ||
+        lead.phone.toLowerCase().includes(effectiveSearch) ||
+        lead.country.toLowerCase().includes(effectiveSearch) ||
+        lead.service.toLowerCase().includes(effectiveSearch) ||
+        lead.message.toLowerCase().includes(effectiveSearch) ||
+        (lead.sourceUrl && lead.sourceUrl.toLowerCase().includes(effectiveSearch)) ||
+        (lead.website && lead.website.toLowerCase().includes(effectiveSearch))
+      );
     });
-  }, [leads, searchTerm, statusFilter]);
+  }, [leads, effectiveSearch, statusFilter, channelFilter]);
+
+  const totalPages = Math.max(1, Math.ceil(filteredLeads.length / pageSize));
+  const safePage = Math.min(currentPage, totalPages);
+  const paginatedLeads = useMemo(() => {
+    const start = (safePage - 1) * pageSize;
+    return filteredLeads.slice(start, start + pageSize);
+  }, [filteredLeads, safePage, pageSize]);
 
   return (
-    <div className="space-y-6 animate-in fade-in duration-300">
+    <div className="space-y-5 animate-in fade-in duration-300">
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
         <div>
-          <div className="flex flex-wrap items-center gap-2">
+          <div className="flex flex-wrap items-center gap-2.5">
             <h1 className="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              Inbound Leads & Client Inquiries
+              All Website Inquiries &amp; Leads
             </h1>
             <span className="px-3 py-0.5 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-800">
-              {leads.length} Registered
+              {leads.length} Total
             </span>
           </div>
           <p className="text-[13px] text-slate-500 dark:text-slate-400 mt-1">
-            All contact submissions, consultation bookings, and quote inquiries across your website.
+            Unified inbox for Contact forms, Service quotes, Guest Posting, WhatsApp, Direct Email, and AI chat inquiries.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <div className="flex flex-wrap items-center gap-2">
           <button
+            type="button"
             onClick={onExportExcel}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-bold text-[12px] hover:bg-emerald-100 transition-all active:scale-95"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 font-bold text-xs hover:bg-emerald-100 transition-all cursor-pointer"
           >
-            <Download className="w-4 h-4 text-emerald-600" />
-            <span>Export Excel (.xlsx)</span>
+            <Download className="w-3.5 h-3.5" />
+            <span>Export Excel</span>
           </button>
 
           <button
+            type="button"
             onClick={onOpenAddLeadModal}
-            className="flex items-center gap-2 px-4 py-2.5 rounded-2xl bg-[#4f46e5] text-white font-bold text-[13px] hover:bg-indigo-700 transition-all shadow-[0_10px_15px_-3px_rgba(79,70,229,0.35)] active:scale-95"
+            className="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#4f46e5] text-white font-bold text-xs hover:bg-indigo-700 transition-all shadow-sm cursor-pointer"
           >
             <Plus className="w-4 h-4" />
-            <span>+ Add Lead</span>
+            <span>Add Inquiry</span>
           </button>
         </div>
       </div>
 
-      {/* Filter and Search Bar */}
-      <div className="p-3.5 sm:p-4 rounded-3xl bg-white dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-800 shadow-sm flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
-        {/* Search */}
-        <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-3" />
-          <input
-            type="text"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search name, email, phone, country..."
-            className="w-full pl-10 pr-4 py-2 bg-slate-50 dark:bg-slate-800/90 rounded-xl text-[13px] text-slate-900 dark:text-white placeholder-slate-400 border border-slate-200/60 dark:border-slate-700 focus:border-indigo-500 focus:outline-none"
-          />
+      {/* Filter & Search Bar */}
+      <div className="p-3.5 rounded-2xl bg-white dark:bg-[#0f172a] border border-slate-200/80 dark:border-slate-800 shadow-xs space-y-3">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+          {/* Search */}
+          <div className="relative w-full lg:w-80">
+            <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-2.5" />
+            <input
+              type="text"
+              value={searchTerm}
+              onChange={(e) => {
+                setSearchTerm(e.target.value);
+                setCurrentPage(1);
+              }}
+              placeholder="Search name, email, phone, service, page..."
+              className="w-full pl-9 pr-4 py-2 bg-slate-50 dark:bg-slate-800/90 rounded-xl text-xs text-slate-900 dark:text-white placeholder-slate-400 border border-slate-200/80 dark:border-slate-700 focus:border-indigo-500 focus:outline-none"
+            />
+          </div>
+
+          {/* Channel Filter Pills */}
+          <div className="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0">
+            {[
+              { id: "all", label: "All Sources" },
+              { id: "form", label: "Forms & Quotes" },
+              { id: "whatsapp", label: "WhatsApp" },
+              { id: "guest_post", label: "Guest Posting" },
+              { id: "email_chat", label: "Email & Chat" },
+            ].map((ch) => (
+              <button
+                key={ch.id}
+                type="button"
+                onClick={() => {
+                  setChannelFilter(ch.id);
+                  setCurrentPage(1);
+                }}
+                className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                  channelFilter === ch.id
+                    ? "bg-[#4f46e5] text-white shadow-xs"
+                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+                }`}
+              >
+                {ch.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        {/* Status Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full md:w-auto pb-1 md:pb-0 scrollbar-none">
+        {/* Status Filter Strip */}
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+          <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400 mr-1">
+            Status:
+          </span>
           {[
             { id: "all", label: "All", count: leads.length },
             { id: "new", label: "New", count: leads.filter((l) => l.status === "new").length },
@@ -120,11 +190,15 @@ export default function LeadsView({
           ].map((tab) => (
             <button
               key={tab.id}
-              onClick={() => setStatusFilter(tab.id as any)}
-              className={`px-3 py-1.5 rounded-xl text-[12px] font-bold whitespace-nowrap transition-all ${
+              type="button"
+              onClick={() => {
+                setStatusFilter(tab.id as "all" | LeadItem["status"]);
+                setCurrentPage(1);
+              }}
+              className={`px-2.5 py-1 rounded-lg text-[11px] font-bold transition-all cursor-pointer ${
                 statusFilter === tab.id
-                  ? "bg-[#4f46e5] text-white shadow-sm"
-                  : "bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200/60 dark:border-slate-700/60"
+                  ? "bg-slate-900 dark:bg-white text-white dark:text-slate-900"
+                  : "text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800"
               }`}
             >
               {tab.label} ({tab.count})
@@ -133,375 +207,380 @@ export default function LeadsView({
         </div>
       </div>
 
-      {/* Leads Table / Responsive Cards */}
-      <div className="bg-white dark:bg-[#0f172a] rounded-[28px] sm:rounded-[36px] border border-slate-200/80 dark:border-slate-800 shadow-sm overflow-hidden">
-        {/* Mobile View: High-contrast responsive cards for smartphones */}
-        <div className="block md:hidden divide-y divide-slate-100 dark:divide-slate-800">
-          {filteredLeads.map((lead) => (
-            <div
-              key={lead.id}
-              className="p-4 space-y-3 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors"
-              onClick={() => setSelectedLead(lead)}
-            >
-              <div className="flex items-start justify-between gap-2">
-                <div className="flex items-center gap-2.5">
-                  <div className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 text-indigo-600 dark:text-indigo-400 font-extrabold flex items-center justify-center shrink-0 text-base border border-indigo-200/50 dark:border-indigo-800/60">
-                    {lead.countryFlag}
-                  </div>
-                  <div>
-                    <h4 className="font-extrabold text-slate-900 dark:text-white text-sm flex items-center gap-1.5">
-                      <span>{lead.name}</span>
-                      {lead.status === "new" && (
-                        <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
-                      )}
-                    </h4>
-                    <span className="text-[11px] text-slate-400">
-                      {lead.country} • {lead.createdAt?.slice(0, 10) || "Recent"}
-                    </span>
-                  </div>
-                </div>
-
-                <div onClick={(e) => e.stopPropagation()}>
-                  <select
-                    value={lead.status}
-                    onChange={(e) => onUpdateLeadStatus(lead.id, e.target.value as any)}
-                    className={`px-2.5 py-1 rounded-xl text-[10px] font-extrabold border focus:outline-none cursor-pointer ${
-                      lead.status === "new"
-                        ? "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/80 dark:text-indigo-300 dark:border-indigo-800"
-                        : lead.status === "contacted"
-                        ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/80 dark:text-amber-300 dark:border-amber-800"
-                        : lead.status === "converted"
-                        ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-800"
-                        : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400"
-                    }`}
-                  >
-                    <option value="new">New</option>
-                    <option value="contacted">Contacted</option>
-                    <option value="converted">Converted</option>
-                    <option value="closed">Closed</option>
-                  </select>
-                </div>
-              </div>
-
-              {/* Service requested */}
-              <div className="text-[12px]">
-                <span className="inline-block px-2.5 py-1 rounded-xl font-bold bg-slate-100 dark:bg-slate-800/90 text-slate-800 dark:text-slate-200 border border-slate-200/60 dark:border-slate-700">
-                  {lead.service}
-                </span>
-                {lead.website && (
-                  <a
-                    href={lead.website.startsWith("http") ? lead.website : `https://${lead.website}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    className="text-[11px] text-indigo-500 dark:text-indigo-400 hover:underline flex items-center gap-1 mt-1 font-medium"
-                  >
-                    <Globe className="w-3 h-3" />
-                    <span className="truncate max-w-[200px]">{lead.website.replace("https://", "")}</span>
-                  </a>
-                )}
-              </div>
-
-              {/* Budget & Timeline & Contact */}
-              <div className="grid grid-cols-2 gap-2 text-[11px] p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60">
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Budget</span>
-                  <span className="font-extrabold text-slate-900 dark:text-white">{lead.budget || "Custom Quote"}</span>
-                </div>
-                <div>
-                  <span className="text-slate-400 block text-[10px] uppercase font-bold">Timeline</span>
-                  <span className="font-bold text-amber-600 dark:text-amber-400">{lead.timeline || "Normal"}</span>
-                </div>
-                <div className="col-span-2 text-slate-400 pt-1 border-t border-slate-100 dark:border-slate-700/40 truncate">
-                  <span>{lead.email}</span> • <span>{lead.phone}</span>
-                </div>
-              </div>
-
-              {/* Action buttons */}
-              <div className="flex items-center justify-between pt-1" onClick={(e) => e.stopPropagation()}>
-                <span className="text-[11px] font-bold text-indigo-600 dark:text-indigo-400 hover:underline">
-                  View Full Details →
-                </span>
-                <div className="flex items-center gap-2">
-                  <a
-                    href={`https://wa.me/${lead.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                      `Hello ${lead.name}, thank you for contacting Balaji Prime Media regarding "${lead.service}". Would you like to schedule a quick sync?`
-                    )}`}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="p-2 rounded-xl bg-emerald-50 text-emerald-600 dark:bg-emerald-950/80 dark:text-emerald-300 border border-emerald-200/60 dark:border-emerald-800/60"
-                  >
-                    <MessageSquare className="w-4 h-4" />
-                  </a>
-                  <a
-                    href={`mailto:${lead.email}?subject=${encodeURIComponent(
-                      `Proposal from Balaji Prime Media - ${lead.service}`
-                    )}`}
-                    className="p-2 rounded-xl bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
-                  >
-                    <Mail className="w-4 h-4" />
-                  </a>
-                  <button
-                    onClick={() => onOpenCreateInvoiceWithLead(lead)}
-                    className="p-2 rounded-xl bg-indigo-50 text-indigo-600 dark:bg-indigo-950/80 dark:text-indigo-300 border border-indigo-200/60 dark:border-indigo-800/60"
-                  >
-                    <FileText className="w-4 h-4" />
-                  </button>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-        {/* Desktop View: Full Data Table */}
-        <div className="hidden md:block overflow-x-auto">
-          <table className="w-full text-left text-[13px]">
-            <thead className="bg-slate-50/70 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 text-[10px] uppercase font-extrabold tracking-wider text-slate-400">
-              <tr>
-                <th className="py-4 px-6">Client / Prospect</th>
-                <th className="py-4 px-6">Requested Service</th>
-                <th className="py-4 px-6">Budget & Timeline</th>
-                <th className="py-4 px-6">Country & Source</th>
-                <th className="py-4 px-6">Status</th>
-                <th className="py-4 px-6 text-right">Quick Actions</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
-              {filteredLeads.map((lead) => (
-                <tr
+      {/* Scalable Paginated Table */}
+      <div className="bg-white dark:bg-[#0f172a] rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs overflow-hidden">
+        {paginatedLeads.length === 0 ? (
+          <div className="py-14 px-6 text-center">
+            <Inbox className="w-8 h-8 text-slate-300 dark:text-slate-600 mx-auto mb-2.5" />
+            <h3 className="text-sm font-bold text-slate-800 dark:text-slate-200">
+              No inquiries match your filter
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-md mx-auto">
+              All contact forms, service quotes, guest posting requests, email clicks, and WhatsApp clicks from balajiprimemedia.in sync here.
+            </p>
+          </div>
+        ) : (
+          <>
+            {/* Compact Mobile Rows */}
+            <div className="block md:hidden divide-y divide-slate-100 dark:divide-slate-800">
+              {paginatedLeads.map((lead) => (
+                <div
                   key={lead.id}
-                  className="hover:bg-slate-50/70 dark:hover:bg-slate-800/30 transition-colors cursor-pointer group"
                   onClick={() => setSelectedLead(lead)}
+                  className="p-4 hover:bg-slate-50/70 dark:hover:bg-slate-800/40 transition-colors cursor-pointer space-y-2"
                 >
-                  {/* Client Info */}
-                  <td className="py-4 px-6">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 font-extrabold flex items-center justify-center shrink-0 text-sm">
-                        {lead.countryFlag}
-                      </div>
+                  <div className="flex items-start justify-between gap-2">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="text-lg shrink-0">{lead.countryFlag}</span>
                       <div className="min-w-0">
-                        <div className="font-extrabold text-slate-900 dark:text-white truncate flex items-center gap-2">
-                          <span>{lead.name}</span>
-                          {lead.status === "new" && (
-                            <span className="w-2 h-2 rounded-full bg-indigo-500 animate-pulse" />
-                          )}
+                        <div className="text-sm font-bold text-slate-900 dark:text-white truncate">
+                          {lead.name}
                         </div>
-                        <div className="text-[11px] text-slate-400 flex items-center gap-2 mt-0.5">
-                          <span>{lead.email}</span>
-                          <span>•</span>
-                          <span>{lead.phone}</span>
+                        <div className="text-[11px] text-slate-500 truncate">
+                          {lead.email || lead.phone || "Website Visitor"}
                         </div>
                       </div>
                     </div>
-                  </td>
-
-                  {/* Service */}
-                  <td className="py-4 px-6">
-                    <span className="inline-block px-2.5 py-1 rounded-xl text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
-                      {lead.service}
-                    </span>
-                    {lead.website && (
-                      <a
-                        href={lead.website.startsWith("http") ? lead.website : `https://${lead.website}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="text-[11px] text-indigo-500 hover:underline flex items-center gap-1 mt-1 font-medium"
-                      >
-                        <Globe className="w-3 h-3" />
-                        <span className="truncate max-w-[160px]">{lead.website.replace("https://", "")}</span>
-                      </a>
-                    )}
-                  </td>
-
-                  {/* Budget & Timeline */}
-                  <td className="py-4 px-6">
-                    <div className="font-extrabold text-slate-900 dark:text-white">
-                      {lead.budget || "Custom Quote"}
-                    </div>
-                    <span className="text-[11px] text-slate-400 block mt-0.5">
-                      Timeline: {lead.timeline || "Normal"}
-                    </span>
-                  </td>
-
-                  {/* Location & Source */}
-                  <td className="py-4 px-6">
-                    <div className="flex items-center gap-1.5 text-slate-700 dark:text-slate-300 font-bold text-[12px]">
-                      <span>{lead.countryFlag}</span>
-                      <span>{lead.country}</span>
-                    </div>
-                    <span className="text-[10px] text-slate-400 block mt-0.5">
-                      Source: {lead.sourceUrl || "Landing Page"}
-                    </span>
-                  </td>
-
-                  {/* Status Dropdown */}
-                  <td className="py-4 px-6" onClick={(e) => e.stopPropagation()}>
-                    <select
-                      value={lead.status}
-                      onChange={(e) => onUpdateLeadStatus(lead.id, e.target.value as any)}
-                      className={`px-3 py-1.5 rounded-xl text-[11px] font-extrabold border focus:outline-none transition-colors cursor-pointer ${
-                        lead.status === "new"
-                          ? "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/60 dark:text-indigo-300 dark:border-indigo-800"
-                          : lead.status === "contacted"
-                          ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/60 dark:text-amber-300 dark:border-amber-800"
-                          : lead.status === "converted"
-                          ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/60 dark:text-emerald-300 dark:border-emerald-800"
-                          : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400"
+                    <span
+                      className={`px-2 py-0.5 rounded-full text-[10px] font-bold border shrink-0 ${
+                        CHANNEL_BADGE_MAP[lead.channel || "form"] || CHANNEL_BADGE_MAP.form
                       }`}
                     >
-                      <option value="new">New Lead</option>
-                      <option value="contacted">Contacted</option>
-                      <option value="converted">Converted (Client)</option>
-                      <option value="closed">Archived / Closed</option>
-                    </select>
-                  </td>
-
-                  {/* Actions */}
-                  <td className="py-4 px-6 text-right" onClick={(e) => e.stopPropagation()}>
-                    <div className="flex items-center justify-end gap-2">
-                      {/* WhatsApp Call / Chat */}
-                      <a
-                        href={`https://wa.me/${lead.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-                          `Hello ${lead.name}, thank you for contacting Balaji Prime Media regarding "${lead.service}". Would you like to schedule a quick 10-minute sync?`
-                        )}`}
-                        target="_blank"
-                        rel="noreferrer"
-                        title="Chat on WhatsApp"
-                        className="p-2 rounded-xl bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-400 transition-colors"
-                      >
-                        <MessageSquare className="w-4 h-4" />
-                      </a>
-
-                      {/* Mail */}
-                      <a
-                        href={`mailto:${lead.email}?subject=${encodeURIComponent(
-                          `Proposal from Balaji Prime Media - ${lead.service}`
-                        )}`}
-                        title="Send Email"
-                        className="p-2 rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors"
-                      >
-                        <Mail className="w-4 h-4" />
-                      </a>
-
-                      {/* Generate Invoice with client info */}
-                      <button
-                        onClick={() => onOpenCreateInvoiceWithLead(lead)}
-                        title="Create Invoice for this client"
-                        className="p-2 rounded-xl bg-indigo-50 text-indigo-600 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-400 transition-colors"
-                      >
-                        <FileText className="w-4 h-4" />
-                      </button>
-                    </div>
-                  </td>
-                </tr>
+                      {lead.channelLabel || "Form"}
+                    </span>
+                  </div>
+                  <div className="text-xs font-semibold text-slate-700 dark:text-slate-300 truncate">
+                    {lead.service}
+                  </div>
+                  <div className="flex items-center justify-between text-[11px] text-slate-400 pt-1">
+                    <span>{lead.date || lead.createdAt.slice(0, 10)} • {lead.sourceUrl || "/"}</span>
+                    <span className="font-bold uppercase text-indigo-500">{lead.status}</span>
+                  </div>
+                </div>
               ))}
-            </tbody>
-          </table>
-        </div>
-      </div>
-
-      {/* Client Detail Modal */}
-      {selectedLead && (
-        <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-3 sm:p-4">
-          <div className="bg-white dark:bg-[#0f172a] w-full max-w-xl max-h-[90vh] overflow-y-auto rounded-[28px] sm:rounded-[36px] border border-slate-200/80 dark:border-slate-800 shadow-2xl p-5 sm:p-8 animate-in fade-in zoom-in-95 duration-200">
-            <div className="flex items-start justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
-              <div className="flex items-center gap-3">
-                <div className="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/50 dark:border-indigo-800/60 text-2xl flex items-center justify-center">
-                  {selectedLead.countryFlag}
-                </div>
-                <div>
-                  <h3 className="text-xl font-extrabold text-slate-900 dark:text-white">
-                    {selectedLead.name}
-                  </h3>
-                  <span className="text-xs text-slate-400">
-                    ID: {selectedLead.id} • Submitted on{" "}
-                    {new Date(selectedLead.createdAt).toLocaleDateString()}
-                  </span>
-                </div>
-              </div>
-              <button
-                onClick={() => setSelectedLead(null)}
-                className="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-white"
-              >
-                ✕
-              </button>
             </div>
 
-            <div className="space-y-4 my-6 text-[13px]">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60">
+            {/* Clean Desktop Data Table */}
+            <div className="hidden md:block overflow-x-auto">
+              <table className="w-full text-left text-xs">
+                <thead className="bg-slate-50/80 dark:bg-slate-800/50 border-b border-slate-100 dark:border-slate-800 text-[10px] uppercase font-extrabold tracking-wider text-slate-400">
+                  <tr>
+                    <th className="py-3.5 px-5">Client / Contact</th>
+                    <th className="py-3.5 px-5">Channel</th>
+                    <th className="py-3.5 px-5">Service &amp; Message</th>
+                    <th className="py-3.5 px-5">Source &amp; Date</th>
+                    <th className="py-3.5 px-5">Status</th>
+                    <th className="py-3.5 px-5 text-right">Actions</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-slate-800">
+                  {paginatedLeads.map((lead) => (
+                    <tr
+                      key={lead.id}
+                      onClick={() => setSelectedLead(lead)}
+                      className="hover:bg-slate-50/80 dark:hover:bg-slate-800/35 transition-colors cursor-pointer"
+                    >
+                      <td className="py-3.5 px-5">
+                        <div className="flex items-center gap-2.5">
+                          <span className="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 flex items-center justify-center text-sm shrink-0">
+                            {lead.countryFlag}
+                          </span>
+                          <div className="min-w-0">
+                            <div className="font-bold text-slate-900 dark:text-white flex items-center gap-1.5 truncate max-w-[180px]">
+                              <span className="truncate">{lead.name}</span>
+                              {lead.status === "new" && (
+                                <span className="w-1.5 h-1.5 rounded-full bg-indigo-500 shrink-0" />
+                              )}
+                            </div>
+                            <div className="text-[11px] text-slate-400 truncate max-w-[200px]">
+                              {lead.email || lead.phone || "Direct Visit"}
+                            </div>
+                          </div>
+                        </div>
+                      </td>
+
+                      <td className="py-3.5 px-5 whitespace-nowrap">
+                        <span
+                          className={`inline-block px-2.5 py-1 rounded-lg text-[10.5px] font-bold border ${
+                            CHANNEL_BADGE_MAP[lead.channel || "form"] || CHANNEL_BADGE_MAP.form
+                          }`}
+                        >
+                          {lead.channelLabel || "Website Form"}
+                        </span>
+                      </td>
+
+                      <td className="py-3.5 px-5 max-w-[260px]">
+                        <div className="font-semibold text-slate-800 dark:text-slate-200 truncate">
+                          {lead.service}
+                        </div>
+                        <div className="text-[11px] text-slate-400 truncate">
+                          {lead.message}
+                        </div>
+                      </td>
+
+                      <td className="py-3.5 px-5 whitespace-nowrap">
+                        <div className="font-medium text-slate-700 dark:text-slate-300">
+                          {lead.country}{lead.city ? `, ${lead.city}` : ""}
+                        </div>
+                        <div className="text-[11px] text-slate-400">
+                          {lead.date || lead.createdAt.slice(0, 10)} • {lead.sourceUrl || "/"}
+                        </div>
+                      </td>
+
+                      <td className="py-3.5 px-5" onClick={(e) => e.stopPropagation()}>
+                        <select
+                          value={lead.status}
+                          onChange={(e) =>
+                            onUpdateLeadStatus(
+                              lead.id,
+                              e.target.value as LeadItem["status"],
+                              lead.rawCollection
+                            )
+                          }
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border cursor-pointer focus:outline-none ${
+                            lead.status === "new"
+                              ? "bg-indigo-50 text-indigo-700 border-indigo-200 dark:bg-indigo-950/70 dark:text-indigo-300 dark:border-indigo-800"
+                              : lead.status === "contacted"
+                              ? "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-950/70 dark:text-amber-300 dark:border-amber-800"
+                              : lead.status === "converted"
+                              ? "bg-emerald-50 text-emerald-700 border-emerald-200 dark:bg-emerald-950/70 dark:text-emerald-300 dark:border-emerald-800"
+                              : "bg-slate-100 text-slate-600 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700"
+                          }`}
+                        >
+                          <option value="new">New</option>
+                          <option value="contacted">Contacted</option>
+                          <option value="converted">Converted</option>
+                          <option value="closed">Closed</option>
+                        </select>
+                      </td>
+
+                      <td className="py-3.5 px-5 text-right whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
+                        <div className="inline-flex items-center gap-1">
+                          {lead.phone && (
+                            <a
+                              href={`https://wa.me/${lead.phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
+                                `Hello ${lead.name}, thank you for reaching out to Balaji Prime Media regarding "${lead.service}".`
+                              )}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              title="Reply on WhatsApp"
+                              className="p-1.5 rounded-lg bg-emerald-50 text-emerald-600 hover:bg-emerald-100 dark:bg-emerald-950/60 dark:text-emerald-400 transition-colors"
+                            >
+                              <MessageSquare className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                          {lead.email && (
+                            <a
+                              href={`mailto:${lead.email}?subject=${encodeURIComponent(
+                                `Balaji Prime Media - ${lead.service}`
+                              )}`}
+                              title="Reply by Email"
+                              className="p-1.5 rounded-lg bg-slate-100 text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 transition-colors"
+                            >
+                              <Mail className="w-3.5 h-3.5" />
+                            </a>
+                          )}
+                          <button
+                            type="button"
+                            onClick={() => onOpenCreateInvoiceWithLead(lead)}
+                            title="Create Invoice"
+                            className="p-1.5 rounded-lg bg-indigo-50 text-indigo-600 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:text-indigo-400 transition-colors cursor-pointer"
+                          >
+                            <FileText className="w-3.5 h-3.5" />
+                          </button>
+                          {onDeleteLead && (
+                            <button
+                              type="button"
+                              onClick={() => onDeleteLead(lead.id, lead.rawCollection)}
+                              title="Archive / Remove"
+                              className="p-1.5 rounded-lg text-slate-400 hover:text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors cursor-pointer"
+                            >
+                              <Trash2 className="w-3.5 h-3.5" />
+                            </button>
+                          )}
+                        </div>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+
+            <AdminPagination
+              totalItems={filteredLeads.length}
+              currentPage={safePage}
+              pageSize={pageSize}
+              onPageChange={setCurrentPage}
+              onPageSizeChange={setPageSize}
+              itemLabel="inquiries"
+            />
+          </>
+        )}
+      </div>
+
+      {/* Right Slide-Over Inspector Drawer */}
+      {selectedLead && (
+        <div
+          className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex justify-end"
+          onClick={() => setSelectedLead(null)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-lg bg-white dark:bg-[#0f172a] h-full border-l border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col justify-between overflow-y-auto p-6 animate-in slide-in-from-right duration-200"
+          >
+            <div className="space-y-5">
+              <div className="flex items-start justify-between gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex items-center gap-3">
+                  <div className="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-950/70 border border-indigo-200/60 dark:border-indigo-800 text-xl flex items-center justify-center">
+                    {selectedLead.countryFlag}
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <h3 className="text-lg font-extrabold text-slate-900 dark:text-white">
+                        {selectedLead.name}
+                      </h3>
+                      <span
+                        className={`px-2 py-0.5 rounded-md text-[10px] font-bold border ${
+                          CHANNEL_BADGE_MAP[selectedLead.channel || "form"] || CHANNEL_BADGE_MAP.form
+                        }`}
+                      >
+                        {selectedLead.channelLabel || "Website Form"}
+                      </span>
+                    </div>
+                    <p className="text-[11px] font-mono text-slate-400 mt-0.5">
+                      ID: {selectedLead.id}
+                    </p>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSelectedLead(null)}
+                  className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+
+              {/* Meta Grid */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 text-xs">
                 <div>
                   <span className="text-[10px] font-bold uppercase text-slate-400 block">Email</span>
-                  <a href={`mailto:${selectedLead.email}`} className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline break-all">
-                    {selectedLead.email}
-                  </a>
+                  <span className="font-bold text-indigo-600 dark:text-indigo-400 break-all">
+                    {selectedLead.email || "Not provided"}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-slate-400 block">Phone</span>
-                  <a href={`tel:${selectedLead.phone}`} className="font-bold text-slate-900 dark:text-white">
-                    {selectedLead.phone}
-                  </a>
+                  <span className="text-[10px] font-bold uppercase text-slate-400 block">Phone / WhatsApp</span>
+                  <span className="font-bold text-slate-900 dark:text-white">
+                    {selectedLead.phone || "Not provided"}
+                  </span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-slate-400 block">Service</span>
+                  <span className="text-[10px] font-bold uppercase text-slate-400 block">Service / Interest</span>
                   <span className="font-bold text-slate-900 dark:text-white">{selectedLead.service}</span>
                 </div>
                 <div>
-                  <span className="text-[10px] font-bold uppercase text-slate-400 block">Estimated Budget</span>
-                  <span className="font-bold text-emerald-600 dark:text-emerald-400">{selectedLead.budget || "Custom Scope"}</span>
+                  <span className="text-[10px] font-bold uppercase text-slate-400 block">Budget</span>
+                  <span className="font-bold text-emerald-600 dark:text-emerald-400">
+                    {selectedLead.budget || "Custom Quote"}
+                  </span>
                 </div>
-                {selectedLead.sourceUrl && (
-                  <div>
-                    <span className="text-[10px] font-bold uppercase text-slate-400 block">Source Page</span>
-                    <span className="font-mono font-bold text-slate-700 dark:text-slate-300">{selectedLead.sourceUrl}</span>
-                  </div>
-                )}
+                <div>
+                  <span className="text-[10px] font-bold uppercase text-slate-400 block">Location &amp; IP</span>
+                  <span className="font-medium text-slate-700 dark:text-slate-300 flex items-center gap-1 mt-0.5">
+                    <MapPin className="w-3 h-3 text-slate-400 shrink-0" />
+                    {selectedLead.country}
+                    {selectedLead.city ? `, ${selectedLead.city}` : ""}
+                    {selectedLead.clientIp ? ` (${selectedLead.clientIp})` : ""}
+                  </span>
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold uppercase text-slate-400 block">Source &amp; Timestamp</span>
+                  <span className="font-mono text-slate-600 dark:text-slate-300 flex items-center gap-1 mt-0.5">
+                    <Clock className="w-3 h-3 text-slate-400 shrink-0" />
+                    {selectedLead.sourceUrl || "/"} • {selectedLead.date || selectedLead.createdAt.slice(0, 10)}
+                  </span>
+                </div>
                 {selectedLead.website && (
-                  <div>
+                  <div className="sm:col-span-2">
                     <span className="text-[10px] font-bold uppercase text-slate-400 block">Website</span>
-                    <span className="font-bold text-indigo-600 dark:text-indigo-400 break-all">{selectedLead.website}</span>
+                    <a
+                      href={
+                        selectedLead.website.startsWith("http")
+                          ? selectedLead.website
+                          : `https://${selectedLead.website}`
+                      }
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-bold text-indigo-600 dark:text-indigo-400 hover:underline inline-flex items-center gap-1"
+                    >
+                      <Globe className="w-3 h-3" />
+                      {selectedLead.website}
+                    </a>
                   </div>
                 )}
               </div>
 
+              {/* Message Body */}
               <div>
-                <span className="text-[11px] font-bold uppercase text-slate-400 block mb-1">
-                  Client Project Scope & Message:
+                <span className="text-[11px] font-bold uppercase text-slate-400 block mb-1.5">
+                  Full Client Message / Inquiry Details
                 </span>
-                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-100 dark:border-slate-700/60 text-slate-700 dark:text-slate-200 leading-relaxed font-medium">
+                <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-700/60 text-xs sm:text-[13px] text-slate-700 dark:text-slate-200 leading-relaxed whitespace-pre-wrap">
                   {selectedLead.message}
                 </div>
               </div>
 
               {selectedLead.notes && (
                 <div>
-                  <span className="text-[11px] font-bold uppercase text-indigo-500 dark:text-indigo-400 block mb-1">
-                    Internal Admin Notes:
+                  <span className="text-[11px] font-bold uppercase text-indigo-500 block mb-1">
+                    Metadata &amp; Admin Notes
                   </span>
-                  <div className="p-3 rounded-xl bg-indigo-50/60 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 text-xs border border-indigo-100 dark:border-indigo-900/50">
+                  <div className="p-3 rounded-xl bg-indigo-50/70 dark:bg-indigo-950/40 text-indigo-900 dark:text-indigo-200 text-xs border border-indigo-100 dark:border-indigo-900/50">
                     {selectedLead.notes}
                   </div>
                 </div>
               )}
             </div>
 
-            <div className="pt-4 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
-              <button
-                onClick={() => setSelectedLead(null)}
-                className="px-4 py-2 rounded-xl text-slate-500 hover:text-slate-700 dark:hover:text-slate-300 font-bold text-xs"
+            <div className="pt-5 mt-6 border-t border-slate-100 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+              <select
+                value={selectedLead.status}
+                onChange={(e) => {
+                  const next = e.target.value as LeadItem["status"];
+                  onUpdateLeadStatus(selectedLead.id, next, selectedLead.rawCollection);
+                  setSelectedLead({ ...selectedLead, status: next });
+                }}
+                className="px-3 py-2 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-white border border-slate-200 dark:border-slate-700 cursor-pointer"
               >
-                Close
-              </button>
+                <option value="new">New</option>
+                <option value="contacted">Contacted</option>
+                <option value="converted">Converted</option>
+                <option value="closed">Closed</option>
+              </select>
+
               <div className="flex items-center gap-2">
+                {selectedLead.phone && (
+                  <a
+                    href={`https://wa.me/${selectedLead.phone.replace(/[^0-9]/g, "")}`}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center gap-1.5"
+                  >
+                    <MessageSquare className="w-3.5 h-3.5" />
+                    <span>WhatsApp</span>
+                  </a>
+                )}
                 <button
+                  type="button"
                   onClick={() => {
                     onOpenCreateInvoiceWithLead(selectedLead);
                     setSelectedLead(null);
                   }}
-                  className="px-4 py-2.5 rounded-xl bg-[#4f46e5] text-white font-bold text-xs flex items-center gap-2 hover:bg-indigo-700 shadow-md"
+                  className="px-3.5 py-2 rounded-xl bg-[#4f46e5] hover:bg-indigo-700 text-white font-bold text-xs inline-flex items-center gap-1.5 cursor-pointer"
                 >
-                  <FileText className="w-4 h-4" />
-                  <span>Invoice this Client</span>
+                  <FileText className="w-3.5 h-3.5" />
+                  <span>Invoice Client</span>
                 </button>
               </div>
             </div>

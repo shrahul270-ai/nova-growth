@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 import { supabase, isSupabaseConfigured } from "./supabase";
-import { pushLeadToNeon, pushPaymentToNeon, pushInteractionToNeon, pushAuditToNeon, isNeonConfigured } from "./neon";
+import { pushLeadToNeon, pushPaymentToNeon, pushInteractionToNeon, pushAuditToNeon, updateRecordInNeon, isNeonConfigured } from "./neon";
 
 // Valid column schemas for Supabase tables to prevent PGRST204 errors
 const SUPABASE_TABLE_COLUMNS: Record<string, string[]> = {
@@ -610,7 +610,13 @@ export async function updateRecord(
     updates
   );
   writeDatabase(db);
-  await updateInSupabase(collection, id, updates);
+  await Promise.allSettled([
+    updateInSupabase(collection, id, updates),
+    updateRecordInNeon(collection, id, {
+      status: typeof updates.status === "string" ? updates.status : undefined,
+      notes: typeof updates.notes === "string" ? updates.notes : undefined,
+    }),
+  ]);
   return list[idx];
 }
 
@@ -637,11 +643,14 @@ export async function softDeleteRecord(
     `Record ${id} moved to Trash (Soft Deleted)`
   );
   const ok = writeDatabase(db);
-  await updateInSupabase(collection, id, {
-    isDeleted: true,
-    deletedAt: list[idx].deletedAt,
-    updatedAt: list[idx].updatedAt,
-  });
+  await Promise.allSettled([
+    updateInSupabase(collection, id, {
+      isDeleted: true,
+      deletedAt: list[idx].deletedAt,
+      updatedAt: list[idx].updatedAt,
+    }),
+    updateRecordInNeon(collection, id, { isDeleted: true }),
+  ]);
   return ok;
 }
 
