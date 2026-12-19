@@ -193,9 +193,11 @@ export default function AdminMasterDashboard() {
       if (res.ok) {
         const data = await res.json();
         if (data.success) {
-          if (Array.isArray(data.inquiries)) {
-            setLeads(data.inquiries);
-            const liveNotifications: NotificationItem[] = data.inquiries
+          if (Array.isArray(data.inquiries) || Array.isArray(data.securityAlerts)) {
+            if (Array.isArray(data.inquiries)) {
+              setLeads(data.inquiries);
+            }
+            const inquiryNotifs: NotificationItem[] = (Array.isArray(data.inquiries) ? data.inquiries : [])
               .slice(0, 6)
               .map((inq: LeadItem) => ({
                 id: `notif-${inq.id}`,
@@ -205,7 +207,20 @@ export default function AdminMasterDashboard() {
                 unread: inq.status === "new",
                 type: inq.channel === "audit" ? "audit" : "lead",
               }));
-            setNotifications(liveNotifications);
+
+            const alertNotifs: NotificationItem[] = (Array.isArray(data.securityAlerts) ? data.securityAlerts : [])
+              .filter((a: { action?: string }) => a.action !== "authorized_credentials")
+              .slice(0, 5)
+              .map((a: { id: string; summary?: string; timestamp?: string }) => ({
+                id: `sec-${a.id}`,
+                title: "🚨 Security Alert: Radhe Access Attempt",
+                description: a.summary || "Someone tried to open your Radhe page",
+                time: a.timestamp ? new Date(a.timestamp).toLocaleDateString("en-GB", { day: "2-digit", month: "short" }) : "Recent",
+                unread: true,
+                type: "system",
+              }));
+
+            setNotifications([...alertNotifs, ...inquiryNotifs]);
           }
 
           if (Array.isArray(data.whatsapp)) {

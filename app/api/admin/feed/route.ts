@@ -8,6 +8,7 @@ import {
   fetchAuditsFromNeon,
   fetchBlogPostsFromNeon,
   fetchCaseStudiesFromNeon,
+  fetchSecurityAlertsFromNeon,
   isNeonConfigured,
 } from "@/lib/neon";
 import { verifyAdminRequest } from "@/lib/security";
@@ -99,17 +100,19 @@ export async function GET(req: NextRequest) {
 
     let liveBlogs: unknown[] = [];
     let liveProjects: unknown[] = [];
+    let securityAlerts: { id: string; timestamp: string; action: string; summary: string; metadata: Record<string, unknown> }[] = [];
 
     // 1. Fetch from Neon Postgres Cloud Database
     if (isNeonConfigured) {
       try {
-        const [nLeads, nPayments, nInteractions, nAudits, nBlogs, nProjects] = await Promise.all([
+        const [nLeads, nPayments, nInteractions, nAudits, nBlogs, nProjects, nSecurity] = await Promise.all([
           withTimeout(fetchLeadsFromNeon(), 2000, []),
           withTimeout(fetchPaymentsFromNeon(), 2000, []),
           withTimeout(fetchInteractionsFromNeon(), 2000, []),
           withTimeout(fetchAuditsFromNeon(), 2000, []),
           withTimeout(fetchBlogPostsFromNeon(), 2000, []),
           withTimeout(fetchCaseStudiesFromNeon(), 2000, []),
+          withTimeout(fetchSecurityAlertsFromNeon(), 2000, []),
         ]);
 
         mergeById(leads, nLeads);
@@ -118,6 +121,7 @@ export async function GET(req: NextRequest) {
         mergeById(audits, nAudits);
         if (Array.isArray(nBlogs)) liveBlogs = nBlogs;
         if (Array.isArray(nProjects)) liveProjects = nProjects;
+        if (Array.isArray(nSecurity)) securityAlerts = nSecurity;
       } catch (neonErr) {
         console.warn("[Admin Feed] Neon fetch error:", neonErr);
       }
@@ -402,6 +406,7 @@ export async function GET(req: NextRequest) {
         whatsapp,
         payments: formattedPayments,
         audits: formattedAudits,
+        securityAlerts,
         stats: {
           totalLeads: users.length,
           newLeads: users.filter((u) => u.status === "new").length,

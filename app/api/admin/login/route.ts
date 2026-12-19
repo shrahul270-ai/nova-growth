@@ -100,7 +100,11 @@ export async function POST(req: NextRequest) {
           requiresOtp: alertOtp.success,
           alertSent: alertOtp.success,
           mode: alertOtp.mode,
-          error: `Invalid email or password (${failInfo.remainingAttempts} attempt(s) left). Security alert & confirmation OTP sent to ${PRIMARY_ADMIN_EMAIL}.`,
+          error: alertOtp.success
+            ? `Invalid email or password (${failInfo.remainingAttempts} attempt(s) left). Security alert & confirmation OTP sent to ${PRIMARY_ADMIN_EMAIL}.`
+            : `Invalid email or password (${failInfo.remainingAttempts} attempt(s) left). Attempt logged, but email alert failed: ${
+                alertOtp.error || "Configure GMAIL_APP_PASSWORD in Vercel."
+              }`,
           remainingAttempts: failInfo.remainingAttempts,
         },
         { status: 401 }

@@ -1,6 +1,6 @@
 import crypto from "crypto";
 import nodemailer from "nodemailer";
-import { getNeonPool } from "./neon";
+import { getNeonPool, initNeonTables } from "./neon";
 import { supabase, isSupabaseConfigured } from "./supabase";
 import {
   getSessionSecret,
@@ -341,8 +341,10 @@ async function sendViaSmtp(
   attemptedEmail?: string,
   userAgent?: string
 ): Promise<{ ok: boolean; error?: string }> {
-  const user = process.env.SMTP_USER || process.env.GMAIL_USER || PRIMARY_ADMIN_EMAIL;
-  const pass = process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD;
+  const user = (process.env.SMTP_USER || process.env.GMAIL_USER || PRIMARY_ADMIN_EMAIL).trim();
+  const rawPass = process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || "";
+  // Google displays 16-character App Passwords with spaces; strip whitespace so pasted keys work seamlessly
+  const pass = rawPass.replace(/\s+/g, "").trim();
   if (!user || !pass) return { ok: false, error: "SMTP credentials not configured" };
 
   const host = process.env.SMTP_HOST || "smtp.gmail.com";
@@ -440,7 +442,7 @@ export async function requestAdminOtp(params: {
   // Record access/alert log in Neon activity_logs (never pollutes client sales leads)
   try {
     const pool = await getNeonPool();
-    if (pool) {
+    if (pool && (await initNeonTables())) {
       await pool.query(
         `INSERT INTO activity_logs (id, timestamp, action, collection, "recordId", summary, metadata)
          VALUES ($1, NOW(), $2, 'admin_security', $3, $4, $5::jsonb)`,
@@ -532,7 +534,8 @@ export async function requestAdminOtp(params: {
         return {
           success: false,
           status: 502,
-          error: `Email OTP delivery error: ${error.message}`,
+          error:
+            "Email OTP could not be sent: GMAIL_APP_PASSWORD or RESEND_API_KEY is not configured in Vercel Environment Variables (and fallback Auth host is unreachable).",
         };
       }
 
@@ -551,7 +554,7 @@ export async function requestAdminOtp(params: {
         success: false,
         status: 502,
         error:
-          "Email service could not be reached. Configure GMAIL_APP_PASSWORD / SMTP_PASS or RESEND_API_KEY in environment variables.",
+          "Email OTP service is not configured on Vercel. Please add GMAIL_APP_PASSWORD (for shrahul270@gmail.com) or RESEND_API_KEY in Vercel Environment Variables.",
       };
     }
   }
@@ -560,7 +563,7 @@ export async function requestAdminOtp(params: {
     success: false,
     status: 503,
     error:
-      "Email OTP service is not configured. Add GMAIL_APP_PASSWORD or RESEND_API_KEY to send OTP & security alert emails.",
+      "Email OTP service is not configured on Vercel. Add GMAIL_APP_PASSWORD (for shrahul270@gmail.com) or RESEND_API_KEY to send OTP & security alert emails.",
   };
 }
 

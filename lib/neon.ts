@@ -255,6 +255,19 @@ export async function initNeonTables(): Promise<boolean> {
         );
       `);
 
+      // 9. Activity & Security Logs Table
+      await client.query(`
+        CREATE TABLE IF NOT EXISTS activity_logs (
+          id VARCHAR(255) PRIMARY KEY,
+          timestamp TIMESTAMPTZ DEFAULT NOW(),
+          action VARCHAR(100),
+          collection VARCHAR(100),
+          "recordId" VARCHAR(255),
+          summary TEXT,
+          metadata JSONB DEFAULT '{}'::jsonb
+        );
+      `);
+
       tablesInitialized = true;
       console.log("[Neon Postgres] ✓ All database tables created and verified successfully!");
       return true;
@@ -585,6 +598,27 @@ export async function fetchInteractionsFromNeon(): Promise<any[]> {
     return result.rows || [];
   } catch (err) {
     console.warn("[Neon Fetch Interactions Error]:", err);
+    return [];
+  }
+}
+
+/**
+ * Fetch recent admin security alert logs from Neon Postgres
+ */
+export async function fetchSecurityAlertsFromNeon(): Promise<
+  { id: string; timestamp: string; action: string; summary: string; metadata: Record<string, unknown> }[]
+> {
+  const pool = await getNeonPool();
+  if (!pool) return [];
+
+  try {
+    await initNeonTables();
+    const result = await pool.query(
+      `SELECT id, timestamp, action, summary, metadata FROM activity_logs WHERE collection = 'admin_security' ORDER BY timestamp DESC LIMIT 25`
+    );
+    return result.rows || [];
+  } catch (err) {
+    console.warn("[Neon Fetch Security Alerts Error]:", err);
     return [];
   }
 }

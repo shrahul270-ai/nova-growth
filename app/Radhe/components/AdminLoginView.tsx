@@ -29,6 +29,7 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
   const [resendCooldown, setResendCooldown] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
+  const [securityPopup, setSecurityPopup] = useState<{ title: string; detail: string } | null>(null);
 
   useEffect(() => {
     if (resendCooldown <= 0) return;
@@ -154,12 +155,22 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
               "Password verified! Enter the confirmation OTP sent to your authorized email to open Radhe."
           );
         } else {
+          setSecurityPopup({
+            title: "🚨 Security Alert: Unauthorized Attempt Logged",
+            detail:
+              data.error ||
+              "Someone tried to open your Radhe page. Confirmation OTP alert sent to owner email.",
+          });
           setErrorMessage(
             data.error ||
               "Security alert & confirmation OTP sent to the owner email. Confirm OTP to open Radhe."
           );
         }
       } else {
+        setSecurityPopup({
+          title: "🚨 Security Alert: Access Blocked",
+          detail: data.error || "Invalid credentials or missing email OTP configuration.",
+        });
         setErrorMessage(data.error || "Authentication failed. Please try again.");
       }
     } catch (err) {
@@ -395,6 +406,25 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
               </button>
             </div>
           </form>
+        )}
+
+        {securityPopup && (
+          <div className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4">
+            <div className="w-full max-w-sm rounded-3xl bg-[#0f172a] border border-rose-500/40 shadow-2xl p-6 space-y-3 text-left animate-in fade-in zoom-in-95 duration-200">
+              <div className="flex items-center gap-2 text-rose-400 text-xs font-extrabold uppercase tracking-wider">
+                <AlertCircle className="w-4 h-4 shrink-0" />
+                <span>{securityPopup.title}</span>
+              </div>
+              <p className="text-xs text-slate-300 leading-relaxed">{securityPopup.detail}</p>
+              <button
+                type="button"
+                onClick={() => setSecurityPopup(null)}
+                className="w-full py-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-xs cursor-pointer"
+              >
+                OK, Understood
+              </button>
+            </div>
+          </div>
         )}
 
         <div className="mt-6 pt-5 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500">
