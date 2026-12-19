@@ -210,62 +210,31 @@ export type OtpAccessReason =
 function buildOtpEmailHtml(params: {
   otp: string;
   reason: OtpAccessReason;
-  ip: string;
   attemptedEmail?: string;
-  userAgent?: string;
 }): string {
-  const { otp, reason, ip, attemptedEmail, userAgent } = params;
-  const isSecurityAlert = reason !== "authorized_credentials";
-  const timestampIST = new Date().toLocaleString("en-IN", {
-    timeZone: "Asia/Kolkata",
-    dateStyle: "medium",
-    timeStyle: "medium",
-  });
+  const { otp, reason, attemptedEmail } = params;
+  const isAlert = reason !== "authorized_credentials";
 
-  const heading = isSecurityAlert
-    ? "Someone wants to open your Radhe page"
-    : "Confirm OTP to Open Radhe Portal";
-
-  const subCopy =
-    reason === "passwordless_or_missing"
-      ? `Someone tried to open your <strong>/Radhe</strong> admin portal <strong>without entering valid email or password</strong>. Confirm the 6-digit OTP below ONLY if you authorized this request:`
-      : reason === "invalid_credentials"
-      ? `Someone tried to open your <strong>/Radhe</strong> admin portal with <strong>incorrect credentials</strong>${
-          attemptedEmail ? ` (entered email: <code>${attemptedEmail}</code>)` : ""
-        }. Your portal stays locked unless this OTP is confirmed:`
-      : `Your authorized credentials (<strong>${PRIMARY_ADMIN_EMAIL}</strong>) were verified. Confirm this 6-digit OTP to finish signing in to your <strong>/Radhe</strong> portal:`;
+  const mainLine = isAlert
+    ? `Someone is trying to open your <strong>Radhe</strong> page${
+        attemptedEmail ? ` (entered email: ${attemptedEmail})` : " without your password/email"
+      }.`
+    : `Someone entered your email and password to open your <strong>Radhe</strong> page.`;
 
   return `
-    <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 520px; margin: 0 auto; padding: 28px; background: #0f172a; color: #f8fafc; border-radius: 16px; border: 1px solid ${
-      isSecurityAlert ? "#f43f5e" : "#1e293b"
-    };">
-      <div style="font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: ${
-        isSecurityAlert ? "#fb7185" : "#818cf8"
-      }; font-weight: 800;">
-        ${isSecurityAlert ? "🚨 SECURITY ALERT • BALAJI PRIME MEDIA" : "🔐 2-STEP VERIFICATION • BALAJI PRIME MEDIA"}
-      </div>
-      <h2 style="margin: 10px 0 8px; font-size: 22px; color: #ffffff;">
-        ${heading}
-      </h2>
-      <p style="margin: 0 0 18px; font-size: 14px; color: #cbd5e1; line-height: 1.55;">
-        ${subCopy}
+    <div style="font-family: Arial, Helvetica, sans-serif; max-width: 460px; margin: 0 auto; padding: 24px; background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; border-radius: 10px;">
+      <p style="margin: 0 0 12px; font-size: 15px;">Hello,</p>
+      <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #334155;">
+        ${mainLine}
       </p>
-      <div style="background: #090d16; border: 1px solid #334155; border-radius: 12px; padding: 18px; text-align: center; margin-bottom: 18px;">
-        <div style="font-size: 11px; text-transform: uppercase; letter-spacing: 1.5px; color: #94a3b8; margin-bottom: 6px;">
-          Confirmation OTP Code
-        </div>
-        <span style="font-size: 32px; font-weight: 900; letter-spacing: 8px; color: #34d399; font-family: monospace;">
+      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; text-align: center; margin-bottom: 18px;">
+        <div style="font-size: 12px; color: #64748b; margin-bottom: 4px;">Your Confirmation OTP</div>
+        <div style="font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #0f172a;">
           ${otp}
-        </span>
+        </div>
       </div>
-      <div style="background: #111827; border: 1px solid #1f2937; border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-size: 12px; color: #94a3b8; line-height: 1.6;">
-        <div><strong>Time (IST):</strong> ${timestampIST}</div>
-        <div><strong>Client IP:</strong> ${ip || "Unknown"}</div>
-        ${attemptedEmail ? `<div><strong>Entered Email:</strong> ${attemptedEmail}</div>` : ""}
-        ${userAgent ? `<div style="word-break: break-word;"><strong>Device:</strong> ${userAgent.slice(0, 140)}</div>` : ""}
-      </div>
-      <p style="margin: 0; font-size: 12px; color: #94a3b8; line-height: 1.5;">
-        This OTP expires in <strong>10 minutes</strong> and works once. If you did not try to open Radhe, do NOT share this OTP — your dashboard remains completely locked.
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #64748b;">
+        Enter this OTP to confirm and open your Radhe page. This code is valid for 10 minutes. If this was not you, simply ignore this email.
       </p>
     </div>
   `;
@@ -273,9 +242,9 @@ function buildOtpEmailHtml(params: {
 
 function buildOtpSubject(otp: string, reason: OtpAccessReason): string {
   if (reason !== "authorized_credentials") {
-    return `🚨 Security Alert: Someone wants to open your Radhe page (OTP: ${otp})`;
+    return `Someone tried to open your Radhe page — OTP: ${otp}`;
   }
-  return `🔐 Radhe Login Verification OTP: ${otp}`;
+  return `Your Radhe login OTP: ${otp}`;
 }
 
 function hasCustomMailerConfigured(): boolean {
@@ -292,8 +261,7 @@ async function sendViaResend(
   otp: string,
   reason: OtpAccessReason,
   ip: string,
-  attemptedEmail?: string,
-  userAgent?: string
+  attemptedEmail?: string
 ): Promise<{ ok: boolean; error?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { ok: false, error: "RESEND_API_KEY not configured" };
@@ -315,8 +283,8 @@ async function sendViaResend(
         from: fromEmail,
         to: [toEmail],
         subject,
-        html: buildOtpEmailHtml({ otp, reason, ip, attemptedEmail, userAgent }),
-        text: `${alertPrefix}Your Balaji Prime Media Radhe confirmation OTP is: ${otp}. It expires in 10 minutes.`,
+        html: buildOtpEmailHtml({ otp, reason, attemptedEmail }),
+        text: `${alertPrefix}Your Radhe confirmation OTP is: ${otp}. Valid for 10 minutes.`,
       }),
     });
 
@@ -338,8 +306,7 @@ async function sendViaSmtp(
   otp: string,
   reason: OtpAccessReason,
   ip: string,
-  attemptedEmail?: string,
-  userAgent?: string
+  attemptedEmail?: string
 ): Promise<{ ok: boolean; error?: string }> {
   const user = (process.env.SMTP_USER || process.env.GMAIL_USER || PRIMARY_ADMIN_EMAIL).trim();
   const rawPass = process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || "";
@@ -368,8 +335,8 @@ async function sendViaSmtp(
       from: `"Balaji Prime Media" <${user}>`,
       to: toEmail,
       subject,
-      html: buildOtpEmailHtml({ otp, reason, ip, attemptedEmail, userAgent }),
-      text: `${alertPrefix}Your Balaji Prime Media Radhe confirmation OTP is: ${otp}. It expires in 10 minutes.`,
+      html: buildOtpEmailHtml({ otp, reason, attemptedEmail }),
+      text: `${alertPrefix}Your Radhe confirmation OTP is: ${otp}. Valid for 10 minutes.`,
     });
 
     return { ok: true };
@@ -485,8 +452,7 @@ export async function requestAdminOtp(params: {
       otp,
       reason,
       params.ip,
-      attempted,
-      params.userAgent
+      attempted
     );
     if (!delivery.ok) {
       delivery = await sendViaSmtp(
@@ -494,8 +460,7 @@ export async function requestAdminOtp(params: {
         otp,
         reason,
         params.ip,
-        attempted,
-        params.userAgent
+        attempted
       );
     }
 
@@ -519,51 +484,11 @@ export async function requestAdminOtp(params: {
     };
   }
 
-  // Priority 3: Fallback to Supabase Auth Email OTP (always sent ONLY to PRIMARY_ADMIN_EMAIL)
-  if (isSupabaseConfigured && supabase) {
-    try {
-      const { error } = await supabase.auth.signInWithOtp({
-        email: targetEmail,
-        options: {
-          shouldCreateUser: true,
-          emailRedirectTo: `${params.originUrl.replace(/\/$/, "")}/Radhe`,
-        },
-      });
-
-      if (error) {
-        return {
-          success: false,
-          status: 502,
-          error:
-            "Email OTP could not be sent: GMAIL_APP_PASSWORD or RESEND_API_KEY is not configured in Vercel Environment Variables (and fallback Auth host is unreachable).",
-        };
-      }
-
-      updateRateTracker();
-      return {
-        success: true,
-        status: 200,
-        mode: "supabase",
-        message:
-          reason === "authorized_credentials"
-            ? `Password verified! Verification OTP email sent to ${targetEmail}. Confirm OTP to open Radhe.`
-            : `Security verification OTP sent to ${targetEmail}. Confirm OTP from your inbox to open Radhe.`,
-      };
-    } catch {
-      return {
-        success: false,
-        status: 502,
-        error:
-          "Email OTP service is not configured on Vercel. Please add GMAIL_APP_PASSWORD (for shrahul270@gmail.com) or RESEND_API_KEY in Vercel Environment Variables.",
-      };
-    }
-  }
-
   return {
     success: false,
     status: 503,
     error:
-      "Email OTP service is not configured on Vercel. Add GMAIL_APP_PASSWORD (for shrahul270@gmail.com) or RESEND_API_KEY to send OTP & security alert emails.",
+      "Gmail App Password is not set in Vercel yet. Add GMAIL_APP_PASSWORD in Vercel Settings -> Environment Variables and Redeploy so simple OTP & alert emails can be delivered to shrahul270@gmail.com.",
   };
 }
 

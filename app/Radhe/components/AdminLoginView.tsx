@@ -144,34 +144,30 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
       if (data.requiresOtp) {
         setAuthStep("otp");
         setOtp("");
-        if (typeof data.cooldownSeconds === "number") {
-          setResendCooldown(data.cooldownSeconds);
-        } else {
-          setResendCooldown(45);
-        }
+        setResendCooldown(typeof data.cooldownSeconds === "number" ? data.cooldownSeconds : 45);
         if (res.ok && data.success) {
           setInfoMessage(
-            data.message ||
-              "Password verified! Enter the confirmation OTP sent to your authorized email to open Radhe."
+            data.message || "OTP sent to shrahul270@gmail.com. Enter the OTP below to continue."
           );
         } else {
           setSecurityPopup({
-            title: "🚨 Security Alert: Unauthorized Attempt Logged",
+            title: "Someone tried to open Radhe",
             detail:
               data.error ||
-              "Someone tried to open your Radhe page. Confirmation OTP alert sent to owner email.",
+              "Alert & confirmation OTP sent to shrahul270@gmail.com.",
           });
           setErrorMessage(
-            data.error ||
-              "Security alert & confirmation OTP sent to the owner email. Confirm OTP to open Radhe."
+            data.error || "Alert & confirmation OTP sent to shrahul270@gmail.com."
           );
         }
       } else {
         setSecurityPopup({
-          title: "🚨 Security Alert: Access Blocked",
-          detail: data.error || "Invalid credentials or missing email OTP configuration.",
+          title: "Email OTP Setup Needed",
+          detail:
+            data.error ||
+            "Please add GMAIL_APP_PASSWORD in Vercel Environment Variables and Redeploy so OTP emails arrive in Gmail.",
         });
-        setErrorMessage(data.error || "Authentication failed. Please try again.");
+        setErrorMessage(data.error || "Unable to send OTP email.");
       }
     } catch (err) {
       console.error("Login request error:", err);

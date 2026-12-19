@@ -54,14 +54,11 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          requiresOtp: true,
+          requiresOtp: alertOtp.success,
           alertSent: alertOtp.success,
           mode: alertOtp.mode,
           cooldownSeconds: alertOtp.cooldownSeconds,
-          message:
-            alertOtp.message ||
-            alertOtp.error ||
-            "Security alert & OTP sent to the authorized owner email. Confirm OTP to open Radhe.",
+          message: alertOtp.success ? alertOtp.message : undefined,
           error: alertOtp.success ? undefined : alertOtp.error,
         },
         { status: alertOtp.success ? 200 : alertOtp.status }
@@ -127,7 +124,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          requiresOtp: true,
+          requiresOtp: false,
           cooldownSeconds: otpResult.cooldownSeconds,
           error: otpResult.error || "Password verified, but failed to deliver OTP email.",
         },
