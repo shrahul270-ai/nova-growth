@@ -47,7 +47,9 @@ const SOCIAL_LINKS = [
   },
   {
     name: "WhatsApp",
-    href: "https://wa.me/917690868932",
+    href: `https://wa.me/917690868932?text=${encodeURIComponent(
+      "Hello Balaji Prime Media, I would like to connect with you regarding your services."
+    )}`,
     external: true,
     bgClass: "bg-[#25D366] hover:bg-[#1ebe5b] text-white",
     icon: (
@@ -381,6 +383,15 @@ export default function Footer() {
                   rel={item.external ? "noopener noreferrer" : undefined}
                   aria-label={item.name}
                   title={item.name}
+                  onClick={
+                    item.name === "WhatsApp"
+                      ? () =>
+                          trackWhatsAppServiceClick({
+                            type: "whatsapp_click",
+                            service: "Footer WhatsApp Icon",
+                          })
+                      : undefined
+                  }
                   className={`w-8 h-8 shrink-0 rounded-full flex items-center justify-center ring-2 ring-white/85 shadow-md transition-transform hover:-translate-y-0.5 hover:scale-105 ${item.bgClass}`}
                 >
                   {item.icon}
