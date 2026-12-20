@@ -1,22 +1,9 @@
 import { MetadataRoute } from "next";
 import { blogPosts } from "./blog/blogData";
 import { caseStudiesData } from "./projects/projectsData";
-import { servicesData } from "./services/servicesData";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = "https://balajiprimemedia.in";
-
-  // Realistic modification dates for service pages based on latest content updates
-  const serviceDateMap: Record<string, string> = {
-    "flutter-app-dev": "2026-12-14",
-    "full-stack-php-dev": "2026-12-14",
-    "seo-optimization": "2026-12-14",
-    "website-development": "2026-12-14",
-    "content-writing": "2026-12-14",
-    "email-marketing": "2026-12-14",
-    "backlink-building": "2026-12-14",
-    "website-maintenance": "2026-12-14",
-  };
 
   // Realistic modification dates for case study pages
   const caseStudyDateMap: Record<string, string> = {
@@ -138,14 +125,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
   ];
 
-  // Dynamic Service Detail Pages (/services/...)
-  const servicePages: MetadataRoute.Sitemap = servicesData.map((service) => ({
-    url: `${baseUrl}/services/${service.id}`,
-    lastModified: new Date(serviceDateMap[service.id] || "2026-11-25"),
-    changeFrequency: "weekly",
-    priority: 0.85,
-  }));
-
   // Dynamic Case Studies (/projects/...)
   const caseStudyPages: MetadataRoute.Sitemap = caseStudiesData.map((study) => ({
     url: `${baseUrl}/projects/${study.id}`,
@@ -162,5 +141,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8,
   }));
 
-  return [...staticPages, ...servicePages, ...caseStudyPages, ...blogPostPages];
+  return [...staticPages, ...caseStudyPages, ...blogPostPages];
 }

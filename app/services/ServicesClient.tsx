@@ -1,17 +1,11 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
-import Link from "next/link";
-import { ChevronDown, Globe2, Eye, EyeOff, Check, Search } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { Search } from "lucide-react";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";
 import SellixServicesHeader from "../components/SellixServicesHeader";
-import ThreeDServiceCard, {
-  AgencyService,
-  CountryCode,
-  COUNTRIES_CONFIG,
-  getServicePricingForCountry,
-} from "../components/ThreeDServiceCard";
+import ThreeDServiceCard, { AgencyService } from "../components/ThreeDServiceCard";
 import { trackInteraction } from "@/lib/tracker";
 import {
   buildWhatsAppEnquiryUrl,
@@ -424,39 +418,24 @@ export const masterServicesList: AgencyService[] = [
 export default function ServicesClient() {
   const [activeCategory, setActiveCategory] = useState("All");
   const [searchQuery, setSearchQuery] = useState("");
-  const [country, setCountry] = useState<CountryCode>("US");
-  const [currency, setCurrency] = useState<"INR" | "USD">("USD");
   const [toast, setToast] = useState<string | null>(null);
-  const [isCurrencyMenuOpen, setIsCurrencyMenuOpen] = useState(false);
-  const [showAllPrices, setShowAllPrices] = useState(false);
-  const [modalShowPrice, setModalShowPrice] = useState(false);
-  const currencyMenuRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const handleOutsideClick = (event: MouseEvent) => {
-      if (
-        currencyMenuRef.current &&
-        !currencyMenuRef.current.contains(event.target as Node)
-      ) {
-        setIsCurrencyMenuOpen(false);
-      }
-    };
-    const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") {
-        setIsCurrencyMenuOpen(false);
-      }
-    };
-    document.addEventListener("mousedown", handleOutsideClick);
-    document.addEventListener("keydown", handleKeyDown);
-    return () => {
-      document.removeEventListener("mousedown", handleOutsideClick);
-      document.removeEventListener("keydown", handleKeyDown);
-    };
-  }, []);
 
   // Modal States
   const [activeModalService, setActiveModalService] = useState<AgencyService | null>(null);
   const [bookingService, setBookingService] = useState<AgencyService | null>(null);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setActiveModalService(null);
+        setBookingService(null);
+      }
+    };
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, []);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [bookingForm, setBookingForm] = useState({
@@ -515,7 +494,7 @@ export default function ServicesClient() {
         title: "Portal Payment Settled",
         details: JSON.stringify({
           service: isCustomService ? customServiceName : selectedPortalService.name,
-          amount: isCustomService ? customServiceAmount : (currency === "INR" ? selectedPortalService.priceINR : selectedPortalService.priceUSD),
+          amount: isCustomService ? `$${customServiceAmount}` : selectedPortalService.priceUSD,
           method: portalPaymentMethod,
           domain: portalClientDomain,
           txnId: generatedId,
@@ -523,18 +502,6 @@ export default function ServicesClient() {
       });
       showToast("Payment authorization verified! Receipt generated.");
     }, 1400);
-  };
-
-  // Switch country globally
-  const switchCountry = (newCountry: CountryCode) => {
-    setCountry(newCountry);
-    const cfg = COUNTRIES_CONFIG[newCountry];
-    setCurrency(newCountry === "IN" ? "INR" : "USD");
-    try {
-      localStorage.setItem("bpm_country", newCountry);
-      localStorage.setItem("bpm_currency", newCountry === "IN" ? "INR" : "USD");
-    } catch (e) {}
-    showToast(`Region switched to ${cfg.flag} ${cfg.name} (${cfg.currency} ${cfg.symbol})`);
   };
 
   const showToast = (msg: string) => {
@@ -558,7 +525,7 @@ export default function ServicesClient() {
     if (!bookingService) return;
     setIsSubmitting(true);
 
-    const priceLabel = currency === "INR" ? bookingService.priceINR : bookingService.priceUSD;
+    const priceLabel = bookingService.priceUSD;
 
     try {
       await saveEnquiryAndOpenWhatsApp({
@@ -570,7 +537,7 @@ export default function ServicesClient() {
         service: bookingService.name,
         budget: priceLabel,
         message: bookingForm.notes || `Strategy call request for ${bookingService.name} (${priceLabel}).`,
-        notes: `Service ID: ${bookingService.id} | Currency: ${currency} | Price: ${priceLabel} | Website: ${bookingForm.website || "N/A"}`,
+        notes: `Service ID: ${bookingService.id} | Currency: USD | Price: ${priceLabel} | Website: ${bookingForm.website || "N/A"}`,
         sourcePage: "/services",
         extraDetails: `Package Price: ${priceLabel}`,
       });
@@ -610,7 +577,14 @@ export default function ServicesClient() {
       <SellixServicesHeader />
 
       {/* Master Services Section */}
-      <section id="services-grid" className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto bg-grid-white-240">
+      <section id="services-grid" className="relative py-10 sm:py-14 px-4 sm:px-6 md:px-12 z-10 max-w-7xl mx-auto overflow-hidden">
+        {/* Soft ambient color blobs so transparent glass cards visibly stand out */}
+        <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+          <div className="absolute -top-10 left-[8%] w-80 h-80 rounded-full bg-sky-300/35 blur-[95px]" />
+          <div className="absolute top-[22%] right-[6%] w-96 h-96 rounded-full bg-indigo-300/30 blur-[110px]" />
+          <div className="absolute bottom-[14%] left-[24%] w-96 h-96 rounded-full bg-cyan-200/35 blur-[105px]" />
+          <div className="absolute bottom-[4%] right-[20%] w-80 h-80 rounded-full bg-violet-200/30 blur-[95px]" />
+        </div>
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-10">
@@ -624,7 +598,7 @@ export default function ServicesClient() {
             Master Service Directory
           </h2>
           <p className="font-satoshi text-[13px] sm:text-[15px] text-[#475569] leading-relaxed font-normal">
-            16 production-grade agency services &amp; website engineering solutions calibrated dynamically by country and local settlement currency.
+            {masterServicesList.length} production-grade agency services &amp; website engineering solutions with transparent USD ($) pricing.
           </p>
         </div>
 
@@ -649,10 +623,10 @@ export default function ServicesClient() {
               ))}
             </div>
 
-            {/* Right Controls: Search + On-Demand Country/Currency Dropdown + Price Visibility Toggle */}
-            <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5">
+            {/* Right Control: Search */}
+            <div className="flex items-center gap-2.5">
               {/* Search Box */}
-              <div className="relative flex-1 sm:w-64 min-w-[200px]">
+              <div className="relative flex-1 sm:w-72 min-w-[200px]">
                 <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                 <input
                   type="text"
@@ -672,96 +646,6 @@ export default function ServicesClient() {
                   </button>
                 )}
               </div>
-
-              {/* Compact Country / Currency Dropdown Button */}
-              <div ref={currencyMenuRef} className="relative shrink-0">
-                <button
-                  type="button"
-                  onClick={() => setIsCurrencyMenuOpen((prev) => !prev)}
-                  aria-expanded={isCurrencyMenuOpen}
-                  aria-haspopup="listbox"
-                  className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-blue-50/80 hover:bg-blue-100/80 border border-blue-200/80 text-xs font-semibold text-[#0f172a] transition-all cursor-pointer"
-                >
-                  <Globe2 className="w-3.5 h-3.5 text-[#2563eb]" />
-                  <span>{COUNTRIES_CONFIG[country].flag}</span>
-                  <span>{COUNTRIES_CONFIG[country].currency}</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 ${
-                      isCurrencyMenuOpen ? "rotate-180" : ""
-                    }`}
-                  />
-                </button>
-
-                {isCurrencyMenuOpen && (
-                  <div
-                    role="listbox"
-                    aria-label="Select country currency"
-                    className="absolute right-0 mt-2 w-64 rounded-2xl bg-white border border-slate-200 shadow-[0_20px_50px_rgba(15,23,42,0.14)] p-2 z-50"
-                  >
-                    <div className="px-2.5 py-1.5 mb-1 border-b border-slate-100">
-                      <p className="text-[10px] font-bold uppercase tracking-wider text-slate-400">
-                        Choose Country &amp; Currency
-                      </p>
-                    </div>
-                    <div className="space-y-1">
-                      {Object.values(COUNTRIES_CONFIG).map((c) => {
-                        const isActive = country === c.code;
-                        return (
-                          <button
-                            key={c.code}
-                            type="button"
-                            role="option"
-                            aria-selected={isActive}
-                            onClick={() => {
-                              switchCountry(c.code);
-                              setIsCurrencyMenuOpen(false);
-                            }}
-                            className={`w-full flex items-center justify-between px-3 py-2 rounded-xl text-xs transition-all cursor-pointer ${
-                              isActive
-                                ? "bg-blue-50 text-[#1d4ed8] font-bold"
-                                : "text-slate-700 hover:bg-slate-50 font-medium"
-                            }`}
-                          >
-                            <span className="flex items-center gap-2.5">
-                              <span className="text-sm font-bold text-slate-500">{c.flag}</span>
-                              <span>{c.name}</span>
-                            </span>
-                            <span className="flex items-center gap-1.5 font-mono text-[11px]">
-                              <span className={isActive ? "text-[#1d4ed8]" : "text-slate-500"}>
-                                {c.currency} ({c.symbol.trim()})
-                              </span>
-                              {isActive && <Check className="w-3.5 h-3.5 text-[#1d4ed8]" />}
-                            </span>
-                          </button>
-                        );
-                      })}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Optional Global Price Reveal Toggle */}
-              <button
-                type="button"
-                onClick={() => setShowAllPrices((prev) => !prev)}
-                className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold border transition-all cursor-pointer shrink-0 ${
-                  showAllPrices
-                    ? "bg-[#1d4ed8] text-white border-[#1d4ed8] shadow-sm"
-                    : "bg-white hover:bg-slate-50 text-slate-700 border-slate-200"
-                }`}
-              >
-                {showAllPrices ? (
-                  <>
-                    <EyeOff className="w-3.5 h-3.5" />
-                    <span>Hide Prices</span>
-                  </>
-                ) : (
-                  <>
-                    <Eye className="w-3.5 h-3.5 text-[#2563eb]" />
-                    <span>View All Prices</span>
-                  </>
-                )}
-              </button>
             </div>
           </div>
         </div>
@@ -791,17 +675,14 @@ export default function ServicesClient() {
               <div key={service.id} className="h-full flex">
                 <ThreeDServiceCard
                   service={service}
-                  currency={currency}
-                  country={country}
-                  onSelectCountry={switchCountry}
-                  forceShowPrice={showAllPrices}
+                  currency="USD"
+                  country="US"
                   index={idx}
                   onBookCall={(svc) => {
                     setBookingService(svc);
                     setSubmitSuccess(false);
                   }}
                   onViewScope={(svc) => {
-                    setModalShowPrice(false);
                     setActiveModalService(svc);
                   }}
                 />
@@ -860,60 +741,22 @@ export default function ServicesClient() {
                 <span className="font-semibold text-[#2563eb]">✓ 100% Milestone Based</span>
               </div>
 
-              <div className="pt-2 border-t border-slate-200/80">
-                {!modalShowPrice ? (
-                  <button
-                    type="button"
-                    onClick={() => setModalShowPrice(true)}
-                    className="w-full py-2.5 px-3 rounded-lg bg-blue-50 hover:bg-blue-100/80 border border-blue-200 text-[#1d4ed8] font-semibold flex items-center justify-center gap-2 transition-all cursor-pointer"
-                  >
-                    <Eye className="w-3.5 h-3.5" />
-                    <span>View Price in {COUNTRIES_CONFIG[country].currency}</span>
-                  </button>
-                ) : (
-                  <div className="space-y-2.5 bg-white p-3 rounded-lg border border-blue-200">
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="text-slate-500 font-medium">
-                        {COUNTRIES_CONFIG[country].flag} {COUNTRIES_CONFIG[country].name} ({COUNTRIES_CONFIG[country].currency})
+              <div className="pt-3 border-t border-slate-200/80">
+                <div className="bg-gradient-to-br from-[#f8fbff] to-[#edf5fd] p-4 rounded-xl border border-blue-200">
+                  <span className="text-[10.5px] font-mono font-bold text-[#2563eb] uppercase tracking-wider block">
+                    Service Pricing (USD)
+                  </span>
+                  <div className="flex flex-wrap items-baseline gap-2 mt-1">
+                    <span className="font-black text-[#0f172a] text-xl sm:text-2xl tracking-tight">
+                      {activeModalService.priceUSD}
+                    </span>
+                    {activeModalService.pricingSuffixUSD && (
+                      <span className="text-[11px] font-mono text-[#64748b]">
+                        {activeModalService.pricingSuffixUSD}
                       </span>
-                      <button
-                        type="button"
-                        onClick={() => setModalShowPrice(false)}
-                        className="inline-flex items-center gap-1 text-[11px] font-semibold text-slate-500 hover:text-slate-800 cursor-pointer"
-                      >
-                        <EyeOff className="w-3 h-3" />
-                        <span>Hide</span>
-                      </button>
-                    </div>
-                    <div className="flex flex-wrap items-baseline justify-between gap-2">
-                      <span className="font-extrabold text-[#0f172a] text-base">
-                        {(() => {
-                          const { displayPrice, displaySuffix } = getServicePricingForCountry(
-                            activeModalService,
-                            country
-                          );
-                          return `${displayPrice}${displaySuffix ? ` ${displaySuffix}` : ""}`;
-                        })()}
-                      </span>
-                      <div className="flex flex-wrap items-center gap-1">
-                        {Object.values(COUNTRIES_CONFIG).map((c) => (
-                          <button
-                            key={c.code}
-                            type="button"
-                            onClick={() => switchCountry(c.code)}
-                            className={`px-2 py-0.5 rounded text-[10px] font-bold transition-all cursor-pointer ${
-                              country === c.code
-                                ? "bg-[#1d4ed8] text-white"
-                                : "bg-slate-100 text-slate-600 hover:bg-slate-200"
-                            }`}
-                          >
-                            {c.flag}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
+                    )}
                   </div>
-                )}
+                </div>
               </div>
             </div>
 
@@ -932,30 +775,10 @@ export default function ServicesClient() {
             </div>
 
             <div className="flex flex-col sm:flex-row gap-3 pt-4 border-t border-[#bfdbfe]">
-              <Link
-                href={`/services/${(() => {
-                  const map: Record<string, string> = {
-                    "starter-business-web": "website-development",
-                    "ecommerce-website-dev": "website-development",
-                    "custom-web-application": "website-development",
-                    "flutter-mobile-app": "flutter-app-dev",
-                    "fullstack-php-dev": "full-stack-php-dev",
-                    "full-funnel-seo": "seo-optimization",
-                    "monthly-link-building": "backlink-building",
-                    "content-strategy-writing": "content-writing",
-                    "email-revenue-automation": "email-marketing",
-                    "annual-site-maintenance": "website-maintenance",
-                  };
-                  return map[activeModalService.id] || "website-development";
-                })()}`}
-                className="px-4 py-2.5 rounded-[4px] text-xs font-bold tracking-tight text-[#1d4ed8] bg-[#edf5fd] hover:bg-[#dbeafe] border border-[#bfdbfe] transition-all text-center flex items-center justify-center gap-1.5"
-              >
-                <span>Full Scope Page →</span>
-              </Link>
               <a
                 href={buildWhatsAppEnquiryUrl({
                   service: activeModalService.name,
-                  budget: currency === "INR" ? activeModalService.priceINR : activeModalService.priceUSD,
+                  budget: activeModalService.priceUSD,
                   sourcePage: "/services",
                 })}
                 target="_blank"
@@ -964,7 +787,7 @@ export default function ServicesClient() {
                   trackWhatsAppServiceClick({
                     type: "whatsapp_click",
                     service: activeModalService.name,
-                    budget: currency === "INR" ? activeModalService.priceINR : activeModalService.priceUSD,
+                    budget: activeModalService.priceUSD,
                     sourcePage: "/services",
                   })
                 }
@@ -1031,7 +854,7 @@ export default function ServicesClient() {
                       email: bookingForm.email,
                       phone: bookingForm.phone,
                       website: bookingForm.website,
-                      budget: currency === "INR" ? bookingService.priceINR : bookingService.priceUSD,
+                      budget: bookingService.priceUSD,
                       message: bookingForm.notes,
                       sourcePage: "/services",
                     })}
@@ -1287,7 +1110,7 @@ export default function ServicesClient() {
                     >
                       {masterServicesList.map((srv) => (
                         <option key={srv.id} value={srv.id} className="bg-white text-[#0f172a]">
-                          {srv.icon3D} {srv.name} — ({currency === "INR" ? srv.priceINR : srv.priceUSD} {srv.pricingSuffixUSD})
+                          {srv.icon3D} {srv.name} — ({srv.priceUSD} {srv.pricingSuffixUSD})
                         </option>
                       ))}
                       <option value="custom" className="bg-white text-[#0f172a]">💼 Custom Invoiced Scope / Enterprise Retainer</option>
@@ -1314,7 +1137,7 @@ export default function ServicesClient() {
                       <div className="text-left sm:text-right">
                         <span className="text-xs text-[#64748b] block font-mono">Settlement Price</span>
                         <span className="text-lg sm:text-xl font-extrabold text-[#0f172a] tracking-tight">
-                          {currency === "INR" ? selectedPortalService.priceINR : selectedPortalService.priceUSD}
+                          {selectedPortalService.priceUSD}
                         </span>
                       </div>
                     </div>
@@ -1334,7 +1157,7 @@ export default function ServicesClient() {
                       </div>
                       <div>
                         <label className="block text-xs font-semibold text-[#475569] mb-1">
-                          Invoice Settlement Amount ({currency}) *
+                          Invoice Settlement Amount (USD $) *
                         </label>
                         <input
                           type="text"
@@ -1386,9 +1209,7 @@ export default function ServicesClient() {
                     (Settlement:{" "}
                     <strong className="text-[#5b9bd5]">
                       {isCustomService
-                        ? `${currency === "INR" ? "₹" : "$"}${customServiceAmount}`
-                        : currency === "INR"
-                        ? selectedPortalService.priceINR
+                        ? `$${customServiceAmount}`
                         : selectedPortalService.priceUSD}
                     </strong>
                     ).
@@ -1507,9 +1328,7 @@ export default function ServicesClient() {
                     <span className="text-[11px] font-mono text-[#64748b] block">Total Settlement</span>
                     <span className="text-xl sm:text-2xl font-extrabold text-[#5b9bd5] tracking-tight">
                       {isCustomService
-                        ? `${currency === "INR" ? "₹" : "$"}${customServiceAmount}`
-                        : currency === "INR"
-                        ? selectedPortalService.priceINR
+                        ? `$${customServiceAmount}`
                         : selectedPortalService.priceUSD}
                     </span>
                   </div>
@@ -1788,9 +1607,7 @@ export default function ServicesClient() {
                         ? "Verifying Ledger..."
                         : `Authorize & Pay ${
                             isCustomService
-                              ? `${currency === "INR" ? "₹" : "$"}${customServiceAmount}`
-                              : currency === "INR"
-                              ? selectedPortalService.priceINR
+                              ? `$${customServiceAmount}`
                               : selectedPortalService.priceUSD
                           } Now`}
                     </span>
@@ -1847,9 +1664,7 @@ export default function ServicesClient() {
                       <span className="text-[#64748b] block font-satoshi">Settled Amount:</span>
                       <strong className="text-[#5b9bd5] text-sm">
                         {isCustomService
-                          ? `${currency === "INR" ? "₹" : "$"}${customServiceAmount}`
-                          : currency === "INR"
-                          ? selectedPortalService.priceINR
+                          ? `$${customServiceAmount}`
                           : selectedPortalService.priceUSD}
                       </strong>
                     </div>
