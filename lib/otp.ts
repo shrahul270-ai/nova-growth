@@ -207,44 +207,399 @@ export type OtpAccessReason =
   | "passwordless_or_missing"
   | "invalid_credentials";
 
-function buildOtpEmailHtml(params: {
-  otp: string;
-  reason: OtpAccessReason;
-  attemptedEmail?: string;
-}): string {
-  const { otp, reason, attemptedEmail } = params;
-  const isAlert = reason !== "authorized_credentials";
+export const MAX_LOGIN_FAILED_ATTEMPTS = 4;
+export const LOGIN_LOCKOUT_MS = 24 * 60 * 60 * 1000; // 24 hours
 
-  const mainLine = isAlert
-    ? `Someone is trying to open your <strong>Radhe</strong> page${
-        attemptedEmail ? ` (entered email: ${attemptedEmail})` : " without your password/email"
-      }.`
-    : `Someone entered your email and password to open your <strong>Radhe</strong> page.`;
+interface PersistentLockRecord {
+  ip: string;
+  attempts: number;
+  lockedUntil: number | null;
+  updatedAt: number;
+}
+
+const memoryLockStore = new Map<string, PersistentLockRecord>();
+
+function normalizePortalName(portalName?: string): "Radhe" | "Swami Ji" {
+  if (portalName && portalName.toLowerCase().includes("swami")) {
+    return "Swami Ji";
+  }
+  return "Radhe";
+}
+
+function lockAdminDataKey(ip: string): string {
+  const hash = crypto.createHash("sha256").update(ip.trim().toLowerCase()).digest("hex").slice(0, 20);
+  return `admin_login_lock_${hash}`;
+}
+
+export function formatLockDuration(ms: number): string {
+  const totalMinutes = Math.max(1, Math.ceil(ms / 60000));
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+  if (hours > 0 && minutes > 0) return `${hours} hour(s) ${minutes} minute(s)`;
+  if (hours > 0) return `${hours} hour(s)`;
+  return `${minutes} minute(s)`;
+}
+
+async function loadLockRecord(ip: string): Promise<PersistentLockRecord | null> {
+  const cleanIp = ip.trim() || "unknown";
+  const key = lockAdminDataKey(cleanIp);
+
+  // 1. Try Neon Postgres admin_data
+  try {
+    const pool = await getNeonPool();
+    if (pool && (await initNeonTables())) {
+      const res = await pool.query(
+        `SELECT data FROM admin_data WHERE key = $1 LIMIT 1`,
+        [key]
+      );
+      if (res.rows.length > 0 && res.rows[0]?.data) {
+        const rec = res.rows[0].data as PersistentLockRecord;
+        memoryLockStore.set(cleanIp, rec);
+        return rec;
+      }
+    }
+  } catch (err) {
+    console.warn("[LoginLock] Neon load failed:", err);
+  }
+
+  // 2. Try Supabase admin_data
+  if (isSupabaseConfigured && supabase) {
+    try {
+      const { data } = await supabase
+        .from("admin_data")
+        .select("data")
+        .eq("key", key)
+        .limit(1)
+        .maybeSingle();
+      if (data?.data) {
+        const rec = data.data as PersistentLockRecord;
+        memoryLockStore.set(cleanIp, rec);
+        return rec;
+      }
+    } catch (err) {
+      console.warn("[LoginLock] Supabase load failed:", err);
+    }
+  }
+
+  // 3. Fallback to in-memory store
+  return memoryLockStore.get(cleanIp) || null;
+}
+
+async function saveLockRecord(record: PersistentLockRecord): Promise<void> {
+  const cleanIp = record.ip.trim() || "unknown";
+  const key = lockAdminDataKey(cleanIp);
+  memoryLockStore.set(cleanIp, record);
+
+  try {
+    const pool = await getNeonPool();
+    if (pool && (await initNeonTables())) {
+      await pool.query(
+        `INSERT INTO admin_data (id, key, category, title, description, data, author, status, "isDeleted")
+         VALUES ($1, $2, 'security', 'Admin Login Lockout', 'Persistent failed login attempt counter', $3::jsonb, 'system', 'active', FALSE)
+         ON CONFLICT (key) DO UPDATE SET data = $3::jsonb, "updatedAt" = NOW()`,
+        [key, key, JSON.stringify(record)]
+      );
+    }
+  } catch (err) {
+    console.warn("[LoginLock] Neon save failed:", err);
+  }
+
+  if (isSupabaseConfigured && supabase) {
+    try {
+      await supabase.from("admin_data").upsert(
+        {
+          id: key,
+          key,
+          category: "security",
+          title: "Admin Login Lockout",
+          description: "Persistent failed login attempt counter",
+          data: record,
+          author: "system",
+          status: "active",
+          isDeleted: false,
+        },
+        { onConflict: "key" }
+      );
+    } catch (err) {
+      console.warn("[LoginLock] Supabase save failed:", err);
+    }
+  }
+}
+
+export async function checkPersistentLoginLock(ip: string): Promise<{
+  locked: boolean;
+  attempts: number;
+  remainingAttempts: number;
+  lockedUntil?: number;
+  lockoutSeconds?: number;
+  remainingText?: string;
+}> {
+  const now = Date.now();
+  const record = await loadLockRecord(ip);
+  if (!record) {
+    return { locked: false, attempts: 0, remainingAttempts: MAX_LOGIN_FAILED_ATTEMPTS };
+  }
+
+  if (record.lockedUntil && record.lockedUntil > now) {
+    const remainingMs = record.lockedUntil - now;
+    return {
+      locked: true,
+      attempts: record.attempts,
+      remainingAttempts: 0,
+      lockedUntil: record.lockedUntil,
+      lockoutSeconds: Math.ceil(remainingMs / 1000),
+      remainingText: formatLockDuration(remainingMs),
+    };
+  }
+
+  // Lock expired after 24 hours -> reset cleanly
+  if (record.lockedUntil && record.lockedUntil <= now) {
+    await saveLockRecord({ ip, attempts: 0, lockedUntil: null, updatedAt: now });
+    return { locked: false, attempts: 0, remainingAttempts: MAX_LOGIN_FAILED_ATTEMPTS };
+  }
+
+  return {
+    locked: false,
+    attempts: record.attempts,
+    remainingAttempts: Math.max(0, MAX_LOGIN_FAILED_ATTEMPTS - record.attempts),
+  };
+}
+
+export async function recordPersistentFailedLogin(ip: string): Promise<{
+  isLocked: boolean;
+  attempts: number;
+  remainingAttempts: number;
+  lockedUntil?: number;
+  lockoutSeconds?: number;
+}> {
+  const now = Date.now();
+  const current = await checkPersistentLoginLock(ip);
+  if (current.locked) {
+    return {
+      isLocked: true,
+      attempts: current.attempts,
+      remainingAttempts: 0,
+      lockedUntil: current.lockedUntil,
+      lockoutSeconds: current.lockoutSeconds,
+    };
+  }
+
+  const attempts = current.attempts + 1;
+  const isLocked = attempts >= MAX_LOGIN_FAILED_ATTEMPTS;
+  const lockedUntil = isLocked ? now + LOGIN_LOCKOUT_MS : null;
+
+  await saveLockRecord({ ip, attempts, lockedUntil, updatedAt: now });
+
+  return {
+    isLocked,
+    attempts,
+    remainingAttempts: Math.max(0, MAX_LOGIN_FAILED_ATTEMPTS - attempts),
+    lockedUntil: lockedUntil || undefined,
+    lockoutSeconds: isLocked ? Math.ceil(LOGIN_LOCKOUT_MS / 1000) : undefined,
+  };
+}
+
+export async function resetPersistentLoginLock(ip: string): Promise<void> {
+  await saveLockRecord({ ip, attempts: 0, lockedUntil: null, updatedAt: Date.now() });
+}
+
+function buildSecurityAlertHtml(params: {
+  portalName: "Radhe" | "Swami Ji";
+  ip: string;
+  attemptedEmail?: string;
+  failedAttempts: number;
+  maxAttempts: number;
+  isLocked: boolean;
+}): string {
+  const { portalName, ip, attemptedEmail, failedAttempts, maxAttempts, isLocked } = params;
+  const lockLine = isLocked
+    ? `<p style="margin: 14px 0 0; padding: 12px; background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; color: #b91c1c; font-size: 13px; font-weight: 700;">
+        Login has been LOCKED for 24 hours after ${maxAttempts} failed attempts.
+      </p>`
+    : `<p style="margin: 12px 0 0; font-size: 13px; color: #64748b;">
+        Failed attempt: <strong>${failedAttempts} of ${maxAttempts}</strong> (${Math.max(0, maxAttempts - failedAttempts)} left before 24-hour lock).
+      </p>`;
 
   return `
     <div style="font-family: Arial, Helvetica, sans-serif; max-width: 460px; margin: 0 auto; padding: 24px; background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; border-radius: 10px;">
-      <p style="margin: 0 0 12px; font-size: 15px;">Hello,</p>
-      <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #334155;">
-        ${mainLine}
+      <p style="margin: 0 0 10px; font-size: 16px; font-weight: 700; color: #b91c1c;">Security Alert</p>
+      <p style="margin: 0 0 14px; font-size: 14px; line-height: 1.6; color: #334155;">
+        Someone tried to open your <strong>${portalName}</strong> page with an incorrect email or password.
       </p>
-      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; text-align: center; margin-bottom: 18px;">
-        <div style="font-size: 12px; color: #64748b; margin-bottom: 4px;">Your Confirmation OTP</div>
-        <div style="font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #0f172a;">
-          ${otp}
-        </div>
+      <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 12px; font-size: 13px; color: #334155;">
+        <div><strong>Page:</strong> ${portalName}</div>
+        <div><strong>Entered Email:</strong> ${attemptedEmail || "Not provided"}</div>
+        <div><strong>IP Address:</strong> ${ip}</div>
+        <div><strong>Time:</strong> ${new Date().toLocaleString("en-IN", { timeZone: "Asia/Kolkata" })} IST</div>
       </div>
-      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #64748b;">
-        Enter this OTP to confirm and open your Radhe page. This code is valid for 10 minutes. If this was not you, simply ignore this email.
+      ${lockLine}
+      <p style="margin: 14px 0 0; font-size: 12px; color: #64748b;">
+        No OTP was sent because the email/password did not match.
       </p>
     </div>
   `;
 }
 
-function buildOtpSubject(otp: string, reason: OtpAccessReason): string {
-  if (reason !== "authorized_credentials") {
-    return `Someone tried to open your Radhe page — OTP: ${otp}`;
+export async function sendSecurityAlertEmail(params: {
+  portalName?: string;
+  ip: string;
+  attemptedEmail?: string;
+  userAgent?: string;
+  failedAttempts: number;
+  maxAttempts?: number;
+  isLocked: boolean;
+}): Promise<{ ok: boolean; error?: string }> {
+  const portalName = normalizePortalName(params.portalName);
+  const maxAttempts = params.maxAttempts || MAX_LOGIN_FAILED_ATTEMPTS;
+  const targetEmail = PRIMARY_ADMIN_EMAIL;
+  const subject = params.isLocked
+    ? `Someone tried to open your ${portalName} page — Locked 24h`
+    : `Someone tried to open your ${portalName} page`;
+  const textBody = `Security Alert: Someone tried to open your ${portalName} page with wrong email/password (Entered: ${
+    params.attemptedEmail || "N/A"
+  }, IP: ${params.ip}). Attempt ${params.failedAttempts}/${maxAttempts}.${
+    params.isLocked ? " Login is now LOCKED for 24 hours." : ""
+  } No OTP was sent.`;
+  const htmlBody = buildSecurityAlertHtml({
+    portalName,
+    ip: params.ip,
+    attemptedEmail: params.attemptedEmail,
+    failedAttempts: params.failedAttempts,
+    maxAttempts,
+    isLocked: params.isLocked,
+  });
+
+  // Record security alert in Neon activity_logs
+  try {
+    const pool = await getNeonPool();
+    if (pool && (await initNeonTables())) {
+      await pool.query(
+        `INSERT INTO activity_logs (id, timestamp, action, collection, "recordId", summary, metadata)
+         VALUES ($1, NOW(), 'invalid_login_alert', 'admin_security', $2, $3, $4::jsonb)`,
+        [
+          `ALERT-${Date.now()}-${crypto.randomBytes(3).toString("hex")}`,
+          targetEmail,
+          `Someone tried to open your ${portalName} page (${params.failedAttempts}/${maxAttempts})`,
+          JSON.stringify({
+            portalName,
+            ip: params.ip,
+            attemptedEmail: params.attemptedEmail || null,
+            userAgent: params.userAgent || null,
+            locked24h: params.isLocked,
+          }),
+        ]
+      );
+    }
+  } catch {
+    // Non-blocking audit log
   }
-  return `Your Radhe login OTP: ${otp}`;
+
+  let delivered = false;
+  let lastError: string | undefined;
+
+  // 1. Try Resend
+  const apiKey = process.env.RESEND_API_KEY;
+  if (apiKey) {
+    try {
+      const fromEmail = process.env.RESEND_FROM_EMAIL || "Balaji Prime Media <onboarding@resend.dev>";
+      const res = await fetch("https://api.resend.com/emails", {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          from: fromEmail,
+          to: [targetEmail],
+          subject,
+          html: htmlBody,
+          text: textBody,
+        }),
+      });
+      if (res.ok) delivered = true;
+      else lastError = await res.text().catch(() => "Resend alert failed");
+    } catch (err) {
+      lastError = err instanceof Error ? err.message : "Resend alert error";
+    }
+  }
+
+  // 2. Try SMTP / Gmail App Password
+  if (!delivered) {
+    const user = (process.env.SMTP_USER || process.env.GMAIL_USER || PRIMARY_ADMIN_EMAIL).trim();
+    const pass = (process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || "").replace(/\s+/g, "").trim();
+    if (user && pass) {
+      try {
+        const transporter = nodemailer.createTransport({
+          host: process.env.SMTP_HOST || "smtp.gmail.com",
+          port: Number(process.env.SMTP_PORT || "465"),
+          secure: Number(process.env.SMTP_PORT || "465") === 465,
+          auth: { user, pass },
+        });
+        await transporter.sendMail({
+          from: `"Balaji Prime Media" <${user}>`,
+          to: targetEmail,
+          subject,
+          html: htmlBody,
+          text: textBody,
+        });
+        delivered = true;
+      } catch (err) {
+        lastError = err instanceof Error ? err.message : "SMTP alert failed";
+      }
+    }
+  }
+
+  // 3. Optional WhatsApp alert (no OTP!)
+  if (hasWhatsAppConfigured()) {
+    try {
+      await fetch(`https://graph.facebook.com/v20.0/${process.env.WHATSAPP_PHONE_NUMBER_ID}/messages`, {
+        method: "POST",
+        headers: {
+          Authorization: `Bearer ${process.env.WHATSAPP_ACCESS_TOKEN}`,
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          messaging_product: "whatsapp",
+          to: PRIMARY_ADMIN_WHATSAPP,
+          type: "text",
+          text: { body: textBody },
+        }),
+      });
+    } catch {}
+  }
+
+  return delivered ? { ok: true } : { ok: false, error: lastError || "Email alert mailer not configured" };
+}
+
+function buildOtpEmailHtml(params: {
+  otp: string;
+  reason: OtpAccessReason;
+  attemptedEmail?: string;
+  portalName: "Radhe" | "Swami Ji";
+}): string {
+  const { otp, portalName } = params;
+
+  return `
+    <div style="font-family: Arial, Helvetica, sans-serif; max-width: 460px; margin: 0 auto; padding: 24px; background: #ffffff; color: #1e293b; border: 1px solid #e2e8f0; border-radius: 10px;">
+      <p style="margin: 0 0 12px; font-size: 15px;">Hello,</p>
+      <p style="margin: 0 0 18px; font-size: 14px; line-height: 1.6; color: #334155;">
+        Your email and password were verified to open your <strong>${portalName}</strong> page.
+      </p>
+      <div style="background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; text-align: center; margin-bottom: 18px;">
+        <div style="font-size: 12px; color: #64748b; margin-bottom: 4px;">Your Login OTP</div>
+        <div style="font-size: 28px; font-weight: 700; letter-spacing: 6px; color: #0f172a;">
+          ${otp}
+        </div>
+      </div>
+      <p style="margin: 0; font-size: 13px; line-height: 1.5; color: #64748b;">
+        Enter this OTP to open your ${portalName} page. This code is valid for 10 minutes.
+      </p>
+    </div>
+  `;
+}
+
+function buildOtpSubject(otp: string, _reason: OtpAccessReason, portalName: "Radhe" | "Swami Ji"): string {
+  return `Your ${portalName} login OTP: ${otp}`;
 }
 
 const PRIMARY_ADMIN_WHATSAPP = (
@@ -270,8 +625,9 @@ function hasCustomMailerConfigured(): boolean {
 
 async function sendViaWhatsAppCloud(
   otp: string,
-  reason: OtpAccessReason,
-  attemptedEmail?: string
+  _reason: OtpAccessReason,
+  _attemptedEmail: string | undefined,
+  portalName: "Radhe" | "Swami Ji"
 ): Promise<{ ok: boolean; error?: string }> {
   const token = process.env.WHATSAPP_ACCESS_TOKEN;
   const phoneNumberId = process.env.WHATSAPP_PHONE_NUMBER_ID;
@@ -279,12 +635,7 @@ async function sendViaWhatsAppCloud(
     return { ok: false, error: "WhatsApp Cloud API not configured" };
   }
 
-  const bodyText =
-    reason !== "authorized_credentials"
-      ? `Alert: Someone tried to open your Radhe page${
-          attemptedEmail ? ` (${attemptedEmail})` : " without valid email/password"
-        }. Confirmation OTP: ${otp}`
-      : `Your Radhe login verification OTP is: ${otp}. Valid for 10 minutes.`;
+  const bodyText = `Your ${portalName} login verification OTP is: ${otp}. Valid for 10 minutes.`;
 
   try {
     const res = await fetch(`https://graph.facebook.com/v20.0/${phoneNumberId}/messages`, {
@@ -318,19 +669,16 @@ async function sendViaResend(
   toEmail: string,
   otp: string,
   reason: OtpAccessReason,
-  ip: string,
-  attemptedEmail?: string
+  _ip: string,
+  attemptedEmail: string | undefined,
+  portalName: "Radhe" | "Swami Ji"
 ): Promise<{ ok: boolean; error?: string }> {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return { ok: false, error: "RESEND_API_KEY not configured" };
 
   try {
     const fromEmail = process.env.RESEND_FROM_EMAIL || "Balaji Prime Media <onboarding@resend.dev>";
-    const subject = buildOtpSubject(otp, reason);
-    const alertPrefix =
-      reason !== "authorized_credentials"
-        ? `SECURITY ALERT: Someone wants to open your Radhe page (IP: ${ip}). `
-        : "";
+    const subject = buildOtpSubject(otp, reason, portalName);
     const res = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: {
@@ -341,8 +689,8 @@ async function sendViaResend(
         from: fromEmail,
         to: [toEmail],
         subject,
-        html: buildOtpEmailHtml({ otp, reason, attemptedEmail }),
-        text: `${alertPrefix}Your Radhe confirmation OTP is: ${otp}. Valid for 10 minutes.`,
+        html: buildOtpEmailHtml({ otp, reason, attemptedEmail, portalName }),
+        text: `Your ${portalName} login OTP is: ${otp}. Valid for 10 minutes.`,
       }),
     });
 
@@ -363,8 +711,9 @@ async function sendViaSmtp(
   toEmail: string,
   otp: string,
   reason: OtpAccessReason,
-  ip: string,
-  attemptedEmail?: string
+  _ip: string,
+  attemptedEmail: string | undefined,
+  portalName: "Radhe" | "Swami Ji"
 ): Promise<{ ok: boolean; error?: string }> {
   const user = (process.env.SMTP_USER || process.env.GMAIL_USER || PRIMARY_ADMIN_EMAIL).trim();
   const rawPass = process.env.SMTP_PASS || process.env.GMAIL_APP_PASSWORD || "";
@@ -383,18 +732,14 @@ async function sendViaSmtp(
       auth: { user, pass },
     });
 
-    const subject = buildOtpSubject(otp, reason);
-    const alertPrefix =
-      reason !== "authorized_credentials"
-        ? `SECURITY ALERT: Someone wants to open your Radhe page (IP: ${ip}). `
-        : "";
+    const subject = buildOtpSubject(otp, reason, portalName);
 
     await transporter.sendMail({
       from: `"Balaji Prime Media" <${user}>`,
       to: toEmail,
       subject,
-      html: buildOtpEmailHtml({ otp, reason, attemptedEmail }),
-      text: `${alertPrefix}Your Radhe confirmation OTP is: ${otp}. Valid for 10 minutes.`,
+      html: buildOtpEmailHtml({ otp, reason, attemptedEmail, portalName }),
+      text: `Your ${portalName} login OTP is: ${otp}. Valid for 10 minutes.`,
     });
 
     return { ok: true };
@@ -413,6 +758,7 @@ export async function requestAdminOtp(params: {
   reason?: OtpAccessReason;
   attemptedEmail?: string;
   userAgent?: string;
+  portalName?: string;
 }): Promise<{
   success: boolean;
   status: number;
@@ -421,8 +767,9 @@ export async function requestAdminOtp(params: {
   error?: string;
   cooldownSeconds?: number;
 }> {
-  const reason: OtpAccessReason = params.reason || "passwordless_or_missing";
-  // Security guarantee: ALL Radhe alerts & OTPs go ONLY to PRIMARY_ADMIN_EMAIL (shrahul270@gmail.com)
+  const reason: OtpAccessReason = params.reason || "authorized_credentials";
+  const portalName = normalizePortalName(params.portalName);
+  // Security guarantee: ALL alerts & OTPs go ONLY to PRIMARY_ADMIN_EMAIL (shrahul270@gmail.com)
   const targetEmail = PRIMARY_ADMIN_EMAIL;
   const attempted = (params.attemptedEmail || params.email || "").trim().toLowerCase();
 
@@ -510,7 +857,8 @@ export async function requestAdminOtp(params: {
       otp,
       reason,
       params.ip,
-      attempted
+      attempted,
+      portalName
     );
     if (!emailDelivery.ok) {
       emailDelivery = await sendViaSmtp(
@@ -518,12 +866,13 @@ export async function requestAdminOtp(params: {
         otp,
         reason,
         params.ip,
-        attempted
+        attempted,
+        portalName
       );
     }
 
     const whatsappDelivery = hasWhatsAppConfigured()
-      ? await sendViaWhatsAppCloud(otp, reason, attempted)
+      ? await sendViaWhatsAppCloud(otp, reason, attempted, portalName)
       : { ok: false, error: "WhatsApp not configured" };
 
     if (!emailDelivery.ok && !whatsappDelivery.ok) {
@@ -546,10 +895,7 @@ export async function requestAdminOtp(params: {
       success: true,
       status: 200,
       mode: "code",
-      message:
-        reason === "authorized_credentials"
-          ? `Password verified! 6-digit OTP sent to ${deliveredChannels}.`
-          : `Alert ("Someone tried to open your Radhe page") + OTP sent to ${deliveredChannels}.`,
+      message: `Password verified! 6-digit OTP sent to ${deliveredChannels} to open ${portalName}.`,
     };
   }
 

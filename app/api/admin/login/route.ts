@@ -1,12 +1,22 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   verifyAdminCredentials,
-  checkLoginRateLimit,
-  recordFailedLogin,
-  resetLoginAttempts,
   PRIMARY_ADMIN_EMAIL,
 } from "@/lib/security";
-import { requestAdminOtp } from "@/lib/otp";
+import {
+  requestAdminOtp,
+  sendSecurityAlertEmail,
+  checkPersistentLoginLock,
+  recordPersistentFailedLogin,
+  resetPersistentLoginLock,
+  formatLockDuration,
+  MAX_LOGIN_FAILED_ATTEMPTS,
+} from "@/lib/otp";
+
+function getPortalName(raw: unknown): "Radhe" | "Swami Ji" {
+  const s = String(raw || "").trim().toLowerCase();
+  return s.includes("swami") ? "Swami Ji" : "Radhe";
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -16,76 +26,77 @@ export async function POST(req: NextRequest) {
       "127.0.0.1";
     const userAgent = req.headers.get("user-agent") || "";
     const host = req.headers.get("host") || "balajiprimemedia.in";
-    const proto = req.headers.get("x-forwarded-proto") || (host.includes("localhost") ? "http" : "https");
+    const proto =
+      req.headers.get("x-forwarded-proto") || (host.includes("localhost") ? "http" : "https");
     const originUrl = req.headers.get("origin") || `${proto}://${host}`;
 
     const body = await req.json().catch(() => ({}));
     const email = String(body.email || "").trim().toLowerCase();
     const password = String(body.password || "");
+    const portalName = getPortalName(body.portalName);
 
-    const identifier = `${ip}:${email || "anonymous"}`;
-
-    // 1. Check brute-force lock
-    const rateCheck = checkLoginRateLimit(identifier);
-    if (!rateCheck.allowed) {
+    // 1. Check persistent 24-hour lockout (survives serverless restarts)
+    const lockState = await checkPersistentLoginLock(ip);
+    if (lockState.locked) {
       return NextResponse.json(
         {
           success: false,
-          error: `Too many failed login attempts. Access is locked for ${Math.ceil(
-            (rateCheck.lockoutSeconds || 900) / 60
-          )} minute(s).`,
+          requiresOtp: false,
           locked: true,
-          lockoutSeconds: rateCheck.lockoutSeconds,
+          lockedUntil: lockState.lockedUntil,
+          lockoutSeconds: lockState.lockoutSeconds,
+          remainingAttempts: 0,
+          error: `Login is locked for 24 hours due to ${MAX_LOGIN_FAILED_ATTEMPTS} failed attempts. Try again after ${
+            lockState.remainingText || "24 hours"
+          }.`,
         },
         { status: 429 }
       );
     }
 
-    // 2. If email or password missing -> notify owner + require OTP confirmation
+    // 2. Require both email and password — NEVER send OTP on missing credentials
     if (!email || !password) {
-      const alertOtp = await requestAdminOtp({
-        ip,
-        originUrl,
-        userAgent,
-        reason: "passwordless_or_missing",
-        attemptedEmail: email || undefined,
-      });
-
       return NextResponse.json(
         {
           success: false,
-          requiresOtp: alertOtp.success,
-          alertSent: alertOtp.success,
-          mode: alertOtp.mode,
-          cooldownSeconds: alertOtp.cooldownSeconds,
-          message: alertOtp.success ? alertOtp.message : undefined,
-          error: alertOtp.success ? undefined : alertOtp.error,
+          requiresOtp: false,
+          remainingAttempts: lockState.remainingAttempts,
+          error: "Please enter both your authorized email and password.",
         },
-        { status: alertOtp.success ? 200 : alertOtp.status }
+        { status: 400 }
       );
     }
 
-    // 3. Validate credentials (email + NehaS@0906)
+    // 3. Validate credentials
     const isValid = verifyAdminCredentials(email, password);
 
     if (!isValid) {
-      const failInfo = recordFailedLogin(identifier);
-      const alertOtp = await requestAdminOtp({
+      const failInfo = await recordPersistentFailedLogin(ip);
+
+      // Send ONLY a security alert email (NO OTP!)
+      const alertResult = await sendSecurityAlertEmail({
+        portalName,
         ip,
-        originUrl,
-        userAgent,
-        reason: "invalid_credentials",
         attemptedEmail: email,
+        userAgent,
+        failedAttempts: failInfo.attempts,
+        maxAttempts: MAX_LOGIN_FAILED_ATTEMPTS,
+        isLocked: failInfo.isLocked,
       });
 
       if (failInfo.isLocked) {
         return NextResponse.json(
           {
             success: false,
-            error:
-              "Too many invalid attempts. Access has been temporarily locked for 15 minutes.",
+            requiresOtp: false,
+            alertSent: alertResult.ok,
             locked: true,
+            lockedUntil: failInfo.lockedUntil,
+            lockoutSeconds: failInfo.lockoutSeconds,
             remainingAttempts: 0,
+            error: `4 wrong attempts reached. Login for ${portalName} is now locked for 24 hours. Try again after ${formatLockDuration(
+              (failInfo.lockoutSeconds || 86400) * 1000
+            )}.`,
           },
           { status: 429 }
         );
@@ -94,22 +105,17 @@ export async function POST(req: NextRequest) {
       return NextResponse.json(
         {
           success: false,
-          requiresOtp: alertOtp.success,
-          alertSent: alertOtp.success,
-          mode: alertOtp.mode,
-          error: alertOtp.success
-            ? `Invalid email or password (${failInfo.remainingAttempts} attempt(s) left). Security alert & confirmation OTP sent to ${PRIMARY_ADMIN_EMAIL}.`
-            : `Invalid email or password (${failInfo.remainingAttempts} attempt(s) left). Attempt logged, but email alert failed: ${
-                alertOtp.error || "Configure GMAIL_APP_PASSWORD in Vercel."
-              }`,
+          requiresOtp: false,
+          alertSent: alertResult.ok,
           remainingAttempts: failInfo.remainingAttempts,
+          error: `Invalid email or password. ${failInfo.remainingAttempts} attempt(s) left before 24-hour lock.`,
         },
         { status: 401 }
       );
     }
 
-    // 4. Credentials valid -> STRICTLY require 2-Step OTP verification before opening /Radhe!
-    resetLoginAttempts(identifier);
+    // 4. Credentials valid -> Reset failure counter & send 6-digit login OTP
+    await resetPersistentLoginLock(ip);
 
     const otpResult = await requestAdminOtp({
       email: PRIMARY_ADMIN_EMAIL,
@@ -118,6 +124,7 @@ export async function POST(req: NextRequest) {
       userAgent,
       reason: "authorized_credentials",
       attemptedEmail: email,
+      portalName,
     });
 
     if (!otpResult.success) {
@@ -128,7 +135,7 @@ export async function POST(req: NextRequest) {
           cooldownSeconds: otpResult.cooldownSeconds,
           error:
             otpResult.error ||
-            "Password verified, but OTP could not be sent. Add GMAIL_APP_PASSWORD, RESEND_API_KEY, WHATSAPP_ACCESS_TOKEN, or an active SUPABASE_URL in Vercel.",
+            "Password verified, but OTP could not be sent. Check GMAIL_APP_PASSWORD or RESEND_API_KEY in Vercel.",
         },
         { status: otpResult.status || 503 }
       );
@@ -141,7 +148,7 @@ export async function POST(req: NextRequest) {
       user: PRIMARY_ADMIN_EMAIL,
       message:
         otpResult.message ||
-        `Password verified! Enter the OTP sent to ${PRIMARY_ADMIN_EMAIL} to open Radhe.`,
+        `Password verified! Enter the OTP sent to ${PRIMARY_ADMIN_EMAIL} to open ${portalName}.`,
     });
   } catch (error) {
     console.error("Admin Login Error:", error);

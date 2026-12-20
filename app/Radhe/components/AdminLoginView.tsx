@@ -35,6 +35,7 @@ export default function AdminLoginView({
   const [resendCooldown, setResendCooldown] = useState(0);
   const [errorMessage, setErrorMessage] = useState<string | null>(null);
   const [infoMessage, setInfoMessage] = useState<string | null>(null);
+  const [isLocked24h, setIsLocked24h] = useState(false);
   const [securityPopup, setSecurityPopup] = useState<{ title: string; detail: string } | null>(null);
 
   useEffect(() => {
@@ -85,8 +86,8 @@ export default function AdminLoginView({
     verifyTokenFromUrl();
   }, [onLoginSuccess]);
 
-  // Sends Security Alert ("Someone wants to open your Radhe page") + Confirmation OTP to owner's Gmail
-  const sendOtpNotification = async (attemptedEmail: string) => {
+  // Resend OTP ONLY after valid email + password verification
+  const resendOtpAfterValidLogin = async () => {
     setErrorMessage(null);
     setInfoMessage(null);
     setIsLoading(true);
@@ -95,44 +96,56 @@ export default function AdminLoginView({
       const res = await fetch("/api/admin/otp/send", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: attemptedEmail.trim().toLowerCase() }),
+        body: JSON.stringify({
+          email: email.trim().toLowerCase(),
+          password,
+          portalName,
+        }),
       });
 
       const data = await res.json();
 
       if (res.ok && data.success) {
-        setAuthStep("otp");
         setOtp("");
         setResendCooldown(45);
         setInfoMessage(
           data.message ||
-            `Security notification & confirmation OTP sent to the owner email. Enter OTP to open ${portalName}.`
+            `A fresh OTP has been sent to the owner email. Enter OTP to open ${portalName}.`
         );
       } else {
+        if (data.locked) {
+          setIsLocked24h(true);
+          setAuthStep("credentials");
+        }
         if (typeof data.cooldownSeconds === "number") {
           setResendCooldown(data.cooldownSeconds);
-          setAuthStep("otp");
         }
-        setErrorMessage(data.error || "Unable to send verification OTP.");
+        setErrorMessage(data.error || "Unable to resend verification OTP.");
       }
     } catch (err) {
-      console.error("OTP send error:", err);
+      console.error("OTP resend error:", err);
       setErrorMessage("Network error. Could not reach verification server.");
     } finally {
       setIsLoading(false);
     }
   };
 
-  // Both password login AND passwordless/missing-credential attempts ALWAYS require OTP confirmation!
+  // OTP is sent ONLY when BOTH email & password match.
+  // Wrong email/password sends ONLY a security alert email and locks for 24h after 4 attempts.
   const handleCredentialsSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setErrorMessage(null);
     setInfoMessage(null);
 
+    if (isLocked24h) {
+      setErrorMessage("Login is locked for 24 hours due to 4 failed attempts.");
+      return;
+    }
+
     const cleanEmail = email.trim();
 
     if (!cleanEmail || !password.trim()) {
-      await sendOtpNotification(cleanEmail);
+      setErrorMessage("Please enter both your authorized email and password.");
       return;
     }
 
@@ -142,7 +155,7 @@ export default function AdminLoginView({
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: cleanEmail, password }),
+        body: JSON.stringify({ email: cleanEmail, password, portalName }),
       });
 
       const data = await res.json();
@@ -156,34 +169,37 @@ export default function AdminLoginView({
         return;
       }
 
-      if (data.requiresOtp) {
+      if (data.locked) {
+        setIsLocked24h(true);
+        setAuthStep("credentials");
+        setSecurityPopup({
+          title: `${portalName} Locked for 24 Hours`,
+          detail:
+            data.error ||
+            "4 wrong email/password attempts reached. Login is locked for 24 hours.",
+        });
+        setErrorMessage(
+          data.error || "Login is locked for 24 hours due to 4 failed attempts."
+        );
+        return;
+      }
+
+      if (res.ok && data.requiresOtp) {
         setAuthStep("otp");
         setOtp("");
         setResendCooldown(typeof data.cooldownSeconds === "number" ? data.cooldownSeconds : 45);
-        if (res.ok && data.success) {
-          setInfoMessage(
-            data.message || "OTP sent to shrahul270@gmail.com. Enter the OTP below to continue."
-          );
-        } else {
-          setSecurityPopup({
-            title: `Someone tried to open ${portalName}`,
-            detail:
-              data.error ||
-              "Alert & confirmation OTP sent to shrahul270@gmail.com.",
-          });
-          setErrorMessage(
-            data.error || "Alert & confirmation OTP sent to shrahul270@gmail.com."
-          );
-        }
-      } else {
-        setSecurityPopup({
-          title: "Email OTP Setup Needed",
-          detail:
-            data.error ||
-            "Please add GMAIL_APP_PASSWORD in Vercel Environment Variables and Redeploy so OTP emails arrive in Gmail.",
-        });
-        setErrorMessage(data.error || "Unable to send OTP email.");
+        setInfoMessage(
+          data.message ||
+            `Password verified! Enter the OTP sent to the owner email to open ${portalName}.`
+        );
+        return;
       }
+
+      // Wrong credentials (401) -> stay on credentials screen, NO OTP sent
+      setAuthStep("credentials");
+      setErrorMessage(
+        data.error || "Invalid email or password."
+      );
     } catch (err) {
       console.error("Login request error:", err);
       setErrorMessage("Network error. Could not reach authentication server.");
@@ -240,7 +256,9 @@ export default function AdminLoginView({
           <div className="inline-flex items-center justify-center relative">
             <div className="w-14 h-14 rounded-2xl bg-gradient-to-tr from-[#4f46e5] to-[#818cf8] p-0.5 shadow-xl shadow-indigo-900/40">
               <div className="w-full h-full rounded-[14px] bg-[#090d16] flex items-center justify-center">
-                <span className="font-black text-xl text-white tracking-wider">R</span>
+                <span className="font-black text-xl text-white tracking-wider">
+                  {portalName.trim().charAt(0).toUpperCase()}
+                </span>
               </div>
             </div>
             <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-500 ring-4 ring-[#0f172a]" />
@@ -256,7 +274,7 @@ export default function AdminLoginView({
           </div>
           <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
             {authStep === "credentials"
-              ? "Two-step protected access. Enter your authorized email & password, or request owner OTP alert to unlock."
+              ? `Enter your authorized email & password. OTP is sent only after valid login. (4 wrong attempts = 24-hour lock.)`
               : `Mandatory Email OTP Confirmation required. Check your authorized inbox to open ${portalName}.`}
           </p>
         </div>
@@ -299,14 +317,9 @@ export default function AdminLoginView({
                 <label className="text-[11px] font-bold uppercase tracking-wider text-slate-400">
                   Personal Password
                 </label>
-                <button
-                  type="button"
-                  disabled={isLoading}
-                  onClick={() => sendOtpNotification(email)}
-                  className="text-[11px] text-indigo-400 hover:text-indigo-300 font-bold transition-colors disabled:opacity-50 text-left cursor-pointer"
-                >
-                  Open via Owner Email OTP
-                </button>
+                <span className="text-[10px] text-slate-500 font-semibold">
+                  Max 4 attempts • 24h lock
+                </span>
               </div>
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-3.5" />
@@ -332,14 +345,16 @@ export default function AdminLoginView({
             <div className="pt-2 space-y-2.5">
               <button
                 type="submit"
-                disabled={isLoading}
+                disabled={isLoading || isLocked24h}
                 className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#4f46e5] to-[#4338ca] text-white font-extrabold text-sm hover:from-indigo-600 hover:to-indigo-700 transition-all shadow-[0_10px_20px_-5px_rgba(79,70,229,0.5)] active:scale-[0.98] flex items-center justify-center gap-2 disabled:opacity-50 cursor-pointer"
               >
-                {isLoading ? (
+                {isLocked24h ? (
+                  <span>Locked for 24 Hours</span>
+                ) : isLoading ? (
                   <span>Verifying...</span>
                 ) : (
                   <>
-                    <span>{password.trim() ? "Verify Password & Get OTP" : "Send Owner OTP"}</span>
+                    <span>Verify Password &amp; Get OTP</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}
@@ -377,7 +392,7 @@ export default function AdminLoginView({
                 <button
                   type="button"
                   disabled={isLoading || resendCooldown > 0}
-                  onClick={() => sendOtpNotification(email)}
+                  onClick={resendOtpAfterValidLogin}
                   className="text-[11px] text-indigo-400 hover:text-indigo-300 font-bold flex items-center gap-1 transition-colors disabled:opacity-50 cursor-pointer"
                 >
                   <RefreshCw className="w-3 h-3" />
