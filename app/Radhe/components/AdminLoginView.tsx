@@ -17,9 +17,15 @@ import {
 
 interface AdminLoginViewProps {
   onLoginSuccess: (email: string) => void;
+  portalName?: string;
+  portalSubtitle?: string;
 }
 
-export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) {
+export default function AdminLoginView({
+  onLoginSuccess,
+  portalName = "Radhe",
+  portalSubtitle = "Radhe Executive Portal",
+}: AdminLoginViewProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [otp, setOtp] = useState("");
@@ -100,7 +106,7 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
         setResendCooldown(45);
         setInfoMessage(
           data.message ||
-            "Security notification & confirmation OTP sent to the owner email. Enter OTP to open Radhe."
+            `Security notification & confirmation OTP sent to the owner email. Enter OTP to open ${portalName}.`
         );
       } else {
         if (typeof data.cooldownSeconds === "number") {
@@ -160,7 +166,7 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
           );
         } else {
           setSecurityPopup({
-            title: "Someone tried to open Radhe",
+            title: `Someone tried to open ${portalName}`,
             detail:
               data.error ||
               "Alert & confirmation OTP sent to shrahul270@gmail.com.",
@@ -245,13 +251,13 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
               Balaji Prime
             </h1>
             <p className="text-xs font-semibold text-indigo-400 uppercase tracking-widest mt-1">
-              Radhe Executive Portal
+              {portalSubtitle}
             </p>
           </div>
           <p className="text-xs text-slate-400 max-w-xs mx-auto leading-relaxed">
             {authStep === "credentials"
               ? "Two-step protected access. Enter your authorized email & password, or request owner OTP alert to unlock."
-              : "Mandatory Email OTP Confirmation required. Check your authorized inbox to open Radhe."}
+              : `Mandatory Email OTP Confirmation required. Check your authorized inbox to open ${portalName}.`}
           </p>
         </div>
 
@@ -404,7 +410,7 @@ export default function AdminLoginView({ onLoginSuccess }: AdminLoginViewProps) 
                   <span>Confirming OTP...</span>
                 ) : (
                   <>
-                    <span>Confirm OTP &amp; Open Radhe</span>
+                    <span>Confirm OTP &amp; Open {portalName}</span>
                     <ArrowRight className="w-4 h-4" />
                   </>
                 )}

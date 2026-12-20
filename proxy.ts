@@ -101,6 +101,16 @@ export function proxy(req: NextRequest) {
     return NextResponse.redirect(canonicalUrl);
   }
 
+  // Canonicalize /swamiji and /Swami-Ji variants to /swami-ji
+  if (
+    (pathname.toLowerCase() === "/swamiji" || pathname.toLowerCase() === "/swami-ji") &&
+    pathname !== "/swami-ji"
+  ) {
+    const canonicalUrl = req.nextUrl.clone();
+    canonicalUrl.pathname = "/swami-ji";
+    return NextResponse.redirect(canonicalUrl);
+  }
+
   // 6. CSRF & Origin Protection on Mutating Requests
   if (["POST", "PUT", "DELETE", "PATCH"].includes(req.method.toUpperCase())) {
     const origin = req.headers.get("origin");
