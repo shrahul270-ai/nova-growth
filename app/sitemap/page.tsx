@@ -230,7 +230,7 @@ export default function SitemapPage() {
               {servicesData.map((service) => (
                 <li key={service.id}>
                   <Link
-                    href={`/services/${service.id}`}
+                    href="/services"
                     className="group block rounded-xl px-3 py-2.5 border border-transparent hover:border-[#bfdbfe] hover:bg-[#f0f7ff] transition-all"
                   >
                     <div className="text-sm font-semibold text-[#1e293b] group-hover:text-[#2563eb]">

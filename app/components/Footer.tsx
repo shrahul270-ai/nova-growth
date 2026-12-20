@@ -238,12 +238,12 @@ export default function Footer() {
             </span>
             <ul className="space-y-2 text-xs sm:text-[13px] text-blue-50">
               <li>
-                <Link href="/services/seo-optimization" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   Technical &amp; Semantic SEO
                 </Link>
               </li>
               <li>
-                <Link href="/services/website-development" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   Next.js Web Development
                 </Link>
               </li>
@@ -258,12 +258,12 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/services/backlink-building" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   Editorial Backlinks &amp; Outreach
                 </Link>
               </li>
               <li>
-                <Link href="/services/website-maintenance" className="hover:text-white transition-colors">
+                <Link href="/services" className="hover:text-white transition-colors">
                   24/7 Website Maintenance
                 </Link>
               </li>

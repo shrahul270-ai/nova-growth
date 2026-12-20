@@ -10,8 +10,43 @@ export const metadata: Metadata = {
   title: "High-Performance Next.js Web Development UK | Balaji Prime Media",
   description:
     "Bespoke Next.js web development agency serving UK businesses in London, Manchester, and Birmingham. Sub-0.8s speed, GDPR compliance, and 95+ PageSpeed.",
+  keywords: [
+    "Web development UK",
+    "Next.js agency UK",
+    "London web development",
+    "GDPR compliant web design",
+    "Balaji Prime Media UK",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+  },
   alternates: {
     canonical: "https://balajiprimemedia.in/web-development-uk",
+  },
+  openGraph: {
+    title: "High-Performance Next.js Web Development UK | Balaji Prime Media",
+    description:
+      "Bespoke Next.js web development agency serving UK businesses in London, Manchester, and Birmingham.",
+    url: "https://balajiprimemedia.in/web-development-uk",
+    siteName: "Balaji Prime Media",
+    locale: "en_GB",
+    type: "website",
+    images: [
+      {
+        url: "/images/bpm-og-banner.png",
+        width: 1200,
+        height: 630,
+        alt: "Next.js Web Development UK | Balaji Prime Media",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "High-Performance Next.js Web Development UK | Balaji Prime Media",
+    description:
+      "Bespoke Next.js web development agency serving UK businesses in London, Manchester, and Birmingham.",
+    images: ["/images/bpm-og-banner.png"],
   },
 };
 

@@ -29,7 +29,7 @@ const DEFAULT_RIBBON_SERVICES: RibbonServiceItem[] = [
     photoUrl: "/images/services/seo-optimization.jpg",
     videoUrl: "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/living-portrait-hero.mp4",
     aspect: 1.745,
-    targetUrl: "/services/seo-optimization",
+    targetUrl: "/services",
   },
   {
     id: "website-development",
@@ -42,7 +42,7 @@ const DEFAULT_RIBBON_SERVICES: RibbonServiceItem[] = [
     photoUrl: "/images/services/website-development.jpg",
     videoUrl: "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/mossline-hero.mp4",
     aspect: 1.700,
-    targetUrl: "/services/website-development",
+    targetUrl: "/services",
   },
   {
     id: "content-writing",
@@ -55,7 +55,7 @@ const DEFAULT_RIBBON_SERVICES: RibbonServiceItem[] = [
     photoUrl: "/images/services/content-writing.jpg",
     videoUrl: "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/fernhollow.mp4",
     aspect: 1.735,
-    targetUrl: "/services/content-writing",
+    targetUrl: "/services",
   },
   {
     id: "email-marketing",
@@ -68,7 +68,7 @@ const DEFAULT_RIBBON_SERVICES: RibbonServiceItem[] = [
     photoUrl: "/images/services/email-marketing.jpg",
     videoUrl: "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/vell-lookbook.mp4",
     aspect: 1.837,
-    targetUrl: "/services/email-marketing",
+    targetUrl: "/services",
   },
   {
     id: "backlink-building",
@@ -81,7 +81,7 @@ const DEFAULT_RIBBON_SERVICES: RibbonServiceItem[] = [
     photoUrl: "/images/services/backlink-building.jpg",
     videoUrl: "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/vasari-vhs-hero.mp4",
     aspect: 1.526,
-    targetUrl: "/services/backlink-building",
+    targetUrl: "/services",
   },
   {
     id: "website-maintenance",
@@ -94,7 +94,7 @@ const DEFAULT_RIBBON_SERVICES: RibbonServiceItem[] = [
     photoUrl: "/images/services/website-maintenance.jpg",
     videoUrl: "https://pub-86dc5b5484314368ac5436a674b0d919.r2.dev/aaaf/lumen-roof-hero.mp4",
     aspect: 1.658,
-    targetUrl: "/services/website-maintenance",
+    targetUrl: "/services",
   },
   {
     id: "flutter-app-dev",

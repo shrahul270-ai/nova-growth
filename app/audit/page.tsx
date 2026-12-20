@@ -10,6 +10,17 @@ export const metadata: Metadata = {
   title: "Free Instant Website SEO, Speed & Ranking Audit | Balaji Prime Media",
   description:
     "Analyze any website's SEO health, Google SERP ranking potential, TTFB speed, and indexing status in 30 seconds for free.",
+  keywords: [
+    "Free SEO audit tool",
+    "Website speed audit",
+    "Google ranking checker",
+    "Technical SEO analyzer",
+    "Balaji Prime Media audit",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+  },
   alternates: {
     canonical: "https://balajiprimemedia.in/audit",
   },
@@ -21,6 +32,21 @@ export const metadata: Metadata = {
     siteName: "Balaji Prime Media",
     locale: "en_US",
     type: "website",
+    images: [
+      {
+        url: "/images/bpm-og-banner.png",
+        width: 1200,
+        height: 630,
+        alt: "Free Instant Website SEO Audit | Balaji Prime Media",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Free Instant Website SEO, Speed & Ranking Audit | Balaji Prime Media",
+    description:
+      "Analyze any website's SEO health, Google SERP ranking potential, TTFB speed, and indexing status in 30 seconds for free.",
+    images: ["/images/bpm-og-banner.png"],
   },
 };
 

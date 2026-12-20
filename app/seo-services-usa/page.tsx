@@ -10,8 +10,43 @@ export const metadata: Metadata = {
   title: "B2B & E-Commerce SEO Services USA | Balaji Prime Media",
   description:
     "Top-tier SEO agency tailored for US businesses. We help American startups, SaaS companies, and e-commerce brands dominate Google organic search with proven ROI.",
+  keywords: [
+    "SEO services USA",
+    "B2B SEO agency US",
+    "E-commerce SEO USA",
+    "SaaS SEO agency",
+    "Balaji Prime Media USA",
+  ],
+  robots: {
+    index: true,
+    follow: true,
+  },
   alternates: {
     canonical: "https://balajiprimemedia.in/seo-services-usa",
+  },
+  openGraph: {
+    title: "B2B & E-Commerce SEO Services USA | Balaji Prime Media",
+    description:
+      "Top-tier SEO agency tailored for US businesses, SaaS companies, and e-commerce brands.",
+    url: "https://balajiprimemedia.in/seo-services-usa",
+    siteName: "Balaji Prime Media",
+    locale: "en_US",
+    type: "website",
+    images: [
+      {
+        url: "/images/bpm-og-banner.png",
+        width: 1200,
+        height: 630,
+        alt: "B2B & E-Commerce SEO Services USA | Balaji Prime Media",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "B2B & E-Commerce SEO Services USA | Balaji Prime Media",
+    description:
+      "Top-tier SEO agency tailored for US businesses, SaaS companies, and e-commerce brands.",
+    images: ["/images/bpm-og-banner.png"],
   },
 };
 

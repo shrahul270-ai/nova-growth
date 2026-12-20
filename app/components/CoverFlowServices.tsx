@@ -580,7 +580,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
         if (onSelectService) {
           onSelectService(svc.name);
         } else {
-          router.push(`/services/${svc.id}`);
+          router.push("/services");
         }
       }
     }
@@ -601,7 +601,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
         if (onSelectService) {
           onSelectService(svc.name);
         } else {
-          router.push(`/services/${svc.id}`);
+          router.push("/services");
         }
       } else if (e.key === "Escape") {
         setFlipped(null);
@@ -691,7 +691,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
             <span>{flipped === centerIndex ? "Close Scope ↺" : "Flip to Scope 🔄"}</span>
           </button>
           <Link
-            href={`/services/${currentService.id}`}
+            href="/services"
             className="px-4 py-1.5 rounded-full bg-gradient-to-r from-sky-600 to-indigo-600 hover:from-sky-500 hover:to-indigo-500 text-white text-xs font-semibold shadow-lg shadow-sky-950/60 border border-sky-400/40 transition-all hover:scale-105 flex items-center gap-1.5"
           >
             <span>View Full Page</span>
@@ -868,7 +868,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
                     <p className="text-xs text-[#41505f] font-medium">{item.category}</p>
                   </div>
                   <Link
-                    href={`/services/${item.id}`}
+                    href="/services"
                     className="px-3 py-1 rounded-full bg-white/90 hover:bg-white text-xs font-bold text-[#1f2937] shadow-sm transition-all"
                   >
                     Open Page ↗
@@ -884,7 +884,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
                         key={dIdx}
                         onClick={() => {
                           setHighlightRow(dIdx);
-                          router.push(`/services/${item.id}`);
+                          router.push("/services");
                         }}
                         className={`px-3.5 py-2.5 rounded-lg flex items-center justify-between text-xs sm:text-sm font-semibold transition-all cursor-pointer ${
                           isHi
@@ -956,7 +956,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
         }}
       >
         <Link
-          href={`/services/${currentService.id}`}
+          href="/services"
           className="group inline-block text-center hover:opacity-95 transition-opacity"
         >
           <h3 className="text-lg sm:text-2xl font-bold text-white tracking-tight flex items-center justify-center gap-2 group-hover:text-sky-300 transition-colors">
@@ -973,7 +973,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
         {/* Progress & Quick Actions */}
         <div className="mt-3 flex items-center justify-center gap-4">
           <Link
-            href={`/services/${currentService.id}`}
+            href="/services"
             className="px-5 py-2 rounded-full bg-gradient-to-r from-sky-600 via-indigo-600 to-sky-700 hover:from-sky-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-semibold shadow-xl shadow-sky-950/80 border border-sky-400/40 transition-all hover:scale-105 cursor-pointer inline-flex items-center gap-2"
           >
             <span>Open Full Detail Page</span>
@@ -985,7 +985,7 @@ export default function CoverFlowServices({ onSelectService }: CoverFlowServices
               if (onSelectService) {
                 onSelectService(currentService.name);
               } else {
-                router.push(`/services/${currentService.id}`);
+                router.push("/services");
               }
             }}
             className="px-4 py-2 rounded-full bg-white/10 hover:bg-white/15 text-white text-xs sm:text-sm font-medium border border-white/20 backdrop-blur-md transition-all cursor-pointer"

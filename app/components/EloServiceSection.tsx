@@ -232,7 +232,7 @@ export default function EloServiceSection({ onSelectService }: EloServiceSection
           {ELO_SERVICES.map((card, idx) => (
             <Link
               key={card.id}
-              href={`/services/${card.id}`}
+              href="/services"
               className="group relative rounded-[24px] sm:rounded-[28px] p-6 sm:p-7 flex flex-col justify-between overflow-hidden cursor-pointer transition-all duration-500 ease-out hover:-translate-y-2.5 border border-white/15 select-none min-h-[490px] sm:min-h-[520px]"
               style={{
                 background: card.gradient,
