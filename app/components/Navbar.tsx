@@ -253,7 +253,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                     : "text-[#334155] hover:text-[#0f172a] hover:bg-slate-50"
                 }`}
               >
-                <span>HOME</span>
+                <span>Home</span>
               </Link>
 
               {navLinks.map((link) => {
@@ -382,7 +382,7 @@ export default function Navbar({ activePage = "home" }: NavbarProps) {
                 onClick={() => setMobileMenuOpen(false)}
                 className="px-3 py-2 text-sm font-bold text-[#0f172a] hover:bg-slate-50 rounded-lg"
               >
-                HOME
+                Home
               </Link>
               {navLinks.map((link) => (
                 <div key={link.key} className="flex flex-col">
